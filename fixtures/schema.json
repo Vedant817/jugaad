@@ -1,0 +1,16 @@
+{
+  "entities": {
+    "customer": {
+      "balance": {"type": "int", "min": 0, "max": 1000000},
+      "name": {"type": "str"}
+    },
+    "context": {
+      "day": {
+        "type": "enum",
+        "values": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+      },
+      "hour": {"type": "int", "min": 0, "max": 23}
+    }
+  },
+  "events": ["balance_updated", "payment_received"]
+}

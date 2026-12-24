@@ -1,0 +1,48 @@
+{
+  "name": "marathi_edit_resolved_8000",
+  "description": "Marathi edit of the resolved policy: threshold raised from 5000 to 8000, same Sunday-notify carve-out. Conflict-free.",
+  "language": "mr-IN",
+  "utterances": [
+    {
+      "text": "जेव्हा कोणत्याही ग्राहकाचे उधार 8000 पेक्षा जास्त असेल, तेव्हा मला कळवा. पण शर्मा यांना वगळा.",
+      "rule_ids": ["R1"]
+    },
+    {
+      "text": "रविवारी सूचना नको, पण शर्मा यांना वगळून कोणाचे उधार 8000 पेक्षा जास्त असेल तर कळवा.",
+      "rule_ids": ["R2"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "customer.balance", "op": ">", "value": 8000},
+          {"field": "customer.name", "op": "!=", "value": "Sharma"}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"}
+    },
+    {
+      "id": "R2",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "context.day", "op": "==", "value": "sunday"},
+          {
+            "not": {
+              "all": [
+                {"field": "customer.balance", "op": ">", "value": 8000},
+                {"field": "customer.name", "op": "!=", "value": "Sharma"}
+              ]
+            }
+          }
+        ]
+      },
+      "then": {"kind": "suppress_notify", "target": "owner"}
+    }
+  ]
+}

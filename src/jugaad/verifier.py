@@ -1,0 +1,515 @@
+"""SMT-backed analysis of Jugaad programs.
+
+Z3 is the source of truth for:
+* satisfiable conflict witnesses (with a boundary-minimal numeric witness),
+* dead rules and a minimal unsatisfiable subset of their guard,
+* shadowed/overridden rules,
+* behavioural equivalence and counterexamples ("semantic diff").
+
+The LLM is never consulted for correctness.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Iterable, Mapping, Sequence
+
+from z3 import (
+    And as Z3And,
+    Bool,
+    BoolVal,
+    If,
+    Int,
+    IntVal,
+    Not as Z3Not,
+    Optimize,
+    Or as Z3Or,
+    Solver,
+    String,
+    StringVal,
+    sat,
+    unsat,
+)
+
+from .ir import (
+    Action,
+    And,
+    Atom,
+    Const,
+    Formula,
+    Not,
+    Or,
+    Program,
+    Rule,
+    Schema,
+    flatten_and,
+    simplify,
+)
+
+PREFERRED_STRINGS = ("Kumar", "Verma", "Gupta", "Sharma", "Priya", "guest", "other")
+
+
+class VerificationError(RuntimeError):
+    """Unexpected solver result (for example `unknown`)."""
+
+
+class ResolutionError(ValueError):
+    """The requested conflict resolution is not applicable."""
+
+
+class SchemaMismatchError(ValueError):
+    """Semantic diff requires both programs to share a schema."""
+
+
+class ConflictedProgramError(ValueError):
+    """Semantic diff requires conflict-free programs."""
+
+
+def _same_value(a: Any, b: Any) -> bool:
+    return type(a) is type(b) and a == b
+
+
+def _typed_key(value: Any) -> tuple[str, Any]:
+    return (type(value).__name__, value)
+
+
+def _render_formula(node: Formula) -> str:
+    if isinstance(node, Const):
+        return "true" if node.value else "false"
+    if isinstance(node, Atom):
+        op = "in" if node.op == "in" else "not in" if node.op == "not_in" else node.op
+        value = "[" + ", ".join(repr(v) for v in node.value) + "]" if node.op in ("in", "not_in") else repr(node.value)
+        return f"{node.field} {op} {value}"
+    if isinstance(node, Not):
+        return f"not ({_render_formula(node.part)})"
+    joiner = " and " if isinstance(node, And) else " or "
+    return "(" + joiner.join(_render_formula(p) for p in node.parts) + ")"
+
+
+@dataclass(frozen=True)
+class Conflict:
+    rule_a: str
+    rule_b: str
+    event: str
+    effect_key: str
+    value_a: Any
+    value_b: Any
+    witness: Mapping[str, Mapping[str, Any]]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "conflict",
+            "rules": [self.rule_a, self.rule_b],
+            "event": self.event,
+            "effect_key": self.effect_key,
+            "values": {self.rule_a: self.value_a, self.rule_b: self.value_b},
+            "witness": {e: dict(v) for e, v in self.witness.items()},
+        }
+
+
+@dataclass(frozen=True)
+class DeadRule:
+    rule_id: str
+    unsat_core: tuple[str, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"rule_id": self.rule_id, "reason": "unsatisfiable_guard", "unsat_core": list(self.unsat_core)}
+
+
+@dataclass(frozen=True)
+class OverriddenRule:
+    rule_id: str
+    effect_key: str
+    overridden_by: tuple[str, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"rule_id": self.rule_id, "effect_key": self.effect_key, "overridden_by": list(self.overridden_by)}
+
+
+@dataclass(frozen=True)
+class Analysis:
+    conflicts: tuple[Conflict, ...]
+    dead_rules: tuple[DeadRule, ...]
+    overridden_rules: tuple[OverriddenRule, ...]
+
+    @property
+    def ok(self) -> bool:
+        return not self.conflicts and not self.dead_rules
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "ok": self.ok,
+            "conflicts": [c.to_dict() for c in self.conflicts],
+            "dead_rules": [d.to_dict() for d in self.dead_rules],
+            "overridden_rules": [o.to_dict() for o in self.overridden_rules],
+        }
+
+
+@dataclass(frozen=True)
+class BehavioralDiff:
+    event: str
+    effect_key: str
+    old_value: Any
+    new_value: Any
+    witness: Mapping[str, Mapping[str, Any]]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "event": self.event,
+            "effect_key": self.effect_key,
+            "old_value": self.old_value,
+            "new_value": self.new_value,
+            "witness": {e: dict(v) for e, v in self.witness.items()},
+        }
+
+
+@dataclass(frozen=True)
+class DiffReport:
+    equivalent: bool
+    differences: tuple[BehavioralDiff, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"equivalent": self.equivalent, "differences": [d.to_dict() for d in self.differences]}
+
+
+class _SolverContext:
+    def __init__(self, schema: Schema):
+        self.schema = schema
+        self.vars: dict[str, Any] = {}
+        self.specs: dict[str, Any] = {}
+        self.domains: list[Any] = []
+        for qualified, spec in schema.iter_fields():
+            self.specs[qualified] = spec
+            name = qualified.replace(".", "__")
+            if spec.type == "int":
+                var = Int(name)
+            elif spec.type == "bool":
+                var = Bool(name)
+            elif spec.type == "str":
+                var = String(name)
+            else:  # enum
+                var = Int(name) if isinstance(spec.values[0], int) else String(name)
+            self.vars[qualified] = var
+            self._add_domain(qualified, spec, var)
+
+    def _add_domain(self, qualified: str, spec: Any, var: Any) -> None:
+        if spec.type == "int":
+            if spec.minimum is not None:
+                self.domains.append(var >= IntVal(spec.minimum))
+            if spec.maximum is not None:
+                self.domains.append(var <= IntVal(spec.maximum))
+        elif spec.type == "enum":
+            options = [var == self.z3_value(spec, value) for value in spec.values]
+            self.domains.append(options[0] if len(options) == 1 else Z3Or(options))
+
+    @staticmethod
+    def z3_value(spec: Any, value: Any) -> Any:
+        if spec.type == "int":
+            return IntVal(value)
+        if spec.type == "bool":
+            return BoolVal(value)
+        if spec.type == "enum":
+            return IntVal(value) if isinstance(spec.values[0], int) else StringVal(value)
+        return StringVal(value)
+
+    def encode(self, formula: Formula) -> Any:
+        if isinstance(formula, Const):
+            return BoolVal(formula.value)
+        if isinstance(formula, Atom):
+            var = self.vars[formula.field]
+            spec = self.specs[formula.field]
+            if formula.op in ("in", "not_in"):
+                options = [var == self.z3_value(spec, v) for v in formula.value]
+                if not options:
+                    return BoolVal(formula.op == "not_in")
+                expr = options[0] if len(options) == 1 else Z3Or(options)
+                return Z3Not(expr) if formula.op == "not_in" else expr
+            other = self.z3_value(spec, formula.value)
+            if formula.op == "==":
+                return var == other
+            if formula.op == "!=":
+                return var != other
+            if formula.op == ">":
+                return var > other
+            if formula.op == ">=":
+                return var >= other
+            if formula.op == "<":
+                return var < other
+            if formula.op == "<=":
+                return var <= other
+            raise VerificationError(f"unsupported operator {formula.op!r}")
+        if isinstance(formula, Not):
+            return Z3Not(self.encode(formula.part))
+        if isinstance(formula, And):
+            parts = [self.encode(p) for p in formula.parts]
+            return Z3And(parts) if parts else BoolVal(True)
+        if isinstance(formula, Or):
+            parts = [self.encode(p) for p in formula.parts]
+            return Z3Or(parts) if parts else BoolVal(False)
+        raise TypeError(f"unsupported formula node {type(formula).__name__}")
+
+    def is_unsat(self, formulas: Sequence[Any]) -> bool:
+        solver = Solver()
+        solver.add(*self.domains)
+        solver.add(*formulas)
+        return solver.check() == unsat
+
+    def _solve_model(self, formulas: Sequence[Any]) -> Any | None:
+        """Return a Z3 model, or None when the constraints are UNSAT."""
+        opt = Optimize()
+        opt.add(*self.domains)
+        opt.add(*formulas)
+        for qualified in sorted(self.vars):
+            if self.specs[qualified].type == "int":
+                opt.minimize(self.vars[qualified])
+        result = opt.check()
+        if result == unsat:
+            return None
+        if result != sat:
+            # Fall back to a plain solver for robustness across Z3 versions.
+            solver = Solver()
+            solver.add(*self.domains)
+            solver.add(*formulas)
+            plain = solver.check()
+            if plain == unsat:
+                return None
+            if plain != sat:
+                raise VerificationError("solver returned unknown for witness extraction")
+            return solver.model()
+        return opt.model()
+
+    def _first_satisfiable(
+        self, var: Any, candidates: Iterable[Any], constraints: Sequence[Any], spec: Any
+    ) -> Any | None:
+        for candidate in candidates:
+            solver = Solver()
+            solver.add(*constraints)
+            solver.add(var == self.z3_value(spec, candidate))
+            if solver.check() == sat:
+                return candidate
+        return None
+
+    def extract_witness(self, formulas: Sequence[Any]) -> dict[str, dict[str, Any]] | None:
+        """Return a human-readable satisfying state, or None if UNSAT.
+
+        Numeric fields are minimised so the witness sits on the boundary (for
+        example 5,001 rather than an arbitrary 6,000). Free strings/enums are
+        chosen deterministically from schema/preferred candidates, and every
+        chosen value is verified against the constraints.
+        """
+        base = list(self.domains) + list(formulas)
+        model = self._solve_model(formulas)
+        if model is None:
+            return None
+        state: dict[str, dict[str, Any]] = {entity: {} for entity in self.schema.entities}
+        fixed: list[Any] = []
+        # 1. Fix all ints to the Optimize model (boundary-minimal numeric values).
+        for qualified, spec in self.specs.items():
+            if spec.type != "int":
+                continue
+            entity, field_name = qualified.split(".", 1)
+            value = model.eval(self.vars[qualified], model_completion=True).as_long()
+            state[entity][field_name] = value
+            fixed.append(self.vars[qualified] == IntVal(value))
+        # 2. Pick bool/enum/string values one at a time, each choice consistent
+        #    with the ints and all previously fixed non-int choices.
+        for qualified, spec in self.specs.items():
+            if spec.type == "int":
+                continue
+            entity, field_name = qualified.split(".", 1)
+            var = self.vars[qualified]
+            constraints = base + fixed
+            if spec.type == "bool":
+                candidates: Iterable[Any] = (False, True)
+            elif spec.type == "enum":
+                candidates = spec.values
+            else:
+                candidates = PREFERRED_STRINGS
+            chosen = self._first_satisfiable(var, candidates, constraints, spec)
+            if chosen is None and spec.type == "str":
+                for index in range(24):
+                    probe = f"value_{index}"
+                    chosen = self._first_satisfiable(var, (probe,), constraints, spec)
+                    if chosen is not None:
+                        break
+            if chosen is None and spec.type == "str":
+                # No preferred probe works; take any concrete string from a model.
+                solver = Solver()
+                solver.add(*constraints)
+                if solver.check() != sat:
+                    raise VerificationError(f"no value satisfies constraints for {qualified}")
+                fallback = solver.model().eval(var, model_completion=True)
+                chosen = fallback.as_string() if hasattr(fallback, "as_string") else ""
+            if chosen is None:
+                raise VerificationError(f"no value satisfies constraints for {qualified}")
+            state[entity][field_name] = chosen
+            fixed.append(var == self.z3_value(spec, chosen))
+        return state
+
+
+def analyze(program: Program) -> Analysis:
+    """Run dead-rule, conflict and override analyses over a program."""
+    ctx = _SolverContext(program.schema)
+    encoded = {rule.id: ctx.encode(rule.guard) for rule in program.rules}
+    rules = program.rules
+
+    # 1. Dead rules and a deletion-minimal unsat core.
+    dead: list[DeadRule] = []
+    for rule in rules:
+        conjuncts = list(flatten_and(rule.guard))
+        if not ctx.is_unsat([ctx.encode(c) for c in conjuncts]):
+            continue
+        core = list(conjuncts)
+        index = 0
+        while index < len(core) and len(core) > 1:
+            trial = core[:index] + core[index + 1 :]
+            if ctx.is_unsat([ctx.encode(c) for c in trial]):
+                core = trial
+            else:
+                index += 1
+        dead.append(DeadRule(rule.id, tuple(_render_formula(c) for c in core)))
+
+    # 2. Same-priority, same-effect, different-value conflicts.
+    conflicts: list[Conflict] = []
+    for i in range(len(rules)):
+        a = rules[i]
+        for j in range(i + 1, len(rules)):
+            b = rules[j]
+            if a.event != b.event or a.effect_key != b.effect_key:
+                continue
+            if a.priority != b.priority:
+                continue
+            if _same_value(a.effect_value, b.effect_value):
+                continue
+            if not ctx.is_unsat([encoded[a.id], encoded[b.id]]):
+                witness = ctx.extract_witness([encoded[a.id], encoded[b.id]])
+                if witness is None:
+                    raise VerificationError("conflicting guards were SAT but witness extraction found UNSAT")
+                conflicts.append(
+                    Conflict(
+                        rule_a=a.id,
+                        rule_b=b.id,
+                        event=a.event,
+                        effect_key=a.effect_key,
+                        value_a=a.effect_value,
+                        value_b=b.effect_value,
+                        witness=witness,
+                    )
+                )
+
+    # 3. Rules whose effect is always overridden by strictly higher priorities.
+    overridden: list[OverriddenRule] = []
+    for rule in rules:
+        higher = [
+            other
+            for other in rules
+            if other.event == rule.event
+            and other.effect_key == rule.effect_key
+            and other.priority > rule.priority
+            and not _same_value(other.effect_value, rule.effect_value)
+        ]
+        if not higher:
+            continue
+        forms = [encoded[rule.id]] + [Z3Not(encoded[other.id]) for other in higher]
+        if ctx.is_unsat(forms):
+            overridden.append(
+                OverriddenRule(rule.id, rule.effect_key, tuple(other.id for other in higher))
+            )
+
+    return Analysis(tuple(conflicts), tuple(dead), tuple(overridden))
+
+
+def resolve_conflict(program: Program, prefer_rule_id: str, other_rule_id: str) -> Program:
+    """Resolve an ambiguity by making `prefer_rule_id` win over `other_rule_id`.
+
+    Semantics: the loser gets an explicit exception, ``guard AND NOT winner_guard``.
+    This changes behaviour only in states where both rules previously fired
+    ambiguously; all previously unambiguous behaviour is preserved. If the
+    loser becomes unreachable it is pruned.
+    """
+    report = analyze(program)
+    pair = {prefer_rule_id, other_rule_id}
+    if len(pair) != 2:
+        raise ResolutionError("prefer and other rule ids must be different")
+    conflict = next((c for c in report.conflicts if {c.rule_a, c.rule_b} == pair), None)
+    if conflict is None:
+        raise ResolutionError(f"rules {sorted(pair)} do not have an unresolved conflict")
+    winner = program.rule(prefer_rule_id)
+    loser = program.rule(other_rule_id)
+
+    new_guard = simplify(And((loser.guard, Not(winner.guard))))
+    new_rules: list[Rule] = []
+    for rule in program.rules:
+        if rule.id != loser.id:
+            new_rules.append(rule)
+            continue
+        if isinstance(new_guard, Const) and not new_guard.value:
+            continue  # loser can never apply once the winner has precedence
+        new_rules.append(
+            Rule(
+                id=rule.id,
+                event=rule.event,
+                priority=rule.priority,
+                guard=new_guard,
+                action=rule.action,
+                source=rule.source,
+            )
+        )
+    return Program(schema=program.schema, rules=tuple(new_rules))
+
+
+def _effect_expr(program: Program, ctx: _SolverContext, event: str, effect_key: str, codes: Mapping[tuple[str, Any], int]) -> Any:
+    rules = [r for r in program.rules if r.event == event and r.effect_key == effect_key]
+    expr: Any = IntVal(0)  # 0 = effect not set (default)
+    by_priority: dict[int, list[Rule]] = {}
+    for rule in rules:
+        by_priority.setdefault(rule.priority, []).append(rule)
+    for priority in sorted(by_priority):
+        by_value: dict[tuple[str, Any], list[Rule]] = {}
+        for rule in by_priority[priority]:
+            by_value.setdefault(_typed_key(rule.effect_value), []).append(rule)
+        for value_key, group in by_value.items():
+            conditions = [ctx.encode(rule.guard) for rule in group]
+            cond = conditions[0] if len(conditions) == 1 else Z3Or(conditions)
+            expr = If(cond, IntVal(codes[value_key]), expr)
+    return expr
+
+
+def semantic_diff(old: Program, new: Program) -> DiffReport:
+    """Prove behavioural equivalence or return concrete counterexamples.
+
+    Both programs must share a schema and be conflict-free. For each event and
+    effect key, we encode the priority-resolved effective value as a Z3 term and
+    ask whether the two versions can disagree; a satisfying assignment is
+    replayed through the deterministic runtime as an independent check.
+    """
+    if old.schema.to_dict() != new.schema.to_dict():
+        raise SchemaMismatchError("semantic diff needs identical schemas")
+    if analyze(old).conflicts or analyze(new).conflicts:
+        raise ConflictedProgramError("resolve conflicts in both programs before semantic diff")
+    ctx = _SolverContext(old.schema)
+    keys = sorted(
+        {(r.event, r.effect_key) for r in old.rules}
+        | {(r.event, r.effect_key) for r in new.rules}
+    )
+    differences: list[BehavioralDiff] = []
+    for event, effect_key in keys:
+        values = [
+            r.effect_value
+            for r in (*old.rules, *new.rules)
+            if r.event == event and r.effect_key == effect_key
+        ]
+        typed_values = sorted({_typed_key(v) for v in values}, key=lambda kv: (kv[0], str(kv[1])))
+        codes = {key: index + 1 for index, key in enumerate(typed_values)}
+        old_expr = _effect_expr(old, ctx, event, effect_key, codes)
+        new_expr = _effect_expr(new, ctx, event, effect_key, codes)
+        difference = old_expr != new_expr
+        witness = ctx.extract_witness([difference])
+        if witness is None:
+            continue
+        # Independent replay through the deterministic runtime.
+        from .runtime import run
+
+        old_value = run(old, event, witness).effects.get(effect_key)
+        new_value = run(new, event, witness).effects.get(effect_key)
+        differences.append(BehavioralDiff(event, effect_key, old_value, new_value, witness))
+    return DiffReport(not differences, tuple(differences))

@@ -1,0 +1,36 @@
+{
+  "name": "hindi_session",
+  "description": "Same policy authored in Hindi (Devanagari). Must compile to the same semantic fingerprint as Hinglish.",
+  "language": "hi-IN",
+  "utterances": [
+    {
+      "text": "जब भी किसी ग्राहक का उधार 5000 से ज़्यादा हो जाए, तो मुझे बता देना। लेकिन शर्मा जी को छोड़ देना।",
+      "rule_ids": ["R1"]
+    },
+    {
+      "text": "रविवार को किसी के लिए सूचना नहीं चाहिए।",
+      "rule_ids": ["R2"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "customer.balance", "op": ">", "value": 5000},
+          {"field": "customer.name", "op": "!=", "value": "Sharma"}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"}
+    },
+    {
+      "id": "R2",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {"field": "context.day", "op": "==", "value": "sunday"},
+      "then": {"kind": "suppress_notify", "target": "owner"}
+    }
+  ]
+}

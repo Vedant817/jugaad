@@ -1,0 +1,495 @@
+{
+  "schema": {
+    "entities": {
+      "customer": {
+        "balance": {
+          "type": "int",
+          "min": 0,
+          "max": 1000000
+        },
+        "name": {
+          "type": "str"
+        }
+      },
+      "context": {
+        "day": {
+          "type": "enum",
+          "values": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ]
+        },
+        "hour": {
+          "type": "int",
+          "min": 0,
+          "max": 23
+        }
+      }
+    },
+    "events": [
+      "balance_updated",
+      "payment_received"
+    ]
+  },
+  "languages": [
+    {
+      "session": "hinglish_session",
+      "lang": "hi-Latn",
+      "fingerprint": "77fd09e2e794ae6ebd7645dc2be8f00ff6d9384ab4a42b065d155fd2a4e796e9",
+      "utterances": [
+        "Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, toh mujhe bata dena. Lekin Sharma ji ko exclude kar dena.",
+        "Sunday ko kisi ke liye notification nahi chahiye."
+      ],
+      "rule_ids": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "session": "hindi_session",
+      "lang": "hi-IN",
+      "fingerprint": "77fd09e2e794ae6ebd7645dc2be8f00ff6d9384ab4a42b065d155fd2a4e796e9",
+      "utterances": [
+        "जब भी किसी ग्राहक का उधार 5000 से ज़्यादा हो जाए, तो मुझे बता देना। लेकिन शर्मा जी को छोड़ देना।",
+        "रविवार को किसी के लिए सूचना नहीं चाहिए।"
+      ],
+      "rule_ids": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "session": "marathi_session",
+      "lang": "mr-IN",
+      "fingerprint": "77fd09e2e794ae6ebd7645dc2be8f00ff6d9384ab4a42b065d155fd2a4e796e9",
+      "utterances": [
+        "जेव्हा कोणत्याही ग्राहकाचे उधार 5000 पेक्षा जास्त असेल, तेव्हा मला कळवा. पण शर्मा यांना वगळा.",
+        "रविवारी कोणासाठीही सूचना नको."
+      ],
+      "rule_ids": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "session": "tamil_session",
+      "lang": "ta-IN",
+      "fingerprint": "77fd09e2e794ae6ebd7645dc2be8f00ff6d9384ab4a42b065d155fd2a4e796e9",
+      "utterances": [
+        "Customer-oda udhaar 5000-ku mela irundha, enakku notify pannunga. Aana Sharma-va exclude pannunga.",
+        "Sunday annaikku yaarukkum notification venaam."
+      ],
+      "rule_ids": [
+        "R1",
+        "R2"
+      ]
+    }
+  ],
+  "equivalent_across_languages": true,
+  "baseline_analysis": {
+    "ok": false,
+    "conflicts": [
+      {
+        "kind": "conflict",
+        "rules": [
+          "R1",
+          "R2"
+        ],
+        "event": "balance_updated",
+        "effect_key": "notify_owner",
+        "values": {
+          "R1": true,
+          "R2": false
+        },
+        "witness": {
+          "customer": {
+            "balance": 5001,
+            "name": "Kumar"
+          },
+          "context": {
+            "hour": 0,
+            "day": "sunday"
+          }
+        }
+      }
+    ],
+    "dead_rules": [],
+    "overridden_rules": []
+  },
+  "conflict": {
+    "kind": "conflict",
+    "rules": [
+      "R1",
+      "R2"
+    ],
+    "event": "balance_updated",
+    "effect_key": "notify_owner",
+    "values": {
+      "R1": true,
+      "R2": false
+    },
+    "witness": {
+      "customer": {
+        "balance": 5001,
+        "name": "Kumar"
+      },
+      "context": {
+        "hour": 0,
+        "day": "sunday"
+      }
+    }
+  },
+  "conflict_explanation": "Conflict on event balance_updated: R1 vs R2 both claim notify_owner at the same priority, but R1 gives notify(owner) while R2 gives suppress_notify(owner). Boundary witness: context.day='sunday', context.hour=0, customer.balance=5001, customer.name='Kumar'. At this state R1 guard ((customer.balance > 5000 and customer.name != 'Sharma')) is true and R2 guard (context.day == 'sunday') is true.",
+  "clarification_questions": {
+    "hi-Latn": "Agar Sunday ho aur Kumar ji ka udhaar ₹5,001 ho, toh kya aapko notification chahiye?",
+    "hi-IN": "अगर रविवार हो और Kumar जी का उधार ₹5,001 हो, तो क्या आपको सूचना चाहिए?",
+    "mr-IN": "जर रविवार असेल आणि Kumar यांचे उधार ₹5,001 असेल, तर तुम्हाला सूचना हवी का?",
+    "ta-IN": "Sunday annaikku Kumar-oda udhaar ₹5,001 irundha, ungalukku notification venuma?"
+  },
+  "clarification": {
+    "answer": "Sunday ko bhi bhej do",
+    "preferred_rule": "R1",
+    "reanalyzed": {
+      "ok": true,
+      "conflicts": [],
+      "dead_rules": [],
+      "overridden_rules": []
+    },
+    "matches_resolved_fixture": true,
+    "alternative_prefer_suppress_ok": true,
+    "alternative_r1_guard": "(customer.balance > 5000 and customer.name != 'Sharma' and not (context.day == 'sunday'))"
+  },
+  "resolved_ir": {
+    "rules": [
+      {
+        "id": "R1",
+        "on": "balance_updated",
+        "priority": 0,
+        "when": {
+          "all": [
+            {
+              "field": "customer.balance",
+              "op": ">",
+              "value": 5000
+            },
+            {
+              "field": "customer.name",
+              "op": "!=",
+              "value": "Sharma"
+            }
+          ]
+        },
+        "then": {
+          "kind": "notify",
+          "target": "owner"
+        },
+        "source": {
+          "utterance": "Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, toh mujhe bata dena. Lekin Sharma ji ko exclude kar dena.",
+          "lang": "hi-Latn",
+          "parser": "fixture",
+          "confidence": 1.0
+        }
+      },
+      {
+        "id": "R2",
+        "on": "balance_updated",
+        "priority": 0,
+        "when": {
+          "all": [
+            {
+              "field": "context.day",
+              "op": "==",
+              "value": "sunday"
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "field": "customer.balance",
+                    "op": ">",
+                    "value": 5000
+                  },
+                  {
+                    "field": "customer.name",
+                    "op": "!=",
+                    "value": "Sharma"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "then": {
+          "kind": "suppress_notify",
+          "target": "owner"
+        },
+        "source": {
+          "utterance": "Sunday ko kisi ke liye notification nahi chahiye.",
+          "lang": "hi-Latn",
+          "parser": "fixture",
+          "confidence": 1.0
+        }
+      }
+    ]
+  },
+  "executions": [
+    {
+      "scenario": "sunday_kumar_6000_dry_run",
+      "receipt": {
+        "receipt_id": "rcpt_0a8b60a44b63a4ec92265da162a858a22deee6fe528fe45cec01b52af1871335",
+        "program_fingerprint": "cce67e2b7e1cf42a03692757ea9244802a6d43477d0cdb35d80a15bcf13df505",
+        "event": "balance_updated",
+        "state": {
+          "customer": {
+            "balance": 6000,
+            "name": "Kumar"
+          },
+          "context": {
+            "day": "sunday",
+            "hour": 11
+          }
+        },
+        "fired_rules": [
+          "R1"
+        ],
+        "winners": {
+          "notify_owner": "R1"
+        },
+        "effects": {
+          "notify_owner": true
+        },
+        "actions": [
+          {
+            "kind": "notify",
+            "target": "owner"
+          }
+        ],
+        "dry_run": true,
+        "idempotency_key": null,
+        "replayed": false
+      },
+      "explanation": "Event balance_updated with context.day='sunday', context.hour=11, customer.balance=6000, customer.name='Kumar'. Active guards: R1 ((customer.balance > 5000 and customer.name != 'Sharma')). Outcome: notify(owner) because R1 won notify_owner at priority 0 with notify(owner). Planned actions (dry run): notify(owner). Receipt rcpt_0a8b60a44b63a4ec92265da162a858a22deee6fe528fe45cec01b52af1871335."
+    },
+    {
+      "scenario": "sunday_kumar_6000_executed",
+      "receipt": {
+        "receipt_id": "rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a",
+        "program_fingerprint": "cce67e2b7e1cf42a03692757ea9244802a6d43477d0cdb35d80a15bcf13df505",
+        "event": "balance_updated",
+        "state": {
+          "customer": {
+            "balance": 6000,
+            "name": "Kumar"
+          },
+          "context": {
+            "day": "sunday",
+            "hour": 11
+          }
+        },
+        "fired_rules": [
+          "R1"
+        ],
+        "winners": {
+          "notify_owner": "R1"
+        },
+        "effects": {
+          "notify_owner": true
+        },
+        "actions": [
+          {
+            "kind": "notify",
+            "target": "owner"
+          }
+        ],
+        "dry_run": false,
+        "idempotency_key": "balance_updated:customer-42:2026-12-27T11:00",
+        "replayed": false
+      },
+      "explanation": "Event balance_updated with context.day='sunday', context.hour=11, customer.balance=6000, customer.name='Kumar'. Active guards: R1 ((customer.balance > 5000 and customer.name != 'Sharma')). Outcome: notify(owner) because R1 won notify_owner at priority 0 with notify(owner). Delivered actions: notify(owner). Receipt rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a."
+    },
+    {
+      "scenario": "sunday_kumar_6000_replayed_same_idempotency_key",
+      "receipt": {
+        "receipt_id": "rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a",
+        "program_fingerprint": "cce67e2b7e1cf42a03692757ea9244802a6d43477d0cdb35d80a15bcf13df505",
+        "event": "balance_updated",
+        "state": {
+          "customer": {
+            "balance": 6000,
+            "name": "Kumar"
+          },
+          "context": {
+            "day": "sunday",
+            "hour": 11
+          }
+        },
+        "fired_rules": [
+          "R1"
+        ],
+        "winners": {
+          "notify_owner": "R1"
+        },
+        "effects": {
+          "notify_owner": true
+        },
+        "actions": [
+          {
+            "kind": "notify",
+            "target": "owner"
+          }
+        ],
+        "dry_run": false,
+        "idempotency_key": "balance_updated:customer-42:2026-12-27T11:00",
+        "replayed": true
+      },
+      "explanation": "Idempotent replay of receipt rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a: no side effect was dispatched again. Event balance_updated with context.day='sunday', context.hour=11, customer.balance=6000, customer.name='Kumar'. Active guards: R1 ((customer.balance > 5000 and customer.name != 'Sharma')). Outcome: notify(owner) because R1 won notify_owner at priority 0 with notify(owner). Delivered actions: notify(owner). Receipt rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a."
+    },
+    {
+      "scenario": "monday_kumar_5001_boundary",
+      "receipt": {
+        "receipt_id": "rcpt_02752f080e55c0a5399cc0e3c128e3e247bfa19b5638c2e253a34680091d86fd",
+        "program_fingerprint": "cce67e2b7e1cf42a03692757ea9244802a6d43477d0cdb35d80a15bcf13df505",
+        "event": "balance_updated",
+        "state": {
+          "customer": {
+            "balance": 5001,
+            "name": "Kumar"
+          },
+          "context": {
+            "day": "monday",
+            "hour": 9
+          }
+        },
+        "fired_rules": [
+          "R1"
+        ],
+        "winners": {
+          "notify_owner": "R1"
+        },
+        "effects": {
+          "notify_owner": true
+        },
+        "actions": [
+          {
+            "kind": "notify",
+            "target": "owner"
+          }
+        ],
+        "dry_run": false,
+        "idempotency_key": "boundary-5001",
+        "replayed": false
+      },
+      "explanation": "Event balance_updated with context.day='monday', context.hour=9, customer.balance=5001, customer.name='Kumar'. Active guards: R1 ((customer.balance > 5000 and customer.name != 'Sharma')). Outcome: notify(owner) because R1 won notify_owner at priority 0 with notify(owner). Delivered actions: notify(owner). Receipt rcpt_02752f080e55c0a5399cc0e3c128e3e247bfa19b5638c2e253a34680091d86fd."
+    },
+    {
+      "scenario": "monday_kumar_5000_not_above",
+      "receipt": {
+        "receipt_id": "rcpt_05ef7098870bd0c4a6457040533509343130d71562267cc5b0f39f38f41b493e",
+        "program_fingerprint": "cce67e2b7e1cf42a03692757ea9244802a6d43477d0cdb35d80a15bcf13df505",
+        "event": "balance_updated",
+        "state": {
+          "customer": {
+            "balance": 5000,
+            "name": "Kumar"
+          },
+          "context": {
+            "day": "monday",
+            "hour": 9
+          }
+        },
+        "fired_rules": [],
+        "winners": {},
+        "effects": {},
+        "actions": [],
+        "dry_run": false,
+        "idempotency_key": "threshold-5000",
+        "replayed": false
+      },
+      "explanation": "Event balance_updated with context.day='monday', context.hour=9, customer.balance=5000, customer.name='Kumar'. No rule guard held, so nothing happened. No effect was produced. No side effect was delivered. Receipt rcpt_05ef7098870bd0c4a6457040533509343130d71562267cc5b0f39f38f41b493e."
+    },
+    {
+      "scenario": "sunday_sharma_6000_excluded",
+      "receipt": {
+        "receipt_id": "rcpt_29428485618dacc2afa31452a9f9c141acc2ca7cfed2d3f7847da99554e93c25",
+        "program_fingerprint": "cce67e2b7e1cf42a03692757ea9244802a6d43477d0cdb35d80a15bcf13df505",
+        "event": "balance_updated",
+        "state": {
+          "customer": {
+            "balance": 6000,
+            "name": "Sharma"
+          },
+          "context": {
+            "day": "sunday",
+            "hour": 12
+          }
+        },
+        "fired_rules": [
+          "R2"
+        ],
+        "winners": {
+          "notify_owner": "R2"
+        },
+        "effects": {
+          "notify_owner": false
+        },
+        "actions": [],
+        "dry_run": false,
+        "idempotency_key": "sunday-sharma",
+        "replayed": false
+      },
+      "explanation": "Event balance_updated with context.day='sunday', context.hour=12, customer.balance=6000, customer.name='Sharma'. Active guards: R2 ((context.day == 'sunday' and not ((customer.balance > 5000 and customer.name != 'Sharma')))). Outcome: suppress_notify(owner) because R2 won notify_owner at priority 0 with suppress_notify(owner). No side effect was delivered. Receipt rcpt_29428485618dacc2afa31452a9f9c141acc2ca7cfed2d3f7847da99554e93c25."
+    }
+  ],
+  "delivered_actions": [
+    {
+      "action": {
+        "kind": "notify",
+        "target": "owner"
+      },
+      "event": "balance_updated",
+      "receipt_id": "rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a"
+    },
+    {
+      "action": {
+        "kind": "notify",
+        "target": "owner"
+      },
+      "event": "balance_updated",
+      "receipt_id": "rcpt_02752f080e55c0a5399cc0e3c128e3e247bfa19b5638c2e253a34680091d86fd"
+    }
+  ],
+  "audit_log_length": 4,
+  "semantic_diff": {
+    "old_session": "hinglish_resolved_5000",
+    "new_session": "marathi_edit_resolved_8000",
+    "report": {
+      "equivalent": false,
+      "differences": [
+        {
+          "event": "balance_updated",
+          "effect_key": "notify_owner",
+          "old_value": true,
+          "new_value": null,
+          "witness": {
+            "customer": {
+              "balance": 5001,
+              "name": "Kumar"
+            },
+            "context": {
+              "hour": 0,
+              "day": "monday"
+            }
+          }
+        }
+      ]
+    },
+    "explanations": [
+      "Behaviour differs on balance_updated for notify_owner: old gives notify(owner), new gives no effect. Smallest witness: context.day='monday', context.hour=0, customer.balance=₹5,001, customer.name='Kumar'."
+    ]
+  }
+}

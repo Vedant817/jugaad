@@ -1,0 +1,58 @@
+==============================================================================
+JUGAAD — spoken-language compiler and verifier for everyday rules
+==============================================================================
+
+1) ONE POLICY, FOUR LANGUAGES -> ONE SEMANTIC FINGERPRINT
+   hinglish_session   hi-Latn  77fd09e2e794ae6e…
+   hindi_session      hi-IN    77fd09e2e794ae6e…
+   marathi_session    mr-IN    77fd09e2e794ae6e…
+   tamil_session      ta-IN    77fd09e2e794ae6e…
+   identical semantic fingerprint: True
+   (IDs, ordering, provenance, language and parser are excluded from the hash)
+
+2) VERIFY THE BASELINE HINGLISH POLICY
+   finding: conflict between R1 and R2 on balance_updated
+   Conflict on event balance_updated: R1 vs R2 both claim notify_owner at the same priority, but R1 gives notify(owner) while R2 gives suppress_notify(owner). Boundary witness: context.day='sunday', context.hour=0, customer.balance=5001, customer.name='Kumar'. At this state R1 guard ((customer.balance > 5000 and customer.name != 'Sharma')) is true and R2 guard (context.day == 'sunday') is true.
+
+3) COUNTEREXAMPLE-GUIDED CLARIFICATION (solver witness -> one question)
+   [hi-Latn] Agar Sunday ho aur Kumar ji ka udhaar ₹5,001 ho, toh kya aapko notification chahiye?
+   [hi-IN] अगर रविवार हो और Kumar जी का उधार ₹5,001 हो, तो क्या आपको सूचना चाहिए?
+   [mr-IN] जर रविवार असेल आणि Kumar यांचे उधार ₹5,001 असेल, तर तुम्हाला सूचना हवी का?
+   [ta-IN] Sunday annaikku Kumar-oda udhaar ₹5,001 irundha, ungalukku notification venuma?
+   user answers: "Sunday ko bhi bhej do"  -> preferred rule: R1
+   re-verification after rewriting IR: ok=True (conflicts=0, dead=0, overridden=0)
+   matches hand-resolved fixture semantic hash: True
+   alternative answer (keep Sunday silent) also verifies: True
+   alternative R1 guard: (customer.balance > 5000 and customer.name != 'Sharma' and not (context.day == 'sunday'))
+
+4) RESOLVED IR
+   R1 on balance_updated priority 0: when (customer.balance > 5000 and customer.name != 'Sharma') -> {'kind': 'notify', 'target': 'owner'}
+   R2 on balance_updated priority 0: when (context.day == 'sunday' and not ((customer.balance > 5000 and customer.name != 'Sharma'))) -> {'kind': 'suppress_notify', 'target': 'owner'}
+
+5) DETERMINISTIC EXECUTION, DRY-RUN, IDEMPOTENCY, RECEIPTS
+   - sunday_kumar_6000_dry_run
+     receipt rcpt_0a8b60a44b63a4e… dry_run=True replayed=False effects={'notify_owner': True} actions=[{'kind': 'notify', 'target': 'owner'}]
+     why: Event balance_updated with context.day='sunday', context.hour=11, customer.balance=6000, customer.name='Kumar'. Active guards: R1 ((customer.balance > 5000 and customer.name != 'Sharma')). Outcome: notify(owner) because R1 won notify_owner at priority 0 with notify(owner). Planned actions (dry run): notify(owner). Receipt rcpt_0a8b60a44b63a4ec92265da162a858a22deee6fe528fe45cec01b52af1871335.
+   - sunday_kumar_6000_executed
+     receipt rcpt_8e8f8a8baf8fb22… dry_run=False replayed=False effects={'notify_owner': True} actions=[{'kind': 'notify', 'target': 'owner'}]
+     why: Event balance_updated with context.day='sunday', context.hour=11, customer.balance=6000, customer.name='Kumar'. Active guards: R1 ((customer.balance > 5000 and customer.name != 'Sharma')). Outcome: notify(owner) because R1 won notify_owner at priority 0 with notify(owner). Delivered actions: notify(owner). Receipt rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a.
+   - sunday_kumar_6000_replayed_same_idempotency_key
+     receipt rcpt_8e8f8a8baf8fb22… dry_run=False replayed=True effects={'notify_owner': True} actions=[{'kind': 'notify', 'target': 'owner'}]
+     why: Idempotent replay of receipt rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a: no side effect was dispatched again. Event balance_updated with context.day='sunday', context.hour=11, customer.balance=6000, customer.name='Kumar'. Active guards: R1 ((customer.balance > 5000 and customer.name != 'Sharma')). Outcome: notify(owner) because R1 won notify_owner at priority 0 with notify(owner). Delivered actions: notify(owner). Receipt rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a.
+   - monday_kumar_5001_boundary
+     receipt rcpt_02752f080e55c0a… dry_run=False replayed=False effects={'notify_owner': True} actions=[{'kind': 'notify', 'target': 'owner'}]
+     why: Event balance_updated with context.day='monday', context.hour=9, customer.balance=5001, customer.name='Kumar'. Active guards: R1 ((customer.balance > 5000 and customer.name != 'Sharma')). Outcome: notify(owner) because R1 won notify_owner at priority 0 with notify(owner). Delivered actions: notify(owner). Receipt rcpt_02752f080e55c0a5399cc0e3c128e3e247bfa19b5638c2e253a34680091d86fd.
+   - monday_kumar_5000_not_above
+     receipt rcpt_05ef7098870bd0c… dry_run=False replayed=False effects={} actions=[]
+     why: Event balance_updated with context.day='monday', context.hour=9, customer.balance=5000, customer.name='Kumar'. No rule guard held, so nothing happened. No effect was produced. No side effect was delivered. Receipt rcpt_05ef7098870bd0c4a6457040533509343130d71562267cc5b0f39f38f41b493e.
+   - sunday_sharma_6000_excluded
+     receipt rcpt_29428485618dacc… dry_run=False replayed=False effects={'notify_owner': False} actions=[]
+     why: Event balance_updated with context.day='sunday', context.hour=12, customer.balance=6000, customer.name='Sharma'. Active guards: R2 ((context.day == 'sunday' and not ((customer.balance > 5000 and customer.name != 'Sharma')))). Outcome: suppress_notify(owner) because R2 won notify_owner at priority 0 with suppress_notify(owner). No side effect was delivered. Receipt rcpt_29428485618dacc2afa31452a9f9c141acc2ca7cfed2d3f7847da99554e93c25.
+   delivered side effects (2): [{'action': {'kind': 'notify', 'target': 'owner'}, 'event': 'balance_updated', 'receipt_id': 'rcpt_8e8f8a8baf8fb221d66b8d0cba07379665f3b1e4efb17eaf0a39dc99b1e9979a'}, {'action': {'kind': 'notify', 'target': 'owner'}, 'event': 'balance_updated', 'receipt_id': 'rcpt_02752f080e55c0a5399cc0e3c128e3e247bfa19b5638c2e253a34680091d86fd'}]
+   audit log entries: 4 (dry-run is excluded from the audit log)
+
+6) SEMANTIC DIFF AFTER A MARATHI EDIT (threshold 5000 -> 8000)
+   hinglish_resolved_5000 vs marathi_edit_resolved_8000: equivalent=False
+   counterexample: Behaviour differs on balance_updated for notify_owner: old gives notify(owner), new gives no effect. Smallest witness: context.day='monday', context.hour=0, customer.balance=₹5,001, customer.name='Kumar'.
+
+All numbers, rules and witnesses above come from the IR, Z3 or the runtime receipts. No LLM in the loop.

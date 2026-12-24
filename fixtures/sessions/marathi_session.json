@@ -1,0 +1,36 @@
+{
+  "name": "marathi_session",
+  "description": "Same policy authored in Marathi. Must compile to the same semantic fingerprint as Hinglish.",
+  "language": "mr-IN",
+  "utterances": [
+    {
+      "text": "जेव्हा कोणत्याही ग्राहकाचे उधार 5000 पेक्षा जास्त असेल, तेव्हा मला कळवा. पण शर्मा यांना वगळा.",
+      "rule_ids": ["R1"]
+    },
+    {
+      "text": "रविवारी कोणासाठीही सूचना नको.",
+      "rule_ids": ["R2"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "customer.balance", "op": ">", "value": 5000},
+          {"field": "customer.name", "op": "!=", "value": "Sharma"}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"}
+    },
+    {
+      "id": "R2",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {"field": "context.day", "op": "==", "value": "sunday"},
+      "then": {"kind": "suppress_notify", "target": "owner"}
+    }
+  ]
+}

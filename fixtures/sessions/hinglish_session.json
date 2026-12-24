@@ -1,0 +1,36 @@
+{
+  "name": "hinglish_session",
+  "description": "Baseline Hinglish shopkeeper policy. Contains an unresolved Sunday conflict.",
+  "language": "hi-Latn",
+  "utterances": [
+    {
+      "text": "Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, toh mujhe bata dena. Lekin Sharma ji ko exclude kar dena.",
+      "rule_ids": ["R1"]
+    },
+    {
+      "text": "Sunday ko kisi ke liye notification nahi chahiye.",
+      "rule_ids": ["R2"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "customer.balance", "op": ">", "value": 5000},
+          {"field": "customer.name", "op": "!=", "value": "Sharma"}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"}
+    },
+    {
+      "id": "R2",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {"field": "context.day", "op": "==", "value": "sunday"},
+      "then": {"kind": "suppress_notify", "target": "owner"}
+    }
+  ]
+}

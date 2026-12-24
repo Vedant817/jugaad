@@ -1,0 +1,48 @@
+{
+  "name": "hinglish_resolved_5000",
+  "description": "Conflict resolved by choosing 'notify' over 'Sunday silence': R2 gains the exception NOT(R1), i.e. on Sunday a non-Sharma customer above 5000 is still notified.",
+  "language": "hi-Latn",
+  "utterances": [
+    {
+      "text": "Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, toh mujhe bata dena. Lekin Sharma ji ko exclude kar dena.",
+      "rule_ids": ["R1"]
+    },
+    {
+      "text": "Sunday ko notification nahi chahiye, lekin agar Sharma ji ke alawa kisi ka udhaar 5000 se zyada ho toh bata dena.",
+      "rule_ids": ["R2"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "customer.balance", "op": ">", "value": 5000},
+          {"field": "customer.name", "op": "!=", "value": "Sharma"}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"}
+    },
+    {
+      "id": "R2",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "context.day", "op": "==", "value": "sunday"},
+          {
+            "not": {
+              "all": [
+                {"field": "customer.balance", "op": ">", "value": 5000},
+                {"field": "customer.name", "op": "!=", "value": "Sharma"}
+              ]
+            }
+          }
+        ]
+      },
+      "then": {"kind": "suppress_notify", "target": "owner"}
+    }
+  ]
+}
