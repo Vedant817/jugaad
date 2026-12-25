@@ -45,7 +45,7 @@ the polished, single-CTA live demos above are the exception and read as
   217 tests green · frozen live dev 16/16 compiled, 15/16 equivalent ·
   heldout 18/18, 13/18 · ~350ms p50 · fingerprint `77fd09e2…`. *Acceptance:*
   numbers traceable to `docs/EVALUATION.md §3.16`; no new claims.
-- [ ] **P5 — Roman/Hinglish-first onboarding copy**: sample area leads with
+- [x] **P5 — Roman/Hinglish-first onboarding copy**: sample area leads with
   "Type or speak Hinglish — no Hindi keyboard needed" (Suno pattern); keep
   native-script samples one tap away. *Acceptance:* copy-only + sample order.
 - [ ] **P6 — Safety/consent line at Execute**: "Nothing leaves this browser /

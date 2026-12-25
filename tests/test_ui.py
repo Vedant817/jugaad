@@ -303,6 +303,53 @@ class UiAssetAndServingTests(unittest.TestCase):
         mobile_css = css[css.rindex("@media (max-width: 640px)"):]
         self.assertIn(".credibility-strip", mobile_css)
 
+    def test_hinglish_first_sample_lead_in_copy(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Exact phrase appears once, as the lead-in inside Step 1, directly
+        # before the sample-policy buttons.
+        step1_start = html.index('id="step1Card"')
+        step1 = html[step1_start:html.index('id="step2Card"', step1_start)]
+        lead_in = "Type or speak Hinglish — no Hindi keyboard needed"
+        self.assertEqual(step1.count(lead_in), 1)
+        self.assertIn(
+            f'<span class="preset-label sample-lead-in">{lead_in}</span>',
+            step1,
+        )
+        self.assertLess(
+            step1.index(lead_in),
+            step1.index('data-preset="hinglish_session"'),
+        )
+        # The existing sample-policies label is kept alongside the lead-in.
+        self.assertIn("Sample policies (10 Indian languages + Hinglish):", step1)
+
+        # All 11 sample buttons remain present, unchanged, Hinglish first.
+        expected_presets = [
+            ("hinglish_session", "Hinglish"),
+            ("hindi_session", "हिन्दी"),
+            ("marathi_session", "मराठी"),
+            ("tamil_session", "தமிழ்"),
+            ("bengali_session", "বাংলা"),
+            ("gujarati_session", "ગુજરાતી"),
+            ("kannada_session", "ಕನ್ನಡ"),
+            ("malayalam_session", "മലയാളം"),
+            ("odia_session", "ଓଡ଼ିଆ"),
+            ("punjabi_session", "ਪੰਜਾਬੀ"),
+            ("telugu_session", "తెలుగు"),
+        ]
+        self.assertEqual(step1.count('data-preset="'), 11)
+        positions = []
+        for preset, label in expected_presets:
+            self.assertIn(f'data-preset="{preset}">{label}</button>', step1)
+            positions.append(step1.index(f'data-preset="{preset}"'))
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('class="chip-btn is-active" data-preset="hinglish_session"', step1)
+
+        self.assertIn(".sample-lead-in", css)
+
     def test_rejects_unknown_or_traversal_ui_paths(self):
         for bad_path in ("/ui/missing.js", "/ui/../service.py", "/ui/index.html"):
             status, _, body = self._request(bad_path)

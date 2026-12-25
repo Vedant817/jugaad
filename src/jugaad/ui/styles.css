@@ -359,6 +359,12 @@ h3 {
   color: var(--muted);
 }
 
+/* Hinglish-first sample lead-in (P5): subtle, muted like the preset label */
+.sample-lead-in {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 .chip-btn {
   min-height: 32px;
   padding: 0.25rem 0.65rem;
