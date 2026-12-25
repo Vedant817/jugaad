@@ -270,6 +270,39 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn(".btn-hero", mobile_css)
         self.assertIn(".trust-chips li", mobile_css)
 
+    def test_credibility_strip_uses_frozen_live_eval_numbers(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # One compact strip below the trust chips, inside the hero card.
+        self.assertEqual(html.count('class="credibility-strip"'), 1)
+        strip_start = html.index('<p class="credibility-strip">')
+        strip = html[strip_start:html.index("</p>", strip_start)]
+        self.assertLess(html.index('class="trust-chips"'), strip_start)
+        self.assertLess(strip_start, html.index('id="thingsToTryCard"'))
+        self.assertLess(strip_start, html.index('id="step1Card"'))
+
+        # Only frozen EVALUATION §3.16 numbers; test count uses the rounded
+        # "200+ tests" form (222 test cases counted before this test).
+        for phrase in (
+            "16/16 dev compiled",
+            "15/16 equivalent",
+            "18/18 heldout compiled",
+            "13/18 equivalent",
+            "~350ms p50 live extraction",
+            "200+ tests",
+            "3/3 synthetic voice passes",
+        ):
+            self.assertIn(phrase, strip)
+        self.assertIn("fingerprint <code>77fd09e2…</code>", strip)
+        self.assertEqual(strip.count("77fd09e2"), 1)
+
+        self.assertIn(".credibility-strip", css)
+        mobile_css = css[css.rindex("@media (max-width: 640px)"):]
+        self.assertIn(".credibility-strip", mobile_css)
+
     def test_rejects_unknown_or_traversal_ui_paths(self):
         for bad_path in ("/ui/missing.js", "/ui/../service.py", "/ui/index.html"):
             status, _, body = self._request(bad_path)

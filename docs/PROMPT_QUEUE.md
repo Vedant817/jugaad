@@ -41,7 +41,7 @@ the polished, single-CTA live demos above are the exception and read as
   Hinglish, chips: 10 Sarvam products · works offline, no key · deterministic
   receipts. Single primary CTA scrolls to Step 1. *Acceptance:* above-the-fold
   on mobile viewport; copy matches verified claims only.
-- [ ] **P4 — Credibility strip**: live-verified numbers near the hero/sidebar:
+- [x] **P4 — Credibility strip**: live-verified numbers near the hero/sidebar:
   217 tests green · frozen live dev 16/16 compiled, 15/16 equivalent ·
   heldout 18/18, 13/18 · ~350ms p50 · fingerprint `77fd09e2…`. *Acceptance:*
   numbers traceable to `docs/EVALUATION.md §3.16`; no new claims.

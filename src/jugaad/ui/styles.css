@@ -1110,6 +1110,17 @@ textarea {
   font-weight: 600;
 }
 
+/* Credibility strip (P4): frozen live-eval numbers (EVALUATION §3.16) */
+.credibility-strip {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.credibility-strip code {
+  font-size: inherit;
+}
+
 .demo-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1222,5 +1233,9 @@ textarea {
   .trust-chips li {
     font-size: 0.78rem;
     padding: 0.2rem 0.55rem;
+  }
+
+  .credibility-strip {
+    font-size: 0.75rem;
   }
 }
