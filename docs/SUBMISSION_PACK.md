@@ -78,3 +78,17 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 > Wired 10 @SarvamAI products into JUGAAD's trust-bounded pipeline:
 > Sarvam 105B, Saaras v4, Bulbul TTS, Mayura Translate (locked tokens), Sarvam Prism (fail-closed gate), Token Factory (`gemma4` Z3 consensus + `embeddinggemma-2`), Dictate, Document AI, Samvaad OpenAPI tools, and Content Studio Dubbing.
 > @SarvamForDevs #SarvamYearEndHackathon
+
+---
+
+## 4. Day 2 Post Drafts (post next morning, +4 pts each, ≤280 chars verified)
+
+**D2-1:** > Day 2 of #SarvamYearEndHackathon: JUGAAD's 5 Day-1 posts are in review. Today: hardening the live demo — new 13s UI walkthrough (witness → 1 question → receipt) on the release page. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs
+
+**D2-2:** > Same policy, 11 languages, 1 fingerprint. JUGAAD compiles Hindi, Tamil, Marathi, Bengali + 6 more (and Hinglish) to the identical canonical IR — proof language shouldn't change what your rules mean. @SarvamAI #SarvamYearEndHackathon
+
+**D2-3:** > What's the smallest change that breaks your shop rule? JUGAAD's semantic diff proves old vs new policy with Z3 and returns the minimum counterexample — e.g. ₹5,000 → ₹8,000 edit, checked before it runs. @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**D2-4:** > Sarvam Prism as a fail-closed gate + Token Factory cross-model Z3 consensus: JUGAAD only executes what two independent checks allow. Untrusted LLM proposes, Z3 disposes. @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**D2-5:** > Honest eng log: sarvam-105b-conversations ~350ms p50 live, but strict > occasionally weakened to >= on Hinglish thresholds. A narrow guard fixed dev equivalence 13/16 → 15/16. Failure modes published, not hidden. @SarvamAI #SarvamYearEndHackathon
