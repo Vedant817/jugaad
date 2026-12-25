@@ -1,0 +1,39 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "on": "kyb_submitted",
+      "priority": 0,
+      "when": {
+        "any": [
+          {"field": "business.ubo_ownership_pct", "op": ">=", "value": 25},
+          {"field": "business.industry", "op": "in", "value": ["crypto", "gambling"]}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"},
+      "source": {
+        "utterance": "Escalate to compliance when any UBO owns 25% or more or industry is crypto/gambling.",
+        "lang": "en-IN",
+        "parser": "fixture"
+      }
+    },
+    {
+      "id": "R2",
+      "on": "kyb_submitted",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "business.annual_revenue_usd", "op": ">=", "value": 1000000},
+          {"field": "business.domain_age_days", "op": ">=", "value": 365},
+          {"field": "business.industry", "op": "!=", "value": "gambling"}
+        ]
+      },
+      "then": {"kind": "suppress_notify", "target": "owner"},
+      "source": {
+        "utterance": "Fast-track established businesses with >= $1M revenue and >= 365 day domain age (excluding gambling).",
+        "lang": "en-IN",
+        "parser": "fixture"
+      }
+    }
+  ]
+}

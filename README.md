@@ -250,6 +250,16 @@ Recorded 1080p offline walkthrough (73 seconds): [docs/evidence/jugaad-offline-w
 
 ---
 
+## Applied: verifying compliance policy before execution
+
+The same compiler → Z3 verifier → witness question → rewrite → receipt pipeline applies directly to KYB/compliance policies. See [examples/aiprise_policy/](examples/aiprise_policy/) for a standalone policy encoding UBO ownership threshold (`>= 25%`), prohibited industries (`crypto`, `gambling`), and an established-merchant fast-track suppression rule (`>= $1M` revenue, `>= 365` domain age, excluding `gambling`).
+
+```powershell
+.\.venv\Scripts\python examples\aiprise_policy\run_demo.py
+```
+
+Z3 detects the overlap between escalation (`R1`) and fast-track suppression (`R2`), blocks execution while conflicted, asks one witness-based question, rewrites `R2` once compliance chooses `R1` to win, re-verifies clean, and emits content-addressed, idempotent receipts for escalated, suppressed, and no-op KYB submissions (`tests/test_aiprise_policy.py`).
+
 ## Where to go next
 
 1. **Run `scripts/live_smoke.py`** with a key; record raw candidates, failures, then score the 40-utterance eval set live (`scripts/eval_extraction.py --mode live`) and replay recordings offline.

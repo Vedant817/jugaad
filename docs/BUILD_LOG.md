@@ -137,3 +137,19 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   - `.venv\Scripts\python -m unittest tests.test_verifier -v` → exit 0 (`Ran 22 tests in 2.010s — OK`)
   - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 16/16 modules passed in 26.54s`)
   - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`
+
+## 2026-12-25 — P1-4: AiPrise KYB compliance policy bridge demo
+
+- Added `examples/aiprise_policy/{schema.json,policy.json,run_demo.py}` encoding
+  KYB rules (UBO ownership >= 25% or `crypto`/`gambling` escalation `R1` vs
+  established `$1M+`, `>=365`-day domain age fast-track suppression `R2` excluding
+  `gambling`), `tests/test_aiprise_policy.py`, and README section
+  `"Applied: verifying compliance policy before execution"`.
+- Z3 finds boundary witness `business.annual_revenue_usd=1000000, domain_age_days=365, industry='crypto', ubo_ownership_pct=0`,
+  blocks execution while conflicted, rewrites `R2` on choosing `R1`, re-verifies clean,
+  and emits idempotent receipts for escalated/replayed/suppressed/no-op cases.
+- Verification:
+  - `.venv\Scripts\python -m unittest tests.test_aiprise_policy -v` → exit 0 (`Ran 1 test in 0.607s — OK`)
+  - `.venv\Scripts\python examples\aiprise_policy\run_demo.py` → exit 0 (`"conflicted_execution_blocked": true, "resolved_ok": true`)
+  - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 17/17 modules passed in 25.31s`)
+  - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`

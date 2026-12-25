@@ -1,0 +1,11 @@
+{
+  "entities": {
+    "business": {
+      "ubo_ownership_pct": {"type": "int", "min": 0, "max": 100},
+      "industry": {"type": "enum", "values": ["saas", "retail", "crypto", "gambling", "healthcare"]},
+      "annual_revenue_usd": {"type": "int", "min": 0, "max": 100000000},
+      "domain_age_days": {"type": "int", "min": 0, "max": 10000}
+    }
+  },
+  "events": ["kyb_submitted"]
+}
