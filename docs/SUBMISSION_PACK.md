@@ -93,6 +93,14 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 
 **D2-5:** > Honest eng log: sarvam-105b-conversations ~350ms p50 live, but strict > occasionally weakened to >= on Hinglish thresholds. A narrow guard fixed dev equivalence 13/16 → 15/16. Failure modes published, not hidden. @SarvamAI #SarvamYearEndHackathon
 
+**Posted 2026-12-26 (all 5 wall-submitted HTTP 200, review pending):**
+- D2-1 (text updated: "Day-1 posts approved…guided demo mode is live"): https://x.com/Vedant817/status/2136548640172953816
+- D2-2: https://x.com/Vedant817/status/2136548704916214120
+- D2-3: https://x.com/Vedant817/status/2136548763863015805
+- D2-4: https://x.com/Vedant817/status/2136548951017099672
+- D2-5: https://x.com/Vedant817/status/2136549008277655970
+- Fresh 10-product leaderboard update also submitted 2026-12-26 (video = live walkthrough mp4).
+
 ---
 
 ## 5. Final Submission Checklist (Discord form, before Dec 30 — target stage: Shipped, +20)
