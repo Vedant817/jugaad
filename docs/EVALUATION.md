@@ -224,6 +224,10 @@ Per-language frozen extraction counts (`exact` / `behavioral_equiv` of `in_scope
 
 **Limits of §3.16:** voice runs used **synthetic Bulbul TTS audio** and **dry-run execution** only (no human speech, video, or external notification delivery proof). The parser's threshold guard (`_check_unambiguous_balance_threshold`) is **narrow and digit-based only** (abstains on word numbers, negations, time words, or multiple numbers). Heldout mismatches (`ev-03` flipped `hour` comparison, `ev-18` flipped `name ==/!=`, `ev-28` strict `>` vs `>=`, `ev-39` extra `balance_updated` rule) are preserved verbatim in the frozen JSON without tuning.
 
+### 3.17 Live-evidence refresh (2026-12-25, P1-8)
+
+**UNVERIFIED (no key).** `SARVAM_API_KEY` is not set in this environment (`SARVAM_API_KEY_SET=False`), and `.venv\Scripts\python scripts\live_smoke.py` exited with code `2` (`SKIPPED: SARVAM_API_KEY is not set. Use FixtureParser offline or export a key for live calls.`) without making any network calls. Frozen §3.16 evidence files (`docs/evidence/2026-12-25-{dev,heldout}.json`) remain untouched. Fresh-heldout evaluation, live calls for the 6 newly wired Sarvam APIs (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, live Samvaad), and a 10–20 clip voice round-trip latency eval require exporting `SARVAM_API_KEY`.
+
 ---
 
 ## 4. Test inventory (123-test snapshot, 2026-12-25)

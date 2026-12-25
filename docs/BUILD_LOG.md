@@ -202,3 +202,10 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   - `.venv\Scripts\python -m unittest tests.test_auth_logging -v` → exit 0 (`Ran 2 tests in 1.183s — OK`)
   - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 19/19 modules passed in 32.06s`)
   - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`
+
+## 2026-12-25 — P1-8: Live-evidence refresh check
+
+- `SARVAM_API_KEY` is not set (`SARVAM_API_KEY_SET=False`).
+- `.venv\Scripts\python scripts\live_smoke.py` → exit `2` (`SKIPPED: SARVAM_API_KEY is not set. Use FixtureParser offline or export a key for live calls.`).
+- Frozen §3.16 files (`docs/evidence/2026-12-25-{dev,heldout}.json`) confirmed unmodified (`git diff ee02671 -- docs/evidence/` empty).
+- Recorded **UNVERIFIED (no key)** in `docs/EVALUATION.md` §3.17.
