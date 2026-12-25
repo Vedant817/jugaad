@@ -1,8 +1,10 @@
 # JUGAAD Specification (v0.1 prototype)
 
-Status: implemented and offline-verified (105 tests). Live Sarvam behavior unverified.  
-Date: 2026-12-24.  
-Companion documents: [IR.md](IR.md), [ARCHITECTURE.md](ARCHITECTURE.md), [EVALUATION.md](EVALUATION.md).
+Status: implemented and offline-verified (123-test snapshot in [BUILD_LOG.md](BUILD_LOG.md) prior to later test additions). Frozen live dev + first heldout and 3/3 synthetic voice dry-run passes: [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior §3.15); human speech, video, and external delivery remain unproven.
+
+Date: 2026-12-24 (updated 2026-12-25).
+
+Companion documents: [JUDGE_BRIEF.md](JUDGE_BRIEF.md), [IR.md](IR.md), [ARCHITECTURE.md](ARCHITECTURE.md), [EVALUATION.md](EVALUATION.md).
 
 ---
 
@@ -32,7 +34,7 @@ They speak this as code-mixed, spoken-language text (for example Hinglish: `Jab 
 
 - General-purpose natural-language programming, Turing-complete workflows, loops, quantifiers, temporal logic.
 - Arbitrary third-party action execution or real payment/notification integrations.
-- Durable storage, multi-tenant auth, production deployment, telephony or a UI.
+- Multi-tenant auth, production deployment, telephony, or external notification integrations (a single-process SQLite HTTP service and local voice-capable UI now exist via `jugaad serve`).
 - Replacing the LLM with a grammar for open-domain speech. JUGAAD constrains and verifies the LLM; it does not assume the LLM is truthful.
 
 ---
@@ -48,7 +50,7 @@ They speak this as code-mixed, spoken-language text (for example Hinglish: `Jab 
 ### Flow A — Author and verify a policy
 
 1. Author speaks/states utterances; they are transcribed (Saaras v4 in the live path) or provided as text.
-2. Candidate extraction (Sarvam 105B structured output) yields `{"rules":[...]}` proposals.
+2. Candidate extraction (Sarvam chat model, default `sarvam-105b-conversations`, structured output) yields `{"rules":[...]}` proposals.
 3. `compile_program` validates every candidate against the typed schema.
 4. `analyze` reports conflicts, dead rules and overridden rules.
 5. If clean, `Executor.execute` runs on an event/state.
@@ -95,7 +97,7 @@ They speak this as code-mixed, spoken-language text (for example Hinglish: `Jab 
 | FR-13 | Receipts are content-addressed, include fingerprint/event/state/fired rules/winners/effects/actions/flags; dry-run dispatches and audits nothing; replay with the same idempotency key returns the stored receipt with `replayed=True` and dispatches/audits nothing. | `runtime.Receipt`, `Executor`, `tests/test_runtime.py` |
 | FR-14 | Explanations for conflicts, receipts and diffs contain only evidence from the IR, witness or receipt. Diff explanations format money-like ints with ₹ and thousands separators. | `explanation.explain_*`, `tests/test_explanation.py`, `tests/test_verifier.py` |
 | FR-15 | Semantic diff proves equivalence or produces per-effect counterexamples with old/new values replayed through the runtime; rejects mismatched schemas and conflicted programs. | `verifier.semantic_diff`, `tests/test_verifier.py::SemanticDiffTests` |
-| FR-16 | The Sarvam client implements documented request contracts for chat structured outputs, STT and TTS; malformed model output fails closed; no key → `MissingAPIKeyError`; the parser assigns sequential IDs and provenance. | `sarvam.py`, `tests/test_sarvam.py` (stub transport only) |
+| FR-16 | The Sarvam client implements documented request contracts for chat structured outputs, STT and TTS; malformed model output fails closed; no key → `MissingAPIKeyError`; the parser assigns sequential IDs and provenance. | `sarvam.py`, `tests/test_sarvam.py` (stub transport); frozen live dev/heldout & synthetic voice evidence in [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior §3.15; threshold guard is narrow digit-based only) |
 
 ---
 

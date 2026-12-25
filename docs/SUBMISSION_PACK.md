@@ -1,0 +1,76 @@
+# JUGAAD — Sarvam Year-End Hackathon Submission Pack
+
+**Track:** Resolution 05 — Stop Procrastinating ("Build an agent that gets everyday tasks done for you")  
+**GitHub repo:** https://github.com/Vedant817/jugaad  
+**Demo video (73s offline walkthrough):** https://github.com/Vedant817/jugaad/blob/main/docs/evidence/jugaad-offline-walkthrough.mp4 (replace with live voice video once `SARVAM_API_KEY` is provided)  
+**Live link:** _(updated after Render deploy completes)_
+
+---
+
+## 1. Leaderboard Update Form (`https://www.sarvam.ai/year-end-hackathon#update`)
+
+- **Registered email:** _(fill your Luma registration email)_
+- **Name:** Vedant Mahajan
+- **GitHub repo (public):** `https://github.com/Vedant817/jugaad`
+- **Live link:** _(Render URL once verified)_
+- **Demo video:** _(Playable URL once uploaded/released)_
+- **Sarvam products selected (9 — all wired in code with documented endpoints):**
+  - Sarvam 105B (`POST /v2/chat/completions`, `sarvam-105b-conversations`) — live dev/heldout evaluated (§3.16)
+  - Saaras (`POST /speech-to-text`, `saaras:v4`, `codemix`) — 3/3 synthetic voice passes (§3.16)
+  - Bulbul (`POST /text-to-speech`, `bulbul:v4-flash` / `bulbul:v3`) — 3/3 synthetic voice passes (§3.16)
+  - Mayura / Sarvam Translate (`POST /translate`, `mayura:v1`) — placeholder-locked translation
+  - Sarvam Prism (`POST /v2/systemone`, `sarvam-prism`) — calibrated confidence gate
+  - Token Factory (`POST /v2/chat/completions` `gemma4`, `POST /v2/embeddings` `embeddinggemma-2`) — cross-model Z3 consensus + similarity
+  - Dictate (`POST /v2/dictate`, `dictate-v1`) — clean multi-rule dictation (Odia `or-IN` mapping)
+  - Document AI (`POST /doc-ai/v1/job/parse`, `sarvam-vision-v1`) — policy sheet OCR into compiler
+  - Voice Agents (`GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*`) — Samvaad HTTPS tool adapter
+
+*(Honesty note: do NOT select Content Studio or Cowork — they are not wired in this repo.)*
+
+---
+
+## 2. Sarvam Product Feedback Form Draft (`https://tally.so/r/EqK2bo`, +10 pts)
+
+Real developer friction and concrete wins observed directly while building JUGAAD from `docs.sarvam.ai` and running live evals (2026-12-25):
+
+1. **Odia language code split (`od-IN` vs `or-IN`):** REST STT/TTS/Translate/DocAI validate `od-IN`, while Dictate, Realtime STT, Dubbing, and Document Translation require `or-IN` — and Bulbul v4 speaker IDs use `_or_`. Easy bug to hit when building one multilingual app; a single canonical alias or clearer SDK validation helper would save hours.
+2. **Strict comparison semantics in `sarvam-105b-conversations`:** On Hinglish/Indic thresholds, `sarvam-105b-conversations` occasionally weakened strict `"5000 se zyada"` (`>`) to `>=`. Explicit contrasting prompt examples + a narrow fail-closed guard moved dev behavioral equivalence from `13/16` to `15/16` (`13/18` on heldout).
+3. **Interactive latency vs standard 105B:** `sarvam-105b-conversations` responded in **~346–362 ms p50** live on our extraction eval, whereas standard `sarvam-105b` timed out on interactive turns. Clear latency guidance comparing both models on the Quickstart page would help hackathon builders immediately.
+4. **OpenAPI / machine-readable spec accessibility:** Automated clients trying to fetch `https://docs.sarvam.ai/openapi/apis.json` received HTTP 403, and the `bulbul:v4-flash` voices page only exposes a few personas statically without a simple JSON endpoint/table for all 11 languages. A static JSON roster per language would make multi-language speaker selection much safer.
+5. **Document AI `output_format="md"` vs `"markdown"` & gzip on `/results`:** Documenting clearly that `/results` returns gzip even without `Accept-Encoding: gzip` is great (we handled it in our stdlib client), and synchronous small-image parsing (<3 pages) would be super convenient for interactive apps.
+6. **What worked brilliantly:** `POST /v2/systemone` (Sarvam Prism calibrated probabilities with `output_tokens: 0` at ₹4/1M!) is an awesome primitive for fail-closed agent guardrails, and `sarvam-105b-conversations` JSON-schema structured outputs compiled `16/16` dev and `18/18` heldout!
+
+---
+
+## 3. Day 1 Social Post Drafts (up to 5/day on X, +4 pts each)
+
+Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Review before posting — every number matches our verified repo evidence.
+
+**Post 1 (Problem & Pitch):**
+> Shopkeepers don't automate reminders because they don't trust an LLM to guess on money.
+> Day 1 of #SarvamYearEndHackathon (Track 05): building JUGAAD — speak rules in your Indian language, Z3 proves conflicts before anything runs, asks 1 concrete question, executes with a receipt.
+> @SarvamAI @SarvamForDevs
+
+**Post 2 (The ₹5,001 Witness Wow Moment):**
+> Two spoken Hinglish rules collide:
+> R1: balance > ₹5,000 (except Sharma) → notify
+> R2: Sunday → suppress
+> Instead of guessing, JUGAAD uses Z3 to find the smallest witness (Sunday, Kumar, ₹5,001) and asks ONE question in Hindi/Tamil/Marathi/10 Indian langs before running.
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**Post 3 (Language-Invariant Semantic Fingerprint):**
+> Speak the exact same shop policy in 10 Indian languages (हिन्दी, বাংলা, ગુજરાતી, ಕನ್ನಡ, മലയാളം, मराठी, ଓଡ଼ିଆ, ਪੰਜਾਬੀ, தமிழ், తెలుగు) + Hinglish: JUGAAD compiles all 11 to the exact same canonical IR & semantic fingerprint (`77fd09e2…`).
+> One policy identity, verified with Z3.
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**Post 4 (Real Live Eval Numbers + Honesty):**
+> Measured our live extraction with `sarvam-105b-conversations` (~350ms p50!):
+> • Dev: 16/16 compiled, 15/16 behaviorally equivalent
+> • Heldout (first run, no tuning): 18/18 compiled, 13/18 behaviorally equivalent
+> • Synthetic voice loop: 3/3 passes with Saaras v4 + Bulbul v4 Flash
+> Failure modes surfaced by Z3, not hidden! @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**Post 5 (9 Sarvam Products, Neuro-Symbolic Safety):**
+> Wired 9 @SarvamAI products into JUGAAD's trust-bounded pipeline:
+> Sarvam 105B, Saaras v4, Bulbul TTS, Mayura Translate (placeholder-locked!), Sarvam Prism (calibrated fail-closed gate), Token Factory (`gemma4` Z3 consensus + `embeddinggemma-2`), Dictate, Document AI, and Samvaad OpenAPI tools.
+> @SarvamForDevs #SarvamYearEndHackathon

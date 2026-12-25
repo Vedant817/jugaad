@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: jugaad
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: JUGAAD_FIXTURES
+        value: /app/fixtures
+      - key: JUGAAD_DB
+        value: /tmp/jugaad.db
+      - key: SARVAM_API_KEY
+        sync: false

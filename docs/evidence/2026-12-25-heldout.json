@@ -1,0 +1,412 @@
+{
+  "mode": "live",
+  "split": "heldout",
+  "n_total": 20,
+  "n_in_scope": 18,
+  "n_skipped_out_of_scope": 2,
+  "parse_ok": 18,
+  "compile_ok": 18,
+  "exact_match": 11,
+  "behavioral_equiv": 13,
+  "behavioral_mismatch": 4,
+  "behavioral_indeterminate": 1,
+  "compile_pass_rate": 1,
+  "exact_match_rate": 0.6111,
+  "behavioral_equiv_rate": 0.7222,
+  "latency_ms": {
+    "p50": 345.778,
+    "p95": 513.864,
+    "max": 513.864
+  },
+  "per_lang": {
+    "hi-Latn": {
+      "n_total": 5,
+      "n_in_scope": 4,
+      "n_skipped_out_of_scope": 1,
+      "parse_ok": 4,
+      "compile_ok": 4,
+      "exact_match": 2,
+      "behavioral_equiv": 3,
+      "behavioral_mismatch": 1,
+      "behavioral_indeterminate": 0,
+      "compile_pass_rate": 1,
+      "exact_match_rate": 0.5,
+      "behavioral_equiv_rate": 0.75
+    },
+    "hi-IN": {
+      "n_total": 4,
+      "n_in_scope": 4,
+      "n_skipped_out_of_scope": 0,
+      "parse_ok": 4,
+      "compile_ok": 4,
+      "exact_match": 2,
+      "behavioral_equiv": 2,
+      "behavioral_mismatch": 1,
+      "behavioral_indeterminate": 1,
+      "compile_pass_rate": 1,
+      "exact_match_rate": 0.5,
+      "behavioral_equiv_rate": 0.5
+    },
+    "mr-IN": {
+      "n_total": 4,
+      "n_in_scope": 4,
+      "n_skipped_out_of_scope": 0,
+      "parse_ok": 4,
+      "compile_ok": 4,
+      "exact_match": 4,
+      "behavioral_equiv": 4,
+      "behavioral_mismatch": 0,
+      "behavioral_indeterminate": 0,
+      "compile_pass_rate": 1,
+      "exact_match_rate": 1,
+      "behavioral_equiv_rate": 1
+    },
+    "ta-IN": {
+      "n_total": 4,
+      "n_in_scope": 3,
+      "n_skipped_out_of_scope": 1,
+      "parse_ok": 3,
+      "compile_ok": 3,
+      "exact_match": 2,
+      "behavioral_equiv": 2,
+      "behavioral_mismatch": 1,
+      "behavioral_indeterminate": 0,
+      "compile_pass_rate": 1,
+      "exact_match_rate": 0.6667,
+      "behavioral_equiv_rate": 0.6667
+    },
+    "en-IN": {
+      "n_total": 3,
+      "n_in_scope": 3,
+      "n_skipped_out_of_scope": 0,
+      "parse_ok": 3,
+      "compile_ok": 3,
+      "exact_match": 1,
+      "behavioral_equiv": 2,
+      "behavioral_mismatch": 1,
+      "behavioral_indeterminate": 0,
+      "compile_pass_rate": 1,
+      "exact_match_rate": 0.3333,
+      "behavioral_equiv_rate": 0.6667
+    }
+  },
+  "failures": [
+    {
+      "id": "ev-03",
+      "lang": "hi-Latn",
+      "reason": "fingerprint_mismatch",
+      "diagnostic_codes": [],
+      "behavioral_status": "mismatch",
+      "behavioral_basis": "semantic_diff",
+      "expected_rules": [
+        {
+          "id": "R1",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "(context.hour >= 9 and customer.balance > 3000)",
+          "action": "notify(owner)"
+        }
+      ],
+      "actual_rules": [
+        {
+          "id": "R1",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "(context.hour < 9 and customer.balance > 3000)",
+          "action": "notify(owner)"
+        }
+      ],
+      "counterexample": {
+        "event": "balance_updated",
+        "effect_key": "notify_owner",
+        "old_value": null,
+        "new_value": true,
+        "witness": {
+          "customer": {
+            "balance": 3001,
+            "name": "Kumar"
+          },
+          "context": {
+            "hour": 0,
+            "day": "monday"
+          }
+        }
+      },
+      "diff_count": 1
+    },
+    {
+      "id": "ev-04",
+      "lang": "hi-Latn",
+      "reason": "fingerprint_mismatch",
+      "diagnostic_codes": [],
+      "behavioral_status": "equivalent",
+      "behavioral_basis": "semantic_diff",
+      "expected_rules": [
+        {
+          "id": "R1",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "customer.balance > 3000",
+          "action": "notify(owner)"
+        },
+        {
+          "id": "R2",
+          "on": "balance_updated",
+          "priority": 10,
+          "guard": "context.day == 'sunday'",
+          "action": "suppress_notify(owner)"
+        }
+      ],
+      "actual_rules": [
+        {
+          "id": "R2",
+          "on": "balance_updated",
+          "priority": 1,
+          "guard": "(context.day != 'sunday' and customer.balance > 3000)",
+          "action": "notify(owner)"
+        },
+        {
+          "id": "R3",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "context.day == 'sunday'",
+          "action": "suppress_notify(owner)"
+        }
+      ],
+      "counterexample": null,
+      "diff_count": 0
+    },
+    {
+      "id": "ev-16",
+      "lang": "hi-IN",
+      "reason": "fingerprint_mismatch",
+      "diagnostic_codes": [],
+      "behavioral_status": "indeterminate",
+      "behavioral_basis": "conflicted_golden",
+      "expected_rules": [
+        {
+          "id": "R1",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "customer.balance > 4000",
+          "action": "notify(owner)"
+        },
+        {
+          "id": "R2",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "context.day in ['saturday', 'sunday']",
+          "action": "suppress_notify(owner)"
+        }
+      ],
+      "actual_rules": [
+        {
+          "id": "R8",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "(context.day not in ['saturday', 'sunday'] and customer.balance > 4000)",
+          "action": "notify(owner)"
+        },
+        {
+          "id": "R9",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "context.day in ['saturday', 'sunday']",
+          "action": "suppress_notify(owner)"
+        }
+      ],
+      "counterexample": null,
+      "conflicts": {
+        "expected": [
+          {
+            "rules": [
+              "R1",
+              "R2"
+            ],
+            "event": "balance_updated",
+            "effect_key": "notify_owner"
+          }
+        ],
+        "actual": []
+      }
+    },
+    {
+      "id": "ev-18",
+      "lang": "hi-IN",
+      "reason": "fingerprint_mismatch",
+      "diagnostic_codes": [],
+      "behavioral_status": "mismatch",
+      "behavioral_basis": "semantic_diff",
+      "expected_rules": [
+        {
+          "id": "R1",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "(customer.balance > 7000 and customer.name == 'Priya')",
+          "action": "notify(owner)"
+        }
+      ],
+      "actual_rules": [
+        {
+          "id": "R10",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "(customer.balance > 7000 and customer.name != 'Priya')",
+          "action": "notify(owner)"
+        }
+      ],
+      "counterexample": {
+        "event": "balance_updated",
+        "effect_key": "notify_owner",
+        "old_value": null,
+        "new_value": true,
+        "witness": {
+          "customer": {
+            "balance": 7001,
+            "name": "Kumar"
+          },
+          "context": {
+            "hour": 0,
+            "day": "monday"
+          }
+        }
+      },
+      "diff_count": 1
+    },
+    {
+      "id": "ev-28",
+      "lang": "ta-IN",
+      "reason": "fingerprint_mismatch",
+      "diagnostic_codes": [],
+      "behavioral_status": "mismatch",
+      "behavioral_basis": "semantic_diff",
+      "expected_rules": [
+        {
+          "id": "R1",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "customer.balance >= 3000",
+          "action": "notify(owner)"
+        }
+      ],
+      "actual_rules": [
+        {
+          "id": "R15",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "customer.balance > 3000",
+          "action": "notify(owner)"
+        }
+      ],
+      "counterexample": {
+        "event": "balance_updated",
+        "effect_key": "notify_owner",
+        "old_value": true,
+        "new_value": null,
+        "witness": {
+          "customer": {
+            "balance": 3000,
+            "name": "Kumar"
+          },
+          "context": {
+            "hour": 0,
+            "day": "monday"
+          }
+        }
+      },
+      "diff_count": 1
+    },
+    {
+      "id": "ev-35",
+      "lang": "en-IN",
+      "reason": "fingerprint_mismatch",
+      "diagnostic_codes": [],
+      "behavioral_status": "equivalent",
+      "behavioral_basis": "semantic_diff",
+      "expected_rules": [
+        {
+          "id": "R1",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "customer.balance > 7500",
+          "action": "notify(owner)"
+        },
+        {
+          "id": "R2",
+          "on": "balance_updated",
+          "priority": 10,
+          "guard": "context.day in ['saturday', 'sunday']",
+          "action": "suppress_notify(owner)"
+        }
+      ],
+      "actual_rules": [
+        {
+          "id": "R18",
+          "on": "balance_updated",
+          "priority": 1,
+          "guard": "context.day in ['saturday', 'sunday']",
+          "action": "suppress_notify(owner)"
+        },
+        {
+          "id": "R19",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "(context.day not in ['saturday', 'sunday'] and customer.balance > 7500)",
+          "action": "notify(owner)"
+        }
+      ],
+      "counterexample": null,
+      "diff_count": 0
+    },
+    {
+      "id": "ev-39",
+      "lang": "en-IN",
+      "reason": "fingerprint_mismatch",
+      "diagnostic_codes": [],
+      "behavioral_status": "mismatch",
+      "behavioral_basis": "semantic_diff",
+      "expected_rules": [
+        {
+          "id": "R1",
+          "on": "payment_received",
+          "priority": 0,
+          "guard": "customer.balance > 2000",
+          "action": "notify(customer)"
+        }
+      ],
+      "actual_rules": [
+        {
+          "id": "R21",
+          "on": "payment_received",
+          "priority": 0,
+          "guard": "customer.balance > 2000",
+          "action": "notify(customer)"
+        },
+        {
+          "id": "R22",
+          "on": "balance_updated",
+          "priority": 0,
+          "guard": "customer.balance > 2000",
+          "action": "notify(customer)"
+        }
+      ],
+      "counterexample": {
+        "event": "balance_updated",
+        "effect_key": "notify_customer",
+        "old_value": null,
+        "new_value": true,
+        "witness": {
+          "customer": {
+            "balance": 2001,
+            "name": "Kumar"
+          },
+          "context": {
+            "hour": 0,
+            "day": "monday"
+          }
+        }
+      },
+      "diff_count": 1
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+# Build log
+
+Dated working log for the Sarvam AI Year-End Hackathon (25–30 Dec 2026).
+Evidence classes follow [EVALUATION.md](EVALUATION.md): A = offline repo tests,
+B = live external service, C = physical device/voice. Nothing below claims B/C
+evidence unless it says so.
+
+## 2026-12-25 — Day 1: service, durability, eval set, brute-force oracle (class A)
+
+Baseline first: fresh `pip install -e .` in `.venv`, `python -m unittest
+discover -s tests` → **105 tests OK** (the pre-existing offline prototype).
+`SARVAM_API_KEY` is **not set** in this environment (checked), so all live
+Sarvam items remain **UNVERIFIED**; `scripts/live_smoke.py` correctly exits 2
+with no network call.
+
+Built today, each verified before moving on:
+
+1. **HTTP service + durable store** (`src/jugaad/service.py`, `src/jugaad/store.py`,
+   `jugaad serve` CLI). Stdlib `ThreadingHTTPServer`; endpoints `/health`,
+   `/compile`, `/analyze`, `/clarify`, `/execute`, `/explain`, `/diff`,
+   `/transcribe`, `/speak`, `/receipts/{id}`, demo UI at `/`. Programs stored
+   by semantic fingerprint; receipts + idempotency keys commit in SQLite
+   **before** dispatch; every dispatch attempt recorded; conflicted programs
+   fail closed (409). Verified: 7 new service tests (incl. real HTTP
+   round-trip and a store-restart replay test) + a manual `serve` run on port
+   8791 (health/compile/analyze/clarify/execute/replay/receipt-fetch/diff/UI
+   all 200; `/speak` without key → 503). Server stopped by recorded PID.
+2. **Extraction eval set** (`eval/utterances.jsonl`, `scripts/eval_extraction.py`):
+   40 utterances, 5 languages, 20 dev / 20 heldout, 34 in-scope with golden
+   rules + 6 out-of-scope; baseline policy in 4 languages sharing one
+   fingerprint. Golden/oracle mode scores 34/34 exact **by construction**
+   (labelled as such — not live accuracy); recordings mode spot-checked.
+   Live accuracy: **UNVERIFIED (no SARVAM_API_KEY)**.
+3. **Brute-force cross-check** (`scripts/bench_bruteforce.py`): Z3 dead/conflict/
+   equivalence vs exhaustive enumeration over a 588-state grid complete for
+   the generated vocabulary — **0 mismatches** (40-program run).
+   `analyze()` timings: 10 rules ≈0.09 s, 25 ≈0.26 s, 50 ≈0.73 s (laptop-dependent).
+4. **Clarification robustness probe**: 19 spoken-style answer variants tested;
+   18/19 correct initially. Miss `theek hai bata dena` fixed (narrow cue);
+   probing exposed a dangerous false positive — `mat bata dena` scored
+   positive — fixed with a negative `mat bata…` cue + regression tests.
+   Final: 19/19, 0 false positives in the probed set.
+5. **Sarvam contract re-check**: docs.sarvam.ai chat-completions-v2 re-fetched
+   2026-12-25 — endpoint, `api-subscription-key` header, `sarvam-105b` id and
+   `response_format` json_schema shape in `sarvam.py` all still current.
+   (Docs evidence only; no live call made.)
+6. Recorded demo output (`examples/`) verified still byte-identical to current
+   `jugaad demo` output (text + JSON) — no regeneration needed.
+
+Suite after today: **123 tests OK**.
+
+Not done / blocked: live 105B/Saaras/Bulbul calls and accuracy/latency numbers
+(need `SARVAM_API_KEY`); Sarvam Voice Agents wiring; deployment; video/deck;
+auth/tenancy; crash-during-dispatch test. Next action when a key exists:
+`scripts/live_smoke.py --verbose`, then
+`scripts/eval_extraction.py --mode live` and save recordings for offline replay.
+
+## 2026-12-25 — Afternoon: 9 Sarvam products, 10 Indian languages, deployment prep
+
+Added (all contract-tested offline; live calls for the 6 newly wired Sarvam APIs
+remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
+
+1. **9 documented Sarvam products** (`src/jugaad/sarvam.py`, `src/jugaad/agent_tools.py`, `src/jugaad/service.py`):
+   - Sarvam 105B, Saaras v4, Bulbul TTS (`bulbul:v4-flash` + verified `bulbul:v3` speakers across all 11 supported codes)
+   - Mayura / Sarvam Translate (`POST /translate`) with sentinel-based `translate_locked` integrity check (fails closed if any `₹` amount, name, rule ID, or receipt ID changes)
+   - Sarvam Prism Decisions API (`POST /v2/systemone`) calibrated probability classifier (`clarify` fail-closed at `p < 0.80` + `gate` noul check; opt-in `use_prism: true` on `/clarify`)
+   - Token Factory cross-model consensus (`gemma4` vs `sarvam-105b-conversations` via Z3 `semantic_diff`) + `embeddinggemma-2` similarity matrix (`POST /v2/embeddings`)
+   - Dictate (`POST /v2/dictate`, `dictate-v1`, maps Odia `od-IN` → `or-IN` per docs)
+   - Document AI (`POST /doc-ai/v1/job/parse`, poll status + results with gzip handling & reading-order flattening)
+   - Voice Agents / Samvaad HTTPS API tool adapter (`GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*`, optional `JUGAAD_AGENT_TOKEN` bearer auth)
+2. **10 Indian languages** (`hi-IN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `od-IN`, `pa-IN`, `ta-IN`, `te-IN`) + `hi-Latn` + `en-IN`:
+   - 7 translated fixture sessions (`bengali`, `gujarati`, `kannada`, `malayalam`, `odia`, `punjabi`, `telugu`), all sharing canonical fingerprint `77fd09e2e794ae6ebd7645dc2be8f00ff6d9384ab4a42b065d155fd2a4e796e9` (marked pending native-speaker review)
+   - Localized day maps, witness-question templates, and native-script negative-first cue patterns in `explanation.py`
+3. **UI & reliability**: upgraded `src/jugaad/ui/*` for 10 Indian languages + 9-product stack rail + Doc AI/Dictate/Mayura/Consensus controls; fixed `compileSeq` cancellation race in `markStale()` and `synthesize()` backwards-compatibility in `service.py`; added `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` headers and `HEAD /health`; added `Dockerfile` + `render.yaml`.
+4. **Verification**: `python -m unittest discover -s tests` → **190 tests OK** (59.152s), including headless browser live-stub & offline tests; `jugaad demo` byte-identical to `examples/demo-output.txt`.

@@ -1,9 +1,10 @@
 # JUGAAD Evaluation and Evidence (v0.1 prototype)
 
-Last updated: 2026-12-24.  
-Scope: the offline prototype in this repository. **No live Sarvam API call has been made and no audio device/telephony path has been exercised.** This file separates what is proven from what is merely designed or claimed.
+Last updated: 2026-12-25 (added frozen live dev + first heldout JSON evidence and 3/3 synthetic voice acceptance passes in §3.16; earlier intermediate snapshot preserved in §3.15).
 
-Related: [SPEC.md](SPEC.md) (requirements), [ARCHITECTURE.md](ARCHITECTURE.md) (mechanisms), [HACKATHON_PLAN.md](HACKATHON_PLAN.md) (what to measure next).
+Scope: the offline prototype, earlier intermediate dev snapshot (§3.15), and frozen live dev + first heldout snapshot (§3.16). **No human-speech benchmark, demo video, or external notification delivery proof exists.** This file separates what is proven from what is merely designed or claimed.
+
+Related: [JUDGE_BRIEF.md](JUDGE_BRIEF.md) (pitch & walkthrough), [SPEC.md](SPEC.md) (requirements), [ARCHITECTURE.md](ARCHITECTURE.md) (mechanisms), [HACKATHON_PLAN.md](HACKATHON_PLAN.md) (what to measure next).
 
 ---
 
@@ -11,8 +12,8 @@ Related: [SPEC.md](SPEC.md) (requirements), [ARCHITECTURE.md](ARCHITECTURE.md) (
 
 | Class | Meaning | Status in this repo |
 |---|---|---|
-| A. Repository / runtime evidence | Reproducible locally with code and tests in this repo, no network | **Present and passing**: 105 unit/integration tests; CLI demo; fixture IR/analysis/diff |
-| B. External-service evidence | Real calls to Sarvam APIs (105B, Saaras v4, Bulbul v4 Flash) | **Absent**: no `SARVAM_API_KEY` in the build environment; live path is stub-tested only |
+| A. Repository / runtime evidence | Reproducible locally with code and tests in this repo, no network | **Present and passing**: dated 123-test snapshot in [BUILD_LOG.md](BUILD_LOG.md) prior to `test_eval_metrics.py`, `test_ui.py`, and `test_voice_acceptance.py` (run `discover -s tests` for current total); CLI demo; fixture IR/analysis/diff; eval-set golden self-check |
+| B. External-service evidence | Real calls to Sarvam APIs (`sarvam-105b-conversations`, Saaras v4, Bulbul v4 Flash) | **Present (synthetic dev + first heldout, 2026-12-25)**: see §3.16 (frozen JSON in `docs/evidence/`; prior intermediate snapshot preserved in §3.15). Threshold guard is narrow digit-based only |
 | C. Physical-device / voice evidence | Real microphone, speakers, telephony, Voice Agent calls | **Absent**: not started |
 | D. Research evidence | Literature and vendor documentation search as of 2026-12-24 | **Present**: see [research/](../research/README.md); desk research, not a legal novelty search |
 | E. User / market evidence | Real shopkeepers/operators using it | **Absent**: no user study yet |
@@ -37,18 +38,25 @@ Prerequisites: Python ≥ 3.10 with `z3-solver>=4.13` installed (this build used
 
 Recorded output of the demo at this revision: [examples/demo-output.txt](../examples/demo-output.txt) and [examples/demo-output.json](../examples/demo-output.json). (`examples/` is generated, not hand-written; regenerate after code changes.)
 
-Latest recorded test result:
+Recorded test snapshot (2026-12-25, prior to adding `test_eval_metrics.py`, `test_ui.py`, and `test_voice_acceptance.py`):
 
 ```text
 $ ./.venv/Scripts/python -m unittest discover -s tests
-.........................................................................................................
 ----------------------------------------------------------------------
-Ran 105 tests in 3.461s
+Ran 123 tests
 
 OK
 ```
 
-(Run time depends on machine load; the count and result are the gate. `tests/test_sarvam.py` uses stubbed transports and makes no network calls.)
+(Run time depends on machine load; the count and result are the gate. `tests/test_sarvam.py` uses stubbed transports and makes no network calls; `tests/test_service.py` binds a loopback-only ephemeral port.)
+
+Additional offline gates (2026-12-25):
+
+```bash
+./.venv/Scripts/python scripts/bench_bruteforce.py --programs 40   # 0 mismatches vs enumeration; analyze timings
+./.venv/Scripts/python scripts/eval_extraction.py --mode golden    # oracle self-check: 34/34 exact (by construction)
+./.venv/Scripts/python -m jugaad.cli serve --port 8000             # HTTP round-trip verified incl. restart persistence (tests)
+```
 
 ---
 
@@ -157,11 +165,70 @@ Smallest witness: context.day='monday', context.hour=0, customer.balance=₹5,00
 
 **Evidence:** `tests/test_sarvam.py` (10 tests, stubbed transport): JSON schema shape, prompt message rendering, missing key raises, explicit key overrides env, chat request shape/parsing, malformed outputs fail closed, sequential IDs + sources + validation, TTS request + decode, speaker handling/errors, STT multipart contract. `scripts/live_smoke.py --help` and the no-key path (exit 2, `SKIPPED: SARVAM_API_KEY is not set…`, no network) were executed.
 
-**These are class A tests against a stub — not class B evidence.** Live request/response compatibility is unverified.
+**These are class A tests against a stub — not class B evidence.** For dated class B live dev/synthetic compatibility evidence using `sarvam-105b-conversations`, see §3.15. (Prior contract check against docs.sarvam.ai on 2026-12-25 confirmed the `/v2/chat/completions` endpoint, `api-subscription-key` header, and `response_format` json_schema shape; default model in `sarvam.py` is now `sarvam-105b-conversations`.)
+
+### 3.11 HTTP service + durable store (added 2026-12-25)
+
+**Claim:** the library pipeline is exposed as an HTTP service (`/compile`, `/analyze`, `/clarify`, `/execute`, `/explain`, `/diff`, `/transcribe`, `/speak`, `/health`, `/receipts/{id}`, demo UI at `/`) with programs stored by fingerprint and receipts/idempotency/dispatch attempts durable in SQLite; execution fails closed on conflicts and a receipt commits before dispatch.
+
+**Evidence:** `tests/test_service.py` (7 tests): full compile→analyze→clarify→execute→replay flow at service level (fingerprints match the known baseline/resolved hashes), unreadable answer leaves the program unchanged (422), diff endpoint, error mapping (404/400/422), inline-program + health; a **restart test** (execute, close store, reopen on the same SQLite file, idempotent replay returns the stored receipt with `replayed=True` and dispatches nothing new); and a real HTTP round-trip test against `ThreadingHTTPServer` on an ephemeral loopback port. Separately verified by hand on 2026-12-25: `jugaad serve --port 8791` + client script — health 200, compile fingerprint `77fd09e2…`, one conflict with the ₹5,001 hi-Latn question, clarify → `ok:true`, execute → `notify(owner)`, replay `replayed:true`, `GET /receipts/{id}` dispatch status `ok`, `/speak` without a key → 503, diff counterexample, UI 200.
+
+**Caveats:** single-process SQLite (one lock-guarded connection); no auth/tenancy/rate-limiting; dispatcher is an in-process recording callback (`_record_dispatch`, no external notifications); dispatcher failures are recorded per attempt with no retry worker or exactly-once guarantee against a crashing sink; `/transcribe` + `/speak` pass through to `SarvamClient` (dev/synthetic calls only in §3.15, no human audio evaluation yet).
+
+### 3.12 Independent brute-force cross-check (added 2026-12-25)
+
+**Claim:** Z3 `analyze`/`semantic_diff` results agree with exhaustive enumeration on generated small programs.
+
+**Evidence:** `scripts/bench_bruteforce.py` enumerates a 588-state grid that is complete for its generated atom vocabulary (thresholds 5000/8000 under all comparison/set ops, grid names, all 7 days, boundary hours) and compares dead-rule sets, conflict pairs and old/new equivalence (via concrete `run()` effects) against Z3 on seeded random programs. `tests/test_bruteforce.py` (3 tests) runs two seeds × 20 programs; a direct 40-program run on 2026-12-25 reported `"mismatches": []`. Reported `analyze()` timings on a 40-program run: 10 rules ≈ 94 ms, 25 rules ≈ 256 ms, 50 rules ≈ 726 ms (single Windows laptop; an earlier run under load measured ≈292/575/1,606 ms — indicative only).
+
+**Caveat:** the grid-completeness argument holds for the generated atom vocabulary, not arbitrary formulas (e.g. a guard satisfiable only at `balance=5002, name="Zed"` would differ) — by design; see the script docstring.
+
+### 3.13 Extraction eval set (added 2026-12-25)
+
+**Claim (limited):** a 40-utterance hand-labelled set exists with golden rules, ready to score live extraction; the scoring pipeline works end-to-end offline.
+
+**Evidence:** `eval/utterances.jsonl` (hi-Latn 10, hi-IN 8, mr-IN 8, ta-IN 7, en-IN 7; 20 dev / 20 heldout; 34 in-scope / 6 out-of-scope; baseline policy expressed in 4 languages sharing one fingerprint), `tests/test_eval_set.py` (8 tests: shape/distributions, every golden compiles, baseline fingerprint equality, coverage markers), and `scripts/eval_extraction.py`. Golden (oracle) mode on 2026-12-25: `n_in_scope=34, exact_match=34, compile_pass_rate=1.0` — **by construction**, since candidates are the golden rules. Recordings mode was spot-checked with hand-made candidate files (exact match, `fingerprint_mismatch`, `compile_failure` with `unknown_field`, missing-file parse failures all classified correctly).
+
+**Caveat (important):** golden mode is **not** live accuracy. See §3.15 (prior intermediate dev snapshot) and §3.16 (frozen live dev + first heldout evidence).
+
+### 3.14 Clarification answer robustness (extended 2026-12-25)
+
+19 additional spoken-style variants were probed against `interpret_answer`: 18 matched on first run; `theek hai bata dena` missed (romanized `bata dena` was not a cue). Fixed narrowly (added `bata dena/bata denge`; added negative `mat bata…` after finding `mat bata dena` scored **positive** — a wrong-rule selection, the dangerous failure class). All variants now classify correctly, with **zero false positives** in the probed set, and regression cases added to `tests/test_explanation.py`. Vague answers (`shayad kal`) still fail closed.
+
+### 3.15 Dated live development evidence (2026-12-25, intermediate `sarvam-105b-conversations` parser)
+
+Snapshot recorded **before the next prompt change** (superseded by §3.16; retained as historical evidence). Class B **dev-only** evidence; uses **synthetic** Bulbul TTS audio for the voice acceptance runs. No heldout score, human speech accuracy, or external notification delivery is claimed.
+
+| Check | Result | Details |
+|---|---|---|
+| `scripts/eval_extraction.py --mode live --split dev` | Exit `0` | `20` rows, `4` skipped out-of-scope, `16/16` compiled, `11` exact fingerprint matches, `13` behaviorally equivalent, `2` mismatches (`ev-21` extra suppression, `ev-36` inclusive end), `1` indeterminate (`ev-19` collapsed conflict); latency `p50 388.678 ms`, `p95 926.187 ms` |
+| `scripts/live_smoke.py` | Exit `0` | Semantically equivalent after suppress resolution |
+| Synthetic `scripts/voice_acceptance.py` (3 runs, `24` voice calls total) | `2/3` passed | Passed in `7355.8 ms` and `6996.1 ms`; middle run (`--answer-text "Nahi, mat bhejo" --expected-outcome suppress`) failed before answer at `5036.8 ms` due to wrong event `payment_received` in the second rule |
+
+### 3.16 Frozen live dev & first heldout evidence (2026-12-25)
+
+Frozen without rerun or tuning against:
+- Parser `src/jugaad/sarvam.py` SHA-256: `00900339992BD2AD13C0871706E4311AD6F70976811B81EAB8AC2EDD512FEA76`
+- Dataset `eval/utterances.jsonl` SHA-256: `1DD79B047ED9501E2AE30729D8E3B9FCA60AA75367BD1FE86231FCF5F8529ABF`
+- Frozen JSON reports: [2026-12-25-dev.json](evidence/2026-12-25-dev.json), [2026-12-25-heldout.json](evidence/2026-12-25-heldout.json)
+
+| Check | Exit | Result |
+|---|---|---|
+| `python scripts/eval_extraction.py --mode live --split dev` | `0` | `20` total / `16` in-scope / `4` skipped out-of-scope; `16/16` compiled (`1.0`); `14` exact (`0.875`); `15` behaviorally equivalent (`0.9375`); `1` mismatch (`ev-21` extra suppression); `0` indeterminate; `ev-23` equivalent via `semantic_diff`; latency `p50 362.192 ms`, `p95 489.121 ms`, `max 489.121 ms` |
+| `python scripts/eval_extraction.py --mode live --split heldout` *(first run)* | `0` | `20` total / `18` in-scope / `2` skipped out-of-scope; `18/18` compiled (`1.0`); `11` exact (`0.6111`); `13` behaviorally equivalent (`0.7222`); `4` mismatches (`ev-03`, `ev-18`, `ev-28`, `ev-39`); `1` indeterminate (`ev-16`, `conflicted_golden`); `ev-04`/`ev-35` equivalent via `semantic_diff`; latency `p50 345.778 ms`, `p95 513.864 ms`, `max 513.864 ms` |
+| Synthetic `scripts/voice_acceptance.py` (3 consecutive dry-run passes, `9` calls each, `0` retries) | `0` all | `--answer-text "Nahi, mat bhejo" --expected-outcome suppress` (`6712.2 ms`); default notify (`7602.7 ms`); explicit `--expected-outcome notify` (`7415.6 ms`) |
+
+Per-language frozen extraction counts (`exact` / `behavioral_equiv` of `in_scope`, `compile_ok = in_scope` for all):
+- **Dev:** `hi-Latn` 5/5 & 5/5, `hi-IN` 3/3 & 3/3, `mr-IN` 1/3 & 2/3 (`1` mismatch), `ta-IN` 3/3 & 3/3, `en-IN` 2/2 & 2/2.
+- **Heldout:** `hi-Latn` 2/4 & 3/4 (`1` mismatch), `hi-IN` 2/4 & 2/4 (`1` mismatch, `1` indeterminate), `mr-IN` 4/4 & 4/4, `ta-IN` 2/3 & 2/3 (`1` mismatch), `en-IN` 1/3 & 2/3 (`1` mismatch).
+
+**Limits of §3.16:** voice runs used **synthetic Bulbul TTS audio** and **dry-run execution** only (no human speech, video, or external notification delivery proof). The parser's threshold guard (`_check_unambiguous_balance_threshold`) is **narrow and digit-based only** (abstains on word numbers, negations, time words, or multiple numbers). Heldout mismatches (`ev-03` flipped `hour` comparison, `ev-18` flipped `name ==/!=`, `ev-28` strict `>` vs `>=`, `ev-39` extra `balance_updated` rule) are preserved verbatim in the frozen JSON without tuning.
 
 ---
 
-## 4. Test inventory (105 tests)
+## 4. Test inventory (123-test snapshot, 2026-12-25)
+
+*Snapshot recorded before `tests/test_eval_metrics.py`, `tests/test_ui.py`, and `tests/test_voice_acceptance.py` were added (14 test files total now; run `python -m unittest discover -s tests` for the current count).*
 
 | File | Tests | Primary coverage |
 |---|---:|---|
@@ -173,7 +240,10 @@ Smallest witness: context.day='monday', context.hour=0, customer.balance=₹5,00
 | `tests/test_parsers.py` | 13 | Session discovery/integrity, loader validation, normalisation, fixture parse + provenance, language-hint narrowing, unknown-utterance error, composition/duplicates, empty parser output, four-language fingerprint, resolved vs baseline |
 | `tests/test_sarvam.py` | 10 | Stubbed client contracts: JSON schema, messages, key handling, chat request/parse, malformed output, sequential IDs/provenance, TTS, STT multipart |
 | `tests/test_demo.py` | 7 | Demo report sections (languages, conflict/clarification, execution scenarios, diff), rendered text evidence, CLI JSON and subcommands |
-| **Total** | **105** | |
+| `tests/test_service.py` | 7 | Service flow, conflict gate, clarify, durable receipts/idempotency across restart, HTTP round-trip |
+| `tests/test_bruteforce.py` | 3 | Z3 vs exhaustive enumeration (dead/conflict/equivalence), two seeds |
+| `tests/test_eval_set.py` | 8 | Eval-set shape/distributions, golden compilation, cross-language baseline fingerprint, coverage |
+| **Total** | **123** | |
 
 ---
 
@@ -181,14 +251,14 @@ Smallest witness: context.day='monday', context.hour=0, customer.balance=₹5,00
 
 | Unproven claim | Why it is unproven | Earliest experiment |
 |---|---|---|
-| Live Sarvam 105B produces schema-valid, semantically correct candidates | Client never called live; no real structured-output adherence, accuracy or latency data | `scripts/live_smoke.py --verbose`; Day 1 extraction evaluation |
-| Saaras v4 codemix STT accurately transcribes Hinglish/Hindi/Marathi/Tamil shopkeeper utterances | Never called live; no audio eval set | Record 10–20 clips; compare transcripts |
-| Bulbul v4 Flash speaks natural, intelligible localized questions with the chosen speakers | Never called live; speakers only from docs; no listening test | `scripts/live_smoke.py --tts`, then browser playback |
+| Live `sarvam-105b-conversations` extraction accuracy on unseen utterances/domains | First heldout snapshot exists in §3.16 (`11/18` exact, `13/18` behavioral equiv, `4` mismatches, `1` indeterminate; synthetic text only, no tuning after heldout) | Expand evaluation set; fix error classes on dev only |
+| Saaras v4 codemix STT accuracy on real human shopkeeper utterances | §3.15 and §3.16 used synthetic Bulbul audio only; no human audio eval set | Record human clips; compare transcripts |
+| Bulbul v4 Flash intelligibility/naturalness for native speakers | Exercised synthetically in §3.15; no human listening review | Native-speaker review of playback samples |
 | Generalization to unseen phrasing or new domains | `FixtureParser` is an oracle; only 6 hand-authored session files; no live-derived rules in fixture set | Live evaluation on dev/held-out utterances |
 | The question template works beyond the demo witness shape or languages beyond four + English | Code explicitly limits templates and cue lists; generic fallback is English | Add witness shapes + tests; evaluate with users |
-| Clarification answers survive real ASR noise/mixing | Only 26 text answer cases from a hand-written cue list | Spoken-answer variants through STT |
-| Performance at scale / latency | No benchmarks beyond fixture runs; no live API timings | Synthetic rule-count timings; live timing instrumentation |
-| Durable, concurrent, exactly-once execution | In-memory idempotency/audit; no DB, locks, outbox, retries | SQLite/Postgres outbox + crash tests |
+| Clarification answers survive real ASR noise/mixing | ~45 text answer cases from a hand-written cue list (19 extra variants probed 2026-12-25, incl. one dangerous false positive found and fixed); no spoken/ASR variants yet | Spoken-answer variants through STT |
+| Performance at scale / latency | `analyze()` timed offline at 10/25/50 rules (≈94/256/726 ms on the build machine, §3.12); no live API timings | Larger synthetic timings; live timing instrumentation |
+| Durable, concurrent, exactly-once execution | Service SQLite store is durable single-process (receipt commits before dispatch, attempts recorded) — proven by restart test; no concurrency/multi-process safety, retry worker, or crash-during-dispatch test yet | Crash tests (kill between receipt insert and dispatch); Postgres + worker outbox |
 | Security/privacy fitness for real customer data | No auth/tenancy/PII redaction; receipts store full state | Threat model + auth + redaction + review |
 | Market demand / user value | No user study or pilot | 5–10 shopkeeper interviews + task-time measurements |
 | Legal novelty or freedom to operate | Desk literature search only; no patent search or legal review | Professional prior-art/patent search |
@@ -211,13 +281,13 @@ Smallest witness: context.day='monday', context.hour=0, customer.balance=₹5,00
 
 ## 7. Next experiments (prioritised)
 
-1. **Live smoke (Day 1, blocking):** run `scripts/live_smoke.py --verbose` with a real key; record raw candidates, compile diagnostics, HTTP errors and latency. Do not modify fixtures to make live outputs pass — keep them as held-out inputs.
-2. **Extraction evaluation:** 40 utterances across Hinglish, Hindi, Marathi, Tamil-English and English (20 dev / 20 held-out, including 5 deliberately out-of-scope). Metrics: JSON parse success, compile pass rate, semantic-set match vs golden IR (fingerprint), per-field accuracy, diagnostic histogram, latency p50/p95. Publish per-language and overall numbers, including failures.
-3. **Independent solver cross-check:** for small schemas/domains, compare `analyze`/`semantic_diff`/dead-rule results against brute-force enumeration of all states; property-test random rule sets for conflict/dead-rule/diff agreement. This would catch encoding bugs and witness inconsistencies.
-4. **Clarification robustness:** generate 20+ paraphrase/spoken-style answers per language for the demo question; test `interpret_answer` and `resolve_from_answer`; track false positives (dangerous: selecting the wrong rule) separately from rejections (safe: re-ask). Prefer rejection over guessing.
+1. **Live smoke (done; rerun after prompt changes):** initial snapshot in §3.15 passed; current frozen dev/heldout and 3/3 synthetic voice passes are in §3.16.
+2. **Extraction evaluation (first heldout frozen in §3.16):** `eval/utterances.jsonl` has 40 utterances (20 dev / 20 held-out, 6 out-of-scope); frozen reports sit in `docs/evidence/2026-12-25-{dev,heldout}.json`. Further tuning should use a fresh heldout split rather than overfitting these 20 heldout items.
+3. **Independent solver cross-check (done 2026-12-25, §3.12):** `scripts/bench_bruteforce.py` compares `analyze`/`semantic_diff` against brute-force enumeration on a complete grid for the generated vocabulary; 0 mismatches on seeded runs. Remaining: property-test over wider vocabularies/schemas.
+4. **Clarification robustness (partially done 2026-12-25, §3.14):** 19 extra spoken-style variants probed; one dangerous false positive (`mat bata dena`) found and fixed. Remaining: spoken/ASR variants per language through STT; keep tracking false positives separately from rejections.
 5. **Voice round trip:** measure STT WER-type errors on 10–20 clips and end-to-end latency (STT → extraction → compile → analyze → TTS); record Bulbul voice samples for naturalness review by native speakers.
 6. **Seeded rule-set benchmark:** 20–30 curated multi-rule programs with known conflicts/dead rules/overrides/equivalences; measure detection accuracy and solver time at 10/25/50 rules.
-7. **Durability and crash tests** once SQLite outbox is added: kill between receipt insert and dispatch; verify replay/recovery does not double-notify.
+7. **Durability crash tests:** service SQLite store added 2026-12-25 (restart persistence proven); remaining: kill between receipt insert and dispatch; verify replay/recovery does not double-notify; multi-process safety.
 8. **User study:** 5–10 shopkeepers/operators speak 3 rules each; measure task completion, number of clarification questions, trust rating, and time vs manual setup. Consent and PII handling required.
 
 ---
@@ -229,5 +299,6 @@ For v0.1 we can defend these statements:
 - A working, tested **offline** spoken-rule compiler/verifier/runtime pipeline exists and is reproducible from this repo.
 - It demonstrates, with deterministic evidence, language-invariant semantic hashing, SMT conflict witnesses, witness-driven clarification rewriting, deterministic execution with receipts/idempotency, and counterexample-carrying semantic diff.
 - Every individual engineering mechanism is exercised by at least one test, and the end-to-end narrative is asserted by `tests/test_demo.py`.
+- The pipeline is exposed over HTTP with a durable SQLite receipt/idempotency store that survives restarts (service + HTTP tests, §3.11), and the verifier agrees with exhaustive enumeration on generated programs (§3.12).
 
-We cannot yet defend statements about live Sarvam accuracy/latency, general natural-language coverage, production durability/security, user demand, or legal novelty. Those are the explicit work items above.
+We cannot yet defend statements about human-speech/microphone accuracy, demo video evidence, external notification delivery, general natural-language coverage, production durability/security, user demand, or legal novelty. Live results in §3.16 (and the prior intermediate snapshot in §3.15) cover synthetic text/TTS calls and dry-run voice acceptance only; the threshold guard is narrow and digit-based.

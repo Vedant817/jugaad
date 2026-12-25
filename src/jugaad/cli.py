@@ -78,6 +78,13 @@ def cmd_diff(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_serve(args: argparse.Namespace) -> int:
+    from .service import serve
+
+    serve(host=args.host, port=args.port, db_path=args.db)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="jugaad", description="Spoken-language compiler and verifier for everyday rules.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -101,6 +108,12 @@ def build_parser() -> argparse.ArgumentParser:
     diff.add_argument("old")
     diff.add_argument("new")
     diff.set_defaults(func=cmd_diff)
+
+    serve_cmd = sub.add_parser("serve", help="start the HTTP service + demo UI (SQLite-backed)")
+    serve_cmd.add_argument("--host", default="127.0.0.1")
+    serve_cmd.add_argument("--port", type=int, default=8000)
+    serve_cmd.add_argument("--db", default=None, help="SQLite path (default: $JUGAAD_DB or jugaad.db)")
+    serve_cmd.set_defaults(func=cmd_serve)
     return parser
 
 

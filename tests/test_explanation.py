@@ -34,6 +34,9 @@ class AnswerInterpretationTests(unittest.TestCase):
             "venum",
             "notification chahiye",
             "please send it",
+            "theek hai bata dena",
+            "haan bata dena",
+            "bilkul bata dena",
         ):
             with self.subTest(text=text):
                 self.assertIs(interpret_answer(text), True)
@@ -51,6 +54,9 @@ class AnswerInterpretationTests(unittest.TestCase):
             "no",
             "no need",
             "suppress it",
+            "mat bata dena",
+            "mat batao",
+            "please mat bhejo",
         ):
             with self.subTest(text=text):
                 self.assertIs(interpret_answer(text), False)

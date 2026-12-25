@@ -4,7 +4,11 @@
 Speak a rule in the language you think in. JUGAAD turns it into canonical typed IR, proves whether it disagrees with your other rules, asks **one specific question** about the conflict, rewrites the rule, and then executes it — deterministically, with a receipt.
 
 > Hackathon track: **Resolution 05 — Stop Procrastinating** ("Build an agent that gets everyday tasks done for you"), Sarvam AI Year-End Hackathon, Dec 25–30, 2026.
-> Status: **offline prototype verified (105 tests passing); live Sarvam API path written against docs.sarvam.ai but not yet exercised live (no `SARVAM_API_KEY` in the build environment).** See [Limits](#limits--honest-status).
+>
+> **Start here (judges):** [docs/JUDGE_BRIEF.md](docs/JUDGE_BRIEF.md) — Track 05 pitch, 90-second reproducible walkthrough, verified CLI commands, and limits.
+> **Submission pack:** [docs/SUBMISSION_PACK.md](docs/SUBMISSION_PACK.md) — Track 05 write-up, Sarvam product catalog (9 API-backed products, 10 Indian languages), feedback notes, and demo checklist.
+>
+> Status: **offline prototype + HTTP service/voice UI + durable SQLite store + 9-product Sarvam API layer + 10 Indian languages verified (run `python -m unittest discover -s tests` for the current count). Frozen live dev + first heldout evidence and 3/3 synthetic voice dry-run passes (`sarvam-105b-conversations`, Saaras v4, Bulbul v4 Flash): [docs/EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) ([dev](docs/evidence/2026-12-25-dev.json), [heldout](docs/evidence/2026-12-25-heldout.json)). Newly added Sarvam integrations (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, `voice_agents`) and 7 additional Indian-language fixtures are contract-tested offline; live verification awaits a fresh `SARVAM_API_KEY`. No human speech or external notification delivery proof.** See [Limits](#limits--honest-status).
 
 ---
 
@@ -89,10 +93,20 @@ No API key is needed for the offline demo or tests. `FixtureParser` is an **orac
 | `python -m jugaad.cli ir SESSION` | Compile a session and print canonical IR + fingerprint |
 | `python -m jugaad.cli analyze SESSION` | Run dead-rule / conflict / override analysis |
 | `python -m jugaad.cli diff OLD NEW` | Prove equivalence or print counterexample explanations |
+| `python -m jugaad.cli serve --port 8000` | HTTP service + demo UI at `http://127.0.0.1:8000/` (SQLite DB `jugaad.db`, override with `--db`/`$JUGAAD_DB`) |
+
+### HTTP service
+
+`POST /compile` `{utterances, lang_hint?, parser?: "fixture"|"sarvam"}` → IR + fingerprint (stored) ·
+`POST /analyze` `{fingerprint|session|program, lang?}` → analysis + explanations + witness questions ·
+`POST /clarify` `{…, answer, lang?}` → rewritten program + re-analysis ·
+`POST /execute` `{…, event, state, idempotency_key?, dry_run?}` → durable receipt (receipt + idempotency key commit **before** dispatch; every dispatch attempt recorded; conflicted programs → 409, never executed) ·
+`POST /explain`, `POST /diff`, `GET /receipts/{id}`, `GET /health`, `POST /transcribe`, `POST /speak` (Sarvam; 503 without a key).
+Program sources: a stored `fingerprint`, a fixture `session` name, or an inline `program` (`{"rules": […]}`) with optional `schema`. Errors are a JSON envelope `{"error": {"type", "message", "diagnostics?"}}` — no stack traces to clients.
 
 An archived run of the demo output is in [examples/demo-output.txt](examples/demo-output.txt) (text) and [examples/demo-output.json](examples/demo-output.json) (machine-readable report).
 
-### Live Sarvam path (requires a key; not yet verified live here)
+### Live Sarvam path (requires a key; frozen results in [EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25))
 
 ```powershell
 $env:SARVAM_API_KEY = "..."   # never commit this
@@ -113,14 +127,18 @@ $env:SARVAM_API_KEY = "..."   # never commit this
 | Candidate → typed IR compiler with aggregated diagnostics | Working, tested | `src/jugaad/compiler.py`, `tests/test_compiler.py` |
 | Z3 analysis: conflicts + boundary witnesses, dead rules + MUS, overrides, semantic diff | Working, tested | `src/jugaad/verifier.py`, `tests/test_verifier.py` |
 | Clarification questions (hi-Latn, hi-IN, mr-IN, ta-IN, en-IN), answer interpretation, IR rewrite, re-verification | Working, tested (shopkeeper witness shape; fallback English) | `src/jugaad/explanation.py`, `tests/test_explanation.py` |
-| Deterministic runtime: state validation, evaluation, priority resolution, dry-run, receipts, idempotency, audit log, injected dispatcher | Working, tested (in-memory state only) | `src/jugaad/runtime.py`, `tests/test_runtime.py` |
+| Deterministic runtime: state validation, evaluation, priority resolution, dry-run, receipts, idempotency, audit log, injected dispatcher | Working, tested (library `Executor` is in-memory; the service layer below adds durability) | `src/jugaad/runtime.py`, `tests/test_runtime.py` |
 | Offline fixture pipeline (`FixtureParser`, six sessions) | Working, tested | `src/jugaad/parsers.py`, `src/jugaad/fixtures.py`, `tests/test_parsers.py` |
 | End-to-end demo + CLI | Working, tested | `src/jugaad/demo.py`, `tests/test_demo.py` |
-| Sarvam client: 105B structured extraction, Saaras v4 STT, Bulbul v4 Flash TTS, `SarvamParser` | Implemented against docs.sarvam.ai, **stub-tested only, never called live** | `src/jugaad/sarvam.py`, `tests/test_sarvam.py` |
-| Live smoke script | Written, `--help` and no-key exit path checked, **never run live** | `scripts/live_smoke.py` |
-| Web/voice UI, persistent store, telephony, auth | Not started | — |
+| HTTP service (`/compile /analyze /clarify /execute /explain /diff /transcribe /speak`, `/health`, `/receipts`) + demo UI | Working, tested incl. real HTTP round-trip and restart-persistence | `src/jugaad/service.py`, `tests/test_service.py` |
+| Durable SQLite store: programs by fingerprint, receipts, idempotency keys, dispatch attempts (receipt commits before dispatch) | Working, tested (single-process) | `src/jugaad/store.py` |
+| Extraction eval set: 40 utterances (5 languages, dev/heldout, 34 in-scope with golden rules) + `eval_extraction.py` (golden/recordings/live modes, exact + behavioral metrics) | Frozen live dev + first heldout reports in [EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) ([dev](docs/evidence/2026-12-25-dev.json), [heldout](docs/evidence/2026-12-25-heldout.json)); prior snapshot in §3.15 | `eval/`, `scripts/eval_extraction.py`, `tests/test_eval_set.py`, `tests/test_eval_metrics.py` |
+| Brute-force cross-check of verifier vs exhaustive enumeration (588-state grid), `analyze()` timings at 10/25/50 rules | 0 mismatches on seeded runs; see EVALUATION | `scripts/bench_bruteforce.py`, `tests/test_bruteforce.py` |
+| Sarvam client: `sarvam-105b-conversations` structured extraction, Saaras v4 STT, Bulbul v4 Flash TTS, `SarvamParser` | Stub-tested contracts + frozen live dev/heldout & 3/3 synthetic voice passes in [EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior §3.15); narrow digit-based threshold guard; no human speech proof | `src/jugaad/sarvam.py`, `tests/test_sarvam.py` |
+| Live smoke & voice acceptance scripts | 3/3 consecutive synthetic dry-run passes recorded in [EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior 2/3 in §3.15); no-key exit path is code 2 | `scripts/live_smoke.py`, `scripts/voice_acceptance.py`, `tests/test_voice_acceptance.py` |
+| Telephony, auth/tenancy, real notification sinks, deployment | Not started | — |
 
-Test suite at time of writing: **105 tests, all passing** (`python -m unittest discover -s tests`). Full evidence matrix and gaps: [docs/EVALUATION.md](docs/EVALUATION.md).
+Test suite: [docs/BUILD_LOG.md](docs/BUILD_LOG.md) recorded **123 tests** on 2026-12-25 before adding `test_eval_metrics.py`, `test_ui.py`, and `test_voice_acceptance.py`; run `python -m unittest discover -s tests` for the current count. Full evidence matrix and gaps: [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ---
 
@@ -139,15 +157,23 @@ jugaad/
 │  ├─ explanation.py             evidence-bound text, clarification questions, answer → IR rewrite
 │  ├─ fixtures.py, parsers.py    fixture loading, FixtureParser, compile_utterances/compile_session
 │  ├─ sarvam.py                  Sarvam 105B / Saaras v4 / Bulbul v4 Flash client + SarvamParser
+│  ├─ store.py                   SQLite programs/receipts/idempotency/dispatch store
+│  ├─ service.py                 HTTP API + demo UI (ThreadingHTTPServer, stdlib only)
 │  ├─ demo.py, cli.py, __main__.py
 ├─ fixtures/
 │  ├─ schema.json                customer{balance:int 0..1000000, name:str}, context{day:enum, hour:int 0..23}
 │  └─ sessions/*.json            hinglish/hindi/marathi/tamil baselines + resolved 5000 + Marathi edit 8000
-├─ tests/                        8 unittest files, 105 tests, no network
-├─ scripts/live_smoke.py         live Sarvam verification once a key exists
+├─ tests/                        14 unittest files, no network
+├─ eval/                         40-utterance extraction eval set + README (golden rules, dev/heldout)
+├─ scripts/live_smoke.py         live Sarvam smoke check
+├─ scripts/voice_acceptance.py   voice round-trip acceptance check (synthetic or user-supplied audio)
+├─ scripts/eval_extraction.py    golden/recordings/live extraction scoring (exact + behavioral metrics)
+├─ scripts/bench_bruteforce.py   verifier vs exhaustive enumeration + analyze() timings
 ├─ examples/demo-output.txt      recorded CLI demo output
 ├─ examples/demo-output.json     recorded CLI demo report (machine-readable)
 ├─ docs/
+│  ├─ JUDGE_BRIEF.md             Track 05 pitch, 90-second walkthrough, verified CLI commands
+│  ├─ evidence/                  frozen live dev & heldout JSON reports (2026-12-25)
 │  ├─ SPEC.md                    requirements, formal semantics, acceptance criteria
 │  ├─ IR.md                      IR and candidate JSON reference, diagnostics
 │  ├─ ARCHITECTURE.md            components, trust boundaries, algorithms, production path
@@ -164,34 +190,59 @@ jugaad/
 
 ---
 
-## Sarvam integration
+### Sarvam integration (9 documented products, 10 Indian languages)
 
-All endpoints and model IDs below come from `docs.sarvam.ai` pages fetched on 2026-12-24 (see [research/sources.md](research/sources.md) `[S25]`–`[S29]`):
+All endpoints and model IDs below come from `docs.sarvam.ai` pages (verified 2026-12-24 / 2026-12-25):
 
-| Purpose | Model | Endpoint in `sarvam.py` | Request notes |
-|---|---|---|---|
-| Candidate extraction | `sarvam-105b` (`DEFAULT_CHAT_MODEL`); `sarvam-105b-conversations` available for realtime voice | `POST /v2/chat/completions` | `api-subscription-key` header; `response_format: {"type":"json_schema","json_schema":{"name":"jugaad_rules","strict":true,"schema":…}}`; output is untrusted and compiled afterwards |
-| Speech → text | `saaras:v4` | `POST /speech-to-text` | multipart `file`, `model`, `mode` (default `codemix`), `language_code` (default `unknown`) |
-| Text → speech | `bulbul:v4-flash` | `POST /text-to-speech` | JSON `text`, `language_code`, `speaker`, `model`; decodes `audios[0]` base64 to WAV bytes |
+| # | Sarvam product | Model | Endpoint in `jugaad` | Role | Verification status |
+|---|---|---|---|---|---|
+| 1 | **Sarvam 105B** | `sarvam-105b-conversations` | `POST /v2/chat/completions` | Structured candidate rule extraction (untrusted) | Live dev/heldout (§3.16) + stub-tested |
+| 2 | **Saaras v4** | `saaras:v4` (`codemix`) | `POST /speech-to-text` | Speech → code-mixed transcript | 3/3 synthetic voice (§3.16) + stub-tested |
+| 3 | **Bulbul TTS** | `bulbul:v4-flash` / `bulbul:v3` | `POST /text-to-speech` | Speak questions & receipts across 10 Indian langs + `en-IN` | 3/3 synthetic voice (§3.16) + stub-tested |
+| 4 | **Mayura / Translate** | `mayura:v1` | `POST /translate` | Placeholder-locked translation (`₹5,001`, names, `rcpt_...` immutable) | Contract-tested offline (live pending key) |
+| 5 | **Sarvam Prism** | `sarvam-prism` | `POST /v2/systemone` | Calibrated probability gate for clarification answers & in-scope check | Contract-tested offline (live pending key) |
+| 6 | **Token Factory** | `gemma4`, `embeddinggemma-2` | `POST /v2/chat/completions`, `POST /v2/embeddings` | Cross-model consensus check via Z3 `semantic_diff` + duplicate embeddings | Contract-tested offline (live pending key) |
+| 7 | **Dictate** | `dictate-v1` | `POST /v2/dictate` | Clean formatted multi-rule dictation (maps Odia `od-IN` → `or-IN`) | Contract-tested offline (live pending key) |
+| 8 | **Document AI** | `sarvam-vision-v1` | `POST /doc-ai/v1/job/parse` | Parse printed/handwritten shop policy sheets into ordered blocks | Contract-tested offline (live pending key) |
+| 9 | **Voice Agents (Samvaad)** | HTTPS API tools | `GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*` | OpenAPI 3.1 tool adapter & blueprint so Samvaad delegates correctness to Z3 | Tested over HTTP with optional bearer token |
 
-Default speakers in code are from the current Bulbul v4 Flash voice list: `kavya_hi_conversational` (hi-IN), `ishita_mr_conversational` (mr-IN), `thenmozhi_ta_customer` (ta-IN), `simran_en_customer` (en-IN).
+**10 Indian languages supported:** Hindi (`hi-IN`), Bengali (`bn-IN`), Gujarati (`gu-IN`), Kannada (`kn-IN`), Malayalam (`ml-IN`), Marathi (`mr-IN`), Odia (`od-IN` / Dictate `or-IN`), Punjabi (`pa-IN`), Tamil (`ta-IN`), Telugu (`te-IN`) — plus Hinglish (`hi-Latn`) and English (`en-IN`). All 10 Indian-language sample sessions share the canonical semantic fingerprint `77fd09e2e794ae6ebd7645dc2be8f00ff6d9384ab4a42b065d155fd2a4e796e9`. Note: the 7 languages added on 2026-12-25 (`bn`, `gu`, `kn`, `ml`, `od`, `pa`, `te`) use translated fixture sessions and template-based clarification prompts pending native-speaker review.
 
-**What is verified:** request shapes, schema shape, fail-closed parsing of malformed model output, sequential rule IDs, provenance attachment, multipart layout and base64 decoding — all with stubbed transports in `tests/test_sarvam.py`.
+**What is verified:** request shapes, schema shape, fail-closed parsing of malformed model output, sequential rule IDs, provenance attachment, multipart layout, base64 decoding, placeholder-locked translation integrity, Prism threshold gating, cross-model Z3 disagreement counterexamples, Dictate Odia code mapping, Document AI polling/reading order, and Samvaad OpenAPI/auth — all offline-tested. Frozen live dev + first heldout results and 3/3 synthetic voice dry-run passes (Sarvam 105B, Saaras v4, Bulbul v4 Flash) are recorded in [docs/EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior intermediate snapshot in §3.15).
 
-**What is NOT verified:** any live call. Real structured-output adherence, extraction accuracy on code-mixed speech, latency, rate limits and voice quality are unknown until `scripts/live_smoke.py` is run with a real key. The first action on day 1 is to run it.
+**What is NOT verified:** live calls for the 6 newly wired Sarvam APIs (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, live Samvaad import), real human speech/microphone accuracy, native-speaker review of the 7 newly added languages, external notification delivery, rate limits, and production reliability. The threshold guard is narrow and digit-based only.
 
-Sarvam Voice Agents expose HTTP API tools callable mid-call ([S29]); the natural production topology is Voice Agent → JUGAAD `/verify` + `/execute` endpoints → deterministic executor, so the agent only orchestrates and JUGAAD stays the trust boundary. That server is not built yet.
+### Architecture (trust boundary)
+
+```mermaid
+flowchart LR
+  U["Shopkeeper (Voice / Text / Policy Sheet)"] --> STT["Saaras v4 / Dictate / Doc AI"]
+  STT --> P1["Sarvam 105B (+ Token Factory cross-check)"]
+  P1 --> C["compiler.py (typed IR trust boundary)"]
+  C --> Z["verifier.py (Z3 conflicts, MUS, diff)"]
+  Z -->|Conflict| Q["Witness question (10 Indian langs + Mayura locked)"]
+  Q --> TTS["Bulbul TTS"]
+  Q --> A["Reply (regex cues / Sarvam Prism gate)"]
+  A --> Z
+  Z -->|Clean| R["runtime.py + SQLite store (receipt before dispatch)"]
+  R --> E["Deterministic receipt & explanation"]
+  VA["Samvaad Voice Agent"] -.->|OpenAPI tools| C
+```
+
+### Offline walkthrough video
+
+Recorded 1080p offline walkthrough (73 seconds): [docs/evidence/jugaad-offline-walkthrough.mp4](docs/evidence/jugaad-offline-walkthrough.mp4).
 
 ---
 
 ## Limits & honest status
 
-- **No live Sarvam validation yet.** No `SARVAM_API_KEY` existed in the build environment. The Sarvam code is a documented integration surface, not proven production behavior.
+- **Live Sarvam evidence uses synthetic audio and dry-run voice acceptance.** See [docs/EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior §3.15); human speech accuracy, demo video, and external notification delivery remain unproven, and the parser's threshold guard is narrow and digit-based only.
 - **`FixtureParser` is not an NL parser.** It normalizes Unicode/case/whitespace and looks up the hand-authored utterances in `fixtures/sessions/`. All four language sessions are hand-authored fixtures that compile to the same semantics. Generalization to unseen phrasing is untested.
 - **Clarification is intentionally narrow.** Question templates handle the demo witness shape (`customer.balance`, `customer.name`, `context.day`); anything else falls back to an English witness question. Answer interpretation is a negative-first regex cue list for romanized Hinglish, Hindi, Marathi, Tamil and English; arbitrary or mixed answers fail closed with `ClarificationError` and should trigger a re-ask. This is not general NLU.
 - **Prototype rule language is small.** One guard → one action, bounded typed fields, no quantifiers, no temporal operators, no state updates, no multi-action rules. An `in`/`not_in` set is canonicalised and finite; strings are unbounded.
 - **Conflict definition is pairwise** (same event, same effect key, same priority, different effect values, jointly satisfiable guards). Priority resolution and dead rules cover common cases; richer interaction analyses are future work.
-- **Runtime state is in-memory.** Idempotency keys and audit log live only in the `Executor` instance; there is no database, concurrency control, authentication or durable outbox yet. Dispatcher is an injected callback.
+- **Durability is service-single-process.** The library `Executor` is still in-memory; the HTTP service persists programs/receipts/idempotency/dispatch attempts in SQLite (receipt commits before dispatch) and survives restarts — verified by test. There is no multi-process/multi-tenant deployment, authentication, or exactly-once guarantee against a crashing dispatcher yet; dispatch attempts are recorded for recovery instead.
 - **Witness names are synthetic.** `Kumar`, `Sharma`, etc. are deterministic candidate strings so explanations are stable. Real deployments must not leak customer PII through witnesses; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - **Novelty is a search finding, not legal advice.** No patent search; web search tooling was partially blocked; see [research/README.md](research/README.md).
 
@@ -199,10 +250,10 @@ Sarvam Voice Agents expose HTTP API tools callable mid-call ([S29]); the natural
 
 ## Where to go next
 
-1. **Run `scripts/live_smoke.py`** with a key; record raw candidates, failures and a small accuracy set.
-2. Build the **HTTP service** (`/compile`, `/analyze`, `/clarify`, `/execute`) plus a durable idempotency/receipt store.
+1. **Run `scripts/live_smoke.py`** with a key; record raw candidates, failures, then score the 40-utterance eval set live (`scripts/eval_extraction.py --mode live`) and replay recordings offline.
+2. Harden the service for deployment: auth/tenancy, solver timeouts, structured logging, real notification sinks; optionally wire Sarvam Voice Agents as the orchestrator calling `/analyze` + `/execute` + `/explain`.
 3. Replace regex clarification interpretation with a **constrained localizer/generator** where the witness and rule choice stay solver-derived; keep deterministic fallbacks.
 4. Expand the rule language and evaluation set (see [docs/EVALUATION.md](docs/EVALUATION.md) and [docs/HACKATHON_PLAN.md](docs/HACKATHON_PLAN.md)).
 
 License: MIT — see [LICENSE](LICENSE).  
-Docs index: [SPEC](docs/SPEC.md) · [IR](docs/IR.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [DEMO_SCRIPT](docs/DEMO_SCRIPT.md) · [HACKATHON_PLAN](docs/HACKATHON_PLAN.md) · [EVALUATION](docs/EVALUATION.md) · [Research](research/README.md)
+Docs index: [JUDGE_BRIEF](docs/JUDGE_BRIEF.md) · [SPEC](docs/SPEC.md) · [IR](docs/IR.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [DEMO_SCRIPT](docs/DEMO_SCRIPT.md) · [HACKATHON_PLAN](docs/HACKATHON_PLAN.md) · [EVALUATION](docs/EVALUATION.md) · [Research](research/README.md)

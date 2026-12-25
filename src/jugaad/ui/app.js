@@ -1,0 +1,1273 @@
+(function () {
+  "use strict";
+
+  const PRESETS = {
+    hinglish_session: {
+      lang: "hi-Latn",
+      utterances: [
+        "Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, toh mujhe bata dena. Lekin Sharma ji ko exclude kar dena.",
+        "Sunday ko kisi ke liye notification nahi chahiye."
+      ]
+    },
+    hindi_session: {
+      lang: "hi-IN",
+      utterances: [
+        "जब भी किसी ग्राहक का उधार 5000 से ज़्यादा हो जाए, तो मुझे बता देना। लेकिन शर्मा जी को छोड़ देना।",
+        "रविवार को किसी के लिए सूचना नहीं चाहिए।"
+      ]
+    },
+    marathi_session: {
+      lang: "mr-IN",
+      utterances: [
+        "जेव्हा कोणत्याही ग्राहकाचे उधार 5000 पेक्षा जास्त असेल, तेव्हा मला कळवा. पण शर्मा यांना वगळा.",
+        "रविवारी कोणासाठीही सूचना नको."
+      ]
+    },
+    tamil_session: {
+      lang: "ta-IN",
+      utterances: [
+        "Customer-oda udhaar 5000-ku mela irundha, enakku notify pannunga. Aana Sharma-va exclude pannunga.",
+        "Sunday annaikku yaarukkum notification venaam."
+      ]
+    },
+    bengali_session: {
+      lang: "bn-IN",
+      utterances: [
+        "যখনই কোনো গ্রাহকের বাকি 5000-এর বেশি হবে, তখন আমাকে জানিয়ে দেবেন। কিন্তু শর্মাজিকে বাদ দেবেন।",
+        "রবিবার কারও জন্য নোটিফিকেশন চাই না।"
+      ]
+    },
+    gujarati_session: {
+      lang: "gu-IN",
+      utterances: [
+        "જ્યારે પણ કોઈ ગ્રાહકનું ઉધાર 5000 થી વધુ થાય, ત્યારે મને જણાવજો. પણ શર્માજીને બાકાત રાખજો.",
+        "રવિવારે કોઈના માટે સૂચના જોઈતી નથી."
+      ]
+    },
+    kannada_session: {
+      lang: "kn-IN",
+      utterances: [
+        "ಯಾವಾಗಲಾದರೂ ಗ್ರಾಹಕರ ಬಾಕಿ 5000 ಕ್ಕಿಂತ ಹೆಚ್ಚಾದಾಗ ನನಗೆ ತಿಳಿಸಿ. ಆದರೆ ಶರ್ಮಾ ಅವರನ್ನು ಬಿಟ್ಟುಬಿಡಿ.",
+        "ಭಾನುವಾರ ಯಾರಿಗೂ ನೋಟಿಫಿಕೇಶನ್ ಬೇಡ."
+      ]
+    },
+    malayalam_session: {
+      lang: "ml-IN",
+      utterances: [
+        "ഏതെങ്കിലും ഉപഭോക്താവിന്റെ കടം 5000-ൽ കൂടുതലാകുമ്പോൾ എന്നെ അറിയിക്കുക. പക്ഷേ ശർമ്മയെ ഒഴിവാക്കുക.",
+        "ഞായറാഴ്ച ആർക്കും അറിയിപ്പ് വേണ്ട."
+      ]
+    },
+    odia_session: {
+      lang: "od-IN",
+      utterances: [
+        "ଯେବେ ବି କୌଣସି ଗ୍ରାହକଙ୍କ ବାକି 5000 ରୁ ଅଧିକ ହୁଏ, ମୋତେ ଜଣାନ୍ତୁ। କିନ୍ତୁ ଶର୍ମାଙ୍କୁ ବାଦ ଦିଅନ୍ତୁ।",
+        "ରବିବାର କାହା ପାଇଁ ସୂଚନା ଦରକାର ନାହିଁ।"
+      ]
+    },
+    punjabi_session: {
+      lang: "pa-IN",
+      utterances: [
+        "ਜਦੋਂ ਵੀ ਕਿਸੇ ਗਾਹਕ ਦਾ ਉਧਾਰ 5000 ਤੋਂ ਵੱਧ ਹੋ ਜਾਵੇ, ਤਾਂ ਮੈਨੂੰ ਦੱਸ ਦੇਣਾ। ਪਰ ਸ਼ਰਮਾ ਜੀ ਨੂੰ ਛੱਡ ਦੇਣਾ।",
+        "ਐਤਵਾਰ ਨੂੰ ਕਿਸੇ ਲਈ ਸੂਚਨਾ ਨਹੀਂ ਚਾਹੀਦੀ।"
+      ]
+    },
+    telugu_session: {
+      lang: "te-IN",
+      utterances: [
+        "ఎప్పుడైనా కస్టమర్ బాకీ 5000 కంటే ఎక్కువ అయితే నాకు తెలియజేయండి. కానీ శర్మను వదిలేయండి.",
+        "ఆదివారం ఎవరికీ నోటిఫికేషన్ వద్దు."
+      ]
+    }
+  };
+
+  const TTS_LANG_MAP = {
+    "hi-Latn": "hi-IN",
+    "hi-IN": "hi-IN",
+    "bn-IN": "bn-IN",
+    "gu-IN": "gu-IN",
+    "kn-IN": "kn-IN",
+    "ml-IN": "ml-IN",
+    "mr-IN": "mr-IN",
+    "od-IN": "od-IN",
+    "pa-IN": "pa-IN",
+    "ta-IN": "ta-IN",
+    "te-IN": "te-IN",
+    "en-IN": "en-IN"
+  };
+
+  const MAX_AUDIO_BYTES = 10 * 1024 * 1024;
+  const MAX_CLARIFY_LOOP = 3;
+
+  const state = {
+    sarvamConfigured: false,
+    stale: false,
+    compiling: false,
+    fingerprint: null,
+    program: null,
+    analysis: null,
+    explanations: [],
+    questions: [],
+    clarifyCount: 0,
+    lastResolution: null,
+    lastReceiptResult: null,
+    receiptStale: false,
+    activeRecording: null,
+    debounceTimer: null,
+    compileSeq: 0,
+    questionAudioUrl: null,
+    receiptAudioUrl: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function setHidden(el, hidden) {
+    if (el) el.hidden = Boolean(hidden);
+  }
+
+  function escapeText(value) {
+    return String(value == null ? "" : value);
+  }
+
+  function shortFp(fp) {
+    return fp ? fp.slice(0, 12) + "…" : "—";
+  }
+
+  function formatMoney(n) {
+    return "₹" + Number(n).toLocaleString("en-IN");
+  }
+
+  function titleCase(s) {
+    return typeof s === "string" && s.length ? s[0].toUpperCase() + s.slice(1) : String(s);
+  }
+
+  function formatFormulaPlain(node) {
+    if (!node || typeof node !== "object") return "";
+    if (Object.prototype.hasOwnProperty.call(node, "const")) {
+      return node.const ? "always" : "never";
+    }
+    if (Object.prototype.hasOwnProperty.call(node, "field")) {
+      const field = node.field;
+      const op = node.op;
+      const val = node.value;
+      const moneyFields = new Set(["customer.balance", "payment.amount"]);
+      const prettyField = field.split(".").pop().replace(/_/g, " ");
+      let prettyVal = val;
+      if (moneyFields.has(field) && typeof val === "number") {
+        prettyVal = formatMoney(val);
+      } else if (field === "context.day" && typeof val === "string") {
+        prettyVal = titleCase(val);
+      } else if (Array.isArray(val)) {
+        prettyVal = val.join(", ");
+      }
+      const opText = {
+        "==": "is",
+        "!=": "is not",
+        ">": ">",
+        ">=": "≥",
+        "<": "<",
+        "<=": "≤",
+        "in": "in",
+        "not_in": "not in"
+      }[op] || op;
+      return `${prettyField} ${opText} ${prettyVal}`;
+    }
+    if (Object.prototype.hasOwnProperty.call(node, "not")) {
+      return `not (${formatFormulaPlain(node.not)})`;
+    }
+    if (Array.isArray(node.all)) {
+      if (
+        node.all.length === 2 &&
+        Object.prototype.hasOwnProperty.call(node.all[1], "not")
+      ) {
+        return `${formatFormulaPlain(node.all[0])} unless (${formatFormulaPlain(node.all[1].not)})`;
+      }
+      return node.all.map(formatFormulaPlain).join(" and ");
+    }
+    if (Array.isArray(node.any)) {
+      return node.any.map(formatFormulaPlain).join(" or ");
+    }
+    return JSON.stringify(node);
+  }
+
+  function formatActionPlain(action) {
+    if (!action) return "";
+    if (action.kind === "notify") return `Notify ${action.target}`;
+    if (action.kind === "suppress_notify") return `Suppress ${action.target} notification`;
+    if (action.kind === "add_tag") return `Add tag "${action.tag}"`;
+    return JSON.stringify(action);
+  }
+
+  function setTiming(id, ms) {
+    const el = $(id);
+    if (!el) return;
+    el.textContent = ms == null ? "—" : `${Math.round(ms)} ms`;
+  }
+
+  function extractError(err) {
+    if (err && err.payload && err.payload.error) return err.payload.error;
+    return { type: "Error", message: err && err.message ? err.message : String(err) };
+  }
+
+  async function apiJson(path, method, body) {
+    const opts = { method, headers: {} };
+    if (body !== undefined) {
+      opts.headers["Content-Type"] = "application/json";
+      opts.body = JSON.stringify(body);
+    }
+    const started = performance.now();
+    const res = await fetch(path, opts);
+    const elapsed = performance.now() - started;
+    let payload = null;
+    try {
+      payload = await res.json();
+    } catch (_) {
+      payload = { error: { type: "HttpError", message: `HTTP ${res.status}` } };
+    }
+    if (!res.ok) {
+      const err = new Error((payload && payload.error && payload.error.message) || `HTTP ${res.status}`);
+      err.status = res.status;
+      err.payload = payload;
+      err.elapsed = elapsed;
+      throw err;
+    }
+    return { data: payload, elapsed };
+  }
+
+  async function apiAudio(path, body) {
+    const started = performance.now();
+    const res = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const elapsed = performance.now() - started;
+    if (!res.ok) {
+      let payload = null;
+      try {
+        payload = await res.json();
+      } catch (_) {
+        payload = { error: { type: "HttpError", message: `HTTP ${res.status}` } };
+      }
+      const err = new Error((payload && payload.error && payload.error.message) || `HTTP ${res.status}`);
+      err.status = res.status;
+      err.payload = payload;
+      err.elapsed = elapsed;
+      throw err;
+    }
+    return { blob: await res.blob(), elapsed };
+  }
+
+  function showInlineFeedback(el, message, isError) {
+    if (!el) return;
+    el.textContent = message;
+    el.classList.toggle("is-error", Boolean(isError));
+    setHidden(el, false);
+  }
+
+  function renderErrorAlert(el, errObj) {
+    if (!el) return;
+    el.replaceChildren();
+    const strong = document.createElement("strong");
+    strong.textContent = `${errObj.type || "Error"}: `;
+    const msg = document.createElement("span");
+    msg.textContent = errObj.message || "Request failed";
+    el.append(strong, msg);
+    if (Array.isArray(errObj.diagnostics) && errObj.diagnostics.length) {
+      const ul = document.createElement("ul");
+      ul.className = "diag-list";
+      for (const d of errObj.diagnostics) {
+        const li = document.createElement("li");
+        li.textContent = `${d.code} (${d.path}): ${d.message}`;
+        ul.appendChild(li);
+      }
+      el.appendChild(ul);
+    }
+    setHidden(el, false);
+  }
+
+  function markStale(reasonText) {
+    state.compileSeq += 1;
+    state.compiling = false;
+    if ($("compileBtn")) $("compileBtn").disabled = false;
+    state.stale = true;
+    state.fingerprint = null;
+    state.program = null;
+    state.analysis = null;
+    state.explanations = [];
+    state.questions = [];
+    state.clarifyCount = 0;
+    state.lastResolution = null;
+    if (state.lastReceiptResult) {
+      state.receiptStale = true;
+    }
+    setHidden($("stalePill"), false);
+    if (reasonText) {
+      $("stalePill").textContent = reasonText;
+    } else {
+      $("stalePill").textContent = "Edited — re-verify needed";
+    }
+    setHidden($("compiledRulesPanel"), true);
+    setHidden($("compileError"), true);
+    setHidden($("clarifyError"), true);
+    setHidden($("executeError"), true);
+    renderAll();
+  }
+
+  function markReceiptInputsChanged() {
+    if (state.lastReceiptResult) {
+      state.receiptStale = true;
+    }
+    setHidden($("executeError"), true);
+    renderReceipt();
+  }
+
+  function renderRules() {
+    const panel = $("compiledRulesPanel");
+    if (!state.program || state.stale) {
+      setHidden(panel, true);
+      return;
+    }
+    $("fpBadge").textContent = `fp ${shortFp(state.fingerprint)}`;
+    $("fpBadge").title = state.fingerprint || "";
+    const list = $("rulesList");
+    list.replaceChildren();
+
+    for (const rule of state.program.rules) {
+      const li = document.createElement("li");
+      li.className = "rule-item" + (rule.then && rule.then.kind === "suppress_notify" ? " is-suppress" : "");
+
+      const top = document.createElement("div");
+      top.className = "rule-top";
+      const idSpan = document.createElement("span");
+      idSpan.className = "rule-id";
+      idSpan.textContent = `${rule.id} · on ${rule.on}`;
+
+      const meta = document.createElement("span");
+      meta.className = "rule-meta";
+      const src = rule.source || {};
+      meta.textContent = `priority ${rule.priority || 0} · ${src.parser || "ir"}`;
+      top.append(idSpan, meta);
+
+      const plain = document.createElement("p");
+      plain.className = "rule-plain";
+      plain.textContent = `${formatActionPlain(rule.then)} when ${formatFormulaPlain(rule.when)}`;
+
+      li.append(top, plain);
+      if (src.utterance) {
+        const utt = document.createElement("p");
+        utt.className = "rule-utterance";
+        utt.textContent = `“${src.utterance}”`;
+        li.appendChild(utt);
+      }
+      list.appendChild(li);
+    }
+
+    $("irJsonOut").textContent = JSON.stringify(state.program, null, 2);
+    setHidden(panel, false);
+  }
+
+  function renderWitnessFacts(witness) {
+    const grid = $("witnessGrid");
+    grid.replaceChildren();
+    if (!witness) return;
+    const items = [];
+    if (witness.context && witness.context.day != null) {
+      items.push(["Day", titleCase(witness.context.day)]);
+    }
+    if (witness.customer && witness.customer.name != null) {
+      items.push(["Customer", String(witness.customer.name)]);
+    }
+    if (witness.customer && typeof witness.customer.balance === "number") {
+      items.push(["Udhaar balance", formatMoney(witness.customer.balance)]);
+    }
+    if (witness.context && typeof witness.context.hour === "number") {
+      items.push(["Hour", `${String(witness.context.hour).padStart(2, "0")}:00`]);
+    }
+    for (const [label, val] of items) {
+      const box = document.createElement("div");
+      box.className = "witness-fact";
+      const l = document.createElement("span");
+      l.className = "witness-fact-label";
+      l.textContent = label;
+      const v = document.createElement("span");
+      v.className = "witness-fact-val";
+      v.textContent = val;
+      box.append(l, v);
+      grid.appendChild(box);
+    }
+  }
+
+  function renderAnalysis() {
+    const empty = $("analysisEmpty");
+    const clean = $("analysisClean");
+    const card = $("conflictCard");
+    const extra = $("extraFindings");
+    const progress = $("conflictProgress");
+
+    if (!state.analysis || state.stale) {
+      setHidden(empty, false);
+      empty.textContent = state.stale
+        ? "Rules were edited. Compile & Verify to check the updated policy with Z3."
+        : "Compile your rules to check for overlaps, contradictions, or dead rules with Z3.";
+      setHidden(clean, true);
+      setHidden(card, true);
+      setHidden(extra, true);
+      setHidden(progress, true);
+      return;
+    }
+
+    setHidden(empty, true);
+    const conflicts = state.analysis.conflicts || [];
+    const dead = state.analysis.dead_rules || [];
+    const overridden = state.analysis.overridden_rules || [];
+
+    if (conflicts.length === 0 && dead.length === 0) {
+      setHidden(card, true);
+      setHidden(clean, false);
+      setHidden(progress, true);
+      $("cleanSummary").textContent = state.lastResolution
+        ? `Resolved by preferring ${state.lastResolution}. Z3 proved no conflicts remain.`
+        : "Z3 proved your rules do not overlap with opposing actions. Ready to test or execute below.";
+    } else if (conflicts.length > 0) {
+      setHidden(clean, true);
+      setHidden(card, false);
+      const c = conflicts[0];
+      $("conflictRulePair").textContent = `${c.rules.join(" vs ")} on ${c.event}`;
+      renderWitnessFacts(c.witness);
+      $("conflictProofText").textContent = state.explanations[0] || "";
+      $("questionText").textContent = state.questions[0] || "";
+
+      if (state.clarifyCount > 0 || conflicts.length > 1) {
+        progress.textContent = `${conflicts.length} conflict(s) remaining · step ${state.clarifyCount + 1} of ${MAX_CLARIFY_LOOP}`;
+        setHidden(progress, false);
+      } else {
+        setHidden(progress, true);
+      }
+    } else {
+      setHidden(clean, true);
+      setHidden(card, true);
+      setHidden(progress, true);
+    }
+
+    if (dead.length || overridden.length) {
+      const parts = [];
+      for (const d of dead) {
+        parts.push(`Dead rule ${d.rule_id}: guard can never be satisfied (${(d.unsat_core || []).join(", ")}).`);
+      }
+      for (const o of overridden) {
+        parts.push(`Overridden rule ${o.rule_id} on ${o.effect_key}: always shadowed by ${(o.overridden_by || []).join(", ")}.`);
+      }
+      extra.className = "alert alert-warn";
+      extra.textContent = parts.join(" ");
+      setHidden(extra, false);
+    } else {
+      setHidden(extra, true);
+    }
+  }
+
+  function renderExecuteGate() {
+    const banner = $("execGateBanner");
+    const dryBtn = $("dryBtn");
+    const execBtn = $("execBtn");
+    const replayBtn = $("replayBtn");
+
+    let blockedReason = null;
+    if (state.stale) {
+      blockedReason = "Rules have uncompiled edits. Click Compile & Verify before testing or executing.";
+    } else if (!state.fingerprint || !state.analysis) {
+      blockedReason = "Compile and verify a policy before executing.";
+    } else if ((state.analysis.conflicts || []).length > 0) {
+      blockedReason = "Execution blocked (fail-closed): resolve the conflict in Step 2 before running.";
+    } else if ((state.analysis.dead_rules || []).length > 0) {
+      blockedReason = "Execution blocked: remove or fix dead rules before running.";
+    }
+
+    const blocked = Boolean(blockedReason);
+    dryBtn.disabled = blocked;
+    execBtn.disabled = blocked;
+    if (blockedReason) {
+      banner.textContent = blockedReason;
+      setHidden(banner, false);
+    } else {
+      setHidden(banner, true);
+    }
+
+    const canReplay =
+      !blocked &&
+      state.lastReceiptResult &&
+      state.lastReceiptResult.receipt &&
+      !state.lastReceiptResult.receipt.dry_run &&
+      state.lastReceiptResult.receipt.idempotency_key &&
+      state.lastReceiptResult.receipt.idempotency_key === ($("idem").value || "").trim() &&
+      state.lastReceiptResult.receipt.program_fingerprint === state.fingerprint;
+
+    setHidden(replayBtn, !canReplay);
+    replayBtn.disabled = !canReplay;
+  }
+
+  function renderRailStatus() {
+    const badge = $("railStateBadge");
+    badge.className = "rail-badge";
+
+    if (state.stale) {
+      badge.textContent = "Stale (edited)";
+      badge.classList.add("is-stale");
+    } else if (!state.analysis) {
+      badge.textContent = "Not compiled";
+    } else if ((state.analysis.conflicts || []).length > 0) {
+      badge.textContent = `${state.analysis.conflicts.length} conflict(s)`;
+      badge.classList.add("is-conflict");
+    } else if ((state.analysis.dead_rules || []).length > 0) {
+      badge.textContent = `${state.analysis.dead_rules.length} dead rule(s)`;
+      badge.classList.add("is-stale");
+    } else {
+      badge.textContent = "Verified clean";
+      badge.classList.add("is-clean");
+    }
+
+    $("railFingerprint").textContent = shortFp(state.fingerprint);
+    $("railFingerprint").title = state.fingerprint || "";
+    const ruleCount = state.program ? state.program.rules.length : 0;
+    const conflictCount = state.analysis ? (state.analysis.conflicts || []).length : 0;
+    $("railCounts").textContent = state.program ? `${ruleCount} rule(s) · ${conflictCount} conflict(s)` : "—";
+    $("railResolution").textContent = state.lastResolution ? `Preferred ${state.lastResolution}` : "None yet";
+  }
+
+  function renderReceipt() {
+    const empty = $("receiptEmpty");
+    const card = $("receiptCard");
+    const badge = $("receiptModeBadge");
+    const res = state.lastReceiptResult;
+
+    if (!res || !res.receipt) {
+      setHidden(empty, false);
+      setHidden(card, true);
+      setHidden(badge, true);
+      return;
+    }
+
+    const r = res.receipt;
+    setHidden(empty, true);
+    setHidden(card, false);
+    setHidden(badge, false);
+
+    badge.className = "mode-tag";
+    if (r.dry_run) {
+      badge.textContent = "DRY RUN (PREVIEW)";
+      badge.classList.add("is-dry");
+    } else if (r.replayed) {
+      badge.textContent = "IDEMPOTENT REPLAY";
+      badge.classList.add("is-replay");
+    } else {
+      badge.textContent = "COMMITTED";
+      badge.classList.add("is-committed");
+    }
+
+    setHidden($("receiptStaleBanner"), !state.receiptStale);
+    $("rcptId").textContent = r.receipt_id;
+    $("rcptFired").textContent = (r.fired_rules && r.fired_rules.length) ? r.fired_rules.join(", ") : "None";
+    $("rcptActions").textContent =
+      r.actions && r.actions.length
+        ? r.actions.map((a) => `${a.kind}(${a.target || a.tag})`).join(", ")
+        : "No side effect";
+
+    if (r.dry_run) {
+      $("rcptDispatch").textContent = "Not dispatched (dry run)";
+    } else if (res.dispatch_attempts && res.dispatch_attempts.length) {
+      const okCount = res.dispatch_attempts.filter((d) => d.status === "ok").length;
+      const suffix = r.replayed ? " (replayed, 0 new dispatches)" : "";
+      $("rcptDispatch").textContent = `${okCount}/${res.dispatch_attempts.length} ok${suffix}`;
+    } else {
+      $("rcptDispatch").textContent = "0 actions needed";
+    }
+
+    $("rcptExplanation").textContent = res.explanation || "";
+    $("rcptJsonOut").textContent = JSON.stringify(res, null, 2);
+  }
+
+  function renderAll() {
+    renderRules();
+    renderAnalysis();
+    renderExecuteGate();
+    renderRailStatus();
+    renderReceipt();
+  }
+
+  // -- Actions -------------------------------------------------------------
+
+  async function refreshHealth() {
+    const pill = $("serverModePill");
+    const notice = $("modeNotice");
+    try {
+      const { data } = await apiJson("/health", "GET");
+      state.sarvamConfigured = Boolean(data.sarvam_configured);
+      pill.className = "mode-pill " + (state.sarvamConfigured ? "mode-live" : "mode-offline");
+      if (state.sarvamConfigured) {
+        pill.textContent = "Live Sarvam Ready (API key set)";
+        setHidden(notice, true);
+      } else {
+        pill.textContent = "Offline Fixture Mode (no SARVAM_API_KEY)";
+        notice.textContent =
+          "Offline mode: fixture rule compilation, Z3 conflict proving, clarification, dry run, and SQLite receipts run locally with zero keys. Live voice STT (/transcribe), TTS (/speak), and Sarvam 105B parsing require SARVAM_API_KEY on the server.";
+        setHidden(notice, false);
+      }
+    } catch (err) {
+      pill.className = "mode-pill mode-error";
+      pill.textContent = "Server unreachable";
+      notice.textContent = `Could not reach /health: ${extractError(err).message}`;
+      setHidden(notice, false);
+    }
+  }
+
+  async function refreshReceipts() {
+    const list = $("historyList");
+    const empty = $("historyEmpty");
+    try {
+      const { data } = await apiJson("/receipts", "GET");
+      const items = data.receipts || [];
+      list.replaceChildren();
+      setHidden(empty, items.length > 0);
+      for (const item of items.slice(0, 8)) {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "history-item-btn";
+        const top = document.createElement("div");
+        top.className = "history-top";
+        const name = (item.state && item.state.customer && item.state.customer.name) || "Customer";
+        const bal = item.state && item.state.customer ? formatMoney(item.state.customer.balance) : "";
+        const day = item.state && item.state.context ? titleCase(item.state.context.day) : "";
+        const left = document.createElement("span");
+        left.textContent = `${day} · ${name} · ${bal}`;
+        const right = document.createElement("span");
+        right.textContent = item.actions && item.actions.length ? item.actions.map((a) => a.kind).join(", ") : "no-op";
+        top.append(left, right);
+
+        const sub = document.createElement("span");
+        sub.className = "history-sub";
+        sub.textContent = `${item.receipt_id.slice(0, 18)}…${item.idempotency_key ? " · key:" + item.idempotency_key : ""}`;
+        btn.append(top, sub);
+        btn.addEventListener("click", () => loadStoredReceipt(item.receipt_id));
+        li.appendChild(btn);
+        list.appendChild(li);
+      }
+    } catch (_) {
+      // Keep UI usable even if receipt list fails transiently.
+    }
+  }
+
+  async function loadStoredReceipt(receiptId) {
+    try {
+      const [{ data: recData }, { data: expData }] = await Promise.all([
+        apiJson(`/receipts/${encodeURIComponent(receiptId)}`, "GET"),
+        apiJson("/explain", "POST", { receipt_id: receiptId })
+      ]);
+      state.lastReceiptResult = {
+        receipt: recData.receipt,
+        dispatch_attempts: recData.dispatch_attempts || [],
+        explanation: expData.explanation
+      };
+      state.receiptStale = false;
+      renderReceipt();
+      renderExecuteGate();
+    } catch (err) {
+      renderErrorAlert($("executeError"), extractError(err));
+    }
+  }
+
+  async function compileAndAnalyze() {
+    const seq = ++state.compileSeq;
+    const utterances = $("utterances").value
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    setHidden($("compileError"), true);
+    setHidden($("clarifyError"), true);
+    setHidden($("executeError"), true);
+
+    if (!utterances.length) {
+      markStale("Enter at least one rule");
+      renderErrorAlert($("compileError"), { type: "InputRequired", message: "Please speak or type at least one rule." });
+      return;
+    }
+
+    state.compiling = true;
+    $("compileBtn").disabled = true;
+    try {
+      const lang = $("lang").value || null;
+      const parser = $("parser").value;
+      const compiled = await apiJson("/compile", "POST", {
+        utterances,
+        lang_hint: lang,
+        parser
+      });
+      if (seq !== state.compileSeq) return;
+      setTiming("tCompile", compiled.data.latency_ms ?? compiled.elapsed);
+
+      const analyzed = await apiJson("/analyze", "POST", {
+        fingerprint: compiled.data.fingerprint,
+        lang: lang || "hi-Latn"
+      });
+      if (seq !== state.compileSeq) return;
+      setTiming("tAnalyze", analyzed.data.latency_ms ?? analyzed.elapsed);
+
+      state.stale = false;
+      state.fingerprint = compiled.data.fingerprint;
+      state.program = compiled.data.program;
+      state.analysis = analyzed.data.analysis;
+      state.explanations = analyzed.data.explanations || [];
+      state.questions = analyzed.data.questions || [];
+      state.clarifyCount = 0;
+      state.lastResolution = null;
+      setHidden($("stalePill"), true);
+      renderAll();
+    } catch (err) {
+      if (seq !== state.compileSeq) return;
+      markStale("Compile failed");
+      renderErrorAlert($("compileError"), extractError(err));
+    } finally {
+      state.compiling = false;
+      $("compileBtn").disabled = false;
+    }
+  }
+
+  async function applyClarification() {
+    setHidden($("clarifyError"), true);
+    const answer = $("answer").value.trim();
+    if (!state.fingerprint || state.stale) {
+      renderErrorAlert($("clarifyError"), { type: "StaleProgram", message: "Compile & verify rules first." });
+      return;
+    }
+    if (!answer) {
+      renderErrorAlert($("clarifyError"), {
+        type: "EmptyAnswer",
+        message: "Please record, upload, or type your yes/no decision before applying."
+      });
+      $("answer").focus();
+      return;
+    }
+
+    $("clarifyBtn").disabled = true;
+    try {
+      const lang = $("lang").value || "hi-Latn";
+      const { data, elapsed } = await apiJson("/clarify", "POST", {
+        fingerprint: state.fingerprint,
+        answer,
+        lang,
+        conflict_index: 0
+      });
+      setTiming("tAnalyze", elapsed);
+
+      state.fingerprint = data.fingerprint;
+      state.program = data.program;
+      state.analysis = data.analysis;
+      state.clarifyCount += 1;
+      state.lastResolution = data.preferred_rule;
+      state.lastReceiptResult = null;
+      state.receiptStale = false;
+
+      if ((data.analysis.conflicts || []).length > 0 && state.clarifyCount < MAX_CLARIFY_LOOP) {
+        const nextAnalyze = await apiJson("/analyze", "POST", {
+          fingerprint: data.fingerprint,
+          lang
+        });
+        state.explanations = nextAnalyze.data.explanations || [];
+        state.questions = nextAnalyze.data.questions || [];
+        $("answer").value = "";
+      } else {
+        state.explanations = [];
+        state.questions = [];
+      }
+      renderAll();
+    } catch (err) {
+      const errObj = extractError(err);
+      if (err.status === 422) {
+        renderErrorAlert($("clarifyError"), {
+          type: "Please re-answer",
+          message:
+            errObj.message +
+            " Try a clear choice like 'Sunday ko bhi bhej do' or 'Sunday ko notification nahi chahiye'."
+        });
+        $("answer").focus();
+      } else {
+        renderErrorAlert($("clarifyError"), errObj);
+      }
+    } finally {
+      $("clarifyBtn").disabled = false;
+    }
+  }
+
+  async function runExecute(dryRun) {
+    setHidden($("executeError"), true);
+    if (!state.fingerprint || state.stale) return;
+    const keyVal = ($("idem").value || "").trim();
+    const payload = {
+      fingerprint: state.fingerprint,
+      event: $("event").value,
+      state: {
+        customer: {
+          balance: Number($("balance").value),
+          name: $("name").value
+        },
+        context: {
+          day: $("day").value,
+          hour: Number($("hour").value)
+        }
+      },
+      dry_run: Boolean(dryRun),
+      idempotency_key: dryRun ? null : (keyVal || null)
+    };
+
+    try {
+      const { data, elapsed } = await apiJson("/execute", "POST", payload);
+      setTiming("tExecute", elapsed);
+      state.lastReceiptResult = data;
+      state.receiptStale = false;
+      renderReceipt();
+      renderExecuteGate();
+      if (!dryRun) {
+        refreshReceipts();
+      }
+    } catch (err) {
+      renderErrorAlert($("executeError"), extractError(err));
+    }
+  }
+
+  async function speakText(text, audioEl, statusEl, buttonEl) {
+    if (!text || !text.trim()) {
+      showInlineFeedback(statusEl, "Nothing to speak yet.", true);
+      return;
+    }
+    const langCode = TTS_LANG_MAP[$("lang").value] || "hi-IN";
+    buttonEl.disabled = true;
+    showInlineFeedback(statusEl, `Synthesizing ${langCode} audio via Bulbul TTS…`, false);
+    try {
+      const { blob, elapsed } = await apiAudio("/speak", {
+        text,
+        language_code: langCode
+      });
+      setTiming("tTts", elapsed);
+      const url = URL.createObjectURL(blob);
+      if (audioEl === $("questionAudio")) {
+        if (state.questionAudioUrl) URL.revokeObjectURL(state.questionAudioUrl);
+        state.questionAudioUrl = url;
+      } else {
+        if (state.receiptAudioUrl) URL.revokeObjectURL(state.receiptAudioUrl);
+        state.receiptAudioUrl = url;
+      }
+      audioEl.src = url;
+      setHidden(audioEl, false);
+      setHidden(statusEl, true);
+      try {
+        await audioEl.play();
+      } catch (_) {
+        showInlineFeedback(statusEl, "Audio ready — press play on the audio bar.", false);
+      }
+    } catch (err) {
+      const e = extractError(err);
+      showInlineFeedback(statusEl, `${e.type}: ${e.message}`, true);
+    } finally {
+      buttonEl.disabled = false;
+    }
+  }
+
+  function bytesToBase64(bytes) {
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  async function refreshSarvamStack() {
+    const list = $("sarvamStackList");
+    if (!list) return;
+    try {
+      const { data } = await apiJson("/sarvam/products", "GET");
+      list.replaceChildren();
+      for (const p of data.products || []) {
+        const li = document.createElement("li");
+        li.className = "stack-item";
+        const name = document.createElement("strong");
+        name.textContent = p.name;
+        const model = document.createElement("span");
+        model.className = "stack-model";
+        model.textContent = p.model;
+        li.append(name, model);
+        li.title = `${p.endpoint} — ${p.role}`;
+        list.appendChild(li);
+      }
+    } catch (_) {
+      // Non-fatal informational rail card.
+    }
+  }
+
+  async function runConsensusCheck() {
+    const out = $("consensusResult");
+    const first = $("utterances").value.split("\n").map((s) => s.trim()).filter(Boolean)[0];
+    if (!first) {
+      showInlineFeedback(out, "Enter at least one rule utterance first.", true);
+      return;
+    }
+    const btn = $("consensusBtn");
+    btn.disabled = true;
+    showInlineFeedback(out, "Checking Sarvam 105B vs Token Factory gemma4 with Z3 diff…", false);
+    try {
+      const { data } = await apiJson("/consensus", "POST", {
+        utterance: first,
+        lang_hint: $("lang").value || null
+      });
+      if (data.agreed) {
+        showInlineFeedback(out, `Consensus (${data.status}): ${data.primary_model} and ${data.secondary_model} agree.`, false);
+      } else if (data.status === "disagreement") {
+        showInlineFeedback(
+          out,
+          `Disagreement caught by Z3! ${data.primary_model} vs ${data.secondary_model} differ (${data.differences.length} counterexample(s)).`,
+          true
+        );
+      } else {
+        showInlineFeedback(out, `Consensus status: ${data.status}${data.secondary_error ? " — " + data.secondary_error : ""}`, true);
+      }
+    } catch (err) {
+      const e = extractError(err);
+      showInlineFeedback(out, `${e.type}: ${e.message}`, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function translateQuestionLocked() {
+    const text = ($("questionText").textContent || "").trim();
+    const statusEl = $("ttsStatus");
+    if (!text) return;
+    const btn = $("translateQuestionBtn");
+    btn.disabled = true;
+    showInlineFeedback(statusEl, "Translating with Mayura (locking ₹ amounts & names)…", false);
+    try {
+      const { data } = await apiJson("/translate", "POST", {
+        text,
+        target_language_code: $("lang").value || "hi-IN"
+      });
+      $("questionText").textContent = data.translated_text;
+      showInlineFeedback(
+        statusEl,
+        `Translated via ${data.model} (locked tokens preserved: ${(data.locked_tokens || []).join(", ") || "none"}).`,
+        false
+      );
+    } catch (err) {
+      const e = extractError(err);
+      showInlineFeedback(statusEl, `${e.type}: ${e.message}`, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function parsePolicyDocument(file) {
+    const statusEl = $("ruleVoiceStatus");
+    if (file.size > MAX_AUDIO_BYTES) {
+      showInlineFeedback(statusEl, "Document exceeds 10 MB limit.", true);
+      return;
+    }
+    showInlineFeedback(statusEl, `Parsing ${file.name} via Sarvam Document AI…`, false);
+    try {
+      const buf = await file.arrayBuffer();
+      const b64 = bytesToBase64(new Uint8Array(buf));
+      const langVal = $("lang").value;
+      const { data } = await apiJson("/document/parse", "POST", {
+        file_base64: b64,
+        filename: file.name,
+        language: langVal === "hi-Latn" ? "hi-IN" : langVal,
+        wait: true
+      });
+      const text = (data.blocks || []).join("\n").trim();
+      if (!text) {
+        showInlineFeedback(statusEl, "Document AI returned no text blocks.", true);
+        return;
+      }
+      $("utterances").value = text;
+      markStale("Parsed from document — review & compile");
+      showInlineFeedback(statusEl, `Parsed ${data.blocks.length} block(s) from ${file.name}. Review, then Compile & Verify.`, false);
+    } catch (err) {
+      const e = extractError(err);
+      showInlineFeedback(statusEl, `${e.type}: ${e.message}`, true);
+    }
+  }
+
+  async function transcribeBlob(blob, filename, target) {
+    const statusEl = target === "rule" ? $("ruleVoiceStatus") : $("answerVoiceStatus");
+    if (blob.size > MAX_AUDIO_BYTES) {
+      showInlineFeedback(statusEl, "Audio exceeds 10 MB limit. Please upload a shorter clip.", true);
+      return;
+    }
+    const useDictate = target === "rule" && $("audioMode") && $("audioMode").value === "dictate";
+    showInlineFeedback(statusEl, `Transcribing ${filename} via ${useDictate ? "Sarvam Dictate" : "Saaras v4"}…`, false);
+    try {
+      const buf = await blob.arrayBuffer();
+      const b64 = bytesToBase64(new Uint8Array(buf));
+      const langVal = $("lang").value;
+      const sttLang = langVal === "hi-Latn" ? "unknown" : langVal;
+      const endpoint = useDictate ? "/dictate" : "/transcribe";
+      const body = useDictate
+        ? { audio_base64: b64, filename, language_code: langVal === "hi-Latn" ? "auto" : langVal }
+        : { audio_base64: b64, filename, language_code: sttLang, mode: "codemix" };
+      const { data, elapsed } = await apiJson(endpoint, "POST", body);
+      setTiming("tStt", elapsed);
+      const transcript = (useDictate ? (data.text || data.transcript || "") : (data.transcript || "")).trim();
+      if (!transcript) {
+        showInlineFeedback(
+          statusEl,
+          "Transcription returned empty text. Try speaking closer to the mic or type directly.",
+          true
+        );
+        return;
+      }
+      if (target === "rule") {
+        const area = $("utterances");
+        const existing = area.value.trim();
+        area.value = $("appendTranscript").checked && existing ? `${existing}\n${transcript}` : transcript;
+        markStale("Transcribed — review & compile");
+        showInlineFeedback(
+          statusEl,
+          `Transcribed (${data.language_code || sttLang}): "${transcript}". Edit if needed, then Compile & Verify.`,
+          false
+        );
+        if ($("parser").value === "fixture" && $("autoCompileToggle").checked) {
+          compileAndAnalyze();
+        }
+      } else {
+        $("answer").value = transcript;
+        showInlineFeedback(
+          statusEl,
+          `Transcribed answer: "${transcript}". Review or click Apply Answer.`,
+          false
+        );
+      }
+    } catch (err) {
+      const e = extractError(err);
+      showInlineFeedback(statusEl, `${e.type}: ${e.message}`, true);
+    }
+  }
+
+  async function toggleRecording(target) {
+    const btn = target === "rule" ? $("ruleRecordBtn") : $("answerRecordBtn");
+    const label = target === "rule" ? $("ruleRecordLabel") : $("answerRecordLabel");
+    const statusEl = target === "rule" ? $("ruleVoiceStatus") : $("answerVoiceStatus");
+    const defaultLabel = target === "rule" ? "Record rule audio" : "Record answer";
+
+    if (state.activeRecording && state.activeRecording.target === target) {
+      state.activeRecording.recorder.stop();
+      return;
+    }
+    if (state.activeRecording) {
+      state.activeRecording.recorder.stop();
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      showInlineFeedback(
+        statusEl,
+        "Browser microphone recording is unavailable here. Upload an audio file or type directly.",
+        true
+      );
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
+      const mimeType = candidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      const chunks = [];
+      let seconds = 0;
+
+      const timer = setInterval(() => {
+        seconds += 1;
+        label.textContent = `Stop recording (0:${String(seconds).padStart(2, "0")})`;
+      }, 1000);
+
+      state.activeRecording = { target, recorder, stream, timer };
+      btn.classList.add("is-recording");
+      btn.setAttribute("aria-pressed", "true");
+      label.textContent = "Stop recording (0:00)";
+      showInlineFeedback(statusEl, "Listening… click Stop when done.", false);
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+      recorder.onstop = () => {
+        clearInterval(timer);
+        stream.getTracks().forEach((t) => t.stop());
+        btn.classList.remove("is-recording");
+        btn.setAttribute("aria-pressed", "false");
+        label.textContent = defaultLabel;
+        state.activeRecording = null;
+
+        const actualType = recorder.mimeType || mimeType || "audio/webm";
+        const ext = actualType.includes("ogg") ? "ogg" : actualType.includes("mp4") ? "m4a" : "webm";
+        const blob = new Blob(chunks, { type: actualType });
+        if (blob.size === 0) {
+          showInlineFeedback(statusEl, "Recording was empty. Try again.", true);
+          return;
+        }
+        transcribeBlob(blob, `${target}-recording.${ext}`, target);
+      };
+
+      recorder.start();
+    } catch (err) {
+      showInlineFeedback(
+        statusEl,
+        `Microphone access failed (${err.message || err.name}). Upload an audio file or type directly.`,
+        true
+      );
+    }
+  }
+
+  function wireEvents() {
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        const preset = PRESETS[key];
+        if (!preset) return;
+        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        $("utterances").value = preset.utterances.join("\n");
+        $("lang").value = preset.lang;
+        $("parser").value = "fixture";
+        setHidden($("ruleVoiceStatus"), true);
+        compileAndAnalyze();
+      });
+    });
+
+    $("clearRulesBtn").addEventListener("click", () => {
+      $("utterances").value = "";
+      setHidden($("ruleVoiceStatus"), true);
+      markStale("Cleared — enter rules");
+      $("utterances").focus();
+    });
+
+    $("utterances").addEventListener("input", () => {
+      markStale("Edited — re-verify needed");
+      clearTimeout(state.debounceTimer);
+      if ($("parser").value === "fixture" && $("autoCompileToggle").checked) {
+        state.debounceTimer = setTimeout(() => {
+          if ($("utterances").value.trim()) compileAndAnalyze();
+        }, 450);
+      }
+    });
+
+    $("lang").addEventListener("change", () => {
+      markStale("Language changed — re-verify");
+      if ($("parser").value === "fixture" && $("autoCompileToggle").checked && $("utterances").value.trim()) {
+        compileAndAnalyze();
+      }
+    });
+
+    $("parser").addEventListener("change", () => {
+      markStale("Parser changed — click Compile & Verify");
+    });
+
+    $("compileBtn").addEventListener("click", compileAndAnalyze);
+    if ($("consensusBtn")) $("consensusBtn").addEventListener("click", runConsensusCheck);
+    if ($("translateQuestionBtn")) $("translateQuestionBtn").addEventListener("click", translateQuestionLocked);
+    $("clarifyBtn").addEventListener("click", applyClarification);
+
+    document.querySelectorAll(".quick-answer").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("answer").value = btn.getAttribute("data-answer") || "";
+        applyClarification();
+      });
+    });
+
+    $("answer").addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        applyClarification();
+      }
+    });
+
+    $("speakBtn").addEventListener("click", () => {
+      speakText($("questionText").textContent, $("questionAudio"), $("ttsStatus"), $("speakBtn"));
+    });
+
+    $("reaskBtn").addEventListener("click", () => {
+      $("answer").value = "";
+      setHidden($("clarifyError"), true);
+      setHidden($("answerVoiceStatus"), true);
+      $("answer").focus();
+      if (state.sarvamConfigured) {
+        speakText($("questionText").textContent, $("questionAudio"), $("ttsStatus"), $("speakBtn"));
+      }
+    });
+
+    $("speakReceiptBtn").addEventListener("click", () => {
+      speakText(
+        $("rcptExplanation").textContent,
+        $("receiptAudio"),
+        $("receiptTtsStatus"),
+        $("speakReceiptBtn")
+      );
+    });
+
+    $("ruleRecordBtn").addEventListener("click", () => toggleRecording("rule"));
+    $("answerRecordBtn").addEventListener("click", () => toggleRecording("answer"));
+
+    $("ruleUploadInput").addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (file) transcribeBlob(file, file.name, "rule");
+    });
+
+    if ($("docUploadInput")) {
+      $("docUploadInput").addEventListener("change", (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        ev.target.value = "";
+        if (file) parsePolicyDocument(file);
+      });
+    }
+
+    $("answerUploadInput").addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (file) transcribeBlob(file, file.name, "answer");
+    });
+
+    document.querySelectorAll(".scenario-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("name").value = btn.getAttribute("data-name") || "Kumar";
+        $("balance").value = btn.getAttribute("data-balance") || "6000";
+        $("day").value = btn.getAttribute("data-day") || "sunday";
+        $("hour").value = btn.getAttribute("data-hour") || "11";
+        $("idem").value = btn.getAttribute("data-key") || "demo-case";
+        markReceiptInputsChanged();
+        renderExecuteGate();
+      });
+    });
+
+    ["name", "balance", "day", "hour", "event", "idem"].forEach((id) => {
+      $(id).addEventListener("input", () => {
+        markReceiptInputsChanged();
+        renderExecuteGate();
+      });
+      $(id).addEventListener("change", () => {
+        markReceiptInputsChanged();
+        renderExecuteGate();
+      });
+    });
+
+    $("dryBtn").addEventListener("click", () => runExecute(true));
+    $("execBtn").addEventListener("click", () => runExecute(false));
+    $("replayBtn").addEventListener("click", () => runExecute(false));
+    $("refreshReceiptsBtn").addEventListener("click", refreshReceipts);
+  }
+
+  async function init() {
+    wireEvents();
+    renderAll();
+    refreshSarvamStack();
+    await Promise.all([refreshHealth(), refreshReceipts()]);
+    await compileAndAnalyze();
+  }
+
+  init();
+})();

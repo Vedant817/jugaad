@@ -1,0 +1,36 @@
+{
+  "name": "gujarati_session",
+  "description": "Same baseline policy authored in Gujarati (translated fixture pending native-speaker review). Must compile to the same semantic fingerprint.",
+  "language": "gu-IN",
+  "utterances": [
+    {
+      "text": "જ્યારે પણ કોઈ ગ્રાહકનું ઉધાર 5000 થી વધુ થાય, ત્યારે મને જણાવજો. પણ શર્માજીને બાકાત રાખજો.",
+      "rule_ids": ["R1"]
+    },
+    {
+      "text": "રવિવારે કોઈના માટે સૂચના જોઈતી નથી.",
+      "rule_ids": ["R2"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "customer.balance", "op": ">", "value": 5000},
+          {"field": "customer.name", "op": "!=", "value": "Sharma"}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"}
+    },
+    {
+      "id": "R2",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {"field": "context.day", "op": "==", "value": "sunday"},
+      "then": {"kind": "suppress_notify", "target": "owner"}
+    }
+  ]
+}

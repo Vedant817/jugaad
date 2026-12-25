@@ -1,0 +1,36 @@
+{
+  "name": "punjabi_session",
+  "description": "Same baseline policy authored in Punjabi (translated fixture pending native-speaker review). Must compile to the same semantic fingerprint.",
+  "language": "pa-IN",
+  "utterances": [
+    {
+      "text": "ਜਦੋਂ ਵੀ ਕਿਸੇ ਗਾਹਕ ਦਾ ਉਧਾਰ 5000 ਤੋਂ ਵੱਧ ਹੋ ਜਾਵੇ, ਤਾਂ ਮੈਨੂੰ ਦੱਸ ਦੇਣਾ। ਪਰ ਸ਼ਰਮਾ ਜੀ ਨੂੰ ਛੱਡ ਦੇਣਾ।",
+      "rule_ids": ["R1"]
+    },
+    {
+      "text": "ਐਤਵਾਰ ਨੂੰ ਕਿਸੇ ਲਈ ਸੂਚਨਾ ਨਹੀਂ ਚਾਹੀਦੀ।",
+      "rule_ids": ["R2"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "customer.balance", "op": ">", "value": 5000},
+          {"field": "customer.name", "op": "!=", "value": "Sharma"}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"}
+    },
+    {
+      "id": "R2",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {"field": "context.day", "op": "==", "value": "sunday"},
+      "then": {"kind": "suppress_notify", "target": "owner"}
+    }
+  ]
+}

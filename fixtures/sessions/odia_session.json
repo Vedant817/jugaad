@@ -1,0 +1,36 @@
+{
+  "name": "odia_session",
+  "description": "Same baseline policy authored in Odia (translated fixture pending native-speaker review). Must compile to the same semantic fingerprint.",
+  "language": "od-IN",
+  "utterances": [
+    {
+      "text": "ଯେବେ ବି କୌଣସି ଗ୍ରାହକଙ୍କ ବାକି 5000 ରୁ ଅଧିକ ହୁଏ, ମୋତେ ଜଣାନ୍ତୁ। କିନ୍ତୁ ଶର୍ମାଙ୍କୁ ବାଦ ଦିଅନ୍ତୁ।",
+      "rule_ids": ["R1"]
+    },
+    {
+      "text": "ରବିବାର କାହା ପାଇଁ ସୂଚନା ଦରକାର ନାହିଁ।",
+      "rule_ids": ["R2"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "customer.balance", "op": ">", "value": 5000},
+          {"field": "customer.name", "op": "!=", "value": "Sharma"}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"}
+    },
+    {
+      "id": "R2",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {"field": "context.day", "op": "==", "value": "sunday"},
+      "then": {"kind": "suppress_notify", "target": "owner"}
+    }
+  ]
+}

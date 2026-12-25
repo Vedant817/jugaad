@@ -5,7 +5,7 @@ Dates: **Friday 25 December – Wednesday 30 December 2026** (six working days; 
 Scoring context: **90% judge review + 10% leaderboard**; minimum **one Sarvam product** required.  
 Status of this document: a plan, not a report of completed work. Confirm the exact submission deadline, rules, allowed team size, and required artifacts on the official hackathon page on day 1; nothing here overrides the official rules.
 
-Related: [EVALUATION.md](EVALUATION.md) (what already works), [DEMO_SCRIPT.md](DEMO_SCRIPT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [research/gap-and-novelty.md](../research/gap-and-novelty.md).
+Related: [JUDGE_BRIEF.md](JUDGE_BRIEF.md) (pitch & walkthrough), [EVALUATION.md](EVALUATION.md) (what already works), [DEMO_SCRIPT.md](DEMO_SCRIPT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [research/gap-and-novelty.md](../research/gap-and-novelty.md).
 
 ---
 
@@ -22,9 +22,9 @@ The agent does the everyday task: it takes a shopkeeper's/operator's spoken poli
 
 | Sarvam product | Role | Status |
 |---|---|---|
-| Sarvam 105B chat (`sarvam-105b`, `sarvam-105b-conversations` option) | Speech/text → candidate rules via JSON-schema structured output | Client written to docs; **not called live yet** |
-| Saaras v4 STT (`saaras:v4`, `codemix` mode) | Audio → code-mixed transcript | Client written to docs; **not called live yet** |
-| Bulbul v4 Flash TTS (`bulbul:v4-flash`) | Speak clarification question / receipt narrative verbatim | Client written to docs; **not called live yet** |
+| Sarvam chat (`sarvam-105b-conversations` default) | Speech/text → candidate rules via JSON-schema structured output | Frozen live dev + first heldout in [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior §3.15); narrow digit-based threshold guard |
+| Saaras v4 STT (`saaras:v4`, `codemix` mode) | Audio → code-mixed transcript | 3/3 synthetic dry-run passes in [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior 2/3 in §3.15); human audio pending |
+| Bulbul v4 Flash TTS (`bulbul:v4-flash`) | Speak clarification question / receipt narrative verbatim | 3/3 synthetic dry-run passes in [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior 2/3 in §3.15); human review pending |
 | Sarvam Voice Agents (optional) | Orchestrate calls, invoke JUGAAD HTTP tools | Docs reviewed for production topology; not built |
 
 ---
@@ -81,8 +81,8 @@ Assumes one focused builder (a team can parallelise the workstreams; solo order 
 - [ ] 09:00 Kickoff: confirm official deadline, submission fields, team rules, and API key/quota. Store key only in env/secret manager; never in repo or screenshots.
 - [ ] 09:30 Run `scripts/live_smoke.py --verbose` with `SARVAM_API_KEY`. Record: raw content, parse success/failure, compile diagnostics, latency, HTTP errors. Expect friction with strict JSON schema or prompt; fix `candidate_json_schema`/`SYSTEM_PROMPT` minimally and log every change.
 - [ ] 11:30 If structured output is unstable: test fallback strategies in this order — simplify JSON schema (`anyOf` nesting may be the issue), switch to strict tool/function-call mode if documented, or plain JSON mode with a strict "JSON only" instruction plus a single repair retry. Keep the compiler as the gate.
-- [ ] 13:00 Build `eval/utterances.jsonl` (20 to start; 40 by end of day): each entry `{id, lang, utterance, audio_file?, notes}` across Hinglish, Hindi (Devanagari), Marathi, Tamil-English mix, English, with at least 5 intentionally tricky/out-of-scope cases (ambiguous number, unknown entity, two policies, negation, exception).
-- [ ] 15:00 Hand-author golden candidate rules for each in-scope utterance (compare against LLM output only after freezing golden rules). Write `scripts/eval_extraction.py` that runs `SarvamParser` (or saved live outputs in `eval/recordings/live_YYYYMMDD.json`) and reports: JSON parse success, compile pass rate, semantic-set match (fingerprint), per-rule field accuracy, diagnostic code histogram, latency p50/p95.
+- [x] 13:00 Build `eval/utterances.jsonl` (40 entries done 2026-12-25: 5 languages, 20 dev / 20 heldout, 34 in-scope + 6 out-of-scope with reasons).
+- [x] 15:00 Hand-author golden candidate rules for each in-scope utterance (frozen in the eval set). `scripts/eval_extraction.py` written (golden/recordings/live modes; exact fingerprint + behavioral equivalence metrics, compile pass rate, diagnostic codes, latency p50/p95). Frozen live dev + first heldout reports in [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) ([dev](evidence/2026-12-25-dev.json), [heldout](evidence/2026-12-25-heldout.json)); prior §3.15 preserved.
 - [ ] 17:30 Test Saaras v4 `codemix` on 3–5 recorded Hinglish/Hindi/Marathi/Tamil audio clips; note transcript accuracy and language_code behaviour.
 - [ ] 18:30 End-of-day gate: at least one successful live 105B extraction that compiles, and one live reachable STT/TTS call each. Write results into the new evaluation doc. If an API is blocked, report it immediately and pivot to a recorded/simulated voice demo with explicit labeling (not presented as live).
 
@@ -92,7 +92,7 @@ Assumes one focused builder (a team can parallelise the workstreams; solo order 
 
 **Goal:** turn the library into a callable agent backend with durable receipts.
 
-- [ ] Build `service/` (stdlib `http.server` or FastAPI if install is allowed; keep dependencies minimal) exposing:
+- [x] Build the service (done 2026-12-25 as `src/jugaad/service.py` + `store.py`, stdlib `http.server`, `jugaad serve`) exposing:
   - `POST /compile`: `{utterances, lang_hint?}` → `SarvamParser` → `compile_program` → IR + fingerprint + diagnostics (structured errors, no stack traces to clients).
   - `POST /analyze`: IR/candidate → analysis.
   - `POST /clarify`: program + conflict + answer → rewritten program + re-analysis + preferred rule.
@@ -100,9 +100,9 @@ Assumes one focused builder (a team can parallelise the workstreams; solo order 
   - `GET /receipts/{id}`, `POST /explain` (deterministic text from stored receipt), `GET /health`.
 - [ ] Enforce limits: request size, max utterances/rules, solver timeout wrapper if feasible, no key in responses/logs. CORS only if needed.
 - [ ] Transactional execution: in SQLite, insert idempotency key and receipt in one transaction before dispatch; record dispatch attempts. Keep dispatcher pluggable: a "mock" sink (records notification) and optionally a real one (email/webhook) if time.
-- [ ] Thin UI: one page with text/audio input, transcript + extracted rules, analysis panel (conflict/witness), question + answer box, resolved IR, state form (day, hour, balance, name), Run dry-run / Execute buttons, receipt and explanation. Use server-rendered HTML + a little JS or a small framework if already available.
-- [ ] Tests for service endpoints and idempotent replay (SQLite temp file).
-- [ ] End-of-day gate: `curl` round trip compile → analyze → clarify → execute → replay, persisted across a server restart.
+- [x] Thin UI: one page at `/` with utterances, voice record/upload + TTS playback controls, compile+analyze, conflict question + answer, state form (day, hour, balance, name), dry-run / execute / replay buttons, receipt + explanation output (done 2026-12-25; real human audio evaluation still pending).
+- [x] Tests for service endpoints and idempotent replay (SQLite temp file) — `tests/test_service.py`, incl. restart-persistence and a real HTTP round-trip.
+- [x] End-of-day gate: compile → analyze → clarify → execute → replay round trip verified over HTTP and across a store restart (2026-12-25).
 
 **Output:** runnable service + UI locally, SQLite receipt store, endpoint tests.
 
@@ -127,8 +127,8 @@ Assumes one focused builder (a team can parallelise the workstreams; solo order 
 - [ ] Expand evaluation set toward 40 utterances; rerun extraction eval and record results (successes and failures). Tune prompt only against a dev split; keep a small held-out split for an honest number.
 - [ ] Add a second witness-shape template if cheap (e.g. `payment_received` or `customer.customer` notify target, or tag conflict with explicit limitation) — label as template-based, with tests. Only resolve boolean notify/suppress conflicts unless tags are properly designed.
 - [ ] Add ASR-answer robustness: collect 10–15 spoken/Hinglish answer variants for the demo question; test `interpret_answer`; fix real misses without making the cue lists dangerously broad (keep fail-closed tests).
-- [ ] Add a seeded conflict benchmark: generate/curate 20–30 small rule sets with known conflicts, dead rules, overrides and equivalence pairs; compare `analyze`/`semantic_diff` against brute-force enumeration on small bounded domains where feasible; record any mismatches (engine bugs) as priority fixes.
-- [ ] Performance sanity: time `analyze` on synthetic programs of 10, 25, 50 rules; document where it starts to hurt; add grouping/caching only if needed for demo scale.
+- [x] Seeded conflict benchmark: `scripts/bench_bruteforce.py` compares `analyze`/`semantic_diff` against brute-force enumeration (588-state grid) on seeded random programs — 0 mismatches on 2026-12-25 runs (see [EVALUATION.md](EVALUATION.md) §3.12).
+- [x] Performance sanity: `analyze` timed at 10/25/50 rules (≈0.09 s / 0.26 s / 0.73 s on the build machine); no grouping/caching needed at demo scale.
 - [ ] **Code freeze on IR and solver features at 18:00.** After this, only bug fixes and evidence/demo polish.
 
 **Output:** updated [docs/EVALUATION.md](EVALUATION.md) with real measured numbers and failure analysis.

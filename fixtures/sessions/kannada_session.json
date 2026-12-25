@@ -1,0 +1,36 @@
+{
+  "name": "kannada_session",
+  "description": "Same baseline policy authored in Kannada (translated fixture pending native-speaker review). Must compile to the same semantic fingerprint.",
+  "language": "kn-IN",
+  "utterances": [
+    {
+      "text": "ಯಾವಾಗಲಾದರೂ ಗ್ರಾಹಕರ ಬಾಕಿ 5000 ಕ್ಕಿಂತ ಹೆಚ್ಚಾದಾಗ ನನಗೆ ತಿಳಿಸಿ. ಆದರೆ ಶರ್ಮಾ ಅವರನ್ನು ಬಿಟ್ಟುಬಿಡಿ.",
+      "rule_ids": ["R1"]
+    },
+    {
+      "text": "ಭಾನುವಾರ ಯಾರಿಗೂ ನೋಟಿಫಿಕೇಶನ್ ಬೇಡ.",
+      "rule_ids": ["R2"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {
+        "all": [
+          {"field": "customer.balance", "op": ">", "value": 5000},
+          {"field": "customer.name", "op": "!=", "value": "Sharma"}
+        ]
+      },
+      "then": {"kind": "notify", "target": "owner"}
+    },
+    {
+      "id": "R2",
+      "on": "balance_updated",
+      "priority": 0,
+      "when": {"field": "context.day", "op": "==", "value": "sunday"},
+      "then": {"kind": "suppress_notify", "target": "owner"}
+    }
+  ]
+}

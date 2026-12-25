@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JUGAAD — Spoken Shopkeeper Rules, Verified</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <div>
+          <h1 class="brand-title">JUGAAD</h1>
+          <p class="brand-sub">Spoken shopkeeper rules, checked before they run</p>
+        </div>
+      </div>
+
+      <div class="topbar-status">
+        <div id="serverModePill" class="mode-pill mode-offline" role="status" aria-live="polite">
+          Checking server…
+        </div>
+        <div id="timingStrip" class="timing-strip" aria-label="Stage latencies">
+          <span class="timing-item">STT <strong id="tStt">—</strong></span>
+          <span class="timing-item">Compile <strong id="tCompile">—</strong></span>
+          <span class="timing-item">Z3 <strong id="tAnalyze">—</strong></span>
+          <span class="timing-item">TTS <strong id="tTts">—</strong></span>
+          <span class="timing-item">Run <strong id="tExecute">—</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="modeNotice" class="mode-banner" role="region" aria-label="Environment mode details" hidden></div>
+
+  <main id="workspace" class="workspace">
+    <div class="main-col">
+      <!-- STEP 1: RULES -->
+      <section class="ledger-card" aria-labelledby="step1Heading">
+        <div class="card-head">
+          <div>
+            <span class="step-badge">Step 1</span>
+            <h2 id="step1Heading">Speak or write your rules</h2>
+          </div>
+          <div class="preset-row" role="group" aria-label="Offline fixture presets">
+            <span class="preset-label">Sample policies (10 Indian languages + Hinglish):</span>
+            <button type="button" class="chip-btn is-active" data-preset="hinglish_session">Hinglish</button>
+            <button type="button" class="chip-btn" data-preset="hindi_session">हिन्दी</button>
+            <button type="button" class="chip-btn" data-preset="marathi_session">मराठी</button>
+            <button type="button" class="chip-btn" data-preset="tamil_session">தமிழ்</button>
+            <button type="button" class="chip-btn" data-preset="bengali_session">বাংলা</button>
+            <button type="button" class="chip-btn" data-preset="gujarati_session">ગુજરાતી</button>
+            <button type="button" class="chip-btn" data-preset="kannada_session">ಕನ್ನಡ</button>
+            <button type="button" class="chip-btn" data-preset="malayalam_session">മലയാളം</button>
+            <button type="button" class="chip-btn" data-preset="odia_session">ଓଡ଼ିଆ</button>
+            <button type="button" class="chip-btn" data-preset="punjabi_session">ਪੰਜਾਬੀ</button>
+            <button type="button" class="chip-btn" data-preset="telugu_session">తెలుగు</button>
+          </div>
+        </div>
+
+        <div class="voice-toolbar" aria-label="Voice and document input for rules">
+          <button type="button" id="ruleRecordBtn" class="btn btn-secondary">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span id="ruleRecordLabel">Record rule audio</span>
+          </button>
+          <label class="btn btn-secondary file-btn" for="ruleUploadInput">
+            Upload rule audio
+            <input id="ruleUploadInput" type="file" accept="audio/*,.wav,.mp3,.webm,.ogg,.m4a,.flac" class="sr-only">
+          </label>
+          <label class="btn btn-secondary file-btn" for="docUploadInput" title="Parse a printed or handwritten policy sheet via Sarvam Document AI">
+            Upload policy sheet (Doc AI)
+            <input id="docUploadInput" type="file" accept=".pdf,image/*,.png,.jpg,.jpeg,.tiff" class="sr-only">
+          </label>
+          <select id="audioMode" class="compact-select" aria-label="Speech input API">
+            <option value="saaras" selected>Saaras v4 (codemix)</option>
+            <option value="dictate">Dictate (clean note)</option>
+          </select>
+          <label class="inline-check">
+            <input id="appendTranscript" type="checkbox">
+            <span>Append as new line</span>
+          </label>
+          <button type="button" id="clearRulesBtn" class="btn btn-ghost">Clear</button>
+        </div>
+
+        <div id="ruleVoiceStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="field-block">
+          <div class="label-row">
+            <label for="utterances">Editable rule transcript (one rule per line)</label>
+            <span id="stalePill" class="stale-pill" hidden>Edited — re-verify needed</span>
+          </div>
+          <textarea id="utterances" rows="3" spellcheck="false">Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, toh mujhe bata dena. Lekin Sharma ji ko exclude kar dena.
+Sunday ko kisi ke liye notification nahi chahiye.</textarea>
+        </div>
+
+        <div class="controls-grid">
+          <div>
+            <label for="lang">Language</label>
+            <select id="lang">
+              <option value="hi-Latn" selected>Hinglish (hi-Latn)</option>
+              <option value="hi-IN">Hindi — हिन्दी (hi-IN)</option>
+              <option value="bn-IN">Bengali — বাংলা (bn-IN)</option>
+              <option value="gu-IN">Gujarati — ગુજરાતી (gu-IN)</option>
+              <option value="kn-IN">Kannada — ಕನ್ನಡ (kn-IN)</option>
+              <option value="ml-IN">Malayalam — മലയാളം (ml-IN)</option>
+              <option value="mr-IN">Marathi — मराठी (mr-IN)</option>
+              <option value="od-IN">Odia — ଓଡ଼ିଆ (od-IN)</option>
+              <option value="pa-IN">Punjabi — ਪੰਜਾਬੀ (pa-IN)</option>
+              <option value="ta-IN">Tamil — தமிழ் (ta-IN)</option>
+              <option value="te-IN">Telugu — తెలుగు (te-IN)</option>
+              <option value="en-IN">English (en-IN)</option>
+            </select>
+          </div>
+          <div>
+            <label for="parser">Rule parser</label>
+            <select id="parser">
+              <option value="fixture">Fixture (offline, no key)</option>
+              <option value="sarvam">Sarvam 105B (needs API key)</option>
+            </select>
+          </div>
+          <div class="compile-actions">
+            <label class="inline-check" title="Automatically compile &amp; verify as you type when using offline fixture parser">
+              <input id="autoCompileToggle" type="checkbox" checked>
+              <span>Live compile (fixture)</span>
+            </label>
+            <button type="button" id="consensusBtn" class="btn btn-secondary" title="Cross-check Sarvam 105B vs Token Factory gemma4 using Z3 semantic_diff">Consensus Check</button>
+            <button type="button" id="compileBtn" class="btn btn-primary">Compile &amp; Verify</button>
+          </div>
+        </div>
+        <div id="consensusResult" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div id="compileError" class="alert alert-error" role="alert" hidden></div>
+
+        <div id="compiledRulesPanel" class="rules-panel" hidden>
+          <div class="subhead-row">
+            <h3>Plain-language compiled rules</h3>
+            <code id="fpBadge" class="fp-chip" title="Semantic fingerprint"></code>
+          </div>
+          <ul id="rulesList" class="rules-list"></ul>
+          <details class="ir-details">
+            <summary>Inspect typed IR &amp; provenance</summary>
+            <pre id="irJsonOut" class="code-box"></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- STEP 2: CONFLICT WITNESS & CLARIFICATION -->
+      <section class="ledger-card" aria-labelledby="step2Heading">
+        <div class="card-head">
+          <div>
+            <span class="step-badge">Step 2</span>
+            <h2 id="step2Heading">Check &amp; resolve conflict</h2>
+          </div>
+          <span id="conflictProgress" class="meta-pill" hidden></span>
+        </div>
+
+        <div id="analysisEmpty" class="empty-note">
+          Compile your rules to check for overlaps, contradictions, or dead rules with Z3.
+        </div>
+
+        <div id="analysisClean" class="clean-banner" role="status" hidden>
+          <div class="clean-icon" aria-hidden="true">✓</div>
+          <div>
+            <strong>All clear — no ambiguity found</strong>
+            <p id="cleanSummary">Z3 proved your rules do not overlap with opposing actions. Ready to test or execute below.</p>
+          </div>
+        </div>
+
+        <div id="conflictCard" class="witness-slip" hidden>
+          <div class="witness-header">
+            <span class="witness-tag">Z3 Boundary Witness</span>
+            <span id="conflictRulePair" class="witness-pair"></span>
+          </div>
+
+          <div id="witnessGrid" class="witness-grid" aria-label="Exact conflicting boundary case"></div>
+
+          <p id="conflictProofText" class="witness-proof"></p>
+
+          <div class="question-box">
+            <div class="question-head">
+              <span class="question-kicker">One question to settle it</span>
+              <div class="tts-controls">
+                <button type="button" id="translateQuestionBtn" class="btn btn-secondary btn-sm" title="Token-locked Mayura translation preserving ₹ amounts and names">Translate (Mayura)</button>
+                <button type="button" id="speakBtn" class="btn btn-secondary btn-sm">Listen (Bulbul TTS)</button>
+                <button type="button" id="reaskBtn" class="btn btn-ghost btn-sm">Re-ask</button>
+              </div>
+            </div>
+            <p id="questionText" class="question-text"></p>
+            <audio id="questionAudio" class="audio-player" controls hidden></audio>
+            <div id="ttsStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="answer-area">
+            <div class="voice-toolbar" aria-label="Voice input for clarification answer">
+              <button type="button" id="answerRecordBtn" class="btn btn-secondary btn-sm">
+                <span class="rec-dot" aria-hidden="true"></span>
+                <span id="answerRecordLabel">Record answer</span>
+              </button>
+              <label class="btn btn-secondary btn-sm file-btn" for="answerUploadInput">
+                Upload answer audio
+                <input id="answerUploadInput" type="file" accept="audio/*,.wav,.mp3,.webm,.ogg,.m4a,.flac" class="sr-only">
+              </label>
+              <span class="quick-label">Quick replies:</span>
+              <button type="button" class="chip-btn quick-answer" data-answer="Sunday ko bhi bhej do">Send on Sunday too</button>
+              <button type="button" class="chip-btn quick-answer" data-answer="Sunday ko notification nahi chahiye">Skip Sunday</button>
+            </div>
+
+            <div id="answerVoiceStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+
+            <div class="answer-submit-row">
+              <div class="answer-input-wrap">
+                <label for="answer">Your decision (editable)</label>
+                <input id="answer" type="text" placeholder="e.g. Sunday ko bhi bhej do  or  Sunday ko nahi chahiye">
+              </div>
+              <button type="button" id="clarifyBtn" class="btn btn-primary">Apply Answer</button>
+            </div>
+
+            <div id="clarifyError" class="alert alert-warn" role="alert" hidden></div>
+          </div>
+        </div>
+
+        <div id="extraFindings" class="extra-findings" hidden></div>
+      </section>
+
+      <!-- STEP 3: TEST & RUN -->
+      <section class="ledger-card" aria-labelledby="step3Heading">
+        <div class="card-head">
+          <div>
+            <span class="step-badge">Step 3</span>
+            <h2 id="step3Heading">Test &amp; run safely</h2>
+          </div>
+          <div class="preset-row" role="group" aria-label="Test shopkeeper scenarios">
+            <span class="preset-label">Try case:</span>
+            <button type="button" class="chip-btn scenario-btn" data-name="Kumar" data-balance="6000" data-day="sunday" data-hour="11" data-key="demo-sunday-kumar-6000">Sunday · Kumar · ₹6,000</button>
+            <button type="button" class="chip-btn scenario-btn" data-name="Sharma" data-balance="6000" data-day="sunday" data-hour="11" data-key="demo-sunday-sharma-6000">Sunday · Sharma · ₹6,000</button>
+            <button type="button" class="chip-btn scenario-btn" data-name="Kumar" data-balance="5001" data-day="monday" data-hour="10" data-key="demo-monday-kumar-5001">Monday · ₹5,001</button>
+            <button type="button" class="chip-btn scenario-btn" data-name="Kumar" data-balance="5000" data-day="monday" data-hour="10" data-key="demo-monday-kumar-5000">Monday · ₹5,000</button>
+          </div>
+        </div>
+
+        <div id="execGateBanner" class="alert alert-warn" role="status" hidden></div>
+
+        <div class="state-grid">
+          <div>
+            <label for="name">Customer name</label>
+            <input id="name" type="text" value="Kumar">
+          </div>
+          <div>
+            <label for="balance">Udhaar balance (₹)</label>
+            <input id="balance" type="number" min="0" max="1000000" value="6000">
+          </div>
+          <div>
+            <label for="day">Day</label>
+            <select id="day">
+              <option value="monday">Monday</option>
+              <option value="tuesday">Tuesday</option>
+              <option value="wednesday">Wednesday</option>
+              <option value="thursday">Thursday</option>
+              <option value="friday">Friday</option>
+              <option value="saturday">Saturday</option>
+              <option value="sunday" selected>Sunday</option>
+            </select>
+          </div>
+          <div>
+            <label for="hour">Hour (0–23)</label>
+            <input id="hour" type="number" min="0" max="23" value="11">
+          </div>
+          <div>
+            <label for="event">Event</label>
+            <select id="event">
+              <option value="balance_updated" selected>balance_updated</option>
+              <option value="payment_received">payment_received</option>
+            </select>
+          </div>
+          <div>
+            <label for="idem">Idempotency key</label>
+            <input id="idem" type="text" value="demo-sunday-kumar-6000">
+          </div>
+        </div>
+
+        <div class="exec-actions">
+          <button type="button" id="dryBtn" class="btn btn-secondary">Dry Run (Preview)</button>
+          <button type="button" id="execBtn" class="btn btn-primary">Execute &amp; Save Receipt</button>
+          <button type="button" id="replayBtn" class="btn btn-outline" hidden>Replay Same Key</button>
+        </div>
+
+        <div id="executeError" class="alert alert-error" role="alert" hidden></div>
+      </section>
+    </div>
+
+    <!-- RIGHT RAIL: VERIFICATION & RECEIPT LEDGER -->
+    <aside class="ledger-rail" aria-label="Verification status and receipts">
+      <section class="ledger-card rail-card" aria-labelledby="statusRailHeading">
+        <h2 id="statusRailHeading" class="rail-title">Verification summary</h2>
+        <dl class="kv-list">
+          <div class="kv-row">
+            <dt>Program state</dt>
+            <dd id="railStateBadge" class="rail-badge">Not compiled</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Fingerprint</dt>
+            <dd><code id="railFingerprint" class="mono-sm">—</code></dd>
+          </div>
+          <div class="kv-row">
+            <dt>Rules / Conflicts</dt>
+            <dd id="railCounts">—</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Last resolution</dt>
+            <dd id="railResolution">None yet</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="ledger-card rail-card" aria-labelledby="receiptHeading">
+        <div class="subhead-row">
+          <h2 id="receiptHeading" class="rail-title">Execution receipt</h2>
+          <span id="receiptModeBadge" class="mode-tag" hidden></span>
+        </div>
+
+        <div id="receiptEmpty" class="empty-note">
+          Run a Dry Run preview or local Execute after resolving any conflicts to inspect the deterministic receipt.
+        </div>
+
+        <div id="receiptCard" hidden>
+          <div id="receiptStaleBanner" class="alert alert-warn" hidden>
+            Inputs or rules changed after this receipt was issued. Run again for current results.
+          </div>
+
+          <dl class="kv-list receipt-kv">
+            <div class="kv-row">
+              <dt>Receipt ID</dt>
+              <dd><code id="rcptId" class="mono-sm"></code></dd>
+            </div>
+            <div class="kv-row">
+              <dt>Fired rules</dt>
+              <dd id="rcptFired"></dd>
+            </div>
+            <div class="kv-row">
+              <dt>Actions</dt>
+              <dd id="rcptActions"></dd>
+            </div>
+            <div class="kv-row">
+              <dt>Dispatch log</dt>
+              <dd id="rcptDispatch"></dd>
+            </div>
+          </dl>
+
+          <div class="explanation-box">
+            <div class="question-head">
+              <span class="question-kicker">Deterministic explanation</span>
+              <button type="button" id="speakReceiptBtn" class="btn btn-secondary btn-sm">Speak receipt</button>
+            </div>
+            <p id="rcptExplanation" class="explanation-text"></p>
+            <audio id="receiptAudio" class="audio-player" controls hidden></audio>
+            <div id="receiptTtsStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <details class="ir-details">
+            <summary>Inspect raw receipt JSON</summary>
+            <pre id="rcptJsonOut" class="code-box"></pre>
+          </details>
+        </div>
+      </section>
+
+      <section class="ledger-card rail-card" aria-labelledby="historyHeading">
+        <div class="subhead-row">
+          <h2 id="historyHeading" class="rail-title">Saved receipts (SQLite)</h2>
+          <button type="button" id="refreshReceiptsBtn" class="btn btn-ghost btn-sm">Refresh</button>
+        </div>
+        <div id="historyEmpty" class="empty-note">No committed receipts stored yet.</div>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+
+      <section class="ledger-card rail-card" aria-labelledby="stackHeading">
+        <div class="subhead-row">
+          <h2 id="stackHeading" class="rail-title">Sarvam stack (9 products)</h2>
+          <span class="meta-pill">10 Indian langs</span>
+        </div>
+        <ul id="sarvamStackList" class="stack-list"></ul>
+        <div class="stack-links">
+          <a href="/agent/openapi.json" target="_blank" rel="noopener">Samvaad OpenAPI</a>
+          <a href="/agent/blueprint" target="_blank" rel="noopener">Agent Blueprint</a>
+          <a href="/languages" target="_blank" rel="noopener">Languages JSON</a>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/ui/app.js" defer></script>
+</body>
+</html>
