@@ -271,7 +271,7 @@ Per-language frozen extraction counts (`exact` / `behavioral_equiv` of `in_scope
 
 - **Construct validity:** `FixtureParser` entries share the same candidate rule shapes used elsewhere; tests may over-fit the shopkeeper schema and witness shape. Mitigation: `test_ir`/`test_compiler`/`test_runtime`/`test_verifier` add synthetic schemas, enums, bools and integer-enum cases.
 - **Solver oracle risk:** verification tests compare against expected values hand-computed by the author, not against an independent second solver. Planned mitigation: brute-force enumeration agreement on small bounded domains (see next experiments).
-- **Determinism tied to Z3 version:** witness tests pin values produced with z3-solver 5.5.0; other versions could pick a different optimal integer or model. The algorithm remains deterministic in shape, but pinned expectations may need review on upgrade.
+- **Determinism tied to Z3 version:** witness tests pin values produced with z3-solver 5.5.0; other versions could pick a different optimal integer or model. The algorithm remains deterministic in shape, but pinned expectations may need review on upgrade. (Per-call `z3.Context()` isolation added 2026-12-25 in P0-1 to remove shared global-context thread/teardown risk.)
 - **No property-based/fuzz tests** yet; no coverage measurement yet; error paths are tested by curated cases.
 - **Template tests** assert substrings (`₹5,001`, `Kumar`, localized Sunday) not full sentence quality or native-speaker naturalness.
 - **Runtime tests** cover single-threaded in-memory semantics only; no crash/concurrency simulation.

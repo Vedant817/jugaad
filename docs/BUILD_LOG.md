@@ -84,3 +84,21 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
    - Submitted official `#update` form at `https://www.sarvam.ai/year-end-hackathon#update` with public repo, live Vercel URL, `v0.1.0` walkthrough video, and the 9 wired Sarvam products (`Content Studio` and `Cowork` left unchecked). Confirmation: `"We've got your update. Review takes about 3 hours, with no reviews from 12 AM to 8 AM IST. Once it's approved, your points will show on the leaderboard."`
    - Generated and visually inspected all 7 pages of `docs/JUGAAD_PITCH_DECK.pdf` (HTML source: `docs/JUGAAD_PITCH_DECK.html`).
    - Left Tally feedback form (`https://tally.so/r/EqK2bo`, `+10 pts`) and X posts (`+4 pts × up to 5/day`) unsubmitted because they require personal user answers / social credentials; drafts sit in `docs/SUBMISSION_PACK.md`.
+
+## 2026-12-25 — P0-1: Z3 context isolation + timed fast/slow suite split
+
+- Bisected all 17 test modules individually in isolated subprocesses:
+  15 fast modules sum to **28.02s**; 2 slow browser/video modules
+  (`test_browser_voice_check` 10.40s, `test_record_demo` 37.97s) sum to **48.37s**;
+  all 17/17 exited 0 cleanly in isolation.
+- Root cause addressed in `src/jugaad/verifier.py`: `_SolverContext` previously
+  used Z3's shared global `main_ctx` across threads (`ThreadingHTTPServer`),
+  which is unsafe and can race at `Z3_del_context` teardown. Scoped a dedicated
+  `z3.Context()` per `_SolverContext` (`analyze()` / `semantic_diff()`), verified
+  with an 8-thread concurrent stress test (`CONCURRENT_Z3_OK: 40`, exit 0).
+- Added `scripts/run_tests.py` (`--suite fast|slow|all`, per-module subprocess
+  isolation + configurable hard timeouts).
+- Verification:
+  - `.venv\Scripts\python -m unittest tests.test_verifier -v` → exit 0 (`Ran 21 tests in 1.803s — OK`)
+  - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 15/15 modules passed in 28.02s`)
+  - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → byte match (`DEMO_BYTE_MATCH: True 6650`)

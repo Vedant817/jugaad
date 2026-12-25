@@ -17,6 +17,7 @@ from z3 import (
     And as Z3And,
     Bool,
     BoolVal,
+    Context,
     If,
     Int,
     IntVal,
@@ -173,6 +174,10 @@ class DiffReport:
 
 class _SolverContext:
     def __init__(self, schema: Schema):
+        # Dedicated Z3 context per analysis/diff call: Z3's global context is
+        # not thread-safe under ThreadingHTTPServer and can race at interpreter
+        # teardown (Z3_del_context access violation).
+        self.ctx = Context()
         self.schema = schema
         self.vars: dict[str, Any] = {}
         self.specs: dict[str, Any] = {}
@@ -181,48 +186,65 @@ class _SolverContext:
             self.specs[qualified] = spec
             name = qualified.replace(".", "__")
             if spec.type == "int":
-                var = Int(name)
+                var = Int(name, ctx=self.ctx)
             elif spec.type == "bool":
-                var = Bool(name)
+                var = Bool(name, ctx=self.ctx)
             elif spec.type == "str":
-                var = String(name)
+                var = String(name, ctx=self.ctx)
             else:  # enum
-                var = Int(name) if isinstance(spec.values[0], int) else String(name)
+                var = Int(name, ctx=self.ctx) if isinstance(spec.values[0], int) else String(name, ctx=self.ctx)
             self.vars[qualified] = var
             self._add_domain(qualified, spec, var)
 
     def _add_domain(self, qualified: str, spec: Any, var: Any) -> None:
         if spec.type == "int":
             if spec.minimum is not None:
-                self.domains.append(var >= IntVal(spec.minimum))
+                self.domains.append(var >= self.int_val(spec.minimum))
             if spec.maximum is not None:
-                self.domains.append(var <= IntVal(spec.maximum))
+                self.domains.append(var <= self.int_val(spec.maximum))
         elif spec.type == "enum":
             options = [var == self.z3_value(spec, value) for value in spec.values]
-            self.domains.append(options[0] if len(options) == 1 else Z3Or(options))
+            self.domains.append(options[0] if len(options) == 1 else Z3Or(*options, self.ctx))
 
-    @staticmethod
-    def z3_value(spec: Any, value: Any) -> Any:
+    def int_val(self, value: int) -> Any:
+        return IntVal(value, ctx=self.ctx)
+
+    def bool_val(self, value: bool) -> Any:
+        return BoolVal(value, ctx=self.ctx)
+
+    def str_val(self, value: str) -> Any:
+        return StringVal(value, ctx=self.ctx)
+
+    def or_expr(self, parts: Sequence[Any]) -> Any:
+        return parts[0] if len(parts) == 1 else Z3Or(*parts, self.ctx)
+
+    def and_expr(self, parts: Sequence[Any]) -> Any:
+        return parts[0] if len(parts) == 1 else Z3And(*parts, self.ctx)
+
+    def if_expr(self, cond: Any, then_expr: Any, else_expr: Any) -> Any:
+        return If(cond, then_expr, else_expr, ctx=self.ctx)
+
+    def z3_value(self, spec: Any, value: Any) -> Any:
         if spec.type == "int":
-            return IntVal(value)
+            return self.int_val(value)
         if spec.type == "bool":
-            return BoolVal(value)
+            return self.bool_val(value)
         if spec.type == "enum":
-            return IntVal(value) if isinstance(spec.values[0], int) else StringVal(value)
-        return StringVal(value)
+            return self.int_val(value) if isinstance(spec.values[0], int) else self.str_val(value)
+        return self.str_val(value)
 
     def encode(self, formula: Formula) -> Any:
         if isinstance(formula, Const):
-            return BoolVal(formula.value)
+            return self.bool_val(formula.value)
         if isinstance(formula, Atom):
             var = self.vars[formula.field]
             spec = self.specs[formula.field]
             if formula.op in ("in", "not_in"):
                 options = [var == self.z3_value(spec, v) for v in formula.value]
                 if not options:
-                    return BoolVal(formula.op == "not_in")
-                expr = options[0] if len(options) == 1 else Z3Or(options)
-                return Z3Not(expr) if formula.op == "not_in" else expr
+                    return self.bool_val(formula.op == "not_in")
+                expr = self.or_expr(options)
+                return Z3Not(expr, ctx=self.ctx) if formula.op == "not_in" else expr
             other = self.z3_value(spec, formula.value)
             if formula.op == "==":
                 return var == other
@@ -238,24 +260,24 @@ class _SolverContext:
                 return var <= other
             raise VerificationError(f"unsupported operator {formula.op!r}")
         if isinstance(formula, Not):
-            return Z3Not(self.encode(formula.part))
+            return Z3Not(self.encode(formula.part), ctx=self.ctx)
         if isinstance(formula, And):
             parts = [self.encode(p) for p in formula.parts]
-            return Z3And(parts) if parts else BoolVal(True)
+            return self.and_expr(parts) if parts else self.bool_val(True)
         if isinstance(formula, Or):
             parts = [self.encode(p) for p in formula.parts]
-            return Z3Or(parts) if parts else BoolVal(False)
+            return self.or_expr(parts) if parts else self.bool_val(False)
         raise TypeError(f"unsupported formula node {type(formula).__name__}")
 
     def is_unsat(self, formulas: Sequence[Any]) -> bool:
-        solver = Solver()
+        solver = Solver(ctx=self.ctx)
         solver.add(*self.domains)
         solver.add(*formulas)
         return solver.check() == unsat
 
     def _solve_model(self, formulas: Sequence[Any]) -> Any | None:
         """Return a Z3 model, or None when the constraints are UNSAT."""
-        opt = Optimize()
+        opt = Optimize(ctx=self.ctx)
         opt.add(*self.domains)
         opt.add(*formulas)
         for qualified in sorted(self.vars):
@@ -266,7 +288,7 @@ class _SolverContext:
             return None
         if result != sat:
             # Fall back to a plain solver for robustness across Z3 versions.
-            solver = Solver()
+            solver = Solver(ctx=self.ctx)
             solver.add(*self.domains)
             solver.add(*formulas)
             plain = solver.check()
@@ -281,7 +303,7 @@ class _SolverContext:
         self, var: Any, candidates: Iterable[Any], constraints: Sequence[Any], spec: Any
     ) -> Any | None:
         for candidate in candidates:
-            solver = Solver()
+            solver = Solver(ctx=self.ctx)
             solver.add(*constraints)
             solver.add(var == self.z3_value(spec, candidate))
             if solver.check() == sat:
@@ -309,7 +331,7 @@ class _SolverContext:
             entity, field_name = qualified.split(".", 1)
             value = model.eval(self.vars[qualified], model_completion=True).as_long()
             state[entity][field_name] = value
-            fixed.append(self.vars[qualified] == IntVal(value))
+            fixed.append(self.vars[qualified] == self.int_val(value))
         # 2. Pick bool/enum/string values one at a time, each choice consistent
         #    with the ints and all previously fixed non-int choices.
         for qualified, spec in self.specs.items():
@@ -333,7 +355,7 @@ class _SolverContext:
                         break
             if chosen is None and spec.type == "str":
                 # No preferred probe works; take any concrete string from a model.
-                solver = Solver()
+                solver = Solver(ctx=self.ctx)
                 solver.add(*constraints)
                 if solver.check() != sat:
                     raise VerificationError(f"no value satisfies constraints for {qualified}")
@@ -409,7 +431,7 @@ def analyze(program: Program) -> Analysis:
         ]
         if not higher:
             continue
-        forms = [encoded[rule.id]] + [Z3Not(encoded[other.id]) for other in higher]
+        forms = [encoded[rule.id]] + [Z3Not(encoded[other.id], ctx=ctx.ctx) for other in higher]
         if ctx.is_unsat(forms):
             overridden.append(
                 OverriddenRule(rule.id, rule.effect_key, tuple(other.id for other in higher))
@@ -459,7 +481,7 @@ def resolve_conflict(program: Program, prefer_rule_id: str, other_rule_id: str) 
 
 def _effect_expr(program: Program, ctx: _SolverContext, event: str, effect_key: str, codes: Mapping[tuple[str, Any], int]) -> Any:
     rules = [r for r in program.rules if r.event == event and r.effect_key == effect_key]
-    expr: Any = IntVal(0)  # 0 = effect not set (default)
+    expr: Any = ctx.int_val(0)  # 0 = effect not set (default)
     by_priority: dict[int, list[Rule]] = {}
     for rule in rules:
         by_priority.setdefault(rule.priority, []).append(rule)
@@ -469,8 +491,8 @@ def _effect_expr(program: Program, ctx: _SolverContext, event: str, effect_key: 
             by_value.setdefault(_typed_key(rule.effect_value), []).append(rule)
         for value_key, group in by_value.items():
             conditions = [ctx.encode(rule.guard) for rule in group]
-            cond = conditions[0] if len(conditions) == 1 else Z3Or(conditions)
-            expr = If(cond, IntVal(codes[value_key]), expr)
+            cond = ctx.or_expr(conditions)
+            expr = ctx.if_expr(cond, ctx.int_val(codes[value_key]), expr)
     return expr
 
 
