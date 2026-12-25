@@ -183,3 +183,22 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 18/18 modules passed in 29.44s`)
   - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`
 - **UNVERIFIED:** live `docker compose up` boot against real Postgres (`docker info` failed: Docker Desktop daemon not running on this host; `psycopg` not installed in `.venv`).
+
+## 2026-12-25 — P1-7: Bearer-token auth on /execute and structured JSON request logging
+
+- `src/jugaad/service.py`: constant-time `hmac.compare_digest` bearer-token
+  check protecting `/execute` and `/agent/tools/execute` when
+  `JUGAAD_EXECUTE_TOKEN` or `JUGAAD_AGENT_TOKEN` is set (demo routes `/compile`,
+  `/analyze`, `/clarify`, `/diff`, `/health`, `/` stay open); exposes
+  `execute_auth_required` boolean on `/health`.
+- Replaced unstructured access logging with one-line structured JSON logs
+  (`ts`, `request_id`, `method`, `path`, `status`, `latency_ms`, `client_ip`,
+  optional `error_type`) to `stderr` plus `X-Request-Id` response header — never
+  logs request bodies, headers, API keys, or bearer tokens.
+- `tests/test_auth_logging.py`: proves 401 without/wrong token (0 dispatches),
+  200 on demo routes, 200 with valid bearer token, `JUGAAD_AGENT_TOKEN` fallback,
+  valid JSON logs, and zero secret/body leakage.
+- Verification:
+  - `.venv\Scripts\python -m unittest tests.test_auth_logging -v` → exit 0 (`Ran 2 tests in 1.183s — OK`)
+  - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 19/19 modules passed in 32.06s`)
+  - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`

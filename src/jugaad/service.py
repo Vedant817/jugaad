@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import base64
 import copy
+import hmac
 import json
 import os
 import sqlite3
@@ -20,6 +21,8 @@ import sys
 import tempfile
 import threading
 import time
+import uuid
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable, Mapping
@@ -179,6 +182,7 @@ class JugaadService:
             "indian_languages_count": len(INDIAN_LANGS),
             "supported_languages": list(SUPPORTED_LANGS),
             "sarvam_products_count": len(SARVAM_PRODUCTS),
+            "execute_auth_required": bool(os.environ.get("JUGAAD_EXECUTE_TOKEN") or os.environ.get("JUGAAD_AGENT_TOKEN")),
             "counts": self.store.counts(),
         }
 
@@ -758,23 +762,58 @@ def make_handler(service: JugaadService):
         server_version = "JUGAAD/0.2"
         protocol_version = "HTTP/1.1"
 
-        def log_message(self, fmt: str, *args: Any) -> None:  # keep logs quiet-ish, no keys/bodies
-            sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
+        def log_message(self, fmt: str, *args: Any) -> None:
+            # Suppress default unstructured access log; _emit_request_log writes JSON.
+            return
+
+        def _emit_request_log(
+            self,
+            *,
+            request_id: str,
+            path: str,
+            status: int,
+            started: float,
+            error_type: str | None = None,
+        ) -> None:
+            record: dict[str, Any] = {
+                "ts": datetime.now(timezone.utc).isoformat(),
+                "request_id": request_id,
+                "method": self.command,
+                "path": path,
+                "status": status,
+                "latency_ms": round((time.perf_counter() - started) * 1000, 2),
+                "client_ip": self.address_string(),
+            }
+            if error_type:
+                record["error_type"] = error_type
+            sys.stderr.write(json.dumps(record, ensure_ascii=False) + "\n")
 
         def _security_headers(self) -> None:
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("X-Frame-Options", "DENY")
             self.send_header("Referrer-Policy", "no-referrer")
+            req_id = getattr(self, "_request_id", None)
+            if req_id:
+                self.send_header("X-Request-Id", req_id)
+
+        def _check_bearer_token(self, expected: str, scope: str) -> None:
+            header = self.headers.get("Authorization") or ""
+            wanted = f"Bearer {expected}"
+            if not hmac.compare_digest(header, wanted):
+                raise ServiceError(401, "Unauthorized", f"invalid or missing bearer token for {scope}")
 
         def _check_agent_auth(self) -> None:
             expected = os.environ.get("JUGAAD_AGENT_TOKEN")
-            if not expected:
-                return
-            header = self.headers.get("Authorization") or ""
-            if header != f"Bearer {expected}":
-                raise ServiceError(401, "Unauthorized", "invalid or missing bearer token for agent tool endpoint")
+            if expected:
+                self._check_bearer_token(expected, "agent tool endpoint")
+
+        def _check_execute_auth(self) -> None:
+            expected = os.environ.get("JUGAAD_EXECUTE_TOKEN") or os.environ.get("JUGAAD_AGENT_TOKEN")
+            if expected:
+                self._check_bearer_token(expected, "execute endpoint")
 
         def _send_json(self, status: int, payload: Mapping[str, Any]) -> None:
+            self._last_status = status
             body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -792,6 +831,7 @@ def make_handler(service: JugaadService):
             *,
             cache_control: str | None = None,
         ) -> None:
+            self._last_status = status
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
@@ -818,6 +858,10 @@ def make_handler(service: JugaadService):
             return parsed
 
         def _dispatch(self) -> None:
+            started = time.perf_counter()
+            self._request_id = uuid.uuid4().hex[:16]
+            self._last_status = 500
+            error_type: str | None = None
             path = urlparse(self.path).path.rstrip("/") or "/"
             try:
                 if self.command in ("GET", "HEAD") and path == "/":
@@ -881,17 +925,29 @@ def make_handler(service: JugaadService):
                 if self.command == "POST" and path in _ROUTES_POST:
                     if path.startswith("/agent/tools/"):
                         self._check_agent_auth()
+                    if path in ("/execute", "/agent/tools/execute"):
+                        self._check_execute_auth()
                     limit = MAX_TRANSCRIBE_BODY_BYTES if path in ("/transcribe", "/dictate", "/document/parse") else MAX_BODY_BYTES
                     result = getattr(service, _ROUTES_POST[path])(self._read_json(limit))
                     self._send_json(200, result)
                     return
                 raise ServiceError(404, "NotFound", f"no route for {self.command} {path}")
             except ServiceError as exc:
+                error_type = exc.error_type
                 self._send_json(exc.status, exc.to_dict())
             except BrokenPipeError:
                 pass
             except Exception as exc:  # never leak stack traces to clients
+                error_type = "InternalError"
                 self._send_json(500, {"error": {"type": "InternalError", "message": str(exc)}})
+            finally:
+                self._emit_request_log(
+                    request_id=self._request_id,
+                    path=path,
+                    status=self._last_status,
+                    started=started,
+                    error_type=error_type,
+                )
 
         do_GET = _dispatch
         do_POST = _dispatch
