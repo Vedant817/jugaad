@@ -7,7 +7,7 @@ Speak a rule in the language you think in. JUGAAD turns it into canonical typed 
 
 > Hackathon track: **Resolution 05 — Stop Procrastinating** ("Build an agent that gets everyday tasks done for you"), Sarvam AI Year-End Hackathon, Dec 25–30, 2026.
 >
-> **Live demo:** https://jugaad-eight.vercel.app · **GitHub:** https://github.com/Vedant817/jugaad · **Demo video (73s):** https://github.com/Vedant817/jugaad/releases/tag/v0.1.0 · **Pitch deck (7 slides):** [docs/JUGAAD_PITCH_DECK.pdf](docs/JUGAAD_PITCH_DECK.pdf)
+> **Live demo:** https://jugaad-eight.vercel.app · **GitHub:** https://github.com/Vedant817/jugaad · **Demo videos:** [live UI walkthrough, 13s — Z3 witness → one question → receipt](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-live-walkthrough.mp4) · [offline CLI walkthrough, 73s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-offline-walkthrough.mp4) · **Pitch deck (7 slides):** [docs/JUGAAD_PITCH_DECK.pdf](docs/JUGAAD_PITCH_DECK.pdf)
 >
 > **Start here (judges):** [docs/JUDGE_BRIEF.md](docs/JUDGE_BRIEF.md) — Track 05 pitch, 90-second reproducible walkthrough, verified CLI commands, and limits.
 > **Submission pack:** [docs/SUBMISSION_PACK.md](docs/SUBMISSION_PACK.md) — Track 05 write-up, Sarvam product catalog (10 API-backed products, 10 Indian languages), feedback notes, and demo checklist.
