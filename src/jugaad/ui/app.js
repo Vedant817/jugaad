@@ -881,6 +881,31 @@
     return btoa(binary);
   }
 
+  async function runSemanticDiffDemo() {
+    const out = $("diffResult");
+    const btn = $("diffDemoBtn");
+    if (!out || !btn) return;
+    btn.disabled = true;
+    showInlineFeedback(out, "Proving equivalence between hinglish_resolved_5000 and marathi_edit_resolved_8000 via Z3…", false);
+    try {
+      const { data } = await apiJson("/diff", "POST", {
+        old: { session: "hinglish_resolved_5000" },
+        new: { session: "marathi_edit_resolved_8000" }
+      });
+      if (data.report && data.report.equivalent) {
+        showInlineFeedback(out, "Equivalent: Z3 proved both policies behave identically on every valid state.", false);
+      } else {
+        const msg = (data.explanations && data.explanations[0]) || "Behaviour differs.";
+        showInlineFeedback(out, `Not equivalent — ${msg}`, false);
+      }
+    } catch (err) {
+      const e = extractError(err);
+      showInlineFeedback(out, `${e.type}: ${e.message}`, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   async function refreshSarvamStack() {
     const list = $("sarvamStackList");
     if (!list) return;
@@ -1168,6 +1193,7 @@
     });
 
     $("compileBtn").addEventListener("click", compileAndAnalyze);
+    if ($("diffDemoBtn")) $("diffDemoBtn").addEventListener("click", runSemanticDiffDemo);
     if ($("consensusBtn")) $("consensusBtn").addEventListener("click", runConsensusCheck);
     if ($("translateQuestionBtn")) $("translateQuestionBtn").addEventListener("click", translateQuestionLocked);
     $("clarifyBtn").addEventListener("click", applyClarification);

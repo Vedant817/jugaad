@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JUGAAD — Spoken Shopkeeper Rules, Verified</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EJ%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/ui/styles.css">
 </head>
 <body>
@@ -288,6 +289,23 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
         </div>
 
         <div id="executeError" class="alert alert-error" role="alert" hidden></div>
+      </section>
+
+      <!-- STEP 4: SEMANTIC DIFF -->
+      <section class="ledger-card" aria-labelledby="step4Heading">
+        <div class="card-head">
+          <div>
+            <span class="step-badge">Step 4</span>
+            <h2 id="step4Heading">Prove what changed (semantic diff)</h2>
+          </div>
+          <div class="preset-row">
+            <button type="button" id="diffDemoBtn" class="btn btn-secondary btn-sm">Compare 5000 → 8000 Marathi edit</button>
+          </div>
+        </div>
+        <p class="empty-note" style="margin:0;">
+          Compare two conflict-free policies with Z3: either identical behaviour or the smallest counterexample where old and new disagree.
+        </p>
+        <div id="diffResult" class="inline-feedback" role="status" aria-live="polite" hidden style="margin-top:0.65rem;"></div>
       </section>
     </div>
 
