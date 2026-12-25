@@ -18,6 +18,7 @@ from jugaad.parsers import compile_utterances
 from jugaad.sarvam import (
     DEFAULT_CHAT_MODEL,
     DEFAULT_TTS_MODEL,
+    DEFAULT_TTS_PRO_MODEL,
     MissingAPIKeyError,
     SarvamClient,
     SarvamError,
@@ -336,6 +337,18 @@ class VoiceContractTests(unittest.TestCase):
             StubJsonClient({"audios": []}).synthesize("hello", "hi-IN")
         with self.assertRaises(SarvamError):
             StubJsonClient({"audios": ["!!!not-base64"]}).synthesize("hello", "hi-IN")
+
+    def test_synthesize_bulbul_v4_pro_contract(self):
+        client = StubJsonClient({"audios": [base64.b64encode(b"RIFFpro").decode()]})
+        result = client.synthesize("<happy>Notice sent [LAUGH]</happy>", "hi-IN", model=DEFAULT_TTS_PRO_MODEL)
+        self.assertEqual(result, b"RIFFpro")
+        path, payload = client.calls[0]
+        self.assertEqual(path, "/text-to-speech")
+        self.assertEqual(payload["model"], DEFAULT_TTS_PRO_MODEL)
+        self.assertEqual(payload["speaker"], "kavya_hi_conversational")
+        with self.assertRaises(ValueError):
+            client.synthesize("x" * 501, "hi-IN", model=DEFAULT_TTS_PRO_MODEL)
+        self.assertEqual(len(client.calls), 1)  # over-limit text never reaches the API
 
     def test_transcribe_multipart_contract(self):
         body = json.dumps({"transcript": "Sunday ko mat bhejo", "language_code": "hi-IN"}).encode("utf-8")

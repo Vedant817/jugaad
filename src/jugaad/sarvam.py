@@ -35,6 +35,13 @@ DEFAULT_VOICE_CHAT_MODEL = "sarvam-105b-conversations"
 DEFAULT_STT_MODEL = "saaras:v4"
 DEFAULT_TTS_MODEL = "bulbul:v4-flash"
 DEFAULT_TTS_FALLBACK_MODEL = "bulbul:v3"
+# Bulbul v4 Pro: expressive recorded-content model on the same endpoint
+# (docs.sarvam.ai bulbul-v4-pro guide). Limited access — the API returns 422
+# when it is not enabled for the account. Flash stays the interactive default.
+DEFAULT_TTS_PRO_MODEL = "bulbul:v4-pro"
+PRO_TTS_TEXT_LIMIT = 500  # characters per request, tags included (API-enforced)
+PRO_EMOTION_TAGS = ("happy", "sad", "angry", "fear", "confused", "lust", "whisper", "shout")
+PRO_SOUND_TAGS = ("[LAUGH]", "[CRY]", "[SIGH]", "[COUGH]")
 DEFAULT_TRANSLATE_MODEL = "mayura:v1"
 DEFAULT_PRISM_MODEL = "sarvam-prism"
 DEFAULT_TOKEN_FACTORY_MODEL = "gemma4"
@@ -86,8 +93,8 @@ SARVAM_PRODUCTS: tuple[dict[str, str], ...] = (
         "id": "bulbul",
         "name": "Bulbul TTS",
         "endpoint": "POST /text-to-speech",
-        "model": f"{DEFAULT_TTS_MODEL} / {DEFAULT_TTS_FALLBACK_MODEL}",
-        "role": "Speak conflict questions and receipt explanations across 10 Indian languages + en-IN",
+        "model": f"{DEFAULT_TTS_MODEL} / {DEFAULT_TTS_FALLBACK_MODEL} / {DEFAULT_TTS_PRO_MODEL}",
+        "role": "Speak conflict questions and receipt explanations across 10 Indian languages + en-IN; v4-pro (limited access) for recorded narration with emotion/sound tags",
     },
     {
         "id": "mayura_translate",
@@ -783,7 +790,12 @@ class SarvamClient:
         *,
         enable_preprocessing: bool = False,
     ) -> bytes:
-        """Text -> WAV bytes via Bulbul v4 Flash (or verified v3 speaker for added Indic langs)."""
+        """Text -> WAV bytes via Bulbul v4 Flash (or verified v3 speaker for added Indic langs).
+
+        Pass model=DEFAULT_TTS_PRO_MODEL for recorded narration: same endpoint,
+        500-char limit (tags included), emotion/sound tags in text, ~90s client
+        timeout (the client default), limited access (422 if not enabled).
+        """
         if model is None:
             if speaker or language_code in DEFAULT_SPEAKERS:
                 chosen_model = DEFAULT_TTS_MODEL
@@ -803,6 +815,11 @@ class SarvamClient:
                 chosen_speaker = DEFAULT_SPEAKERS.get(language_code)
         if not chosen_speaker:
             raise ValueError(f"no default speaker for {language_code!r}; pass speaker= explicitly")
+        if chosen_model == DEFAULT_TTS_PRO_MODEL and len(text) > PRO_TTS_TEXT_LIMIT:
+            raise ValueError(
+                f"{DEFAULT_TTS_PRO_MODEL} accepts at most {PRO_TTS_TEXT_LIMIT} characters per request "
+                f"(tags included); split at sentence boundaries and repeat the emotion tag per part — got {len(text)}"
+            )
         payload: dict[str, Any] = {
             "model": chosen_model,
             "text": text,
