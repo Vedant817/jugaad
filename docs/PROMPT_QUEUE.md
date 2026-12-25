@@ -26,7 +26,7 @@ the polished, single-CTA live demos above are the exception and read as
 
 ## Queue (priority order)
 
-- [ ] **P1 — Guided demo mode ("Start the demo")**: one hero CTA auto-runs the
+- [x] **P1 — Guided demo mode ("Start the demo")**: one hero CTA auto-runs the
   Hinglish sample end-to-end (compile → witness → suggested answer → verified
   clean → receipt) with step highlighting; cancel anytime; works in fixture
   mode with no key. *Why:* Docket pattern; judges see the whole product in <30s

@@ -39,8 +39,28 @@
 
   <main id="workspace" class="workspace">
     <div class="main-col">
+      <!-- GUIDED DEMO -->
+      <section class="ledger-card demo-hero" aria-labelledby="demoHeading">
+        <div>
+          <h2 id="demoHeading">Guided demo</h2>
+          <p class="demo-sub">One click runs the Hinglish sample end to end — compile &amp; verify, Z3 witness, &ldquo;Skip Sunday&rdquo;, verified clean, receipt. Works offline in fixture mode, no key needed.</p>
+        </div>
+        <div class="demo-actions">
+          <button type="button" id="startDemoBtn" class="btn btn-primary btn-hero">Start the demo</button>
+          <button type="button" id="cancelDemoBtn" class="btn btn-outline" hidden>Cancel demo</button>
+        </div>
+        <div id="demoStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+        <ol id="demoProgress" class="demo-progress" aria-label="Guided demo progress" hidden>
+          <li data-demo-step="compile">Compile &amp; Verify</li>
+          <li data-demo-step="witness">Z3 witness — Sunday · Kumar · ₹5,001</li>
+          <li data-demo-step="answer">Apply &ldquo;Skip Sunday&rdquo;</li>
+          <li data-demo-step="verified">Verified clean</li>
+          <li data-demo-step="execute">Execute &amp; Save Receipt</li>
+        </ol>
+      </section>
+
       <!-- STEP 1: RULES -->
-      <section class="ledger-card" aria-labelledby="step1Heading">
+      <section id="step1Card" class="ledger-card" aria-labelledby="step1Heading">
         <div class="card-head">
           <div>
             <span class="step-badge">Step 1</span>
@@ -149,7 +169,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
       </section>
 
       <!-- STEP 2: CONFLICT WITNESS & CLARIFICATION -->
-      <section class="ledger-card" aria-labelledby="step2Heading">
+      <section id="step2Card" class="ledger-card" aria-labelledby="step2Heading">
         <div class="card-head">
           <div>
             <span class="step-badge">Step 2</span>
@@ -227,7 +247,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
       </section>
 
       <!-- STEP 3: TEST & RUN -->
-      <section class="ledger-card" aria-labelledby="step3Heading">
+      <section id="step3Card" class="ledger-card" aria-labelledby="step3Heading">
         <div class="card-head">
           <div>
             <span class="step-badge">Step 3</span>
@@ -333,7 +353,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
         </dl>
       </section>
 
-      <section class="ledger-card rail-card" aria-labelledby="receiptHeading">
+      <section id="receiptRailCard" class="ledger-card rail-card" aria-labelledby="receiptHeading">
         <div class="subhead-row">
           <h2 id="receiptHeading" class="rail-title">Execution receipt</h2>
           <span id="receiptModeBadge" class="mode-tag" hidden></span>

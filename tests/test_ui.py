@@ -71,6 +71,14 @@ class UiAssetAndServingTests(unittest.TestCase):
         html = body.decode("utf-8")
         for required_id in (
             "serverModePill",
+            "startDemoBtn",
+            "cancelDemoBtn",
+            "demoProgress",
+            "demoStatus",
+            "step1Card",
+            "step2Card",
+            "step3Card",
+            "receiptRailCard",
             "ruleRecordBtn",
             "ruleUploadInput",
             "utterances",
@@ -107,6 +115,52 @@ class UiAssetAndServingTests(unittest.TestCase):
         status, headers, head_body = self._request("/", method="HEAD")
         self.assertEqual(status, 200)
         self.assertEqual(head_body, b"")
+
+    def test_guided_demo_cta_sequence_and_cancel_wiring(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Hero CTA + cancel control present in the served page.
+        self.assertIn('id="startDemoBtn"', html)
+        self.assertIn(">Start the demo</button>", html)
+        self.assertIn('id="cancelDemoBtn"', html)
+        self.assertIn(">Cancel demo</button>", html)
+        self.assertIn('id="demoProgress"', html)
+        for step in ("compile", "witness", "answer", "verified", "execute"):
+            self.assertIn(f'data-demo-step="{step}"', html)
+        self.assertIn("Sunday · Kumar · ₹5,001", html)
+        self.assertIn("Skip Sunday", html)
+
+        # Guided sequence reuses the existing handlers, in order, offline fixture.
+        start = js.index("async function runGuidedDemo()")
+        end = js.index("async function speakText", start)
+        demo_js = js[start:end]
+        self.assertIn("PRESETS.hinglish_session", demo_js)
+        self.assertIn('"fixture"', demo_js)
+        self.assertIn("Sunday ko notification nahi chahiye", demo_js)
+        self.assertLess(
+            demo_js.index("await compileAndAnalyze()"),
+            demo_js.index("await applyClarification()"),
+        )
+        self.assertLess(
+            demo_js.index("await applyClarification()"),
+            demo_js.index("await runExecute(false)"),
+        )
+        # Same endpoints the manual buttons use, via the shared functions.
+        for endpoint in ("/compile", "/analyze", "/clarify", "/execute"):
+            self.assertIn(endpoint, js)
+
+        # Start/cancel wiring and visible step highlighting.
+        self.assertIn('$("startDemoBtn").addEventListener("click", runGuidedDemo)', js)
+        self.assertIn('$("cancelDemoBtn").addEventListener("click"', js)
+        self.assertIn("state.demoCancelled = true", js)
+        self.assertIn("setDemoStep", demo_js)
+        self.assertIn(".is-demo-active", css)
+        self.assertIn(".demo-progress li.is-active", css)
+        self.assertIn(".btn-hero", css)
 
     def test_rejects_unknown_or_traversal_ui_paths(self):
         for bad_path in ("/ui/missing.js", "/ui/../service.py", "/ui/index.html"):

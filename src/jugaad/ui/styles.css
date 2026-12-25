@@ -1065,3 +1065,71 @@ textarea {
 .stack-links a:hover {
   text-decoration: underline;
 }
+
+/* Guided demo (P1) */
+.demo-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-color: var(--indigo);
+}
+
+.demo-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-hero {
+  min-height: 48px;
+  padding: 0.65rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.demo-progress {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.demo-progress li {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-line);
+  background: var(--surface-tint);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.demo-progress li.is-active {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
+.demo-progress li.is-done {
+  background: var(--emerald-bg);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+}
+
+.ledger-card.is-demo-active {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px var(--indigo-soft);
+}
+
+.ledger-card.is-demo-done {
+  border-color: var(--emerald-border);
+}

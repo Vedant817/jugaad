@@ -116,7 +116,9 @@
     debounceTimer: null,
     compileSeq: 0,
     questionAudioUrl: null,
-    receiptAudioUrl: null
+    receiptAudioUrl: null,
+    demoRunning: false,
+    demoCancelled: false
   };
 
   const $ = (id) => document.getElementById(id);
@@ -834,6 +836,168 @@
     }
   }
 
+  function clearDemoHighlights() {
+    document.querySelectorAll(".is-demo-active,.is-demo-done").forEach((el) => {
+      el.classList.remove("is-demo-active");
+      el.classList.remove("is-demo-done");
+    });
+    document.querySelectorAll("[data-demo-step]").forEach((el) => {
+      el.classList.remove("is-active");
+      el.classList.remove("is-done");
+    });
+  }
+
+  function setDemoStep(stepKey, cardId) {
+    let seenCurrent = false;
+    document.querySelectorAll("[data-demo-step]").forEach((el) => {
+      const key = el.getAttribute("data-demo-step");
+      if (key === stepKey) {
+        el.classList.add("is-active");
+        el.classList.remove("is-done");
+        seenCurrent = true;
+      } else if (!seenCurrent) {
+        el.classList.add("is-done");
+        el.classList.remove("is-active");
+      } else {
+        el.classList.remove("is-active");
+        el.classList.remove("is-done");
+      }
+    });
+    ["step1Card", "step2Card", "step3Card", "receiptRailCard"].forEach((id) => {
+      const card = $(id);
+      if (card) card.classList.remove("is-demo-active", "is-demo-done");
+    });
+    const card = cardId ? $(cardId) : null;
+    if (card) {
+      card.classList.add("is-demo-active");
+      if (typeof card.scrollIntoView === "function") {
+        card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  function setDemoStatus(message, isError) {
+    showInlineFeedback($("demoStatus"), message, Boolean(isError));
+  }
+
+  async function demoWait(ms) {
+    const started = Date.now();
+    while (Date.now() - started < ms) {
+      if (state.demoCancelled) return false;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    return !state.demoCancelled;
+  }
+
+  async function runGuidedDemo() {
+    if (state.demoRunning) return;
+    state.demoRunning = true;
+    state.demoCancelled = false;
+    const startBtn = $("startDemoBtn");
+    const cancelBtn = $("cancelDemoBtn");
+    if (startBtn) startBtn.disabled = true;
+    setHidden(cancelBtn, false);
+    setHidden($("demoProgress"), false);
+    clearDemoHighlights();
+
+    try {
+      setDemoStep("compile", "step1Card");
+      setDemoStatus("Guided demo: compiling and verifying the Hinglish sample (offline fixture, no key)…", false);
+      const preset = PRESETS.hinglish_session;
+      $("utterances").value = preset.utterances.join("\n");
+      $("lang").value = preset.lang;
+      $("parser").value = "fixture";
+      document.querySelectorAll("[data-preset]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-preset") === "hinglish_session");
+      });
+      setHidden($("ruleVoiceStatus"), true);
+      await compileAndAnalyze();
+      if (state.demoCancelled) {
+        setDemoStatus("Guided demo cancelled.", false);
+        return;
+      }
+      if (state.stale || !state.fingerprint || !state.analysis) {
+        setDemoStatus("Guided demo stopped: compile & verify failed — see the Step 1 error.", true);
+        return;
+      }
+
+      const firstConflict = (state.analysis.conflicts || [])[0] || null;
+      const witness = (firstConflict && firstConflict.witness) || {};
+
+      setDemoStep("witness", "step2Card");
+      setDemoStatus("Guided demo: Z3 boundary witness — Sunday · Kumar · ₹5,001. Pausing so you can inspect Step 2…", false);
+      if (!(await demoWait(1100))) {
+        setDemoStatus("Guided demo cancelled.", false);
+        return;
+      }
+
+      if ((state.analysis.conflicts || []).length > 0) {
+        setDemoStep("answer", "step2Card");
+        setDemoStatus("Guided demo: applying the suggested “Skip Sunday” answer…", false);
+        $("answer").value = "Sunday ko notification nahi chahiye";
+        await applyClarification();
+        if (state.demoCancelled) {
+          setDemoStatus("Guided demo cancelled.", false);
+          return;
+        }
+        if (state.stale || !state.fingerprint || !state.analysis || (state.analysis.conflicts || []).length > 0) {
+          setDemoStatus("Guided demo stopped: the answer did not resolve the conflict — see Step 2.", true);
+          return;
+        }
+      }
+
+      setDemoStep("verified", "step2Card");
+      setDemoStatus("Guided demo: verified clean — no conflicts remain. Loading the witness case into Step 3…", false);
+      $("name").value = (witness.customer && witness.customer.name) || "Kumar";
+      $("balance").value = witness.customer && typeof witness.customer.balance === "number" ? String(witness.customer.balance) : "5001";
+      $("day").value = (witness.context && witness.context.day) || "sunday";
+      $("hour").value = witness.context && typeof witness.context.hour === "number" ? String(witness.context.hour) : "11";
+      $("idem").value = "demo-sunday-kumar-5001";
+      markReceiptInputsChanged();
+      renderExecuteGate();
+      if (!(await demoWait(700))) {
+        setDemoStatus("Guided demo cancelled.", false);
+        return;
+      }
+
+      setDemoStep("execute", "step3Card");
+      setDemoStatus("Guided demo: executing & saving the receipt for the witness case…", false);
+      state.lastReceiptResult = null;
+      renderAll();
+      await runExecute(false);
+      if (state.demoCancelled) {
+        setDemoStatus("Guided demo cancelled.", false);
+        return;
+      }
+      if (!state.lastReceiptResult || !state.lastReceiptResult.receipt) {
+        setDemoStatus("Guided demo stopped: execute failed — see the Step 3 error.", true);
+        return;
+      }
+
+      document.querySelectorAll("[data-demo-step]").forEach((el) => {
+        el.classList.remove("is-active");
+        el.classList.add("is-done");
+      });
+      ["step1Card", "step2Card", "step3Card", "receiptRailCard"].forEach((id) => {
+        const card = $(id);
+        if (card) {
+          card.classList.remove("is-demo-active");
+          card.classList.add("is-demo-done");
+        }
+      });
+      const receiptCard = $("receiptRailCard");
+      if (receiptCard && typeof receiptCard.scrollIntoView === "function") {
+        receiptCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+      setDemoStatus("Guided demo complete: witness resolved (“Skip Sunday”), verified clean, receipt saved.", false);
+    } finally {
+      state.demoRunning = false;
+      state.demoCancelled = false;
+      if (startBtn) startBtn.disabled = false;
+      setHidden(cancelBtn, true);
+    }
+  }
+
   async function speakText(text, audioEl, statusEl, buttonEl) {
     if (!text || !text.trim()) {
       showInlineFeedback(statusEl, "Nothing to speak yet.", true);
@@ -1283,6 +1447,11 @@
 
     $("dryBtn").addEventListener("click", () => runExecute(true));
     $("execBtn").addEventListener("click", () => runExecute(false));
+    if ($("startDemoBtn")) $("startDemoBtn").addEventListener("click", runGuidedDemo);
+    if ($("cancelDemoBtn")) $("cancelDemoBtn").addEventListener("click", () => {
+      state.demoCancelled = true;
+      setDemoStatus("Guided demo cancelled.", false);
+    });
     $("replayBtn").addEventListener("click", () => runExecute(false));
     $("refreshReceiptsBtn").addEventListener("click", refreshReceipts);
   }
