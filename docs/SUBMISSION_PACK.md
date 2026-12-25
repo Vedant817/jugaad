@@ -2,7 +2,7 @@
 
 **Track:** Resolution 05 — Stop Procrastinating ("Build an agent that gets everyday tasks done for you")  
 **GitHub repo:** https://github.com/Vedant817/jugaad  
-**Demo video (73s offline walkthrough):** https://github.com/Vedant817/jugaad/releases/tag/v0.1.0 (direct asset: `jugaad-offline-walkthrough.mp4`; replace with live voice video once `SARVAM_API_KEY` is provided)  
+**Demo videos:** https://github.com/Vedant817/jugaad/releases/tag/v0.1.0 — assets: `jugaad-live-walkthrough.mp4` (13s, recorded on the deployed UI 2026-12-25: witness → one question → receipt) and `jugaad-offline-walkthrough.mp4` (73s offline CLI); replace with live voice video once `SARVAM_API_KEY` is provided  
 **Live link:** https://jugaad-eight.vercel.app (verified 2026-12-25: `/`, `/health`, `/languages`, `/sarvam/products`, `/agent/openapi.json`, `/compile`, `/analyze`, `/clarify`, `/execute` all HTTP 200)
 
 ---

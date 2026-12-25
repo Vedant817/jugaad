@@ -248,9 +248,10 @@ flowchart LR
   VA["Samvaad Voice Agent"] -.->|OpenAPI tools| C
 ```
 
-### Offline walkthrough video
+### Walkthrough videos
 
-Recorded 1080p offline walkthrough (73 seconds): [docs/evidence/jugaad-offline-walkthrough.mp4](docs/evidence/jugaad-offline-walkthrough.mp4).
+- **Live UI walkthrough (13s, recorded on the deployed site):** [jugaad-live-walkthrough.mp4](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-live-walkthrough.mp4) — Compile & Verify → Z3 witness (Sunday · Kumar · ₹5,001) → answer "Skip Sunday" → Verified clean → execution receipt.
+- **Offline CLI walkthrough (73s, 1080p):** [docs/evidence/jugaad-offline-walkthrough.mp4](docs/evidence/jugaad-offline-walkthrough.mp4).
 
 ---
 
