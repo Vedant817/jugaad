@@ -92,3 +92,19 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 **D2-4:** > Sarvam Prism as a fail-closed gate + Token Factory cross-model Z3 consensus: JUGAAD only executes what two independent checks allow. Untrusted LLM proposes, Z3 disposes. @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
 **D2-5:** > Honest eng log: sarvam-105b-conversations ~350ms p50 live, but strict > occasionally weakened to >= on Hinglish thresholds. A narrow guard fixed dev equivalence 13/16 → 15/16. Failure modes published, not hidden. @SarvamAI #SarvamYearEndHackathon
+
+---
+
+## 5. Final Submission Checklist (Discord form, before Dec 30 — target stage: Shipped, +20)
+
+- [ ] Registered email: `vedantmahajan271@gmail.com` · Name: Vedant Mahajan · Solo (no team)
+- [ ] Track: Resolution 05 — Stop Procrastinating
+- [ ] Repo (public): https://github.com/Vedant817/jugaad
+- [ ] Live demo: https://jugaad-eight.vercel.app
+- [ ] Videos: live UI walkthrough (13s) `releases/download/v0.1.0/jugaad-live-walkthrough.mp4` + offline CLI (73s) `jugaad-offline-walkthrough.mp4`; release page: https://github.com/Vedant817/jugaad/releases/tag/v0.1.0
+- [ ] Pitch deck: `docs/JUGAAD_PITCH_DECK.pdf` (also on release) · Judge entry: `docs/JUDGE_BRIEF.md`
+- [ ] Products (10, official names): Sarvam 105B · Token Factory · Sarvam Prism · Saaras · Bulbul · Dictate · Mayura / Sarvam Translate · Document AI · Voice Agents · Content Studio (do NOT claim Cowork — no public API)
+- [ ] Languages: 10 Indian + Hinglish + en-IN (see `/languages`)
+- [ ] Evidence line: frozen live dev 16/16 compiled, 15/16 equivalent; heldout 18/18, 13/18; ~350ms p50; synthetic voice 3/3 (`docs/EVALUATION.md §3.16`)
+- [ ] Optional upgrade if key provided before deadline: record live-voice demo with `SARVAM_API_KEY` and swap the release video asset (same URL, `--clobber`)
+- [ ] Submit before Dec 30, 12:00 AM IST; then send a final leaderboard `#update` claiming Shipped stage
