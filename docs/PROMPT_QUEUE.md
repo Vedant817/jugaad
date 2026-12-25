@@ -1,0 +1,67 @@
+# JUGAAD — Competitor-Inspired Improvement Prompt Queue
+
+Derived 2026-12-25 evening from the Sarvam hackathon wall corpus (120 submitted
+posts, 82 handles) plus live X search (`#SarvamYearEndHackathon`) and direct
+inspection of competitor demos. A continuous agent works this queue top-down:
+implement the smallest version of the highest-priority unchecked prompt, run the
+focused tests, commit, tick the box, repeat. **Guardrails:** never submit
+hackathon forms/posts, never change Sarvam default models/endpoints, keep the
+offline fixture path working with no key, every change verified by a test run.
+
+## Evidence (source posts/demos)
+
+| Entry | Pattern worth stealing |
+| --- | --- |
+| [Suno](https://suno-voice.vercel.app/) (@shareefsheik34 ×5 wall posts) | One widget, emotional H1 ("Your words, their language."), Speak/Text toggle, one CTA; Roman-script input ("type Telugu in Roman letters, no Telugu keyboard needed"); consent guardrail marketed as a feature |
+| [Docket demo](https://www.mydocket.store/demo) (@QubitSuperposed) | Single "Start the demo" CTA, reassurance line ("No login… Nothing is sent… closes after 24 hours"), **"Things to try" checklist** of scripted scenarios |
+| APNA (@rupakbera21) | "Calm, Apple-inspired" polish: frosted nav, refined type/spacing, micro-interactions, clean cards; palette/logo locked first; named screens (Ghar, Record, Review, Radio) make it feel complete |
+| KARYA (@aadivsaaho) | Credibility numbers in the post: "31 tests, mobile/desktop and live verification passed" |
+| Saath / Trunk Call | One-line outcome pitch ("You speak your language. Nani hears hers, in your voice." / "The whole internet, one phone call away") + GIF + live/repo link in every post |
+| KoshAI / Sankalp Saathi | Approval pattern ("Nothing is saved until you say yes"); honest Live/Demo status badges in UI |
+
+Wall corpus stats: 105B mentioned in 18 posts, Bulbul 16, Saaras 11, Prism 7;
+54/120 posts carry a media/demo link. Most Day-1 posts are announcements —
+the polished, single-CTA live demos above are the exception and read as
+"fully functional products" (240+ quality-point projects look like this).
+
+## Queue (priority order)
+
+- [ ] **P1 — Guided demo mode ("Start the demo")**: one hero CTA auto-runs the
+  Hinglish sample end-to-end (compile → witness → suggested answer → verified
+  clean → receipt) with step highlighting; cancel anytime; works in fixture
+  mode with no key. *Why:* Docket pattern; judges see the whole product in <30s
+  without reading anything. *Acceptance:* fresh visitor reaches a receipt with
+  ≤2 clicks; existing manual flow untouched; UI tests cover the guided path.
+- [ ] **P2 — "Things to try" checklist card**: five scripted one-click
+  scenarios (Sunday·Kumar witness, Sharma exception, Monday ₹5,001 boundary,
+  Marathi ₹5,000→₹8,000 diff, speak/type Tamil rule), each auto-filling the
+  workspace. *Acceptance:* each card drives the existing flows; no new backend.
+- [ ] **P3 — Hero outcome copy + trust chips**: H1 outcome-first ("Speak your
+  shop rules. Z3 proves them before they run."), subline naming 10 languages +
+  Hinglish, chips: 10 Sarvam products · works offline, no key · deterministic
+  receipts. Single primary CTA scrolls to Step 1. *Acceptance:* above-the-fold
+  on mobile viewport; copy matches verified claims only.
+- [ ] **P4 — Credibility strip**: live-verified numbers near the hero/sidebar:
+  217 tests green · frozen live dev 16/16 compiled, 15/16 equivalent ·
+  heldout 18/18, 13/18 · ~350ms p50 · fingerprint `77fd09e2…`. *Acceptance:*
+  numbers traceable to `docs/EVALUATION.md §3.16`; no new claims.
+- [ ] **P5 — Roman/Hinglish-first onboarding copy**: sample area leads with
+  "Type or speak Hinglish — no Hindi keyboard needed" (Suno pattern); keep
+  native-script samples one tap away. *Acceptance:* copy-only + sample order.
+- [ ] **P6 — Safety/consent line at Execute**: "Nothing leaves this browser /
+  server until you press Execute; receipts are stored locally; replay is
+  idempotent" microcopy by the Execute button + README limits alignment.
+  *Acceptance:* copy matches actual service behavior (verify in `service.py`).
+- [ ] **P7 — Step progress rail + success micro-interactions**: Steps 1–4 get
+  persistent progress indicators and a subtle success state on "Verified
+  clean" (APNA pattern). CSS/JS only. *Acceptance:* no layout shift on mobile;
+  existing UI tests green.
+- [ ] **P8 — Chaptered demo video**: re-record the live walkthrough with
+  caption cards per beat (Witness → One question → Receipt) and replace the
+  release asset (same URL). *Acceptance:* mp4 ≤5MB, plays in GitHub release.
+
+## Daily external actions (not agent-autonomous)
+
+- Day-2..5 posts from `docs/SUBMISSION_PACK.md` (agent prepares; posting needs
+  the owner's logged-in X via Browse — see scheduled Day-2 task).
+- Final Shipped submission before Dec 30 from `docs/SUBMISSION_PACK.md` §5.
