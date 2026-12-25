@@ -102,3 +102,22 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   - `.venv\Scripts\python -m unittest tests.test_verifier -v` → exit 0 (`Ran 21 tests in 1.803s — OK`)
   - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 15/15 modules passed in 28.02s`)
   - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → byte match (`DEMO_BYTE_MATCH: True 6650`)
+
+## 2026-12-25 — P0-2: Crash-during-dispatch durability proof & single-writer lock
+
+- `src/jugaad/store.py`: added non-blocking OS single-writer lock (`<path>.lock`
+  via `msvcrt.locking` on Windows / `fcntl.flock` on POSIX, failing closed with
+  `StoreLockError`), enabled SQLite `WAL` mode + `busy_timeout=5000` on file DBs,
+  and added `update_dispatch(attempt_id, status, error)` while returning row id
+  from `record_dispatch`.
+- `src/jugaad/service.py`: records a `"pending"` dispatch attempt **before**
+  invoking `_dispatcher`, then updates it to `"ok"` or `"failed"`, so even a
+  hard process kill mid-dispatch leaves a durable audit entry.
+- `tests/test_durability.py`: real subprocess `os._exit(9)` crash test between
+  receipt commit and dispatch completion proves pending audit row survives,
+  replay returns `replayed=True` with 0 new dispatches, failed dispatches stay
+  audited without retrying on replay, and a second writer raises `StoreLockError`.
+- Verification:
+  - `.venv\Scripts\python -m unittest tests.test_durability -v` → exit 0 (`Ran 3 tests in 0.945s — OK`)
+  - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 16/16 modules passed in 29.26s`)
+  - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`

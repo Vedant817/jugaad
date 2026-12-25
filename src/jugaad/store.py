@@ -13,11 +13,21 @@ before multi-process deployment.
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
+
+
+class StoreLockError(RuntimeError):
+    """Raised when another writer already holds the SQLite store lock."""
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS programs (
@@ -51,19 +61,72 @@ def _now() -> str:
 
 
 class Store:
-    """SQLite-backed durable store. ``path=":memory:"`` works for tests."""
+    """SQLite-backed durable store. ``path=":memory:"`` works for tests.
 
-    def __init__(self, path: str | Path = ":memory:"):
+    File-backed stores acquire a non-blocking OS-level single-writer lock
+    (``<path>.lock``) for the lifetime of the store so a second writer process
+    fails closed with :class:`StoreLockError` instead of racing on SQLite.
+    """
+
+    def __init__(self, path: str | Path = ":memory:", *, enforce_single_writer: bool = True):
         self.path = str(path)
         self._lock = threading.RLock()
-        self._conn = sqlite3.connect(self.path, check_same_thread=False)
-        self._conn.row_factory = sqlite3.Row
-        with self._lock, self._conn:
-            self._conn.executescript(_SCHEMA)
+        self._lock_fh: Any | None = None
+        if enforce_single_writer and self.path != ":memory:":
+            self._acquire_writer_lock()
+        try:
+            self._conn = sqlite3.connect(self.path, check_same_thread=False)
+            self._conn.row_factory = sqlite3.Row
+            with self._lock, self._conn:
+                if self.path != ":memory:":
+                    self._conn.execute("PRAGMA journal_mode=WAL")
+                    self._conn.execute("PRAGMA busy_timeout=5000")
+                self._conn.executescript(_SCHEMA)
+        except Exception:
+            self._release_writer_lock()
+            raise
+
+    def _acquire_writer_lock(self) -> None:
+        lock_path = Path(f"{self.path}.lock")
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        fh = open(lock_path, "a+b")
+        try:
+            if os.name == "nt":
+                fh.seek(0)
+                if fh.seek(0, os.SEEK_END) == 0:
+                    fh.write(b"1")
+                    fh.flush()
+                fh.seek(0)
+                msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            fh.close()
+            raise StoreLockError(f"SQLite store {self.path!r} is already locked by another writer") from exc
+        self._lock_fh = fh
+
+    def _release_writer_lock(self) -> None:
+        fh = self._lock_fh
+        self._lock_fh = None
+        if fh is None:
+            return
+        try:
+            if os.name == "nt":
+                fh.seek(0)
+                msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        finally:
+            fh.close()
 
     def close(self) -> None:
         with self._lock:
-            self._conn.close()
+            try:
+                self._conn.close()
+            finally:
+                self._release_writer_lock()
 
     # -- programs -----------------------------------------------------------
 
@@ -125,12 +188,20 @@ class Store:
 
     # -- dispatch attempts --------------------------------------------------
 
-    def record_dispatch(self, receipt_id: str, action: dict[str, Any], status: str, error: str | None = None) -> None:
+    def record_dispatch(self, receipt_id: str, action: dict[str, Any], status: str, error: str | None = None) -> int:
         with self._lock, self._conn:
-            self._conn.execute(
+            cur = self._conn.execute(
                 "INSERT INTO dispatch_attempts (receipt_id, action_json, status, error, created_at)"
                 " VALUES (?, ?, ?, ?, ?)",
                 (receipt_id, json.dumps(action, ensure_ascii=False), status, error, _now()),
+            )
+            return int(cur.lastrowid)
+
+    def update_dispatch(self, attempt_id: int, status: str, error: str | None = None) -> None:
+        with self._lock, self._conn:
+            self._conn.execute(
+                "UPDATE dispatch_attempts SET status = ?, error = ? WHERE id = ?",
+                (status, error, attempt_id),
             )
 
     def list_dispatch_attempts(self, receipt_id: str) -> list[dict[str, Any]]:

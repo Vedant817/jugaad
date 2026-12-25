@@ -413,12 +413,13 @@ class JugaadService:
                 raise ServiceError(409, "IdempotencyConflict", "receipt id collision") from None
             context = {"event": event, "receipt_id": receipt.receipt_id, "state": receipt.state}
             for action in receipt.actions:
+                attempt_id = self.store.record_dispatch(receipt.receipt_id, dict(action), "pending")
                 try:
                     self._dispatcher(action, context)
-                    self.store.record_dispatch(receipt.receipt_id, dict(action), "ok")
+                    self.store.update_dispatch(attempt_id, "ok")
                     attempts.append({"action": dict(action), "status": "ok", "error": None})
                 except Exception as exc:  # dispatcher failure is recorded, receipt stays durable
-                    self.store.record_dispatch(receipt.receipt_id, dict(action), "failed", str(exc))
+                    self.store.update_dispatch(attempt_id, "failed", str(exc))
                     attempts.append({"action": dict(action), "status": "failed", "error": str(exc)})
         return {"receipt": receipt_dict, "explanation": explain_receipt(program, receipt), "dispatch_attempts": attempts}
 
