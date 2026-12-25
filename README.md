@@ -5,10 +5,12 @@ Speak a rule in the language you think in. JUGAAD turns it into canonical typed 
 
 > Hackathon track: **Resolution 05 — Stop Procrastinating** ("Build an agent that gets everyday tasks done for you"), Sarvam AI Year-End Hackathon, Dec 25–30, 2026.
 >
+> **Live demo:** https://jugaad-eight.vercel.app · **GitHub:** https://github.com/Vedant817/jugaad · **Demo video (73s):** https://github.com/Vedant817/jugaad/releases/tag/v0.1.0
+>
 > **Start here (judges):** [docs/JUDGE_BRIEF.md](docs/JUDGE_BRIEF.md) — Track 05 pitch, 90-second reproducible walkthrough, verified CLI commands, and limits.
 > **Submission pack:** [docs/SUBMISSION_PACK.md](docs/SUBMISSION_PACK.md) — Track 05 write-up, Sarvam product catalog (9 API-backed products, 10 Indian languages), feedback notes, and demo checklist.
 >
-> Status: **offline prototype + HTTP service/voice UI + durable SQLite store + 9-product Sarvam API layer + 10 Indian languages verified (run `python -m unittest discover -s tests` for the current count). Frozen live dev + first heldout evidence and 3/3 synthetic voice dry-run passes (`sarvam-105b-conversations`, Saaras v4, Bulbul v4 Flash): [docs/EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) ([dev](docs/evidence/2026-12-25-dev.json), [heldout](docs/evidence/2026-12-25-heldout.json)). Newly added Sarvam integrations (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, `voice_agents`) and 7 additional Indian-language fixtures are contract-tested offline; live verification awaits a fresh `SARVAM_API_KEY`. No human speech or external notification delivery proof.** See [Limits](#limits--honest-status).
+> Status: **live on Vercel (`https://jugaad-eight.vercel.app`, note serverless `/tmp` SQLite is ephemeral across cold starts; local `jugaad serve` uses durable SQLite) + HTTP service/voice UI + 9-product Sarvam API layer + 10 Indian languages verified (`190/190` tests OK). Frozen live dev + first heldout evidence and 3/3 synthetic voice dry-run passes (`sarvam-105b-conversations`, Saaras v4, Bulbul v4 Flash): [docs/EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) ([dev](docs/evidence/2026-12-25-dev.json), [heldout](docs/evidence/2026-12-25-heldout.json)). Newly added Sarvam integrations (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, `voice_agents`) and 7 additional Indian-language fixtures are contract-tested offline; live verification awaits a fresh `SARVAM_API_KEY`. No human speech or external notification delivery proof.** See [Limits](#limits--honest-status).
 
 ---
 

@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+*.egg-info/
+tests/
+docs/evidence/*.mp4
+research/
+*.db
+*.db-*

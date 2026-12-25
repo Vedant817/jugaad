@@ -73,3 +73,8 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
    - Localized day maps, witness-question templates, and native-script negative-first cue patterns in `explanation.py`
 3. **UI & reliability**: upgraded `src/jugaad/ui/*` for 10 Indian languages + 9-product stack rail + Doc AI/Dictate/Mayura/Consensus controls; fixed `compileSeq` cancellation race in `markStale()` and `synthesize()` backwards-compatibility in `service.py`; added `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` headers and `HEAD /health`; added `Dockerfile` + `render.yaml`.
 4. **Verification**: `python -m unittest discover -s tests` → **190 tests OK** (59.152s), including headless browser live-stub & offline tests; `jugaad demo` byte-identical to `examples/demo-output.txt`.
+5. **Deployment & release (2026-12-25)**:
+   - Public GitHub repo pushed: `https://github.com/Vedant817/jugaad` (`main`)
+   - Release `v0.1.0` with walkthrough MP4 published: `https://github.com/Vedant817/jugaad/releases/tag/v0.1.0`
+   - Render returned `402 billing_suspended`; Railway returned free-plan resource limit; deployed live on **Vercel Python Functions** (`api/index.py`, `vercel.json`): **`https://jugaad-eight.vercel.app`**
+   - Live HTTPS smoke-test passed: `/`, `/ui/styles.css`, `/ui/app.js`, `/health` (`indian_langs=10`, `sarvam_products=9`), `/languages`, `/sarvam/products`, `/agent/openapi.json`, `/compile` (`fp=77fd09e2...`), `/analyze` (Hindi witness question `₹5,001`), `/clarify` (`ok=True`, `preferred=R1`), `/execute` (`dry_run=True`, `rcpt_0a8b60a4...`) all HTTP 200. (Note: serverless `/tmp/jugaad.db` is ephemeral across cold starts; local `jugaad serve` uses durable SQLite.)

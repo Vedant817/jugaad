@@ -2,8 +2,8 @@
 
 **Track:** Resolution 05 — Stop Procrastinating ("Build an agent that gets everyday tasks done for you")  
 **GitHub repo:** https://github.com/Vedant817/jugaad  
-**Demo video (73s offline walkthrough):** https://github.com/Vedant817/jugaad/blob/main/docs/evidence/jugaad-offline-walkthrough.mp4 (replace with live voice video once `SARVAM_API_KEY` is provided)  
-**Live link:** _(updated after Render deploy completes)_
+**Demo video (73s offline walkthrough):** https://github.com/Vedant817/jugaad/releases/tag/v0.1.0 (direct asset: `jugaad-offline-walkthrough.mp4`; replace with live voice video once `SARVAM_API_KEY` is provided)  
+**Live link:** https://jugaad-eight.vercel.app (verified 2026-12-25: `/`, `/health`, `/languages`, `/sarvam/products`, `/agent/openapi.json`, `/compile`, `/analyze`, `/clarify`, `/execute` all HTTP 200)
 
 ---
 
@@ -12,8 +12,8 @@
 - **Registered email:** _(fill your Luma registration email)_
 - **Name:** Vedant Mahajan
 - **GitHub repo (public):** `https://github.com/Vedant817/jugaad`
-- **Live link:** _(Render URL once verified)_
-- **Demo video:** _(Playable URL once uploaded/released)_
+- **Live link:** `https://jugaad-eight.vercel.app`
+- **Demo video:** `https://github.com/Vedant817/jugaad/releases/tag/v0.1.0`
 - **Sarvam products selected (9 — all wired in code with documented endpoints):**
   - Sarvam 105B (`POST /v2/chat/completions`, `sarvam-105b-conversations`) — live dev/heldout evaluated (§3.16)
   - Saaras (`POST /speech-to-text`, `saaras:v4`, `codemix`) — 3/3 synthetic voice passes (§3.16)
