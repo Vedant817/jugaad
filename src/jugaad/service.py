@@ -49,6 +49,7 @@ from .verifier import (
     ResolutionError,
     SchemaMismatchError,
     VerificationError,
+    VerificationTimeoutError,
     analyze,
     semantic_diff,
 )
@@ -257,6 +258,8 @@ class JugaadService:
         started = time.perf_counter()
         try:
             report = analyze(program)
+        except VerificationTimeoutError as exc:
+            raise ServiceError(503, "VerificationTimeout", str(exc)) from exc
         except VerificationError as exc:
             raise ServiceError(502, "VerificationError", str(exc)) from exc
         lang = str(payload.get("lang") or "hi-Latn")
@@ -387,6 +390,8 @@ class JugaadService:
 
         try:
             report = analyze(program)
+        except VerificationTimeoutError as exc:
+            raise ServiceError(409, "VerificationTimeout", str(exc)) from exc
         except VerificationError as exc:
             raise ServiceError(502, "VerificationError", str(exc)) from exc
         if report.conflicts:
@@ -450,6 +455,8 @@ class JugaadService:
             raise ServiceError(409, "SchemaMismatchError", str(exc)) from exc
         except ConflictedProgramError as exc:
             raise ServiceError(409, "ConflictedProgramError", str(exc)) from exc
+        except VerificationTimeoutError as exc:
+            raise ServiceError(503, "VerificationTimeout", str(exc)) from exc
         except VerificationError as exc:
             raise ServiceError(502, "VerificationError", str(exc)) from exc
         return {"report": report.to_dict(), "explanations": [explain_diff(d) for d in report.differences]}

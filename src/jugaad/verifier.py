@@ -10,6 +10,7 @@ The LLM is never consulted for correctness.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -47,10 +48,27 @@ from .ir import (
 )
 
 PREFERRED_STRINGS = ("Kumar", "Verma", "Gupta", "Sharma", "Priya", "guest", "other")
+DEFAULT_SOLVER_TIMEOUT_MS = 5000
 
 
 class VerificationError(RuntimeError):
     """Unexpected solver result (for example `unknown`)."""
+
+
+class VerificationTimeoutError(VerificationError):
+    """Z3 returned `unknown` (including timeout); verifier fails closed."""
+
+
+def resolve_solver_timeout_ms(timeout_ms: int | None = None) -> int:
+    """Resolve positive per-check Z3 timeout in ms (arg > $JUGAAD_Z3_TIMEOUT_MS > default)."""
+    if timeout_ms is None:
+        raw = os.environ.get("JUGAAD_Z3_TIMEOUT_MS")
+        resolved = int(raw) if raw not in (None, "") else DEFAULT_SOLVER_TIMEOUT_MS
+    else:
+        resolved = timeout_ms
+    if type(resolved) is not int or resolved <= 0:
+        raise ValueError(f"timeout_ms must be a positive integer, got {resolved!r}")
+    return resolved
 
 
 class ResolutionError(ValueError):
@@ -173,11 +191,12 @@ class DiffReport:
 
 
 class _SolverContext:
-    def __init__(self, schema: Schema):
+    def __init__(self, schema: Schema, *, timeout_ms: int | None = None):
         # Dedicated Z3 context per analysis/diff call: Z3's global context is
         # not thread-safe under ThreadingHTTPServer and can race at interpreter
         # teardown (Z3_del_context access violation).
         self.ctx = Context()
+        self.timeout_ms = resolve_solver_timeout_ms(timeout_ms)
         self.schema = schema
         self.vars: dict[str, Any] = {}
         self.specs: dict[str, Any] = {}
@@ -269,15 +288,33 @@ class _SolverContext:
             return self.or_expr(parts) if parts else self.bool_val(False)
         raise TypeError(f"unsupported formula node {type(formula).__name__}")
 
-    def is_unsat(self, formulas: Sequence[Any]) -> bool:
+    def _make_solver(self) -> Any:
         solver = Solver(ctx=self.ctx)
+        solver.set("timeout", self.timeout_ms)
+        return solver
+
+    def _make_optimize(self) -> Any:
+        opt = Optimize(ctx=self.ctx)
+        opt.set("timeout", self.timeout_ms)
+        return opt
+
+    def is_unsat(self, formulas: Sequence[Any]) -> bool:
+        solver = self._make_solver()
         solver.add(*self.domains)
         solver.add(*formulas)
-        return solver.check() == unsat
+        result = solver.check()
+        if result == unsat:
+            return True
+        if result == sat:
+            return False
+        reason = solver.reason_unknown()
+        raise VerificationTimeoutError(
+            f"Z3 solver returned unknown (timeout_ms={self.timeout_ms}): {reason}"
+        )
 
     def _solve_model(self, formulas: Sequence[Any]) -> Any | None:
         """Return a Z3 model, or None when the constraints are UNSAT."""
-        opt = Optimize(ctx=self.ctx)
+        opt = self._make_optimize()
         opt.add(*self.domains)
         opt.add(*formulas)
         for qualified in sorted(self.vars):
@@ -288,14 +325,17 @@ class _SolverContext:
             return None
         if result != sat:
             # Fall back to a plain solver for robustness across Z3 versions.
-            solver = Solver(ctx=self.ctx)
+            solver = self._make_solver()
             solver.add(*self.domains)
             solver.add(*formulas)
             plain = solver.check()
             if plain == unsat:
                 return None
             if plain != sat:
-                raise VerificationError("solver returned unknown for witness extraction")
+                reason = solver.reason_unknown()
+                raise VerificationTimeoutError(
+                    f"Z3 witness solver returned unknown (timeout_ms={self.timeout_ms}): {reason}"
+                )
             return solver.model()
         return opt.model()
 
@@ -303,11 +343,17 @@ class _SolverContext:
         self, var: Any, candidates: Iterable[Any], constraints: Sequence[Any], spec: Any
     ) -> Any | None:
         for candidate in candidates:
-            solver = Solver(ctx=self.ctx)
+            solver = self._make_solver()
             solver.add(*constraints)
             solver.add(var == self.z3_value(spec, candidate))
-            if solver.check() == sat:
+            result = solver.check()
+            if result == sat:
                 return candidate
+            if result != unsat:
+                reason = solver.reason_unknown()
+                raise VerificationTimeoutError(
+                    f"Z3 probe solver returned unknown (timeout_ms={self.timeout_ms}): {reason}"
+                )
         return None
 
     def extract_witness(self, formulas: Sequence[Any]) -> dict[str, dict[str, Any]] | None:
@@ -355,9 +401,14 @@ class _SolverContext:
                         break
             if chosen is None and spec.type == "str":
                 # No preferred probe works; take any concrete string from a model.
-                solver = Solver(ctx=self.ctx)
+                solver = self._make_solver()
                 solver.add(*constraints)
-                if solver.check() != sat:
+                plain = solver.check()
+                if plain != sat:
+                    if plain != unsat:
+                        raise VerificationTimeoutError(
+                            f"Z3 fallback solver returned unknown (timeout_ms={self.timeout_ms}): {solver.reason_unknown()}"
+                        )
                     raise VerificationError(f"no value satisfies constraints for {qualified}")
                 fallback = solver.model().eval(var, model_completion=True)
                 chosen = fallback.as_string() if hasattr(fallback, "as_string") else ""
@@ -368,9 +419,9 @@ class _SolverContext:
         return state
 
 
-def analyze(program: Program) -> Analysis:
+def analyze(program: Program, *, timeout_ms: int | None = None) -> Analysis:
     """Run dead-rule, conflict and override analyses over a program."""
-    ctx = _SolverContext(program.schema)
+    ctx = _SolverContext(program.schema, timeout_ms=timeout_ms)
     encoded = {rule.id: ctx.encode(rule.guard) for rule in program.rules}
     rules = program.rules
 
@@ -496,7 +547,7 @@ def _effect_expr(program: Program, ctx: _SolverContext, event: str, effect_key: 
     return expr
 
 
-def semantic_diff(old: Program, new: Program) -> DiffReport:
+def semantic_diff(old: Program, new: Program, *, timeout_ms: int | None = None) -> DiffReport:
     """Prove behavioural equivalence or return concrete counterexamples.
 
     Both programs must share a schema and be conflict-free. For each event and
@@ -506,9 +557,9 @@ def semantic_diff(old: Program, new: Program) -> DiffReport:
     """
     if old.schema.to_dict() != new.schema.to_dict():
         raise SchemaMismatchError("semantic diff needs identical schemas")
-    if analyze(old).conflicts or analyze(new).conflicts:
+    if analyze(old, timeout_ms=timeout_ms).conflicts or analyze(new, timeout_ms=timeout_ms).conflicts:
         raise ConflictedProgramError("resolve conflicts in both programs before semantic diff")
-    ctx = _SolverContext(old.schema)
+    ctx = _SolverContext(old.schema, timeout_ms=timeout_ms)
     keys = sorted(
         {(r.event, r.effect_key) for r in old.rules}
         | {(r.event, r.effect_key) for r in new.rules}

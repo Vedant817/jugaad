@@ -121,3 +121,19 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   - `.venv\Scripts\python -m unittest tests.test_durability -v` → exit 0 (`Ran 3 tests in 0.945s — OK`)
   - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 16/16 modules passed in 29.26s`)
   - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`
+
+## 2026-12-25 — P0-3: Configurable Z3 timeout guard (fail-closed)
+
+- `src/jugaad/verifier.py`: added `DEFAULT_SOLVER_TIMEOUT_MS = 5000`,
+  `VerificationTimeoutError(VerificationError)`, and `resolve_solver_timeout_ms()`
+  (`timeout_ms` arg > `$JUGAAD_Z3_TIMEOUT_MS` > 5000 ms; non-positive ints rejected).
+  Every Z3 `Solver`/`Optimize` call sets `timeout`, and any `unknown` result now
+  raises `VerificationTimeoutError` instead of silently returning `False` in `is_unsat`.
+- `src/jugaad/service.py`: `/execute` fails closed with HTTP `409 VerificationTimeout`
+  (zero dispatches); `/analyze` and `/diff` return `503 VerificationTimeout`.
+- `tests/test_verifier.py`: added `SolverTimeoutTests` (confirmed red before fix,
+  green after).
+- Verification:
+  - `.venv\Scripts\python -m unittest tests.test_verifier -v` → exit 0 (`Ran 22 tests in 2.010s — OK`)
+  - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 16/16 modules passed in 26.54s`)
+  - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`

@@ -370,5 +370,46 @@ class SemanticDiffTests(unittest.TestCase):
         self.assertTrue(semantic_diff(old, renamed).equivalent)
 
 
+class SolverTimeoutTests(unittest.TestCase):
+    def test_timeout_unknown_fails_closed_never_silent_pass(self):
+        import os
+        from unittest import mock
+        from z3 import unknown as z3_unknown
+        from jugaad.service import JugaadService, ServiceError
+        from jugaad.store import Store
+        from jugaad.verifier import VerificationTimeoutError, resolve_solver_timeout_ms
+
+        program = compile_session("hinglish_resolved_5000").program
+        with mock.patch.dict(os.environ, {"JUGAAD_Z3_TIMEOUT_MS": "2500"}):
+            self.assertEqual(resolve_solver_timeout_ms(None), 2500)
+        self.assertEqual(resolve_solver_timeout_ms(750), 750)
+        with self.assertRaises(ValueError):
+            analyze(program, timeout_ms=0)
+        with self.assertRaises(ValueError):
+            analyze(program, timeout_ms=-5)
+
+        # Simulate Z3 returning `unknown` (timeout): analyze() MUST raise VerificationTimeoutError.
+        with mock.patch("jugaad.verifier.Solver.check", return_value=z3_unknown), \
+             mock.patch("jugaad.verifier.Solver.reason_unknown", return_value="timeout"):
+            with self.assertRaises(VerificationTimeoutError):
+                analyze(program, timeout_ms=10)
+
+        # Service /execute must fail closed (409) with zero dispatches on solver timeout.
+        svc = JugaadService(store=Store(":memory:"))
+        try:
+            with mock.patch("jugaad.service.analyze", side_effect=VerificationTimeoutError("timeout")):
+                with self.assertRaises(ServiceError) as ctx:
+                    svc.execute({
+                        "session": "hinglish_resolved_5000",
+                        "event": "balance_updated",
+                        "state": {"customer": {"balance": 6000, "name": "Kumar"}, "context": {"day": "sunday", "hour": 11}},
+                    })
+                self.assertEqual(ctx.exception.status, 409)
+                self.assertEqual(ctx.exception.error_type, "VerificationTimeout")
+                self.assertEqual(svc.dispatched, [])
+        finally:
+            svc.store.close()
+
+
 if __name__ == "__main__":
     unittest.main()
