@@ -62,15 +62,17 @@ from jugaad.sarvam import (
 )
 from jugaad.verifier import Analysis, Conflict, analyze
 
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+
+from _voice_common import BudgetedSarvamClient, compute_call_budget as _compute_call_budget, redact_secret
+
 DEFAULT_RULE_UTTERANCES = (
     "Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, toh mujhe bata dena. Lekin Sharma ji ko exclude kar dena.",
     "Sunday ko kisi ke liye notification nahi chahiye.",
 )
 DEFAULT_ANSWER_TEXT = "Sunday ko bhi bhej do"
-
-_HEADER_SECRET_RE = re.compile(
-    r"(?i)(api-subscription-key|authorization)\s*[:=]\s*([^\s,;'\"]+)"
-)
 
 
 class AcceptanceError(AssertionError):
@@ -86,11 +88,7 @@ def _state(day: str, balance: int, name: str, hour: int = 11) -> dict[str, Any]:
 
 
 def _redact(text: str, secret: str | None = None) -> str:
-    cleaned = text
-    if secret:
-        cleaned = cleaned.replace(secret, "[REDACTED]")
-    cleaned = _HEADER_SECRET_RE.sub(r"\1=[REDACTED]", cleaned)
-    return cleaned[:500]
+    return redact_secret(text, secret, limit=500)
 
 
 def _audio_mode(rules_synthetic: bool, answer_synthetic: bool) -> str:
@@ -101,68 +99,16 @@ def _audio_mode(rules_synthetic: bool, answer_synthetic: bool) -> str:
     return "hybrid"
 
 
-def _compute_call_budget(rule_count: int, rules_synthetic: bool, answer_synthetic: bool) -> dict[str, int]:
-    tts = (rule_count if rules_synthetic else 0) + 1 + (1 if answer_synthetic else 0)
-    stt = rule_count + 1
-    chat = rule_count
-    return {"tts": tts, "stt": stt, "chat": chat, "total": tts + stt + chat}
-
-
-class _BudgetedClient:
-    """Thin proxy that counts Sarvam calls and forbids retries/overruns."""
+class _BudgetedClient(BudgetedSarvamClient):
+    """Voice acceptance budget proxy bound to AcceptanceError / CallBudgetError."""
 
     def __init__(self, inner: Any, budget: dict[str, int]):
-        self._inner = inner
-        self._budget = dict(budget)
-        self.counts = {"tts": 0, "stt": 0, "chat": 0}
-
-    def _consume(self, kind: str) -> None:
-        if self.counts[kind] >= self._budget[kind]:
-            raise CallBudgetError(
-                f"{kind} call budget exceeded ({self.counts[kind]}/{self._budget[kind]}); retries are disabled"
-            )
-        self.counts[kind] += 1
-
-    def synthesize(
-        self,
-        text: str,
-        language_code: str = "hi-IN",
-        speaker: str | None = None,
-        model: str = DEFAULT_TTS_MODEL,
-    ) -> bytes:
-        self._consume("tts")
-        audio = self._inner.synthesize(text, language_code=language_code, speaker=speaker, model=model)
-        if not isinstance(audio, (bytes, bytearray)) or not audio:
-            raise AcceptanceError("Bulbul TTS returned empty audio bytes")
-        return bytes(audio)
-
-    def transcribe(
-        self,
-        audio_path: str | os.PathLike[str],
-        language_code: str = "unknown",
-        mode: str = "codemix",
-        model: str = DEFAULT_STT_MODEL,
-    ) -> dict[str, Any]:
-        self._consume("stt")
-        result = self._inner.transcribe(
-            audio_path, language_code=language_code, mode=mode, model=model
+        super().__init__(
+            inner,
+            budget,
+            error_cls=AcceptanceError,
+            budget_error_cls=CallBudgetError,
         )
-        if not isinstance(result, dict):
-            raise AcceptanceError("Saaras STT returned non-object response")
-        return result
-
-    def parse_rules(
-        self,
-        utterance: str,
-        schema: Schema,
-        lang_hint: str | None = None,
-        model: str = DEFAULT_CHAT_MODEL,
-    ) -> list[dict[str, Any]]:
-        self._consume("chat")
-        return self._inner.parse_rules(utterance, schema, lang_hint=lang_hint, model=model)
-
-    def used(self) -> dict[str, int]:
-        return {**self.counts, "total": sum(self.counts.values())}
 
 
 @dataclass(frozen=True)

@@ -10,7 +10,9 @@ The LLM is never consulted for correctness.
 """
 from __future__ import annotations
 
+from collections import OrderedDict
 import os
+import threading
 from dataclasses import dataclass
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -49,6 +51,36 @@ from .ir import (
 
 PREFERRED_STRINGS = ("Kumar", "Verma", "Gupta", "Sharma", "Priya", "guest", "other")
 DEFAULT_SOLVER_TIMEOUT_MS = 5000
+MAX_FAST_BRANCHES = 64
+MAX_FAST_CELLS = 256
+_ANALYSIS_CACHE_MAX = 256
+_ANALYSIS_CACHE: "OrderedDict[tuple[str, str], Analysis]" = OrderedDict()
+_ANALYSIS_CACHE_LOCK = threading.Lock()
+# Serializes Z3 native C++ calls/teardown on Windows (z3-solver 5.5.0 can hang
+# inside Py_FinalizeEx / Z3_del_context after concurrent Context() churn).
+# The pure-Python monadic fast path never acquires this lock.
+_Z3_LOCK = threading.RLock()
+
+
+def clear_analysis_cache() -> None:
+    """Clear the bounded in-process memoization cache for analyze()."""
+    with _ANALYSIS_CACHE_LOCK:
+        _ANALYSIS_CACHE.clear()
+
+
+def _analysis_cache_key(program: Program) -> tuple[str, str]:
+    from .ir import canonical_json
+
+    rules_key = [
+        [r.id, r.event, r.priority, r.guard.to_dict(), r.effect_key, r.effect_value]
+        for r in program.rules
+    ]
+    return (canonical_json(program.schema.to_dict()), canonical_json(rules_key))
+
+
+def _validate_backend(backend: str) -> None:
+    if backend not in ("auto", "z3"):
+        raise ValueError(f"backend must be 'auto' or 'z3', got {backend!r}")
 
 
 class VerificationError(RuntimeError):
@@ -192,9 +224,8 @@ class DiffReport:
 
 class _SolverContext:
     def __init__(self, schema: Schema, *, timeout_ms: int | None = None):
-        # Dedicated Z3 context per analysis/diff call: Z3's global context is
-        # not thread-safe under ThreadingHTTPServer and can race at interpreter
-        # teardown (Z3_del_context access violation).
+        # Dedicated Z3 context per analysis/diff call, used and released under
+        # _Z3_LOCK so native teardown never races at interpreter exit.
         self.ctx = Context()
         self.timeout_ms = resolve_solver_timeout_ms(timeout_ms)
         self.schema = schema
@@ -214,6 +245,12 @@ class _SolverContext:
                 var = Int(name, ctx=self.ctx) if isinstance(spec.values[0], int) else String(name, ctx=self.ctx)
             self.vars[qualified] = var
             self._add_domain(qualified, spec, var)
+
+    def close(self) -> None:
+        self.vars.clear()
+        self.specs.clear()
+        self.domains.clear()
+        self.ctx = None
 
     def _add_domain(self, qualified: str, spec: Any, var: Any) -> None:
         if spec.type == "int":
@@ -419,76 +456,597 @@ class _SolverContext:
         return state
 
 
-def analyze(program: Program, *, timeout_ms: int | None = None) -> Analysis:
-    """Run dead-rule, conflict and override analyses over a program."""
-    ctx = _SolverContext(program.schema, timeout_ms=timeout_ms)
-    encoded = {rule.id: ctx.encode(rule.guard) for rule in program.rules}
+# ---------------------------------------------------------------------------
+# Monadic 1D-domain fast-path solver (exact; falls back to Z3 on explosion)
+# ---------------------------------------------------------------------------
+# Every Atom in JUGAAD IR is unary (field op constant), so each conjunction
+# branch factors into independent per-field domains with zero cross-field
+# coupling. Results match Z3 exactly (verified against Z3 oracle in
+# scripts/prove_invariants.py).
+
+_OP_NEGATE = {
+    "==": "!=",
+    "!=": "==",
+    ">": "<=",
+    ">=": "<",
+    "<": ">=",
+    "<=": ">",
+    "in": "not_in",
+    "not_in": "in",
+}
+
+
+@dataclass(frozen=True)
+class _IntDom:
+    lo: int | None
+    hi: int | None
+    neq: frozenset[int] = frozenset()
+
+    def tighten(self) -> "_IntDom | None":
+        lo, hi, neq = self.lo, self.hi, self.neq
+        if neq:
+            while lo is not None and lo in neq:
+                lo += 1
+            while hi is not None and hi in neq:
+                hi -= 1
+            if lo is not None and hi is not None and lo > hi:
+                return None
+            neq = frozenset(
+                v for v in neq
+                if (lo is None or v > lo) and (hi is None or v < hi)
+            )
+        if lo is not None and hi is not None and lo > hi:
+            return None
+        return _IntDom(lo, hi, neq)
+
+    def intersect(self, other: "_IntDom") -> "_IntDom | None":
+        lo = self.lo if other.lo is None else (other.lo if self.lo is None else max(self.lo, other.lo))
+        hi = self.hi if other.hi is None else (other.hi if self.hi is None else min(self.hi, other.hi))
+        return _IntDom(lo, hi, self.neq | other.neq).tighten()
+
+    def apply(self, op: str, value: int) -> "_IntDom | None":
+        lo, hi, neq = self.lo, self.hi, self.neq
+        if op == "==":
+            return self.intersect(_IntDom(value, value))
+        if op == "!=":
+            if (lo is not None and value < lo) or (hi is not None and value > hi):
+                return self
+            return _IntDom(lo, hi, neq | {value}).tighten()
+        if op == ">":
+            return self.intersect(_IntDom(value + 1, None))
+        if op == ">=":
+            return self.intersect(_IntDom(value, None))
+        if op == "<":
+            return self.intersect(_IntDom(None, value - 1))
+        if op == "<=":
+            return self.intersect(_IntDom(None, value))
+        raise VerificationError(f"unsupported operator {op!r}")
+
+    def pick(self) -> int:
+        if self.lo is not None:
+            return self.lo
+        candidate = 0 if (self.hi is None or 0 <= self.hi) else self.hi
+        while candidate in self.neq:
+            candidate -= 1
+        return candidate
+
+
+@dataclass(frozen=True)
+class _BoolDom:
+    mask: int = 3  # bit 0 = False, bit 1 = True
+
+    def intersect(self, other: "_BoolDom") -> "_BoolDom | None":
+        m = self.mask & other.mask
+        return _BoolDom(m) if m else None
+
+    def pick(self) -> bool:
+        return False if (self.mask & 1) else True
+
+
+@dataclass(frozen=True)
+class _EnumDom:
+    allowed: frozenset[Any]
+
+    def intersect(self, other: "_EnumDom") -> "_EnumDom | None":
+        a = self.allowed & other.allowed
+        return _EnumDom(a) if a else None
+
+    def pick(self, spec: Any) -> Any:
+        for val in spec.values:
+            if val in self.allowed:
+                return val
+        raise VerificationError("empty enum domain")
+
+
+@dataclass(frozen=True)
+class _StrDom:
+    eq: str | None = None
+    banned: frozenset[str] = frozenset()
+
+    def intersect(self, other: "_StrDom") -> "_StrDom | None":
+        if self.eq is not None and other.eq is not None:
+            if self.eq != other.eq:
+                return None
+            eq = self.eq
+        else:
+            eq = self.eq if self.eq is not None else other.eq
+        banned = self.banned | other.banned
+        if eq is not None:
+            return None if eq in banned else _StrDom(eq, frozenset())
+        return _StrDom(None, banned)
+
+    def pick(self) -> str:
+        if self.eq is not None:
+            return self.eq
+        for cand in PREFERRED_STRINGS:
+            if cand not in self.banned:
+                return cand
+        index = 0
+        while True:
+            cand = f"value_{index}"
+            if cand not in self.banned:
+                return cand
+            index += 1
+
+
+_Branch = tuple[tuple[str, Any], ...]  # sorted (qualified_field, _Dom) pairs
+_EMPTY_BRANCH: _Branch = ()
+
+
+def _spec_domain(spec: Any) -> Any:
+    if spec.type == "int":
+        return _IntDom(spec.minimum, spec.maximum)
+    if spec.type == "bool":
+        return _BoolDom(3)
+    if spec.type == "enum":
+        return _EnumDom(frozenset(spec.values))
+    return _StrDom()
+
+
+def _intersect_branch(a: _Branch, b: _Branch) -> _Branch | None:
+    if not a:
+        return b
+    if not b:
+        return a
+    out: dict[str, Any] = dict(a)
+    for field, dom in b:
+        prev = out.get(field)
+        if prev is None:
+            out[field] = dom
+        else:
+            merged = prev.intersect(dom)
+            if merged is None:
+                return None
+            out[field] = merged
+    return tuple(sorted(out.items()))
+
+
+def _intersect_sets(
+    left: tuple[_Branch, ...],
+    right: tuple[_Branch, ...],
+    limit: int = MAX_FAST_BRANCHES,
+) -> tuple[_Branch, ...] | None:
+    if not left or not right:
+        return ()
+    seen: dict[_Branch, None] = {}
+    for a in left:
+        for b in right:
+            merged = _intersect_branch(a, b)
+            if merged is not None:
+                seen[merged] = None
+                if len(seen) > limit:
+                    return None
+    return tuple(seen)
+
+
+def _union_sets(
+    groups: Sequence[tuple[_Branch, ...]],
+    limit: int = MAX_FAST_BRANCHES,
+) -> tuple[_Branch, ...] | None:
+    seen: dict[_Branch, None] = {}
+    for group in groups:
+        for branch in group:
+            if branch == _EMPTY_BRANCH:
+                return (_EMPTY_BRANCH,)
+            seen[branch] = None
+            if len(seen) > limit:
+                return None
+    return tuple(seen)
+
+
+def _singleton(field: str, dom: Any) -> tuple[_Branch, ...]:
+    return (((field, dom),),) if dom is not None else ()
+
+
+def _atom_to_branches(
+    field: str,
+    op: str,
+    value: Any,
+    specs: Mapping[str, Any],
+    base_domains: Mapping[str, Any],
+    limit: int,
+) -> tuple[_Branch, ...] | None:
+    spec = specs[field]
+    base = base_domains[field]
+    if op in ("in", "not_in"):
+        if not value:
+            return (_EMPTY_BRANCH,) if op == "not_in" else ()
+        if spec.type == "enum":
+            vals = frozenset(value)
+            dom = base.intersect(_EnumDom(vals if op == "in" else (base.allowed - vals)))
+            return _singleton(field, dom)
+        if spec.type == "bool":
+            mask = (1 if False in value else 0) | (2 if True in value else 0)
+            if op == "not_in":
+                mask = 3 & ~mask
+            dom = base.intersect(_BoolDom(mask))
+            return _singleton(field, dom)
+        if op == "not_in":
+            cur = base
+            for item in value:
+                cur = cur.apply("!=", item) if spec.type == "int" else cur.intersect(_StrDom(None, frozenset({item})))
+                if cur is None:
+                    return ()
+            return _singleton(field, cur)
+        # `in` for int / str -> union of equality branches (bounded)
+        seen: dict[_Branch, None] = {}
+        for item in value:
+            dom = base.apply("==", item) if spec.type == "int" else base.intersect(_StrDom(item))
+            if dom is not None:
+                seen[((field, dom),)] = None
+                if len(seen) > limit:
+                    return None
+        return tuple(seen)
+
+    if spec.type == "int":
+        dom = base.apply(op, value)
+    elif spec.type == "bool":
+        mask = (2 if value else 1) if op == "==" else (1 if value else 2)
+        dom = base.intersect(_BoolDom(mask))
+    elif spec.type == "enum":
+        if op == "==":
+            dom = base.intersect(_EnumDom(frozenset({value})))
+        else:
+            dom = base.intersect(_EnumDom(base.allowed - {value}))
+    else:
+        dom = base.intersect(_StrDom(value) if op == "==" else _StrDom(None, frozenset({value})))
+    return _singleton(field, dom)
+
+
+def _formula_to_branches(
+    formula: Formula,
+    specs: Mapping[str, Any],
+    base_domains: Mapping[str, Any],
+    *,
+    negated: bool = False,
+    limit: int = MAX_FAST_BRANCHES,
+) -> tuple[_Branch, ...] | None:
+    if isinstance(formula, Const):
+        truth = (not formula.value) if negated else formula.value
+        return (_EMPTY_BRANCH,) if truth else ()
+    if isinstance(formula, Not):
+        return _formula_to_branches(formula.part, specs, base_domains, negated=not negated, limit=limit)
+    if isinstance(formula, Atom):
+        op = _OP_NEGATE[formula.op] if negated else formula.op
+        return _atom_to_branches(formula.field, op, formula.value, specs, base_domains, limit)
+    if isinstance(formula, And):
+        if negated:
+            # De Morgan: NOT (AND parts) == OR (NOT parts)
+            groups: list[tuple[_Branch, ...]] = []
+            for part in formula.parts:
+                sub = _formula_to_branches(part, specs, base_domains, negated=True, limit=limit)
+                if sub is None:
+                    return None
+                groups.append(sub)
+            return _union_sets(groups, limit=limit)
+        acc: tuple[_Branch, ...] = (_EMPTY_BRANCH,)
+        for part in formula.parts:
+            sub = _formula_to_branches(part, specs, base_domains, negated=False, limit=limit)
+            if sub is None:
+                return None
+            acc = _intersect_sets(acc, sub, limit=limit)  # type: ignore[assignment]
+            if acc is None:
+                return None
+            if not acc:
+                return ()
+        return acc
+    if isinstance(formula, Or):
+        if negated:
+            # De Morgan: NOT (OR parts) == AND (NOT parts)
+            acc = (_EMPTY_BRANCH,)
+            for part in formula.parts:
+                sub = _formula_to_branches(part, specs, base_domains, negated=True, limit=limit)
+                if sub is None:
+                    return None
+                acc = _intersect_sets(acc, sub, limit=limit)  # type: ignore[assignment]
+                if acc is None:
+                    return None
+                if not acc:
+                    return ()
+            return acc
+        groups = []
+        for part in formula.parts:
+            sub = _formula_to_branches(part, specs, base_domains, negated=False, limit=limit)
+            if sub is None:
+                return None
+            groups.append(sub)
+        return _union_sets(groups, limit=limit)
+    raise TypeError(f"unsupported formula node {type(formula).__name__}")
+
+
+def _str_rank(value: str) -> tuple[int, int | str]:
+    try:
+        return (0, PREFERRED_STRINGS.index(value))
+    except ValueError:
+        pass
+    if value.startswith("value_") and value[6:].isdigit():
+        return (1, int(value[6:]))
+    return (2, value)
+
+
+def _branch_witness(
+    branch: _Branch,
+    schema: Schema,
+    specs: Mapping[str, Any],
+    base_domains: Mapping[str, Any],
+    int_order: Sequence[str],
+) -> tuple[tuple[Any, ...], dict[str, dict[str, Any]]]:
+    dom_map = dict(branch)
+    state: dict[str, dict[str, Any]] = {entity: {} for entity in schema.entities}
+    int_values: dict[str, int] = {}
+    non_int_ranks: list[Any] = []
+    for qualified, spec in specs.items():
+        dom = dom_map.get(qualified, base_domains[qualified])
+        entity, field_name = qualified.split(".", 1)
+        if spec.type == "int":
+            val = dom.pick()
+            int_values[qualified] = val
+            state[entity][field_name] = val
+        elif spec.type == "bool":
+            val = dom.pick()
+            state[entity][field_name] = val
+            non_int_ranks.append(1 if val else 0)
+        elif spec.type == "enum":
+            val = dom.pick(spec)
+            state[entity][field_name] = val
+            non_int_ranks.append(spec.values.index(val))
+        else:
+            val = dom.pick()
+            state[entity][field_name] = val
+            non_int_ranks.append(_str_rank(val))
+    key = tuple(int_values[q] for q in int_order) + tuple(non_int_ranks)
+    return key, state
+
+
+def _best_witness(
+    branches: Sequence[_Branch],
+    schema: Schema,
+    specs: Mapping[str, Any],
+    base_domains: Mapping[str, Any],
+    int_order: Sequence[str],
+) -> dict[str, dict[str, Any]] | None:
+    if not branches:
+        return None
+    best_key: tuple[Any, ...] | None = None
+    best_state: dict[str, dict[str, Any]] | None = None
+    for branch in branches:
+        key, state = _branch_witness(branch, schema, specs, base_domains, int_order)
+        if best_key is None or key < best_key:
+            best_key = key
+            best_state = state
+    return best_state
+
+
+def _schema_tables(schema: Schema) -> tuple[dict[str, Any], dict[str, Any], tuple[str, ...]]:
+    specs = dict(schema.iter_fields())
+    base_domains = {q: _spec_domain(s) for q, s in specs.items()}
+    int_order = tuple(sorted(q for q, s in specs.items() if s.type == "int"))
+    return specs, base_domains, int_order
+
+
+def _fast_unsat_conjuncts(conjuncts: Sequence[tuple[_Branch, ...] | None]) -> bool | None:
+    acc: tuple[_Branch, ...] = (_EMPTY_BRANCH,)
+    for sub in conjuncts:
+        if sub is None:
+            return None
+        nxt = _intersect_sets(acc, sub)
+        if nxt is None:
+            return None
+        if not nxt:
+            return True
+        acc = nxt
+    return False
+
+
+def _analyze_core(program: Program, *, timeout_ms: int | None, backend: str) -> Analysis:
     rules = program.rules
+    specs, base_domains, int_order = _schema_tables(program.schema)
+    use_fast = backend == "auto"
+    pos_branches: dict[str, tuple[_Branch, ...] | None] = {}
+    neg_branches: dict[str, tuple[_Branch, ...] | None] = {}
+    if use_fast:
+        for rule in rules:
+            pos_branches[rule.id] = _formula_to_branches(rule.guard, specs, base_domains, negated=False)
+            neg_branches[rule.id] = _formula_to_branches(rule.guard, specs, base_domains, negated=True)
+
+    z3_ctx: _SolverContext | None = None
+    z3_encoded: dict[str, Any] = {}
+    z3_locked = False
+
+    def get_z3() -> _SolverContext:
+        nonlocal z3_ctx, z3_locked
+        if not z3_locked:
+            _Z3_LOCK.acquire()
+            z3_locked = True
+        if z3_ctx is None:
+            z3_ctx = _SolverContext(program.schema, timeout_ms=timeout_ms)
+            for r in rules:
+                z3_encoded[r.id] = z3_ctx.encode(r.guard)
+        return z3_ctx
 
     # 1. Dead rules and a deletion-minimal unsat core.
-    dead: list[DeadRule] = []
-    for rule in rules:
-        conjuncts = list(flatten_and(rule.guard))
-        if not ctx.is_unsat([ctx.encode(c) for c in conjuncts]):
-            continue
-        core = list(conjuncts)
-        index = 0
-        while index < len(core) and len(core) > 1:
-            trial = core[:index] + core[index + 1 :]
-            if ctx.is_unsat([ctx.encode(c) for c in trial]):
-                core = trial
-            else:
-                index += 1
-        dead.append(DeadRule(rule.id, tuple(_render_formula(c) for c in core)))
+    try:
+        dead: list[DeadRule] = []
+        for rule in rules:
+            conjuncts = list(flatten_and(rule.guard))
+            fast_c: list[tuple[_Branch, ...] | None] | None = None
+            unsat_flag: bool | None = None
+            if use_fast:
+                fast_c = [
+                    _formula_to_branches(c, specs, base_domains, negated=False)
+                    for c in conjuncts
+                ]
+                unsat_flag = _fast_unsat_conjuncts(fast_c)
+            if unsat_flag is None:
+                ctx = get_z3()
+                z3_c = [ctx.encode(c) for c in conjuncts]
+                if not ctx.is_unsat(z3_c):
+                    continue
+                core_idx = list(range(len(conjuncts)))
+                idx = 0
+                while idx < len(core_idx) and len(core_idx) > 1:
+                    trial = core_idx[:idx] + core_idx[idx + 1 :]
+                    if ctx.is_unsat([z3_c[k] for k in trial]):
+                        core_idx = trial
+                    else:
+                        idx += 1
+                dead.append(DeadRule(rule.id, tuple(_render_formula(conjuncts[k]) for k in core_idx)))
+                continue
+            if not unsat_flag:
+                continue
+            assert fast_c is not None
+            core_idx = list(range(len(conjuncts)))
+            idx = 0
+            while idx < len(core_idx) and len(core_idx) > 1:
+                trial = core_idx[:idx] + core_idx[idx + 1 :]
+                sub_unsat = _fast_unsat_conjuncts([fast_c[k] for k in trial])
+                if sub_unsat is None:
+                    ctx = get_z3()
+                    sub_unsat = ctx.is_unsat([ctx.encode(conjuncts[k]) for k in trial])
+                if sub_unsat:
+                    core_idx = trial
+                else:
+                    idx += 1
+            dead.append(DeadRule(rule.id, tuple(_render_formula(conjuncts[k]) for k in core_idx)))
 
-    # 2. Same-priority, same-effect, different-value conflicts.
-    conflicts: list[Conflict] = []
-    for i in range(len(rules)):
-        a = rules[i]
-        for j in range(i + 1, len(rules)):
-            b = rules[j]
-            if a.event != b.event or a.effect_key != b.effect_key:
+        # 2. Same-priority, same-effect, different-value conflicts (grouped to avoid O(n^2) scans).
+        by_pri_group: dict[tuple[str, str, int], list[tuple[int, Rule]]] = {}
+        by_eff_group: dict[tuple[str, str], list[Rule]] = {}
+        for pos, rule in enumerate(rules):
+            by_pri_group.setdefault((rule.event, rule.effect_key, rule.priority), []).append((pos, rule))
+            by_eff_group.setdefault((rule.event, rule.effect_key), []).append(rule)
+
+        conflict_entries: list[tuple[int, int, Conflict]] = []
+        for bucket in by_pri_group.values():
+            if len(bucket) < 2:
                 continue
-            if a.priority != b.priority:
+            for bi in range(len(bucket)):
+                pos_a, a = bucket[bi]
+                for bj in range(bi + 1, len(bucket)):
+                    pos_b, b = bucket[bj]
+                    if _same_value(a.effect_value, b.effect_value):
+                        continue
+                    witness: dict[str, dict[str, Any]] | None = None
+                    resolved = False
+                    if use_fast:
+                        ba = pos_branches[a.id]
+                        bb = pos_branches[b.id]
+                        if ba is not None and bb is not None:
+                            overlap = _intersect_sets(ba, bb)
+                            if overlap is not None:
+                                resolved = True
+                                if overlap:
+                                    witness = _best_witness(overlap, program.schema, specs, base_domains, int_order)
+                    if not resolved:
+                        ctx = get_z3()
+                        if not ctx.is_unsat([z3_encoded[a.id], z3_encoded[b.id]]):
+                            witness = ctx.extract_witness([z3_encoded[a.id], z3_encoded[b.id]])
+                            if witness is None:
+                                raise VerificationError("conflicting guards were SAT but witness extraction found UNSAT")
+                    if witness is not None:
+                        conflict_entries.append((
+                            pos_a,
+                            pos_b,
+                            Conflict(
+                                rule_a=a.id,
+                                rule_b=b.id,
+                                event=a.event,
+                                effect_key=a.effect_key,
+                                value_a=a.effect_value,
+                                value_b=b.effect_value,
+                                witness=witness,
+                            ),
+                        ))
+        conflict_entries.sort(key=lambda item: (item[0], item[1]))
+        conflicts = [entry[2] for entry in conflict_entries]
+
+        # 3. Rules whose effect is always overridden by strictly higher priorities.
+        overridden: list[OverriddenRule] = []
+        for rule in rules:
+            higher = [
+                other
+                for other in by_eff_group[(rule.event, rule.effect_key)]
+                if other.priority > rule.priority
+                and not _same_value(other.effect_value, rule.effect_value)
+            ]
+            if not higher:
                 continue
-            if _same_value(a.effect_value, b.effect_value):
-                continue
-            if not ctx.is_unsat([encoded[a.id], encoded[b.id]]):
-                witness = ctx.extract_witness([encoded[a.id], encoded[b.id]])
-                if witness is None:
-                    raise VerificationError("conflicting guards were SAT but witness extraction found UNSAT")
-                conflicts.append(
-                    Conflict(
-                        rule_a=a.id,
-                        rule_b=b.id,
-                        event=a.event,
-                        effect_key=a.effect_key,
-                        value_a=a.effect_value,
-                        value_b=b.effect_value,
-                        witness=witness,
-                    )
+            is_overridden: bool | None = None
+            if use_fast:
+                is_overridden = _fast_unsat_conjuncts(
+                    [pos_branches[rule.id], *(neg_branches[other.id] for other in higher)]
+                )
+            if is_overridden is None:
+                ctx = get_z3()
+                forms = [z3_encoded[rule.id]] + [Z3Not(z3_encoded[other.id], ctx=ctx.ctx) for other in higher]
+                is_overridden = ctx.is_unsat(forms)
+            if is_overridden:
+                overridden.append(
+                    OverriddenRule(rule.id, rule.effect_key, tuple(other.id for other in higher))
                 )
 
-    # 3. Rules whose effect is always overridden by strictly higher priorities.
-    overridden: list[OverriddenRule] = []
-    for rule in rules:
-        higher = [
-            other
-            for other in rules
-            if other.event == rule.event
-            and other.effect_key == rule.effect_key
-            and other.priority > rule.priority
-            and not _same_value(other.effect_value, rule.effect_value)
-        ]
-        if not higher:
-            continue
-        forms = [encoded[rule.id]] + [Z3Not(encoded[other.id], ctx=ctx.ctx) for other in higher]
-        if ctx.is_unsat(forms):
-            overridden.append(
-                OverriddenRule(rule.id, rule.effect_key, tuple(other.id for other in higher))
-            )
+        return Analysis(tuple(conflicts), tuple(dead), tuple(overridden))
+    finally:
+        if z3_ctx is not None:
+            z3_encoded.clear()
+            z3_ctx.close()
+        if z3_locked:
+            _Z3_LOCK.release()
 
-    return Analysis(tuple(conflicts), tuple(dead), tuple(overridden))
+
+def analyze(
+    program: Program,
+    *,
+    timeout_ms: int | None = None,
+    backend: str = "auto",
+) -> Analysis:
+    """Run dead-rule, conflict and override analyses over a program.
+
+    ``backend="auto"`` uses the exact monadic 1D-domain solver with automatic
+    fallback to isolated Z3 when disjunction expansion exceeds budget, plus a
+    bounded thread-safe cache when ``timeout_ms`` is None. Pass ``backend="z3"``
+    to invoke Z3 directly.
+    """
+    _validate_backend(backend)
+    if timeout_ms is not None:
+        resolve_solver_timeout_ms(timeout_ms)
+    use_cache = backend == "auto" and timeout_ms is None
+    cache_key: tuple[str, str] | None = None
+    if use_cache:
+        cache_key = _analysis_cache_key(program)
+        with _ANALYSIS_CACHE_LOCK:
+            hit = _ANALYSIS_CACHE.get(cache_key)
+            if hit is not None:
+                _ANALYSIS_CACHE.move_to_end(cache_key)
+                return hit
+    result = _analyze_core(program, timeout_ms=timeout_ms, backend=backend)
+    if use_cache and cache_key is not None:
+        with _ANALYSIS_CACHE_LOCK:
+            _ANALYSIS_CACHE[cache_key] = result
+            _ANALYSIS_CACHE.move_to_end(cache_key)
+            while len(_ANALYSIS_CACHE) > _ANALYSIS_CACHE_MAX:
+                _ANALYSIS_CACHE.popitem(last=False)
+    return result
 
 
 def resolve_conflict(program: Program, prefer_rule_id: str, other_rule_id: str) -> Program:
@@ -517,16 +1075,17 @@ def resolve_conflict(program: Program, prefer_rule_id: str, other_rule_id: str) 
             continue
         if isinstance(new_guard, Const) and not new_guard.value:
             continue  # loser can never apply once the winner has precedence
-        new_rules.append(
-            Rule(
-                id=rule.id,
-                event=rule.event,
-                priority=rule.priority,
-                guard=new_guard,
-                action=rule.action,
-                source=rule.source,
-            )
+        rewritten = Rule(
+            id=rule.id,
+            event=rule.event,
+            priority=rule.priority,
+            guard=new_guard,
+            action=rule.action,
+            source=rule.source,
         )
+        if analyze(Program(schema=program.schema, rules=(rewritten,))).dead_rules:
+            continue  # loser is semantically unreachable (e.g. balance>5000 and not balance>3000)
+        new_rules.append(rewritten)
     return Program(schema=program.schema, rules=tuple(new_rules))
 
 
@@ -547,42 +1106,158 @@ def _effect_expr(program: Program, ctx: _SolverContext, event: str, effect_key: 
     return expr
 
 
-def semantic_diff(old: Program, new: Program, *, timeout_ms: int | None = None) -> DiffReport:
+def _fast_effect_partition(
+    rules: Sequence[Rule],
+    codes: Mapping[tuple[str, Any], int],
+    specs: Mapping[str, Any],
+    base_domains: Mapping[str, Any],
+) -> list[tuple[tuple[_Branch, ...], int]] | None:
+    """Partition state space into disjoint (branches, value_code) regions."""
+    by_priority: dict[int, dict[tuple[str, Any], list[Rule]]] = {}
+    for rule in rules:
+        by_priority.setdefault(rule.priority, {}).setdefault(_typed_key(rule.effect_value), []).append(rule)
+    remaining: tuple[_Branch, ...] = (_EMPTY_BRANCH,)
+    regions: list[tuple[tuple[_Branch, ...], int]] = []
+    for priority in sorted(by_priority, reverse=True):
+        if not remaining:
+            break
+        claims: list[tuple[int, tuple[_Branch, ...], tuple[_Branch, ...]]] = []
+        for value_key, group in by_priority[priority].items():
+            pos_groups: list[tuple[_Branch, ...]] = []
+            neg_acc: tuple[_Branch, ...] = (_EMPTY_BRANCH,)
+            for r in group:
+                pb = _formula_to_branches(r.guard, specs, base_domains, negated=False)
+                nb = _formula_to_branches(r.guard, specs, base_domains, negated=True)
+                if pb is None or nb is None:
+                    return None
+                pos_groups.append(pb)
+                nxt_neg = _intersect_sets(neg_acc, nb)
+                if nxt_neg is None:
+                    return None
+                neg_acc = nxt_neg
+            pos = _union_sets(pos_groups)
+            if pos is None:
+                return None
+            claims.append((codes[value_key], pos, neg_acc))
+        next_remaining = remaining
+        for code, pos, neg in claims:
+            region = _intersect_sets(remaining, pos)
+            if region is None:
+                return None
+            if region:
+                regions.append((region, code))
+            nxt_rem = _intersect_sets(next_remaining, neg)
+            if nxt_rem is None:
+                return None
+            next_remaining = nxt_rem
+        if len(regions) > MAX_FAST_CELLS:
+            return None
+        remaining = next_remaining
+    if remaining:
+        regions.append((remaining, 0))
+    return regions
+
+
+def _fast_diff_witness(
+    old_rules: Sequence[Rule],
+    new_rules: Sequence[Rule],
+    codes: Mapping[tuple[str, Any], int],
+    schema: Schema,
+    specs: Mapping[str, Any],
+    base_domains: Mapping[str, Any],
+    int_order: Sequence[str],
+) -> tuple[bool, dict[str, dict[str, Any]] | None]:
+    """Return (resolved, witness) for one (event, effect_key); witness=None means equivalent."""
+    old_sig = sorted((r.priority, r.guard.key(), _typed_key(r.effect_value)) for r in old_rules)
+    new_sig = sorted((r.priority, r.guard.key(), _typed_key(r.effect_value)) for r in new_rules)
+    if old_sig == new_sig:
+        return True, None
+    old_part = _fast_effect_partition(old_rules, codes, specs, base_domains)
+    new_part = _fast_effect_partition(new_rules, codes, specs, base_domains)
+    if old_part is None or new_part is None:
+        return False, None
+    if len(old_part) * len(new_part) > MAX_FAST_CELLS * 4:
+        return False, None
+    diff_branches: list[_Branch] = []
+    for o_reg, o_code in old_part:
+        for n_reg, n_code in new_part:
+            if o_code == n_code:
+                continue
+            overlap = _intersect_sets(o_reg, n_reg)
+            if overlap is None:
+                return False, None
+            diff_branches.extend(overlap)
+    if not diff_branches:
+        return True, None
+    return True, _best_witness(diff_branches, schema, specs, base_domains, int_order)
+
+
+def semantic_diff(
+    old: Program,
+    new: Program,
+    *,
+    timeout_ms: int | None = None,
+    backend: str = "auto",
+) -> DiffReport:
     """Prove behavioural equivalence or return concrete counterexamples.
 
     Both programs must share a schema and be conflict-free. For each event and
-    effect key, we encode the priority-resolved effective value as a Z3 term and
-    ask whether the two versions can disagree; a satisfying assignment is
-    replayed through the deterministic runtime as an independent check.
+    effect key, uses the exact monadic partition diff (with Z3 fallback when
+    branch/cell budgets are exceeded) and replays any witness through the
+    deterministic runtime as an independent check.
     """
+    _validate_backend(backend)
     if old.schema.to_dict() != new.schema.to_dict():
         raise SchemaMismatchError("semantic diff needs identical schemas")
-    if analyze(old, timeout_ms=timeout_ms).conflicts or analyze(new, timeout_ms=timeout_ms).conflicts:
+    if (
+        analyze(old, timeout_ms=timeout_ms, backend=backend).conflicts
+        or analyze(new, timeout_ms=timeout_ms, backend=backend).conflicts
+    ):
         raise ConflictedProgramError("resolve conflicts in both programs before semantic diff")
-    ctx = _SolverContext(old.schema, timeout_ms=timeout_ms)
-    keys = sorted(
-        {(r.event, r.effect_key) for r in old.rules}
-        | {(r.event, r.effect_key) for r in new.rules}
-    )
-    differences: list[BehavioralDiff] = []
-    for event, effect_key in keys:
-        values = [
-            r.effect_value
-            for r in (*old.rules, *new.rules)
-            if r.event == event and r.effect_key == effect_key
-        ]
-        typed_values = sorted({_typed_key(v) for v in values}, key=lambda kv: (kv[0], str(kv[1])))
-        codes = {key: index + 1 for index, key in enumerate(typed_values)}
-        old_expr = _effect_expr(old, ctx, event, effect_key, codes)
-        new_expr = _effect_expr(new, ctx, event, effect_key, codes)
-        difference = old_expr != new_expr
-        witness = ctx.extract_witness([difference])
-        if witness is None:
-            continue
-        # Independent replay through the deterministic runtime.
-        from .runtime import run
 
-        old_value = run(old, event, witness).effects.get(effect_key)
-        new_value = run(new, event, witness).effects.get(effect_key)
-        differences.append(BehavioralDiff(event, effect_key, old_value, new_value, witness))
-    return DiffReport(not differences, tuple(differences))
+    specs, base_domains, int_order = _schema_tables(old.schema)
+    old_by_key: dict[tuple[str, str], list[Rule]] = {}
+    new_by_key: dict[tuple[str, str], list[Rule]] = {}
+    for r in old.rules:
+        old_by_key.setdefault((r.event, r.effect_key), []).append(r)
+    for r in new.rules:
+        new_by_key.setdefault((r.event, r.effect_key), []).append(r)
+    keys = sorted(set(old_by_key) | set(new_by_key))
+    ctx: _SolverContext | None = None
+    z3_locked = False
+    differences: list[BehavioralDiff] = []
+    from .runtime import run
+
+    try:
+        for event, effect_key in keys:
+            o_rules = old_by_key.get((event, effect_key), [])
+            n_rules = new_by_key.get((event, effect_key), [])
+            values = [r.effect_value for r in (*o_rules, *n_rules)]
+            typed_values = sorted({_typed_key(v) for v in values}, key=lambda kv: (kv[0], str(kv[1])))
+            codes = {key: index + 1 for index, key in enumerate(typed_values)}
+            resolved = False
+            witness: dict[str, dict[str, Any]] | None = None
+            if backend == "auto":
+                resolved, witness = _fast_diff_witness(
+                    o_rules, n_rules, codes, old.schema, specs, base_domains, int_order
+                )
+            if not resolved:
+                if not z3_locked:
+                    _Z3_LOCK.acquire()
+                    z3_locked = True
+                if ctx is None:
+                    ctx = _SolverContext(old.schema, timeout_ms=timeout_ms)
+                old_expr = _effect_expr(old, ctx, event, effect_key, codes)
+                new_expr = _effect_expr(new, ctx, event, effect_key, codes)
+                witness = ctx.extract_witness([old_expr != new_expr])
+            if witness is None:
+                continue
+            old_value = run(old, event, witness).effects.get(effect_key)
+            new_value = run(new, event, witness).effects.get(effect_key)
+            differences.append(BehavioralDiff(event, effect_key, old_value, new_value, witness))
+        return DiffReport(not differences, tuple(differences))
+    finally:
+        if ctx is not None:
+            ctx.close()
+        if z3_locked:
+            _Z3_LOCK.release()

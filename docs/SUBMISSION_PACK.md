@@ -17,7 +17,7 @@ Confirmation received: *"We've got your update. Review takes about 3 hours, with
 - **Live link:** `https://jugaad-eight.vercel.app`
 - **Demo video:** `https://github.com/Vedant817/jugaad/releases/tag/v0.1.0`
 - **Pitch deck:** `docs/JUGAAD_PITCH_DECK.pdf` (7-slide PDF, also attached to release `v0.1.0`)
-- **Sarvam products selected (9 — all wired in code with documented endpoints):**
+- **Sarvam products selected (10 locally wired, 9 currently pushed on `ee02671` — all documented endpoints):**
   - Sarvam 105B (`POST /v2/chat/completions`, `sarvam-105b-conversations`) — live dev/heldout evaluated (§3.16)
   - Saaras (`POST /speech-to-text`, `saaras:v4`, `codemix`) — 3/3 synthetic voice passes (§3.16)
   - Bulbul (`POST /text-to-speech`, `bulbul:v4-flash` / `bulbul:v3`) — 3/3 synthetic voice passes (§3.16)
@@ -27,8 +27,9 @@ Confirmation received: *"We've got your update. Review takes about 3 hours, with
   - Dictate (`POST /v2/dictate`, `dictate-v1`) — clean multi-rule dictation (Odia `or-IN` mapping)
   - Document AI (`POST /doc-ai/v1/job/parse`, `sarvam-vision-v1`) — policy sheet OCR into compiler
   - Voice Agents (`GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*`) — Samvaad HTTPS tool adapter
+  - Content Studio Dubbing (`POST /dubbing/jobs`, `GET /dubbing/jobs/{id}`) — dub walkthroughs into 10 Indian langs (`+ en-IN, as-IN`, `od-IN → or-IN`, `editor_flow=false`)
 
-*(Honesty note: do NOT select Content Studio or Cowork — they are not wired in this repo.)*
+*(Honesty note: do NOT select Cowork — it is a hosted web workspace with no standalone public REST API in the docs, so it is not wired in this repo. Do not re-submit `#update` claiming Content Studio until the local branch is pushed to GitHub.)*
 
 ---
 
@@ -73,7 +74,7 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 > • Synthetic voice loop: 3/3 passes with Saaras v4 + Bulbul v4 Flash
 > Failure modes surfaced by Z3, not hidden! @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
-**Post 5 (9 Sarvam Products, Neuro-Symbolic Safety):**
-> Wired 9 @SarvamAI products into JUGAAD's trust-bounded pipeline:
-> Sarvam 105B, Saaras v4, Bulbul TTS, Mayura Translate (placeholder-locked!), Sarvam Prism (calibrated fail-closed gate), Token Factory (`gemma4` Z3 consensus + `embeddinggemma-2`), Dictate, Document AI, and Samvaad OpenAPI tools.
+**Post 5 (10 Sarvam Products, Neuro-Symbolic Safety):**
+> Wired 10 @SarvamAI products into JUGAAD's trust-bounded pipeline:
+> Sarvam 105B, Saaras v4, Bulbul TTS, Mayura Translate (locked tokens), Sarvam Prism (fail-closed gate), Token Factory (`gemma4` Z3 consensus + `embeddinggemma-2`), Dictate, Document AI, Samvaad OpenAPI tools, and Content Studio Dubbing.
 > @SarvamForDevs #SarvamYearEndHackathon

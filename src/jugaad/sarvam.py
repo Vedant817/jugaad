@@ -66,7 +66,7 @@ DEFAULT_V3_SPEAKERS = {
     "te-IN": "priya",
 }
 
-# Honest catalog of the 9 documented Sarvam products wired in this repo.
+# Honest catalog of the 10 documented Sarvam products wired in this repo.
 SARVAM_PRODUCTS: tuple[dict[str, str], ...] = (
     {
         "id": "sarvam_105b",
@@ -131,10 +131,33 @@ SARVAM_PRODUCTS: tuple[dict[str, str], ...] = (
         "model": "samvaad-openapi-tools",
         "role": "HTTPS API tool adapter & blueprint so a Samvaad voice agent delegates correctness to JUGAAD",
     },
+    {
+        "id": "content_studio",
+        "name": "Content Studio (Dubbing)",
+        "endpoint": "POST /dubbing/jobs",
+        "model": "content-studio-dubbing",
+        "role": "Dub rule-briefing videos and walkthroughs into 10 Indian languages (+ en-IN, as-IN) with voice cloning",
+    },
 )
 
 DOC_AI_TERMINAL_STATES = frozenset({"completed", "partially_completed", "failed", "rejected"})
+DUBBING_TERMINAL_STATES = frozenset({"completed", "partial_failure", "failed", "deleted"})
+DUBBING_TARGET_LANGS = frozenset({
+    "en-IN", "hi-IN", "bn-IN", "gu-IN", "kn-IN", "ml-IN",
+    "mr-IN", "or-IN", "pa-IN", "ta-IN", "te-IN", "as-IN",
+})
+DUBBING_EXPORT_OPTIONS = frozenset({"video", "audio", "audio_vocals", "srt", "vtt"})
 TRANSLATE_SUPPORTED_LANGS = frozenset(DEFAULT_V3_SPEAKERS.keys())
+
+
+def dubbing_language_code(language_code: str, *, allow_auto: bool = False) -> str:
+    """Map REST BCP-47 codes to Content Studio Dubbing codes (Odia -> or-IN)."""
+    code = (language_code or "").strip()
+    if allow_auto and (not code or code in ("unknown", "auto", "hi-Latn")):
+        return "auto"
+    if code == "od-IN":
+        return "or-IN"
+    return code
 
 
 def dictate_language_code(language_code: str) -> str:
@@ -659,12 +682,17 @@ class SarvamClient:
     def _request(self, path: str, *, data: bytes, content_type: str, accept: str = "application/json") -> bytes:
         return self._request_raw("POST", path, data=data, content_type=content_type, accept=accept)
 
-    def _get_json(self, path: str) -> dict[str, Any]:
-        raw = self._request_raw("GET", path, accept="application/json")
+    def _decode_json(self, raw: bytes, label: str) -> dict[str, Any]:
         try:
-            return json.loads(raw.decode("utf-8"))
+            parsed = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise SarvamError(f"GET {path} returned non-JSON response") from exc
+            raise SarvamError(f"{label} returned non-JSON response") from exc
+        if not isinstance(parsed, dict):
+            raise SarvamError(f"{label} response must be a JSON object")
+        return parsed
+
+    def _get_json(self, path: str) -> dict[str, Any]:
+        return self._decode_json(self._request_raw("GET", path, accept="application/json"), f"GET {path}")
 
     def _post_json(self, path: str, payload: Mapping[str, Any]) -> dict[str, Any]:
         raw = self._request(
@@ -672,10 +700,25 @@ class SarvamClient:
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
             content_type="application/json",
         )
-        try:
-            return json.loads(raw.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise SarvamError(f"POST {path} returned non-JSON response") from exc
+        return self._decode_json(raw, f"POST {path}")
+
+    def _post_file_json(
+        self,
+        path: str,
+        file_path: str | os.PathLike[str],
+        fields: Mapping[str, str],
+        label: str,
+        *,
+        extra_headers: Mapping[str, str] | None = None,
+    ) -> dict[str, Any]:
+        p = Path(file_path)
+        content_type = mimetypes.guess_type(p.name)[0] or "application/octet-stream"
+        body, multipart_type = _multipart(fields, {"file": (p.name, p.read_bytes(), content_type)})
+        if extra_headers:
+            raw = self._request_raw("POST", path, data=body, content_type=multipart_type, extra_headers=extra_headers)
+        else:
+            raw = self._request(path, data=body, content_type=multipart_type)
+        return self._decode_json(raw, label)
 
     def parse_rules(
         self,
@@ -724,18 +767,12 @@ class SarvamClient:
         model: str = DEFAULT_STT_MODEL,
     ) -> dict[str, Any]:
         """Speech -> text via Saaras v4 (default mode keeps Indic/English codemix)."""
-        path = Path(audio_path)
-        data = path.read_bytes()
-        content_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
-        body, multipart_type = _multipart(
+        return self._post_file_json(
+            "/speech-to-text",
+            audio_path,
             {"model": model, "mode": mode, "language_code": language_code},
-            {"file": (path.name, data, content_type)},
+            "speech-to-text",
         )
-        raw = self._request("/speech-to-text", data=body, content_type=multipart_type)
-        try:
-            return json.loads(raw.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise SarvamError("speech-to-text returned non-JSON response") from exc
 
     def synthesize(
         self,
@@ -1024,22 +1061,12 @@ class SarvamClient:
         model: str = DEFAULT_DICTATE_MODEL,
     ) -> dict[str, Any]:
         """Convert audio note into clean, punctuated text via Sarvam Dictate."""
-        path = Path(audio_path)
-        data = path.read_bytes()
-        content_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
-        fields = {
-            "model": model,
-            "language_code": dictate_language_code(language_code),
-        }
-        body, multipart_type = _multipart(fields, {"file": (path.name, data, content_type)})
-        raw = self._request("/v2/dictate", data=body, content_type=multipart_type)
-        try:
-            parsed = json.loads(raw.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise SarvamError("dictate returned non-JSON response") from exc
-        if not isinstance(parsed, dict):
-            raise SarvamError("dictate response must be a JSON object")
-        return parsed
+        return self._post_file_json(
+            "/v2/dictate",
+            audio_path,
+            {"model": model, "language_code": dictate_language_code(language_code)},
+            "dictate",
+        )
 
     # -- Product 8: Document AI (POST /doc-ai/v1/job/parse) ------------------
 
@@ -1058,31 +1085,15 @@ class SarvamClient:
             raise ValueError("output_format must be one of 'html', 'md', 'json'")
         if content_type not in ("printed", "handwritten", "mixed"):
             raise ValueError("content_type must be one of 'printed', 'handwritten', 'mixed'")
-        path = Path(file_path)
-        data = path.read_bytes()
-        mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
-        body, multipart_type = _multipart(
-            {
-                "language": language,
-                "output_format": output_format,
-                "content_type": content_type,
-                "model": model,
-            },
-            {"file": (path.name, data, mime)},
-        )
         headers = {"Idempotency-Key": idempotency_key} if idempotency_key else None
-        raw = self._request_raw(
-            "POST",
+        parsed = self._post_file_json(
             "/doc-ai/v1/job/parse",
-            data=body,
-            content_type=multipart_type,
+            file_path,
+            {"language": language, "output_format": output_format, "content_type": content_type, "model": model},
+            "doc-ai parse",
             extra_headers=headers,
         )
-        try:
-            parsed = json.loads(raw.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise SarvamError("doc-ai parse returned non-JSON response") from exc
-        if not isinstance(parsed, dict) or not parsed.get("job_id"):
+        if not parsed.get("job_id"):
             raise SarvamError("doc-ai parse response missing job_id")
         return parsed
 
@@ -1120,6 +1131,89 @@ class SarvamClient:
             "blocks": extract_doc_ai_text_blocks(results),
             "usage": status_doc.get("usage"),
         }
+
+    # -- Product 10: Content Studio Dubbing (POST /dubbing/jobs) -------------
+
+    def create_dubbing_job(
+        self,
+        source_language_code: str,
+        target_language_codes: list[str] | tuple[str, ...],
+        *,
+        export_options: list[str] | tuple[str, ...] = ("video", "srt"),
+        voice_cloning: bool = True,
+        voice_id: str | None = None,
+        num_speakers: int = 1,
+        disable_watermark: bool = False,
+        register: str | None = None,
+        editor_flow: bool = False,
+        job_name: str | None = None,
+    ) -> dict[str, Any]:
+        """Create a Content Studio dubbing job (API default editor_flow=False)."""
+        src = dubbing_language_code(source_language_code, allow_auto=True)
+        if not target_language_codes:
+            raise ValueError("target_language_codes must be non-empty")
+        targets = list(dict.fromkeys(dubbing_language_code(c) for c in target_language_codes))
+        bad_targets = [c for c in targets if c not in DUBBING_TARGET_LANGS]
+        if bad_targets:
+            raise ValueError(f"unsupported dubbing target language(s): {bad_targets}")
+        if src != "auto" and src in targets:
+            raise ValueError(f"source language {src!r} must not appear in target_language_codes")
+        bad_exports = [opt for opt in export_options if opt not in DUBBING_EXPORT_OPTIONS]
+        if not export_options or bad_exports:
+            raise ValueError(f"invalid export_options: {list(export_options)!r}")
+        if type(num_speakers) is not int or num_speakers < 1:
+            raise ValueError("num_speakers must be a positive integer")
+        payload: dict[str, Any] = {
+            "src_lang": src,
+            "target_langs": targets,
+            "export_options": list(export_options),
+            "voice_cloning": bool(voice_cloning),
+            "num_speakers": num_speakers,
+            "disable_watermark": bool(disable_watermark),
+            "editor_flow": bool(editor_flow),
+        }
+        if voice_id is not None:
+            payload["voice_id"] = voice_id
+        if register is not None:
+            payload["register"] = register
+        if job_name is not None:
+            payload["job_name"] = job_name
+        response = self._post_json("/dubbing/jobs", payload)
+        data = response.get("data")
+        if not isinstance(data, Mapping) or not data.get("job_id") or not data.get("upload_url"):
+            raise SarvamError("dubbing create response missing data.job_id or data.upload_url")
+        return response
+
+    def upload_dubbing_media(self, upload_url: str, file_path: str | os.PathLike[str]) -> None:
+        """PUT raw media to the signed upload_url WITHOUT sending api-subscription-key."""
+        if not upload_url.startswith("https://"):
+            raise ValueError("dubbing upload_url must be https://")
+        path = Path(file_path)
+        mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        req = request.Request(
+            upload_url,
+            data=path.read_bytes(),
+            method="PUT",
+            headers={"Content-Type": mime, "x-ms-blob-type": "BlockBlob"},
+        )
+        try:
+            with request.urlopen(req, timeout=self._timeout):
+                return
+        except error.HTTPError as exc:
+            raise SarvamError(f"dubbing media upload failed with HTTP {exc.code}") from exc
+        except error.URLError as exc:
+            raise SarvamError(f"dubbing media upload failed: {exc.reason}") from exc
+
+    def start_dubbing_job(self, job_id: str) -> dict[str, Any]:
+        return self._post_json(f"/dubbing/jobs/{job_id}/start", {})
+
+    def get_dubbing_status(self, job_id: str) -> dict[str, Any]:
+        return self._get_json(f"/dubbing/jobs/{job_id}/live-status")
+
+    def get_dubbing_exports(self, job_id: str, *, limit: int = 100) -> dict[str, Any]:
+        if type(limit) is not int or not 1 <= limit <= 100:
+            raise ValueError("limit must be an integer in [1, 100]")
+        return self._get_json(f"/dubbing/jobs/{job_id}/export-status?limit={limit}")
 
 
 def cross_check_extraction(

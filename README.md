@@ -10,9 +10,9 @@ Speak a rule in the language you think in. JUGAAD turns it into canonical typed 
 > **Live demo:** https://jugaad-eight.vercel.app · **GitHub:** https://github.com/Vedant817/jugaad · **Demo video (73s):** https://github.com/Vedant817/jugaad/releases/tag/v0.1.0 · **Pitch deck (7 slides):** [docs/JUGAAD_PITCH_DECK.pdf](docs/JUGAAD_PITCH_DECK.pdf)
 >
 > **Start here (judges):** [docs/JUDGE_BRIEF.md](docs/JUDGE_BRIEF.md) — Track 05 pitch, 90-second reproducible walkthrough, verified CLI commands, and limits.
-> **Submission pack:** [docs/SUBMISSION_PACK.md](docs/SUBMISSION_PACK.md) — Track 05 write-up, Sarvam product catalog (9 API-backed products, 10 Indian languages), feedback notes, and demo checklist.
+> **Submission pack:** [docs/SUBMISSION_PACK.md](docs/SUBMISSION_PACK.md) — Track 05 write-up, Sarvam product catalog (10 API-backed products, 10 Indian languages), feedback notes, and demo checklist.
 >
-> Status: **live on Vercel (`https://jugaad-eight.vercel.app`, note serverless `/tmp` SQLite is ephemeral across cold starts; local `jugaad serve` uses durable SQLite) + HTTP service/voice UI + 9-product Sarvam API layer + 10 Indian languages verified (`190/190` tests OK). Frozen live dev + first heldout evidence and 3/3 synthetic voice dry-run passes (`sarvam-105b-conversations`, Saaras v4, Bulbul v4 Flash): [docs/EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) ([dev](docs/evidence/2026-12-25-dev.json), [heldout](docs/evidence/2026-12-25-heldout.json)). Newly added Sarvam integrations (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, `voice_agents`) and 7 additional Indian-language fixtures are contract-tested offline; live verification awaits a fresh `SARVAM_API_KEY`. No human speech or external notification delivery proof.** See [Limits](#limits--honest-status).
+> Status: **live on Vercel (`https://jugaad-eight.vercel.app`, note serverless `/tmp` SQLite is ephemeral across cold starts; local `jugaad serve` uses durable SQLite or PostgreSQL via `JUGAAD_DATABASE_URL`) + HTTP service/voice UI + 10-product Sarvam API layer + 10 Indian languages + monadic fast verifier (85×–1,001× cold speedup vs Z3, Z3 fallback & invariant-checked). Latest local suite: `21/21` fast modules (`44.18s`) + `2/2` slow browser/video modules (`45.21s`) green. Frozen live dev + first heldout evidence and 3/3 synthetic voice dry-run passes (`sarvam-105b-conversations`, Saaras v4, Bulbul v4 Flash): [docs/EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) ([dev](docs/evidence/2026-12-25-dev.json), [heldout](docs/evidence/2026-12-25-heldout.json)). Newly added Sarvam integrations (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, `voice_agents`, `content_studio`) and 7 additional Indian-language fixtures are contract-tested offline; live verification awaits a fresh `SARVAM_API_KEY`. No human speech or external notification delivery proof.** See [Limits](#limits--honest-status).
 
 ---
 
@@ -194,7 +194,7 @@ jugaad/
 
 ---
 
-### Sarvam integration (9 documented products, 10 Indian languages)
+### Sarvam integration (10 documented products, 10 Indian languages)
 
 All endpoints and model IDs below come from `docs.sarvam.ai` pages (verified 2026-12-24 / 2026-12-25):
 
@@ -209,12 +209,15 @@ All endpoints and model IDs below come from `docs.sarvam.ai` pages (verified 202
 | 7 | **Dictate** | `dictate-v1` | `POST /v2/dictate` | Clean formatted multi-rule dictation (maps Odia `od-IN` → `or-IN`) | Contract-tested offline (live pending key) |
 | 8 | **Document AI** | `sarvam-vision-v1` | `POST /doc-ai/v1/job/parse` | Parse printed/handwritten shop policy sheets into ordered blocks | Contract-tested offline (live pending key) |
 | 9 | **Voice Agents (Samvaad)** | HTTPS API tools | `GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*` | OpenAPI 3.1 tool adapter & blueprint so Samvaad delegates correctness to Z3 | Tested over HTTP with optional bearer token |
+| 10 | **Content Studio (Dubbing)** | Dubbing API | `POST /dubbing/jobs`, `GET /dubbing/jobs/{id}` | Dub rule-briefing videos & walkthroughs into 10 Indian langs (`+ en-IN, as-IN`, `od-IN → or-IN`, `editor_flow=false`) | Contract-tested offline (live pending key) |
+
+*(Honest omission: `Cowork` is a hosted web workspace with no standalone public REST API in `docs.sarvam.ai`, so it is not claimed or wired.)*
 
 **10 Indian languages supported:** Hindi (`hi-IN`), Bengali (`bn-IN`), Gujarati (`gu-IN`), Kannada (`kn-IN`), Malayalam (`ml-IN`), Marathi (`mr-IN`), Odia (`od-IN` / Dictate `or-IN`), Punjabi (`pa-IN`), Tamil (`ta-IN`), Telugu (`te-IN`) — plus Hinglish (`hi-Latn`) and English (`en-IN`). All 10 Indian-language sample sessions share the canonical semantic fingerprint `77fd09e2e794ae6ebd7645dc2be8f00ff6d9384ab4a42b065d155fd2a4e796e9`. Note: the 7 languages added on 2026-12-25 (`bn`, `gu`, `kn`, `ml`, `od`, `pa`, `te`) use translated fixture sessions and template-based clarification prompts pending native-speaker review.
 
 **What is verified:** request shapes, schema shape, fail-closed parsing of malformed model output, sequential rule IDs, provenance attachment, multipart layout, base64 decoding, placeholder-locked translation integrity, Prism threshold gating, cross-model Z3 disagreement counterexamples, Dictate Odia code mapping, Document AI polling/reading order, and Samvaad OpenAPI/auth — all offline-tested. Frozen live dev + first heldout results and 3/3 synthetic voice dry-run passes (Sarvam 105B, Saaras v4, Bulbul v4 Flash) are recorded in [docs/EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior intermediate snapshot in §3.15).
 
-**What is NOT verified:** live calls for the 6 newly wired Sarvam APIs (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, live Samvaad import), real human speech/microphone accuracy, native-speaker review of the 7 newly added languages, external notification delivery, rate limits, and production reliability. The threshold guard is narrow and digit-based only.
+**What is NOT verified:** live calls for the 7 newly wired Sarvam APIs (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, `content_studio`, live Samvaad import), real human speech/microphone accuracy, native-speaker review of the 7 newly added languages, external notification delivery, rate limits, live Postgres boot (`docker compose up`), and production reliability. The threshold guard is narrow and digit-based only.
 
 ### Architecture (trust boundary)
 

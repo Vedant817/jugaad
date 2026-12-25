@@ -209,3 +209,38 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
 - `.venv\Scripts\python scripts\live_smoke.py` → exit `2` (`SKIPPED: SARVAM_API_KEY is not set. Use FixtureParser offline or export a key for live calls.`).
 - Frozen §3.16 files (`docs/evidence/2026-12-25-{dev,heldout}.json`) confirmed unmodified (`git diff ee02671 -- docs/evidence/` empty).
 - Recorded **UNVERIFIED (no key)** in `docs/EVALUATION.md` §3.17.
+
+
+## 2026-12-25 — Monadic fast solver, dedup, property tests, invariant prover & Content Studio (Product #10)
+
+- **Speed (`src/jugaad/verifier.py`)**: exact monadic 1D-domain fast-path solver
+  + partition `semantic_diff` with deterministic `(int_key, non_int_rank_key)`
+  tie-breaking, Z3 fallback on >64 branches / >256 cells, `(event, effect_key, priority)`
+  grouping, bounded thread-safe LRU cache (`max=256`), and explicit `backend="auto"|"z3"`.
+  Cold medians vs Z3 baseline: `analyze(base 2 rules)` `78.078 → 0.078 ms` (**1,001×**),
+  `semantic_diff(res5, res8)` `81.066 → 0.956 ms` (**85×**),
+  `analyze(10/25/50 rules)` `115.80 → 0.866 ms` (**134×**), `460.70 → 2.532 ms` (**182×**),
+  `1731.18 → 5.742 ms` (**301×**). Warm cached medians: `127×–8,528×`.
+- **Deduplication**: extracted `_SQLStore` in `src/jugaad/store.py` (`456 → 309`),
+  `_call_sarvam()` / `_with_temp_upload()` in `src/jugaad/service.py` (`994 → 971`
+  incl. bounded 64 KB POST-body drain on early `ServiceError` preventing Winsock 401 RST),
+  `_decode_json()` / `_post_file_json()` in `src/jugaad/sarvam.py` (`1230 → 1218`),
+  and `scripts/_voice_common.py` shared by `browser_voice_check.py` / `voice_acceptance.py`.
+- **Property tests & formal invariants**: added `tests/test_properties.py` (14 fixed-bug
+  seeded properties), `scripts/prove_invariants.py`, and `tests/test_invariants.py`.
+  Fixed two real bugs surfaced by verification:
+  1. `INV-2` (`DEAD_RULE_LEFT_BEHIND`): `resolve_conflict` now prunes semantically
+     unreachable losers via `analyze()`, not only syntactic `Const(False)`.
+  2. Z3 shutdown deadlock (`Py_FinalizeEx` / `Z3_del_context` after 6-thread Context
+     churn caught by `test_properties` timeout): added `_Z3_LOCK` + deterministic
+     `_SolverContext.close()` (monadic fast path stays lock-free).
+- **Content Studio (Dubbing) — Sarvam Product #10**: wired `POST /dubbing/jobs`,
+  signed `PUT` upload (`x-ms-blob-type: BlockBlob`, no API key), `start`,
+  `live-status`, and `export-status?limit=100` (`editor_flow=false`, `od-IN → or-IN`)
+  into `src/jugaad/sarvam.py`, `src/jugaad/service.py`, `src/jugaad/ui/index.html`,
+  and `tests/test_multilingual_stack.py` (`Cowork` stays unwired — no standalone REST API).
+- **Verification**: `stress_props.py` **15/15** clean (`2.68s–6.26s`, 0 hangs/flakes);
+  `scripts/run_tests.py --suite fast` → **21/21 modules passed in 44.18s**;
+  `tests.test_browser_voice_check` → **8/8 OK (6.325s)**;
+  `jugaad demo` byte-match → `DEMO_BYTE_MATCH: True 6922`.
+  *(Not yet pushed/deployed; pending explicit user approval.)*

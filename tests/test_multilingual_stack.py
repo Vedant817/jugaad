@@ -147,9 +147,74 @@ class TenIndianLanguagesTests(unittest.TestCase):
 
 
 class NewSarvamProductsTests(unittest.TestCase):
-    def test_catalog_has_nine_documented_products(self):
-        self.assertEqual(len(SARVAM_PRODUCTS), 9)
-        self.assertEqual(len({p["id"] for p in SARVAM_PRODUCTS}), 9)
+    def test_catalog_has_ten_documented_products(self):
+        self.assertEqual(len(SARVAM_PRODUCTS), 10)
+        self.assertEqual(len({p["id"] for p in SARVAM_PRODUCTS}), 10)
+        self.assertIn("content_studio", {p["id"] for p in SARVAM_PRODUCTS})
+
+    def test_content_studio_dubbing_contract(self):
+        import tempfile
+        from unittest import mock
+
+        def handler(method, path, payload):
+            if method == "POST" and path == "/dubbing/jobs":
+                self.assertEqual(payload["src_lang"], "en-IN")
+                self.assertEqual(payload["target_langs"], ["hi-IN", "or-IN"])
+                self.assertFalse(payload["editor_flow"])
+                self.assertEqual(payload["export_options"], ["video", "srt"])
+                return {"status": "success", "data": {"job_id": "dub_123", "upload_url": "https://blob.example/up?sig=x"}}
+            if method == "POST" and path == "/dubbing/jobs/dub_123/start":
+                return {"status": "success", "data": {"job_id": "dub_123", "status": "queued"}}
+            if method == "GET" and path == "/dubbing/jobs/dub_123/live-status":
+                return {"data": {"job_id": "dub_123", "status": "in_progress", "progress": 50}}
+            if method == "GET" and path == "/dubbing/jobs/dub_123/export-status?limit=100":
+                return {"data": {"exports": [{"target_language": "hi-IN", "export_type": "video", "status": "completed"}]}}
+            raise AssertionError(f"unexpected call: {method} {path}")
+
+        client = _StubJsonClient(handler)
+        created = client.create_dubbing_job("en-IN", ["hi-IN", "od-IN"], job_name="walkthrough.mp4")
+        self.assertEqual(created["data"]["job_id"], "dub_123")
+        with self.assertRaises(ValueError):
+            client.create_dubbing_job("en-IN", ["en-IN", "hi-IN"])
+        with self.assertRaises(ValueError):
+            client.create_dubbing_job("en-IN", ["xx-YY"])
+        with self.assertRaises(ValueError):
+            client.create_dubbing_job("en-IN", ["hi-IN"], export_options=["bogus"])
+        with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as fh:
+            fh.write(b"fake-mp4")
+            tmp_path = fh.name
+        try:
+            captured = {}
+
+            def fake_urlopen(req, timeout=None):
+                captured["method"] = req.get_method()
+                captured["headers"] = {k.lower(): v for k, v in req.header_items()}
+                cm = mock.MagicMock()
+                cm.__enter__.return_value = cm
+                return cm
+
+            with mock.patch("jugaad.sarvam.request.urlopen", side_effect=fake_urlopen):
+                client.upload_dubbing_media("https://blob.example/up?sig=x", tmp_path)
+            self.assertEqual(captured["method"], "PUT")
+            self.assertEqual(captured["headers"]["x-ms-blob-type"], "BlockBlob")
+            self.assertNotIn("api-subscription-key", captured["headers"])
+            with self.assertRaises(ValueError):
+                client.upload_dubbing_media("http://insecure.example/up", tmp_path)
+        finally:
+            Path(tmp_path).unlink(missing_ok=True)
+        self.assertEqual(client.start_dubbing_job("dub_123")["data"]["status"], "queued")
+        self.assertEqual(client.get_dubbing_status("dub_123")["data"]["progress"], 50)
+        self.assertEqual(client.get_dubbing_exports("dub_123")["data"]["exports"][0]["status"], "completed")
+        svc = JugaadService(store=Store(":memory:"), sarvam_client=client)
+        try:
+            self.assertEqual(svc.health()["sarvam_products_count"], 10)
+            res = svc.dubbing_create({"src_lang": "en-IN", "target_langs": ["hi-IN", "od-IN"], "job_name": "walkthrough.mp4"})
+            self.assertEqual(res["data"]["job_id"], "dub_123")
+            st = svc.dubbing_status("dub_123")
+            self.assertEqual(st["live_status"]["data"]["progress"], 50)
+            self.assertEqual(len(st["export_status"]["data"]["exports"]), 1)
+        finally:
+            svc.store.close()
 
     def test_translate_locked_preserves_tokens_and_fails_closed(self):
         def echo_handler(method, path, payload):
@@ -315,7 +380,7 @@ class ServiceNewEndpointsAndAgentToolsTests(unittest.TestCase):
 
         status, _, raw = self._req("/sarvam/products")
         self.assertEqual(status, 200)
-        self.assertEqual(json.loads(raw)["count"], 9)
+        self.assertEqual(json.loads(raw)["count"], 10)
 
         status, _, raw = self._req("/agent/openapi.json")
         self.assertEqual(status, 200)

@@ -392,7 +392,23 @@ class SolverTimeoutTests(unittest.TestCase):
         with mock.patch("jugaad.verifier.Solver.check", return_value=z3_unknown), \
              mock.patch("jugaad.verifier.Solver.reason_unknown", return_value="timeout"):
             with self.assertRaises(VerificationTimeoutError):
-                analyze(program, timeout_ms=10)
+                analyze(program, timeout_ms=10, backend="z3")
+
+        # Default backend="auto" must also fail closed when a complex guard falls back to Z3.
+        wide_guard = {
+            "any": [
+                {"all": [
+                    {"field": "customer.balance", "op": "==", "value": i},
+                    {"field": "context.hour", "op": "==", "value": i % 24},
+                ]}
+                for i in range(70)
+            ]
+        }
+        wide_prog = program_from_rules([raw_rule("W1", wide_guard)])
+        with mock.patch("jugaad.verifier.Solver.check", return_value=z3_unknown), \
+             mock.patch("jugaad.verifier.Solver.reason_unknown", return_value="timeout"):
+            with self.assertRaises(VerificationTimeoutError):
+                analyze(wide_prog, timeout_ms=10)
 
         # Service /execute must fail closed (409) with zero dispatches on solver timeout.
         svc = JugaadService(store=Store(":memory:"))

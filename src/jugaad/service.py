@@ -465,39 +465,61 @@ class JugaadService:
             raise ServiceError(502, "VerificationError", str(exc)) from exc
         return {"report": report.to_dict(), "explanations": [explain_diff(d) for d in report.differences]}
 
-    def transcribe(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+    def _call_sarvam(self, fn: Callable[[], Any]) -> Any:
         from .sarvam import SarvamError
 
-        audio_b64 = payload.get("audio_base64")
-        if not isinstance(audio_b64, str) or not audio_b64:
-            raise ServiceError(400, "BadRequest", "audio_base64 (string) is required")
         try:
-            data = base64.b64decode(audio_b64, validate=True)
+            return fn()
+        except SarvamError as exc:
+            raise ServiceError(502, "SarvamError", str(exc)) from exc
+        except ValueError as exc:
+            raise ServiceError(400, "BadRequest", str(exc)) from exc
+
+    def _with_temp_upload(
+        self,
+        payload: Mapping[str, Any],
+        key: str,
+        default_name: str,
+        fn: Callable[[str], Any],
+    ) -> Any:
+        encoded = payload.get(key)
+        if not isinstance(encoded, str) or not encoded:
+            raise ServiceError(400, "BadRequest", f"{key} (string) is required")
+        try:
+            data = base64.b64decode(encoded, validate=True)
         except Exception as exc:
-            raise ServiceError(400, "BadRequest", "audio_base64 is not valid base64") from exc
-        suffix = Path(str(payload.get("filename") or "audio.wav")).suffix or ".wav"
+            raise ServiceError(400, "BadRequest", f"{key} is not valid base64") from exc
+        filename = Path(str(payload.get("filename") or default_name)).name
+        suffix = Path(filename).suffix or Path(default_name).suffix
         tmp = None
         try:
             with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as fh:
                 fh.write(data)
                 tmp = fh.name
-            try:
-                result = self._sarvam().transcribe(
-                    tmp,
-                    language_code=str(payload.get("language_code") or "unknown"),
-                    mode=str(payload.get("mode") or "codemix"),
-                )
-            except SarvamError as exc:
-                raise ServiceError(502, "SarvamError", str(exc)) from exc
+            return self._call_sarvam(lambda: fn(tmp))
         finally:
             if tmp:
                 Path(tmp).unlink(missing_ok=True)
-        return {"transcript": result.get("transcript", ""), "language_code": result.get("language_code"),
-                "request_id": result.get("request_id"), "raw_keys": sorted(result.keys())}
+
+    def transcribe(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+        result = self._with_temp_upload(
+            payload,
+            "audio_base64",
+            "audio.wav",
+            lambda tmp: self._sarvam().transcribe(
+                tmp,
+                language_code=str(payload.get("language_code") or "unknown"),
+                mode=str(payload.get("mode") or "codemix"),
+            ),
+        )
+        return {
+            "transcript": result.get("transcript", ""),
+            "language_code": result.get("language_code"),
+            "request_id": result.get("request_id"),
+            "raw_keys": sorted(result.keys()),
+        }
 
     def speak(self, payload: Mapping[str, Any]) -> bytes:
-        from .sarvam import SarvamError
-
         text = payload.get("text")
         if not isinstance(text, str) or not text.strip():
             raise ServiceError(400, "BadRequest", "text must be a non-empty string")
@@ -507,125 +529,83 @@ class JugaadService:
         }
         if payload.get("model"):
             kwargs["model"] = str(payload["model"])
-        try:
-            return self._sarvam().synthesize(text, **kwargs)
-        except SarvamError as exc:
-            raise ServiceError(502, "SarvamError", str(exc)) from exc
-        except ValueError as exc:
-            raise ServiceError(400, "BadRequest", str(exc)) from exc
+        return self._call_sarvam(lambda: self._sarvam().synthesize(text, **kwargs))
 
     def translate(self, payload: Mapping[str, Any]) -> dict[str, Any]:
-        from .sarvam import SarvamError
-
         text = payload.get("text")
         if not isinstance(text, str) or not text.strip():
             raise ServiceError(400, "BadRequest", "text must be a non-empty string")
         target = str(payload.get("target_language_code") or "hi-IN")
         protected = payload.get("protected_values")
         protected_list = [str(v) for v in protected] if isinstance(protected, list) else []
-        try:
-            return localize_with_sarvam(text, target, protected_list, self._sarvam())
-        except SarvamError as exc:
-            raise ServiceError(502, "SarvamError", str(exc)) from exc
-        except ValueError as exc:
-            raise ServiceError(400, "BadRequest", str(exc)) from exc
+        return self._call_sarvam(lambda: localize_with_sarvam(text, target, protected_list, self._sarvam()))
 
     def prism_classify(self, payload: Mapping[str, Any]) -> dict[str, Any]:
-        from .sarvam import SarvamError
-
         mode = str(payload.get("mode") or "clarify")
         threshold = payload.get("threshold")
-        try:
-            if mode == "gate":
-                utterance = payload.get("utterance")
-                if not isinstance(utterance, str) or not utterance.strip():
-                    raise ServiceError(400, "BadRequest", "utterance must be a non-empty string")
-                return self._sarvam().gate_rule_utterance(
+        if mode == "gate":
+            utterance = payload.get("utterance")
+            if not isinstance(utterance, str) or not utterance.strip():
+                raise ServiceError(400, "BadRequest", "utterance must be a non-empty string")
+            return self._call_sarvam(
+                lambda: self._sarvam().gate_rule_utterance(
                     utterance, threshold=float(threshold) if threshold is not None else 0.70
                 )
-            if mode == "clarify":
-                question = payload.get("question")
-                answer = payload.get("answer")
-                if not isinstance(question, str) or not isinstance(answer, str) or not answer.strip():
-                    raise ServiceError(400, "BadRequest", "question and answer strings are required")
-                return self._sarvam().classify_clarification_answer(
+            )
+        if mode == "clarify":
+            question = payload.get("question")
+            answer = payload.get("answer")
+            if not isinstance(question, str) or not isinstance(answer, str) or not answer.strip():
+                raise ServiceError(400, "BadRequest", "question and answer strings are required")
+            return self._call_sarvam(
+                lambda: self._sarvam().classify_clarification_answer(
                     question, answer, threshold=float(threshold) if threshold is not None else 0.80
                 )
-            raise ServiceError(400, "BadRequest", "mode must be 'clarify' or 'gate'")
-        except SarvamError as exc:
-            raise ServiceError(502, "SarvamError", str(exc)) from exc
-        except ValueError as exc:
-            raise ServiceError(400, "BadRequest", str(exc)) from exc
+            )
+        raise ServiceError(400, "BadRequest", "mode must be 'clarify' or 'gate'")
 
     def consensus(self, payload: Mapping[str, Any]) -> dict[str, Any]:
-        from .sarvam import DEFAULT_CHAT_MODEL, DEFAULT_TOKEN_FACTORY_MODEL, SarvamError, cross_check_extraction
+        from .sarvam import DEFAULT_CHAT_MODEL, DEFAULT_TOKEN_FACTORY_MODEL, cross_check_extraction
 
         utterance = payload.get("utterance")
         if not isinstance(utterance, str) or not utterance.strip():
             raise ServiceError(400, "BadRequest", "utterance must be a non-empty string")
         try:
-            result = cross_check_extraction(
-                self._sarvam(),
-                utterance,
-                self._schema_from(payload),
-                lang_hint=payload.get("lang_hint") or None,
-                primary_model=str(payload.get("primary_model") or DEFAULT_CHAT_MODEL),
-                secondary_model=str(payload.get("secondary_model") or DEFAULT_TOKEN_FACTORY_MODEL),
+            return self._call_sarvam(
+                lambda: cross_check_extraction(
+                    self._sarvam(),
+                    utterance,
+                    self._schema_from(payload),
+                    lang_hint=payload.get("lang_hint") or None,
+                    primary_model=str(payload.get("primary_model") or DEFAULT_CHAT_MODEL),
+                    secondary_model=str(payload.get("secondary_model") or DEFAULT_TOKEN_FACTORY_MODEL),
+                )
             )
-            return result
         except CompileError as exc:
             raise ServiceError(422, "CompileError", str(exc), _diag_dicts(exc)) from exc
-        except SarvamError as exc:
-            raise ServiceError(502, "SarvamError", str(exc)) from exc
 
     def embeddings_similarity(self, payload: Mapping[str, Any]) -> dict[str, Any]:
-        from .sarvam import SarvamError
-
         texts = payload.get("texts")
         if not isinstance(texts, list) or len(texts) < 2 or not all(isinstance(t, str) and t.strip() for t in texts):
             raise ServiceError(400, "BadRequest", "texts must be a list of at least 2 non-empty strings")
         if len(texts) > MAX_UTTERANCES:
             raise ServiceError(400, "BadRequest", f"at most {MAX_UTTERANCES} texts per request")
-        try:
-            vectors = self._sarvam().embed(texts)
-        except SarvamError as exc:
-            raise ServiceError(502, "SarvamError", str(exc)) from exc
-        except ValueError as exc:
-            raise ServiceError(400, "BadRequest", str(exc)) from exc
-        pairs: list[dict[str, Any]] = []
-        for i in range(len(vectors)):
-            for j in range(i + 1, len(vectors)):
-                sim = sum(a * b for a, b in zip(vectors[i], vectors[j]))
-                pairs.append({"i": i, "j": j, "cosine_similarity": round(sim, 4)})
+        vectors = self._call_sarvam(lambda: self._sarvam().embed(texts))
+        pairs = [
+            {"i": i, "j": j, "cosine_similarity": round(sum(a * b for a, b in zip(vectors[i], vectors[j])), 4)}
+            for i in range(len(vectors))
+            for j in range(i + 1, len(vectors))
+        ]
         pairs.sort(key=lambda item: item["cosine_similarity"], reverse=True)
         return {"count": len(texts), "dimension": len(vectors[0]), "pairs": pairs}
 
     def dictate(self, payload: Mapping[str, Any]) -> dict[str, Any]:
-        from .sarvam import SarvamError
-
-        audio_b64 = payload.get("audio_base64")
-        if not isinstance(audio_b64, str) or not audio_b64:
-            raise ServiceError(400, "BadRequest", "audio_base64 (string) is required")
-        try:
-            data = base64.b64decode(audio_b64, validate=True)
-        except Exception as exc:
-            raise ServiceError(400, "BadRequest", "audio_base64 is not valid base64") from exc
-        suffix = Path(str(payload.get("filename") or "note.wav")).suffix or ".wav"
-        tmp = None
-        try:
-            with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as fh:
-                fh.write(data)
-                tmp = fh.name
-            try:
-                result = self._sarvam().dictate(
-                    tmp,
-                    language_code=str(payload.get("language_code") or "auto"),
-                )
-            except SarvamError as exc:
-                raise ServiceError(502, "SarvamError", str(exc)) from exc
-        finally:
-            if tmp:
-                Path(tmp).unlink(missing_ok=True)
+        result = self._with_temp_upload(
+            payload,
+            "audio_base64",
+            "note.wav",
+            lambda tmp: self._sarvam().dictate(tmp, language_code=str(payload.get("language_code") or "auto")),
+        )
         return {
             "text": result.get("text", ""),
             "transcript": result.get("transcript", ""),
@@ -633,42 +613,57 @@ class JugaadService:
         }
 
     def document_parse(self, payload: Mapping[str, Any]) -> dict[str, Any]:
-        from .sarvam import SarvamError
-
-        file_b64 = payload.get("file_base64")
-        if not isinstance(file_b64, str) or not file_b64:
-            raise ServiceError(400, "BadRequest", "file_base64 (string) is required")
-        try:
-            data = base64.b64decode(file_b64, validate=True)
-        except Exception as exc:
-            raise ServiceError(400, "BadRequest", "file_base64 is not valid base64") from exc
-        filename = Path(str(payload.get("filename") or "policy.pdf")).name
-        suffix = Path(filename).suffix or ".pdf"
         wait = bool(payload.get("wait", True))
-        tmp = None
-        try:
-            with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as fh:
-                fh.write(data)
-                tmp = fh.name
-            try:
-                client = self._sarvam()
-                language = str(payload.get("language") or "hi-IN")
-                content_type = str(payload.get("content_type") or "printed")
-                if wait:
-                    return client.parse_document_text(
-                        tmp,
-                        language=language,
-                        content_type=content_type,
-                        max_wait=min(float(payload.get("max_wait", 45.0)), 60.0),
-                    )
-                return client.submit_doc_parse(tmp, language=language, content_type=content_type)
-            except SarvamError as exc:
-                raise ServiceError(502, "SarvamError", str(exc)) from exc
-            except ValueError as exc:
-                raise ServiceError(400, "BadRequest", str(exc)) from exc
-        finally:
-            if tmp:
-                Path(tmp).unlink(missing_ok=True)
+        language = str(payload.get("language") or "hi-IN")
+        content_type = str(payload.get("content_type") or "printed")
+        return self._with_temp_upload(
+            payload,
+            "file_base64",
+            "policy.pdf",
+            lambda tmp: (
+                self._sarvam().parse_document_text(
+                    tmp,
+                    language=language,
+                    content_type=content_type,
+                    max_wait=min(float(payload.get("max_wait", 45.0)), 60.0),
+                )
+                if wait
+                else self._sarvam().submit_doc_parse(tmp, language=language, content_type=content_type)
+            ),
+        )
+
+    def dubbing_create(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+        src = str(payload.get("source_language_code") or payload.get("src_lang") or "en-IN")
+        targets = payload.get("target_language_codes") or payload.get("target_langs")
+        if not isinstance(targets, list) or not all(isinstance(t, str) and t.strip() for t in targets):
+            raise ServiceError(400, "BadRequest", "target_language_codes must be a non-empty list of strings")
+        exports = payload.get("export_options") or ["video", "srt"]
+        if not isinstance(exports, list) or not all(isinstance(e, str) for e in exports):
+            raise ServiceError(400, "BadRequest", "export_options must be a list of strings")
+        return self._call_sarvam(
+            lambda: self._sarvam().create_dubbing_job(
+                src,
+                targets,
+                export_options=exports,
+                voice_cloning=bool(payload.get("voice_cloning", True)),
+                voice_id=payload.get("voice_id") or None,
+                num_speakers=int(payload.get("num_speakers", 1)),
+                disable_watermark=bool(payload.get("disable_watermark", False)),
+                register=payload.get("register") or None,
+                editor_flow=False,
+                job_name=payload.get("job_name") or None,
+            )
+        )
+
+    def dubbing_status(self, job_id: str) -> dict[str, Any]:
+        if not job_id or "/" in job_id or ".." in job_id:
+            raise ServiceError(400, "BadRequest", "invalid dubbing job_id")
+        return self._call_sarvam(
+            lambda: {
+                "live_status": self._sarvam().get_dubbing_status(job_id),
+                "export_status": self._sarvam().get_dubbing_exports(job_id, limit=100),
+            }
+        )
 
     def agent_compile_and_verify(self, payload: Mapping[str, Any]) -> dict[str, Any]:
         compiled = self.compile(
@@ -751,6 +746,7 @@ _ROUTES_POST = {
     "/embeddings/similarity": "embeddings_similarity",
     "/dictate": "dictate",
     "/document/parse": "document_parse",
+    "/dubbing/jobs": "dubbing_create",
     "/agent/tools/compile-and-verify": "agent_compile_and_verify",
     "/agent/tools/clarify": "agent_clarify",
     "/agent/tools/execute": "agent_execute",
@@ -843,6 +839,7 @@ def make_handler(service: JugaadService):
                 self.wfile.write(body)
 
         def _read_json(self, limit: int) -> dict[str, Any]:
+            self._body_consumed = True
             length = int(self.headers.get("Content-Length") or 0)
             if length > limit:
                 raise ServiceError(413, "TooLarge", f"request body exceeds {limit} bytes")
@@ -857,10 +854,23 @@ def make_handler(service: JugaadService):
                 raise ServiceError(400, "BadRequest", "request body must be a JSON object")
             return parsed
 
+        def _drain_small_body(self) -> None:
+            if self.command != "POST" or getattr(self, "_body_consumed", False):
+                return
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return
+            if 0 < length <= 65536:
+                self.rfile.read(length)
+            elif length > 65536:
+                self.close_connection = True
+
         def _dispatch(self) -> None:
             started = time.perf_counter()
             self._request_id = uuid.uuid4().hex[:16]
             self._last_status = 500
+            self._body_consumed = False
             error_type: str | None = None
             path = urlparse(self.path).path.rstrip("/") or "/"
             try:
@@ -907,6 +917,10 @@ def make_handler(service: JugaadService):
                     self._send_json(200, {"sessions": [
                         {"name": n} for n in list_sessions()]})
                     return
+                if self.command == "GET" and path.startswith("/dubbing/jobs/"):
+                    job_id = path[len("/dubbing/jobs/"):]
+                    self._send_json(200, service.dubbing_status(job_id))
+                    return
                 if self.command == "GET" and path == "/receipts":
                     self._send_json(200, {"receipts": service.store.list_receipts(50)})
                     return
@@ -934,6 +948,7 @@ def make_handler(service: JugaadService):
                 raise ServiceError(404, "NotFound", f"no route for {self.command} {path}")
             except ServiceError as exc:
                 error_type = exc.error_type
+                self._drain_small_body()
                 self._send_json(exc.status, exc.to_dict())
             except BrokenPipeError:
                 pass
