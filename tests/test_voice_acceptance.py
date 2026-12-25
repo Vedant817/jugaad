@@ -264,11 +264,11 @@ class VoiceAcceptanceTests(unittest.TestCase):
             },
             "then": {"kind": "notify", "target": "owner"},
         }
-        # Amount in words lets the parser's digit-based threshold guard abstain so
-        # the verifier boundary-witness assertion is exercised independently.
+        # Unsupported multi-scale word amount lets the parser's threshold guard
+        # abstain so the verifier boundary-witness assertion is exercised independently.
         client = FakeVoiceSarvamClient(
             rule_transcripts=[
-                "Jab bhi kisi customer ka udhaar paanch hazaar se zyada ho jaye toh mujhe bata dena lekin Sharma ji ko exclude kar dena",
+                "Jab bhi kisi customer ka udhaar paanch hazaar paanch sau se zyada ho jaye toh mujhe bata dena lekin Sharma ji ko exclude kar dena",
                 "Sunday ko kisi ke liye notification nahi chahiye",
             ],
             parsed_rules=[[wrong_threshold], [RULE_2]],

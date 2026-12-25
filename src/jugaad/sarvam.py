@@ -370,6 +370,23 @@ _BALANCE_CUES = {
     "balance", "udhaar", "udhar", "amount", "rakam", "rashi", "dues",
     "उधार", "उद्धार", "बैलेंस", "बेलेंस", "रकम", "राशि", "बकाया",
 }
+# Word-number amounts (P2-11): Roman Hinglish units 1-10, English one..twenty,
+# and a single scale multiplier. Multi-scale compounds are unsupported: they
+# scan as a standalone scale or as two amounts, and the guard abstains.
+_WORD_NUMBER_UNITS = {
+    "ek": 1, "do": 2, "teen": 3, "chaar": 4, "paanch": 5,
+    "chhah": 6, "saat": 7, "aath": 8, "nau": 9, "das": 10,
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+    "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+    "nineteen": 19, "twenty": 20,
+}
+_WORD_NUMBER_SCALES = {
+    "sau": 100, "hundred": 100,
+    "hazar": 1000, "hazaar": 1000, "thousand": 1000,
+    "lakh": 100000,
+}
 
 
 def _threshold_tokens(text: str) -> list[str]:
@@ -387,24 +404,58 @@ def _threshold_tokens(text: str) -> list[str]:
     return tokens
 
 
+def _word_number_amounts(tokens: list[str]) -> tuple[list[tuple[int, int, int]], bool]:
+    """(start, end, value) word-number spans, plus a standalone-scale flag.
+
+    A scale not consumed by a preceding unit (bare "hazaar", or the second
+    scale in "ek hazaar paanch sau") is unsupported phrasing: the caller
+    abstains rather than guessing.
+    """
+    amounts: list[tuple[int, int, int]] = []
+    standalone_scale = False
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+        if token in _WORD_NUMBER_UNITS:
+            unit = _WORD_NUMBER_UNITS[token]
+            if i + 1 < len(tokens) and tokens[i + 1] in _WORD_NUMBER_SCALES:
+                amounts.append((i, i + 2, unit * _WORD_NUMBER_SCALES[tokens[i + 1]]))
+                i += 2
+            else:
+                amounts.append((i, i + 1, unit))
+                i += 1
+        elif token in _WORD_NUMBER_SCALES:
+            standalone_scale = True
+            i += 1
+        else:
+            i += 1
+    return amounts, standalone_scale
+
+
 def _unambiguous_balance_threshold(utterance: str) -> tuple[int, str] | None:
     """(amount, operator) for one explicit balance threshold, or None to abstain."""
     tokens = _threshold_tokens(utterance)
-    positions = [i for i, token in enumerate(tokens) if token.isdigit()]
-    if len(positions) != 1:
+    digit_positions = [i for i, token in enumerate(tokens) if token.isdigit()]
+    word_amounts, standalone_scale = _word_number_amounts(tokens)
+    if standalone_scale or len(digit_positions) + len(word_amounts) != 1:
         return None
     if any(token in _THRESHOLD_NEGATIONS or token in _THRESHOLD_TIME_WORDS for token in tokens):
         return None
-    index = positions[0]
-    window = tokens[max(0, index - 6) : index + 7]
+    if digit_positions:
+        start = digit_positions[0]
+        end = start + 1
+        amount = int(tokens[start])
+    else:
+        start, end, amount = word_amounts[0]
+    window = tokens[max(0, start - 6) : end + 6]
     if not any(token in _BALANCE_CUES for token in window):
         return None
 
     def after(*pattern: str) -> bool:
-        return tokens[index + 1 : index + 1 + len(pattern)] == list(pattern)
+        return tokens[end : end + len(pattern)] == list(pattern)
 
     def before(*pattern: str) -> bool:
-        return index >= len(pattern) and tokens[index - len(pattern) : index] == list(pattern)
+        return start >= len(pattern) and tokens[start - len(pattern) : start] == list(pattern)
 
     ops: set[str] = set()
     if after(">=") or before(">=") or after("≥") or before("≥"):
@@ -449,7 +500,7 @@ def _unambiguous_balance_threshold(utterance: str) -> tuple[int, str] | None:
             ops.add("<")
     if len(ops) != 1:
         return None
-    return int(tokens[index]), next(iter(ops))
+    return amount, next(iter(ops))
 
 
 def _check_unambiguous_balance_threshold(utterance: str, schema: Schema, rules: Any) -> None:

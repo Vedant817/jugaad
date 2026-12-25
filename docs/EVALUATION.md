@@ -222,7 +222,7 @@ Per-language frozen extraction counts (`exact` / `behavioral_equiv` of `in_scope
 - **Dev:** `hi-Latn` 5/5 & 5/5, `hi-IN` 3/3 & 3/3, `mr-IN` 1/3 & 2/3 (`1` mismatch), `ta-IN` 3/3 & 3/3, `en-IN` 2/2 & 2/2.
 - **Heldout:** `hi-Latn` 2/4 & 3/4 (`1` mismatch), `hi-IN` 2/4 & 2/4 (`1` mismatch, `1` indeterminate), `mr-IN` 4/4 & 4/4, `ta-IN` 2/3 & 2/3 (`1` mismatch), `en-IN` 1/3 & 2/3 (`1` mismatch).
 
-**Limits of §3.16:** voice runs used **synthetic Bulbul TTS audio** and **dry-run execution** only (no human speech, video, or external notification delivery proof). The parser's threshold guard (`_check_unambiguous_balance_threshold`) is **narrow and digit-based only** (abstains on word numbers, negations, time words, or multiple numbers). Heldout mismatches (`ev-03` flipped `hour` comparison, `ev-18` flipped `name ==/!=`, `ev-28` strict `>` vs `>=`, `ev-39` extra `balance_updated` rule) are preserved verbatim in the frozen JSON without tuning.
+**Limits of §3.16:** voice runs used **synthetic Bulbul TTS audio** and **dry-run execution** only (no human speech, video, or external notification delivery proof). The parser's threshold guard (`_check_unambiguous_balance_threshold`) is **narrow** (digit and simple word-number amounts only; abstains on ambiguous/unsupported amounts, negations, time words, or multiple numbers). Heldout mismatches (`ev-03` flipped `hour` comparison, `ev-18` flipped `name ==/!=`, `ev-28` strict `>` vs `>=`, `ev-39` extra `balance_updated` rule) are preserved verbatim in the frozen JSON without tuning.
 
 ### 3.17 Live-evidence refresh (2026-12-25, P1-8)
 

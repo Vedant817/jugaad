@@ -32,6 +32,7 @@ from jugaad.sarvam import (
     SarvamError,
     SarvamParser,
     _check_unambiguous_balance_threshold,
+    _unambiguous_balance_threshold,
     dictate_language_code,
 )
 from jugaad.service import JugaadService, ServiceError, create_server
@@ -144,6 +145,50 @@ class FixedBugPropertyTests(unittest.TestCase):
                 bad = [{"on": "balance_updated", "when": {"field": "customer.balance", "op": bad_op, "value": bad_val}, "then": {"kind": "notify", "target": "owner"}}]
             with self.assertRaises(SarvamError, msg=f"failed to reject {bad_op} {bad_val} for {utt!r}"):
                 _check_unambiguous_balance_threshold(utt, schema, bad)
+
+    # P2-11: word-number amounts join the same fail-closed guard as digits.
+    def test_word_number_balance_thresholds_and_abstentions(self):
+        schema = load_schema()
+        weakened = {">": ">=", ">=": ">", "<": "<=", "<=": "<"}
+        cases = [
+            ("udhaar ek hazar se zyada ho toh bata dena", (1000, ">")),
+            ("udhaar paanch hazaar ya zyada ho toh bata dena", (5000, ">=")),
+            ("udhaar two thousand se kam ho toh bata dena", (2000, "<")),
+            ("udhaar ek sau se zyada ho toh bata dena", (100, ">")),
+            ("udhaar do lakh se zyada ho toh bata dena", (200000, ">")),
+            ("udhaar das se zyada ho toh bata dena", (10, ">")),
+            ("balance twenty thousand se kam ho toh bata dena", (20000, "<")),
+            ("if balance is more than two thousand notify me", (2000, ">")),
+            ("if balance is at least paanch hazaar notify me", (5000, ">=")),
+        ]
+        for utt, expected in cases:
+            with self.subTest(utterance=utt):
+                self.assertEqual(_unambiguous_balance_threshold(utt), expected)
+                amount, op = expected
+                good = [{"on": "balance_updated", "when": {"field": "customer.balance", "op": op, "value": amount}, "then": {"kind": "notify", "target": "owner"}}]
+                _check_unambiguous_balance_threshold(utt, schema, good)
+                bad = [{"on": "balance_updated", "when": {"field": "customer.balance", "op": weakened[op], "value": amount}, "then": {"kind": "notify", "target": "owner"}}]
+                with self.assertRaises(SarvamError, msg=f"failed to reject weakened threshold for {utt!r}"):
+                    _check_unambiguous_balance_threshold(utt, schema, bad)
+        abstaining = [
+            # Two word amounts: a range, not one threshold.
+            "udhaar ek hazar aur do hazar se zyada ho toh bata dena",
+            # Digit and word amounts mixed: not exactly one amount.
+            "udhaar 5000 ya ek hazar se zyada ho toh bata dena",
+            # Negation flips the comparison; do not guess.
+            "udhaar ek hazar se zyada nahi ho toh bata dena",
+            # Time wording, not a balance amount.
+            "udhaar das baje se zyada ho toh bata dena",
+            # Unknown number word ("pachaas") before a scale: do not guess.
+            "udhaar pachaas hazaar se zyada ho toh bata dena",
+            # Multi-scale compound is outside the single-span grammar.
+            "udhaar ek hazar paanch sau se zyada ho toh bata dena",
+            # No balance cue near the amount (unrelated salary context).
+            "uski salary ek hazar se zyada hai, bata dena",
+        ]
+        for utt in abstaining:
+            with self.subTest(utterance=utt):
+                self.assertIsNone(_unambiguous_balance_threshold(utt))
 
     # Bug 4: Silent omission of empty rules: [] in SarvamParser.parse.
     def test_prop_sarvam_parser_never_silently_omits_empty_rules(self):

@@ -244,3 +244,29 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   `tests.test_browser_voice_check` → **8/8 OK (6.325s)**;
   `jugaad demo` byte-match → `DEMO_BYTE_MATCH: True 6922`.
   *(Not yet pushed/deployed; pending explicit user approval.)*
+
+## 2026-12-26 — P2-11: Word-number amounts join fail-closed threshold guard
+
+- `src/jugaad/sarvam.py`: `_unambiguous_balance_threshold()` now also detects one
+  contiguous Roman Hinglish/English word-number span — units
+  `ek/do/teen/chaar/paanch/chhah/saat/aath/nau/das` and `one..twenty`, with a
+  single scale (`sau/hundred`=100, `hazar/hazaar/thousand`=1000, `lakh`=100000),
+  e.g. `ek hazar`=1000, `paanch hazaar`=5000, `do lakh`=200000, plain `das`=10.
+  Every existing abstention is preserved: exactly one amount total (digit XOR
+  word-number, else abstain), negations/time-words anywhere abstain, balance
+  cue required in the window, exactly one operator pattern else abstain;
+  unknown number words and standalone/multi scales abstain. Digit behaviour
+  is unchanged (same span/window/operator logic generalised to the span end).
+- `tests/test_properties.py`: word-number cases (strict `ek hazar se zyada` →
+  `(1000, ">")`, inclusive `paanch hazaar ya zyada` → `(5000, ">=")`, English
+  `two thousand se kam` → `(2000, "<")`, plus `sau`/`lakh`/plain-unit/before-
+  pattern cases) and abstentions (two amounts, digit+word mixed, negated
+  `nahi`, `das baje`, unknown `pachaas hazaar`, multi-scale compound, no
+  balance cue). `tests/test_sarvam.py`/`tests/test_voice_acceptance.py`: the
+  former word-number abstention cases now use a still-abstaining multi-scale
+  compound.
+- `README.md`/`docs/EVALUATION.md`: the two specified guard-limitation
+  sentences updated to reflect word-number support, abstention caveats kept.
+- Verification:
+  - `PYTHONIOENCODING=utf-8 PYTHONPATH=src .venv/Scripts/python.exe -m unittest tests.test_properties tests.test_sarvam` → exit 0 (`Ran 46 tests in 3.263s — OK`)
+  - `.venv/Scripts/python.exe scripts/run_tests.py --suite fast` → exit 0 (`SUITE fast: 21/21 modules passed in 42.28s`)

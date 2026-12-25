@@ -229,7 +229,7 @@ All endpoints and model IDs below come from `docs.sarvam.ai` pages (verified 202
 
 **What is verified:** request shapes, schema shape, fail-closed parsing of malformed model output, sequential rule IDs, provenance attachment, multipart layout, base64 decoding, placeholder-locked translation integrity, Prism threshold gating, cross-model Z3 disagreement counterexamples, Dictate Odia code mapping, Document AI polling/reading order, and Samvaad OpenAPI/auth — all offline-tested. Frozen live dev + first heldout results and 3/3 synthetic voice dry-run passes (Sarvam 105B, Saaras v4, Bulbul v4 Flash) are recorded in [docs/EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior intermediate snapshot in §3.15).
 
-**What is NOT verified:** live calls for the 7 newly wired Sarvam APIs (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, `content_studio`, live Samvaad import), real human speech/microphone accuracy, native-speaker review of the 7 newly added languages, external notification delivery, rate limits, live Postgres boot (`docker compose up`), and production reliability. The threshold guard is narrow and digit-based only.
+**What is NOT verified:** live calls for the 7 newly wired Sarvam APIs (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, `content_studio`, live Samvaad import), real human speech/microphone accuracy, native-speaker review of the 7 newly added languages, external notification delivery, rate limits, live Postgres boot (`docker compose up`), and production reliability. The threshold guard is narrow: it covers digit and simple word-number amounts, and abstains on ambiguous/multiple amounts.
 
 ### Architecture (trust boundary)
 

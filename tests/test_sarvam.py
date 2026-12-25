@@ -623,8 +623,8 @@ class ThresholdCheckTests(unittest.TestCase):
             # Approximate / ambiguous phrasing with no comparison cue.
             "udhaar lagbhag 5000 ke aas-paas ho toh bata dena",
             "udhaar 5000 tak ho toh bata dena",
-            # Amount spoken in words is outside the narrow digit grammar.
-            "agar udhaar paanch hazaar se zyada ho toh bata dena",
+            # Multi-scale word amount: two word amounts, not one threshold.
+            "agar udhaar paanch hazaar paanch sau se zyada ho toh bata dena",
         ]
         for utterance in abstaining:
             with self.subTest(utterance=utterance):
