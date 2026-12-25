@@ -162,6 +162,67 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn(".demo-progress li.is-active", css)
         self.assertIn(".btn-hero", css)
 
+    def test_things_to_try_cards_reuse_existing_flows(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Card container + status line sit between the guided-demo hero and Step 1.
+        self.assertIn('id="thingsToTryCard"', html)
+        self.assertIn('id="thingsToTryHeading">Things to try</h2>', html)
+        self.assertIn('id="thingsToTryStatus"', html)
+        self.assertIn('id="step4Card"', html)
+        self.assertLess(html.index('id="thingsToTryCard"'), html.index('id="step1Card"'))
+
+        # Five real buttons with stable hooks, labels and outcome lines.
+        expected = {
+            "sunday-kumar-witness": ("Sunday · Kumar witness", "Sunday · Kumar · ₹5,001"),
+            "sharma-exception": ("Sharma exception", "Sunday · Sharma · ₹6,000"),
+            "monday-5001-boundary": ("Monday ₹5,001 boundary", "Monday · Kumar · ₹5,001"),
+            "marathi-diff": ("Marathi ₹5,000 → ₹8,000 diff", "semantic diff"),
+            "tamil-rule": ("Tamil rule", "Tamil sample"),
+        }
+        self.assertEqual(html.count('data-scenario="'), 5)
+        for scenario, (label, outcome) in expected.items():
+            self.assertIn(
+                f'<button type="button" class="scenario-card" data-scenario="{scenario}">',
+                html,
+            )
+            self.assertIn(f'class="scenario-card-title">{label}</span>', html)
+            self.assertIn(outcome, html)
+
+        # Handlers reuse the existing preset/compile/try-case/diff flows.
+        start = js.index("Things to try (P2)")
+        end = js.index("function wireEvents()", start)
+        p2_js = js[start:end]
+        self.assertIn('"hinglish_session"', p2_js)
+        self.assertIn('"tamil_session"', p2_js)
+        self.assertIn("await compileAndAnalyze()", p2_js)
+        self.assertIn("await runSemanticDiffDemo()", p2_js)
+        self.assertIn('name: "Sharma"', p2_js)
+        self.assertIn('balance: "6000"', p2_js)
+        self.assertIn('key: "demo-sunday-sharma-6000"', p2_js)
+        self.assertIn('day: "monday"', p2_js)
+        self.assertIn('balance: "5001"', p2_js)
+        self.assertIn('key: "demo-monday-kumar-5001"', p2_js)
+        # P2 stops after setup: no auto-execute and no new direct API calls.
+        self.assertNotIn("runExecute(", p2_js)
+        self.assertNotIn("apiJson(", p2_js)
+        # Step-3 chips and scenario cards share the same try-case helper.
+        self.assertIn('document.querySelectorAll(".scenario-btn")', js)
+        self.assertIn("applyTryCase({", js)
+        self.assertIn('document.querySelectorAll("[data-scenario]")', js)
+        self.assertIn('runThingsToTry(btn.getAttribute("data-scenario"))', js)
+        # Existing manual wiring is preserved alongside the new one.
+        self.assertIn('if (loadPreset(btn.getAttribute("data-preset"))) compileAndAnalyze();', js)
+        self.assertIn('$("diffDemoBtn").addEventListener("click", runSemanticDiffDemo)', js)
+
+        self.assertIn(".scenario-grid", css)
+        self.assertIn(".scenario-card", css)
+        self.assertIn(".scenario-card-title", css)
+
     def test_rejects_unknown_or_traversal_ui_paths(self):
         for bad_path in ("/ui/missing.js", "/ui/../service.py", "/ui/index.html"):
             status, _, body = self._request(bad_path)

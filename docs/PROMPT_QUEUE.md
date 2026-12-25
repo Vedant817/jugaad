@@ -32,7 +32,7 @@ the polished, single-CTA live demos above are the exception and read as
   mode with no key. *Why:* Docket pattern; judges see the whole product in <30s
   without reading anything. *Acceptance:* fresh visitor reaches a receipt with
   ≤2 clicks; existing manual flow untouched; UI tests cover the guided path.
-- [ ] **P2 — "Things to try" checklist card**: five scripted one-click
+- [x] **P2 — "Things to try" checklist card**: five scripted one-click
   scenarios (Sunday·Kumar witness, Sharma exception, Monday ₹5,001 boundary,
   Marathi ₹5,000→₹8,000 diff, speak/type Tamil rule), each auto-filling the
   workspace. *Acceptance:* each card drives the existing flows; no new backend.

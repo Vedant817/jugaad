@@ -59,6 +59,35 @@
         </ol>
       </section>
 
+      <!-- THINGS TO TRY (P2) -->
+      <section id="thingsToTryCard" class="ledger-card" aria-labelledby="thingsToTryHeading">
+        <h2 id="thingsToTryHeading">Things to try</h2>
+        <p class="demo-sub">Five one-click scenarios. Each loads a sample policy or try-case through the normal flows and stops there — press Dry Run or Execute yourself when you are ready.</p>
+        <div class="scenario-grid" role="group" aria-label="Things to try scenarios">
+          <button type="button" class="scenario-card" data-scenario="sunday-kumar-witness">
+            <span class="scenario-card-title">Sunday · Kumar witness</span>
+            <span class="scenario-card-outcome">Hinglish sample → Z3 witness: Sunday · Kumar · ₹5,001</span>
+          </button>
+          <button type="button" class="scenario-card" data-scenario="sharma-exception">
+            <span class="scenario-card-title">Sharma exception</span>
+            <span class="scenario-card-outcome">Hinglish sample + Step 3 try-case Sunday · Sharma · ₹6,000</span>
+          </button>
+          <button type="button" class="scenario-card" data-scenario="monday-5001-boundary">
+            <span class="scenario-card-title">Monday ₹5,001 boundary</span>
+            <span class="scenario-card-outcome">Step 3 try-case Monday · Kumar · ₹5,001 — just over the limit</span>
+          </button>
+          <button type="button" class="scenario-card" data-scenario="marathi-diff">
+            <span class="scenario-card-title">Marathi ₹5,000 → ₹8,000 diff</span>
+            <span class="scenario-card-outcome">Step 4 Z3 semantic diff: equivalent or smallest counterexample</span>
+          </button>
+          <button type="button" class="scenario-card" data-scenario="tamil-rule">
+            <span class="scenario-card-title">Tamil rule</span>
+            <span class="scenario-card-outcome">Tamil sample (தமிழ்) loaded and compiled</span>
+          </button>
+        </div>
+        <div id="thingsToTryStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+      </section>
+
       <!-- STEP 1: RULES -->
       <section id="step1Card" class="ledger-card" aria-labelledby="step1Heading">
         <div class="card-head">
@@ -312,7 +341,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
       </section>
 
       <!-- STEP 4: SEMANTIC DIFF -->
-      <section class="ledger-card" aria-labelledby="step4Heading">
+      <section id="step4Card" class="ledger-card" aria-labelledby="step4Heading">
         <div class="card-head">
           <div>
             <span class="step-badge">Step 4</span>

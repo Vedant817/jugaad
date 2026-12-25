@@ -1312,19 +1312,88 @@
     }
   }
 
+  // -- Things to try (P2) --------------------------------------------------
+  // One-click scenarios that reuse the preset loader, compileAndAnalyze(),
+  // the Step-3 try-case fields, and runSemanticDiffDemo(). They stop after
+  // setup and never auto-execute a receipt.
+
+  function loadPreset(presetKey) {
+    const preset = PRESETS[presetKey];
+    if (!preset) return false;
+    document.querySelectorAll("[data-preset]").forEach((b) => {
+      b.classList.toggle("is-active", b.getAttribute("data-preset") === presetKey);
+    });
+    $("utterances").value = preset.utterances.join("\n");
+    $("lang").value = preset.lang;
+    $("parser").value = "fixture";
+    setHidden($("ruleVoiceStatus"), true);
+    return true;
+  }
+
+  function applyTryCase(tc) {
+    $("name").value = tc.name || "Kumar";
+    $("balance").value = tc.balance || "6000";
+    $("day").value = tc.day || "sunday";
+    $("hour").value = tc.hour || "11";
+    $("idem").value = tc.key || "demo-case";
+    markReceiptInputsChanged();
+    renderExecuteGate();
+  }
+
+  function scrollCardIntoView(cardId) {
+    const card = $(cardId);
+    if (card && typeof card.scrollIntoView === "function") {
+      card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  async function runThingsToTry(scenarioKey) {
+    if (state.demoRunning) return;
+    const known = ["sunday-kumar-witness", "sharma-exception", "monday-5001-boundary", "marathi-diff", "tamil-rule"];
+    if (!known.includes(scenarioKey)) return;
+    const statusEl = $("thingsToTryStatus");
+
+    if (scenarioKey === "marathi-diff") {
+      showInlineFeedback(statusEl, "Marathi ₹5,000 → ₹8,000 diff: running the Step 4 semantic diff…", false);
+      await runSemanticDiffDemo();
+      scrollCardIntoView("step4Card");
+      return;
+    }
+
+    if (!loadPreset(scenarioKey === "tamil-rule" ? "tamil_session" : "hinglish_session")) return;
+    await compileAndAnalyze();
+    if (state.stale || !state.fingerprint || !state.analysis) {
+      showInlineFeedback(statusEl, "Scenario stopped: compile & verify failed — see the Step 1 error.", true);
+      return;
+    }
+
+    if (scenarioKey === "sharma-exception") {
+      applyTryCase({ name: "Sharma", balance: "6000", day: "sunday", hour: "11", key: "demo-sunday-sharma-6000" });
+      showInlineFeedback(statusEl, "Sharma exception: Hinglish sample compiled; Step 3 try-case set to Sunday · Sharma · ₹6,000.", false);
+      scrollCardIntoView("step3Card");
+    } else if (scenarioKey === "monday-5001-boundary") {
+      applyTryCase({ name: "Kumar", balance: "5001", day: "monday", hour: "10", key: "demo-monday-kumar-5001" });
+      showInlineFeedback(statusEl, "Monday ₹5,001 boundary: Hinglish sample compiled; Step 3 try-case set to Monday · ₹5,001.", false);
+      scrollCardIntoView("step3Card");
+    } else if (scenarioKey === "tamil-rule") {
+      showInlineFeedback(statusEl, "Tamil rule: Tamil sample loaded and compiled — see Step 2 for the witness.", false);
+      scrollCardIntoView("step2Card");
+    } else {
+      showInlineFeedback(statusEl, "Sunday · Kumar witness: Hinglish sample compiled — Z3 boundary witness in Step 2 (Sunday · Kumar · ₹5,001).", false);
+      scrollCardIntoView("step2Card");
+    }
+  }
+
   function wireEvents() {
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-preset");
-        const preset = PRESETS[key];
-        if (!preset) return;
-        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        $("utterances").value = preset.utterances.join("\n");
-        $("lang").value = preset.lang;
-        $("parser").value = "fixture";
-        setHidden($("ruleVoiceStatus"), true);
-        compileAndAnalyze();
+        if (loadPreset(btn.getAttribute("data-preset"))) compileAndAnalyze();
+      });
+    });
+
+    document.querySelectorAll("[data-scenario]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        runThingsToTry(btn.getAttribute("data-scenario"));
       });
     });
 
@@ -1424,13 +1493,13 @@
 
     document.querySelectorAll(".scenario-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        $("name").value = btn.getAttribute("data-name") || "Kumar";
-        $("balance").value = btn.getAttribute("data-balance") || "6000";
-        $("day").value = btn.getAttribute("data-day") || "sunday";
-        $("hour").value = btn.getAttribute("data-hour") || "11";
-        $("idem").value = btn.getAttribute("data-key") || "demo-case";
-        markReceiptInputsChanged();
-        renderExecuteGate();
+        applyTryCase({
+          name: btn.getAttribute("data-name"),
+          balance: btn.getAttribute("data-balance"),
+          day: btn.getAttribute("data-day"),
+          hour: btn.getAttribute("data-hour"),
+          key: btn.getAttribute("data-key")
+        });
       });
     });
 
