@@ -43,7 +43,7 @@ from .fixtures import list_sessions, load_schema
 from .ir import Program, Schema, canonical_json, semantic_fingerprint
 from .parsers import FixtureParser, ParseError, compile_session, compile_utterances
 from .runtime import AmbiguousProgramError, StateError, plan_execution
-from .store import Store
+from .store import DuplicateKeyError, Store, open_store
 from .verifier import (
     ConflictedProgramError,
     ResolutionError,
@@ -411,7 +411,7 @@ class JugaadService:
         if not dry_run:
             try:
                 self.store.put_receipt(receipt_dict, key)
-            except sqlite3.IntegrityError:
+            except (sqlite3.IntegrityError, DuplicateKeyError):
                 # Lost a race on the idempotency key: replay only if canonical request matches.
                 if key:
                     return self._idempotent_replay_or_conflict(key, fp, event, receipt.state, program)
@@ -907,10 +907,11 @@ def create_server(service: JugaadService, host: str = "127.0.0.1", port: int = 8
 
 
 def serve(host: str = "127.0.0.1", port: int = 8000, db_path: str | None = None) -> None:
-    path = db_path or os.environ.get("JUGAAD_DB") or "jugaad.db"
-    service = JugaadService(store=Store(path))
+    store = open_store(db_path)
+    target = getattr(store, "database_url", None) or getattr(store, "path", "jugaad.db")
+    service = JugaadService(store=store)
     server = create_server(service, host, port)
-    print(f"JUGAAD service on http://{host}:{server.server_address[1]}  (db: {path})", file=sys.stderr)
+    print(f"JUGAAD service on http://{host}:{server.server_address[1]}  (store: {target})", file=sys.stderr)
     print("demo UI: http://%s:%d/" % (host, server.server_address[1]), file=sys.stderr)
     try:
         server.serve_forever()

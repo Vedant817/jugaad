@@ -29,6 +29,10 @@ else:
 class StoreLockError(RuntimeError):
     """Raised when another writer already holds the SQLite store lock."""
 
+
+class DuplicateKeyError(RuntimeError):
+    """Raised on unique-constraint collision (receipt_id or idempotency_key)."""
+
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS programs (
     fingerprint TEXT PRIMARY KEY,
@@ -226,3 +230,227 @@ class Store:
             programs = self._conn.execute("SELECT COUNT(*) c FROM programs").fetchone()["c"]
             receipts = self._conn.execute("SELECT COUNT(*) c FROM receipts").fetchone()["c"]
         return {"programs": programs, "receipts": receipts}
+
+
+_PG_SCHEMA = """
+CREATE TABLE IF NOT EXISTS programs (
+    fingerprint TEXT PRIMARY KEY,
+    schema_json TEXT NOT NULL,
+    program_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS receipts (
+    receipt_id TEXT PRIMARY KEY,
+    fingerprint TEXT NOT NULL,
+    idempotency_key TEXT UNIQUE,
+    receipt_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS dispatch_attempts (
+    id BIGSERIAL PRIMARY KEY,
+    receipt_id TEXT NOT NULL,
+    action_json TEXT NOT NULL,
+    status TEXT NOT NULL,
+    error TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_receipts_fp ON receipts(fingerprint);
+CREATE INDEX IF NOT EXISTS idx_dispatch_receipt ON dispatch_attempts(receipt_id);
+"""
+
+
+class PostgresStore:
+    """PostgreSQL store implementing the same contract as :class:`Store`.
+
+    Selected automatically by :func:`open_store` when ``JUGAAD_DATABASE_URL``
+    starts with ``postgres://`` or ``postgresql://``. Requires optional
+    dependency ``psycopg`` (``pip install 'jugaad[postgres]'``).
+    """
+
+    def __init__(self, database_url: str, *, connect: Any | None = None):
+        self.database_url = database_url
+        self._lock = threading.RLock()
+        if connect is None:
+            try:
+                import psycopg  # type: ignore[import-not-found]
+            except ImportError as exc:
+                raise RuntimeError(
+                    "PostgreSQL backend requires psycopg; install with: pip install 'jugaad[postgres]'"
+                ) from exc
+            connect = psycopg.connect
+        self._conn = connect(database_url)
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                for stmt in _PG_SCHEMA.strip().split(";"):
+                    s = stmt.strip()
+                    if s:
+                        cur.execute(s)
+                self._conn.commit()
+            finally:
+                cur.close()
+
+    def close(self) -> None:
+        with self._lock:
+            self._conn.close()
+
+    def put_program(self, fingerprint: str, schema: dict[str, Any], program: dict[str, Any]) -> None:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute(
+                    "INSERT INTO programs (fingerprint, schema_json, program_json, created_at)"
+                    " VALUES (%s, %s, %s, %s) ON CONFLICT (fingerprint) DO NOTHING",
+                    (fingerprint, json.dumps(schema, ensure_ascii=False), json.dumps(program, ensure_ascii=False), _now()),
+                )
+                self._conn.commit()
+            finally:
+                cur.close()
+
+    def get_program(self, fingerprint: str) -> tuple[dict[str, Any], dict[str, Any]] | None:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute("SELECT schema_json, program_json FROM programs WHERE fingerprint = %s", (fingerprint,))
+                row = cur.fetchone()
+            finally:
+                cur.close()
+        if row is None:
+            return None
+        return json.loads(row[0]), json.loads(row[1])
+
+    def put_receipt(self, receipt: dict[str, Any], idempotency_key: str | None) -> None:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute(
+                    "INSERT INTO receipts (receipt_id, fingerprint, idempotency_key, receipt_json, created_at)"
+                    " VALUES (%s, %s, %s, %s, %s)",
+                    (
+                        receipt["receipt_id"],
+                        receipt["program_fingerprint"],
+                        idempotency_key,
+                        json.dumps(receipt, ensure_ascii=False),
+                        _now(),
+                    ),
+                )
+                self._conn.commit()
+            except Exception as exc:
+                self._conn.rollback()
+                if exc.__class__.__name__ in ("UniqueViolation", "IntegrityError"):
+                    raise DuplicateKeyError(str(exc)) from exc
+                raise
+            finally:
+                cur.close()
+
+    def get_receipt(self, receipt_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute("SELECT receipt_json FROM receipts WHERE receipt_id = %s", (receipt_id,))
+                row = cur.fetchone()
+            finally:
+                cur.close()
+        return json.loads(row[0]) if row else None
+
+    def get_receipt_by_idempotency(self, key: str) -> dict[str, Any] | None:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute("SELECT receipt_json FROM receipts WHERE idempotency_key = %s", (key,))
+                row = cur.fetchone()
+            finally:
+                cur.close()
+        return json.loads(row[0]) if row else None
+
+    def list_receipts(self, limit: int = 50) -> list[dict[str, Any]]:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute(
+                    "SELECT receipt_json FROM receipts ORDER BY created_at DESC, receipt_id DESC LIMIT %s",
+                    (limit,),
+                )
+                rows = cur.fetchall()
+            finally:
+                cur.close()
+        return [json.loads(r[0]) for r in rows]
+
+    def record_dispatch(self, receipt_id: str, action: dict[str, Any], status: str, error: str | None = None) -> int:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute(
+                    "INSERT INTO dispatch_attempts (receipt_id, action_json, status, error, created_at)"
+                    " VALUES (%s, %s, %s, %s, %s) RETURNING id",
+                    (receipt_id, json.dumps(action, ensure_ascii=False), status, error, _now()),
+                )
+                row = cur.fetchone()
+                self._conn.commit()
+                return int(row[0])
+            finally:
+                cur.close()
+
+    def update_dispatch(self, attempt_id: int, status: str, error: str | None = None) -> None:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute(
+                    "UPDATE dispatch_attempts SET status = %s, error = %s WHERE id = %s",
+                    (status, error, attempt_id),
+                )
+                self._conn.commit()
+            finally:
+                cur.close()
+
+    def list_dispatch_attempts(self, receipt_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute(
+                    "SELECT action_json, status, error, created_at FROM dispatch_attempts"
+                    " WHERE receipt_id = %s ORDER BY id",
+                    (receipt_id,),
+                )
+                rows = cur.fetchall()
+            finally:
+                cur.close()
+        return [
+            {
+                "action": json.loads(r[0]),
+                "status": r[1],
+                "error": r[2],
+                "created_at": r[3],
+            }
+            for r in rows
+        ]
+
+    def counts(self) -> dict[str, int]:
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute("SELECT COUNT(*) FROM programs")
+                programs = int(cur.fetchone()[0])
+                cur.execute("SELECT COUNT(*) FROM receipts")
+                receipts = int(cur.fetchone()[0])
+            finally:
+                cur.close()
+        return {"programs": programs, "receipts": receipts}
+
+
+def open_store(
+    db_path: str | Path | None = None,
+    *,
+    database_url: str | None = None,
+    pg_connect: Any | None = None,
+) -> Store | PostgresStore:
+    """Select PostgreSQL via ``JUGAAD_DATABASE_URL`` or default to SQLite."""
+    url = database_url if database_url is not None else (os.environ.get("JUGAAD_DATABASE_URL") or "")
+    url = url.strip()
+    if url:
+        if url.startswith(("postgres://", "postgresql://")):
+            return PostgresStore(url, connect=pg_connect)
+        if url.startswith("sqlite:///"):
+            return Store(url[len("sqlite:///"):])
+        raise ValueError(f"unsupported JUGAAD_DATABASE_URL scheme: {url!r}")
+    return Store(db_path or os.environ.get("JUGAAD_DB") or "jugaad.db")

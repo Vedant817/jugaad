@@ -162,3 +162,24 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
 - Added CI status badge to `README.md`.
 - Note: workflow execution on GitHub is **UNVERIFIED (local-only commit; push
   held pending explicit user approval)**.
+
+## 2026-12-25 — P1-6: PostgreSQL store backend and docker-compose.yml
+
+- `src/jugaad/store.py`: added `DuplicateKeyError`, `PostgresStore` (same API as
+  SQLite `Store`, `%s` placeholders, `BIGSERIAL`, `ON CONFLICT DO NOTHING`,
+  `RETURNING id`), and `open_store()` selecting PostgreSQL when
+  `JUGAAD_DATABASE_URL` starts with `postgres://`/`postgresql://` (SQLite
+  default; unknown schemes fail closed with `ValueError`).
+- `src/jugaad/service.py`: `serve()` uses `open_store()`; `execute()` handles
+  `DuplicateKeyError` alongside `sqlite3.IntegrityError`.
+- `pyproject.toml`: optional extra `postgres = ["psycopg[binary]>=3.2"]`.
+- `Dockerfile` + `docker-compose.yml`: opt-in `ARG INSTALL_POSTGRES=1` build
+  with `postgres:16-alpine` healthcheck and `depends_on: service_healthy`.
+- `tests/test_postgres_store.py`: selection, missing-`psycopg`, duplicate-key,
+  and full `JugaadService` round-trip contract tests using a fake DB-API driver.
+- Verification:
+  - `.venv\Scripts\python -m unittest tests.test_postgres_store -v` → exit 0 (`Ran 3 tests in 0.259s — OK`)
+  - `docker compose config --quiet` → exit 0 (`COMPOSE_CONFIG_EXIT=0`)
+  - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 18/18 modules passed in 29.44s`)
+  - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`
+- **UNVERIFIED:** live `docker compose up` boot against real Postgres (`docker info` failed: Docker Desktop daemon not running on this host; `psycopg` not installed in `.venv`).

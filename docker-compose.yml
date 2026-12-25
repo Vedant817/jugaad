@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: jugaad
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jugaad_dev_only}
+      POSTGRES_DB: jugaad
+    ports:
+      - "5432:5432"
+    volumes:
+      - jugaad_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jugaad -d jugaad"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  jugaad:
+    build:
+      context: .
+      args:
+        INSTALL_POSTGRES: "1"
+    ports:
+      - "8000:8000"
+    environment:
+      JUGAAD_FIXTURES: /app/fixtures
+      JUGAAD_DATABASE_URL: postgresql://jugaad:${POSTGRES_PASSWORD:-jugaad_dev_only}@postgres:5432/jugaad
+      PORT: "8000"
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  jugaad_pgdata:
