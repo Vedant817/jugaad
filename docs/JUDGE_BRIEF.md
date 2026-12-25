@@ -4,6 +4,12 @@
 **Official page:** https://www.sarvam.ai/year-end-hackathon  
 **Scope of this brief:** Concise judge pitch, reproducible 90-second walkthrough, verified CLI commands, evaluation metrics, and explicit limits.
 
+**Watch first (60 seconds):**
+- 🎬 [Live UI walkthrough, 13s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-live-walkthrough.mp4) — Compile & Verify → Z3 witness (Sunday · Kumar · ₹5,001) → one question → Verified clean → receipt, recorded on the deployed site.
+- 🖼️ [Screenshot gallery](../README.md#the-live-ui-in-3-beats) in the README (same flow, stills).
+- 🌐 [Try it live](https://jugaad-eight.vercel.app) — works with no key in offline fixture mode; pick the Hinglish sample and press **Compile & Verify**.
+- 🎞️ [Offline CLI walkthrough, 73s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-offline-walkthrough.mp4) — full terminal flow.
+
 ---
 
 ## 1. Track 05 Pitch: Why a shopkeeper needs this
