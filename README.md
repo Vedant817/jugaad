@@ -1,5 +1,7 @@
 # JUGAAD
 
+[![CI](https://github.com/Vedant817/jugaad/actions/workflows/ci.yml/badge.svg)](https://github.com/Vedant817/jugaad/actions/workflows/ci.yml)
+
 **Spoken-language compiler and verifier for everyday rules.**  
 Speak a rule in the language you think in. JUGAAD turns it into canonical typed IR, proves whether it disagrees with your other rules, asks **one specific question** about the conflict, rewrites the rule, and then executes it — deterministically, with a receipt.
 

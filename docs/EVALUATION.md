@@ -298,7 +298,7 @@ For v0.1 we can defend these statements:
 
 - A working, tested **offline** spoken-rule compiler/verifier/runtime pipeline exists and is reproducible from this repo.
 - It demonstrates, with deterministic evidence, language-invariant semantic hashing, SMT conflict witnesses, witness-driven clarification rewriting, deterministic execution with receipts/idempotency, and counterexample-carrying semantic diff.
-- Every individual engineering mechanism is exercised by at least one test, and the end-to-end narrative is asserted by `tests/test_demo.py`.
+- Every individual engineering mechanism is exercised by at least one test, the end-to-end narrative is asserted by `tests/test_demo.py`, and `.github/workflows/ci.yml` gates the fast suite on push/PR (local-only until pushed).
 - The pipeline is exposed over HTTP with a durable SQLite receipt/idempotency store that survives restarts and hard-kills during dispatch (service + HTTP + durability tests, §3.11, P0-2), Z3 contexts are isolated per call with a fail-closed timeout guard (P0-1, P0-3), the verifier agrees with exhaustive enumeration on generated programs (§3.12), and the same flow runs on a KYB compliance policy bridge (`examples/aiprise_policy/`, P1-4).
 
 We cannot yet defend statements about human-speech/microphone accuracy, demo video evidence, external notification delivery, general natural-language coverage, production durability/security, user demand, or legal novelty. Live results in §3.16 (and the prior intermediate snapshot in §3.15) cover synthetic text/TTS calls and dry-run voice acceptance only; the threshold guard is narrow and digit-based.

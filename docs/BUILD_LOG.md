@@ -153,3 +153,12 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   - `.venv\Scripts\python examples\aiprise_policy\run_demo.py` → exit 0 (`"conflicted_execution_blocked": true, "resolved_ok": true`)
   - `.venv\Scripts\python scripts\run_tests.py --suite fast` → exit 0 (`SUITE fast: 17/17 modules passed in 25.31s`)
   - `python -m jugaad.cli demo` vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH: True 6650`
+
+## 2026-12-25 — P1-5: GitHub Actions CI workflow and README badge
+
+- Added `.github/workflows/ci.yml` running `scripts/run_tests.py --suite fast --timeout 60`,
+  the `jugaad demo` byte-match check vs `examples/demo-output.txt`, and
+  `examples/aiprise_policy/run_demo.py` on push/PR to `main`.
+- Added CI status badge to `README.md`.
+- Note: workflow execution on GitHub is **UNVERIFIED (local-only commit; push
+  held pending explicit user approval)**.
