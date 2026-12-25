@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JUGAAD — Track 05 Pitch Deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, sans-serif;
+    background: #faf7f0;
+    color: #16202a;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    padding: 58px 72px;
+    position: relative;
+    page-break-after: always;
+    background: #faf7f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 8px solid #1e3a8a;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .slide.hero {
+    background: #16202a;
+    color: #faf7f0;
+    border-top: 8px solid #14b8a6;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1e3a8a;
+    background: #eef2ff;
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+  }
+  .hero .kicker {
+    color: #5eead4;
+    background: rgba(20, 184, 166, 0.14);
+  }
+  h1 { margin: 0; font-size: 62px; line-height: 1.05; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 18px; font-size: 40px; line-height: 1.12; letter-spacing: -0.015em; }
+  .sub { font-size: 24px; line-height: 1.4; color: #52606d; max-width: 960px; margin-top: 14px; }
+  .hero .sub { color: #cbd5e1; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2ddd2;
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .card.amber { background: #fffbeb; border-color: #f59e0b; }
+  .card.emerald { background: #ecfdf5; border-color: #14b8a6; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; color: #1e3a8a; }
+  .card.amber h3 { color: #b45309; }
+  .card.emerald h3 { color: #0f766e; }
+  .card p, .card li { margin: 0; font-size: 16px; line-height: 1.48; color: #334155; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .stat { font-size: 42px; font-weight: 800; color: #1e3a8a; line-height: 1.05; }
+  .stat-label { font-size: 14px; color: #52606d; margin-top: 6px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0;
+  }
+  .node {
+    flex: 1;
+    background: #fff;
+    border: 2px solid #e2ddd2;
+    border-radius: 10px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .node.trust { border-color: #1e3a8a; background: #eef2ff; }
+  .node.safe { border-color: #0f766e; background: #ecfdf5; }
+  .node strong { display: block; font-size: 16px; margin-bottom: 6px; }
+  .node span { font-size: 13px; color: #52606d; }
+  .arrow { font-size: 24px; color: #94a3b8; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2ddd2; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e2ddd2; font-size: 14.5px; }
+  th { background: #f4efe3; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #52606d; }
+  tr:last-child td { border-bottom: none; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #f4efe3; padding: 2px 6px; border-radius: 4px; }
+  .hero code { background: rgba(255,255,255,0.12); color: #5eead4; }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #64748b;
+    border-top: 1px solid #e2ddd2;
+    padding-top: 14px;
+  }
+  .hero .footer { border-top-color: rgba(255,255,255,0.15); color: #94a3b8; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .pill { font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #e2e8f0; }
+</style>
+</head>
+<body>
+
+  <!-- Slide 1: Cover -->
+  <section class="slide hero">
+    <div>
+      <span class="kicker">Sarvam Year-End Hackathon · Resolution 05: Stop Procrastinating</span>
+      <h1>JUGAAD</h1>
+      <p class="sub">Spoken-language compiler &amp; Z3 formal verifier for everyday rules. Speak a policy in your Indian language — JUGAAD proves conflicts before anything runs, asks one concrete question, rewrites the rule, and executes deterministically with a receipt.</p>
+      <div class="tag-row">
+        <span class="pill">9 Sarvam AI Products</span>
+        <span class="pill">10 Indian Languages + Hinglish</span>
+        <span class="pill">Z3 SMT Trust Boundary</span>
+        <span class="pill">190/190 Tests Passing</span>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Live: <code>https://jugaad-eight.vercel.app</code> · Repo: <code>github.com/Vedant817/jugaad</code></span>
+      <span>Vedant Mahajan · Dec 25, 2026</span>
+    </div>
+  </section>
+
+  <!-- Slide 2: Problem & Wow Moment -->
+  <section class="slide">
+    <div>
+      <span class="kicker">The Problem &amp; The ₹5,001 Moment</span>
+      <h2>Why shopkeepers procrastinate automating reminders</h2>
+      <div class="grid-2" style="margin-top:22px;">
+        <div class="card">
+          <h3>Two everyday rules collide</h3>
+          <p><strong>R1 (Hinglish):</strong> “Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, mujhe bata dena. Lekin Sharma ji ko exclude kar dena.”</p>
+          <p style="margin-top:12px;"><strong>R2 (Hinglish):</strong> “Sunday ko kisi ke liye notification nahi chahiye.”</p>
+          <p style="margin-top:14px; color:#52606d;">An LLM agent either guesses silently or dumps logic. Neither earns trust on money.</p>
+        </div>
+        <div class="card amber">
+          <h3>JUGAAD asks ONE concrete boundary question</h3>
+          <p style="font-size:15px; margin-bottom:8px;">Z3 minimal witness: <code>day='sunday', name='Kumar', balance=₹5,001, hour=0</code></p>
+          <p style="font-size:20px; font-weight:700; color:#16202a; line-height:1.35;">“Agar Sunday ho aur Kumar ji ka udhaar ₹5,001 ho, toh kya aapko notification chahiye?”</p>
+          <p style="margin-top:12px;">Reply <strong>“Sunday ko bhi bhej do”</strong> → R2 becomes <code>day=='sunday' AND NOT R1</code> → Z3 re-verifies clean → executes once with receipt <code>rcpt_…</code>.</p>
+        </div>
+      </div>
+      <div class="card emerald" style="margin-top:20px;">
+        <h3>One policy, 10 Indian languages + Hinglish — identical semantic fingerprint</h3>
+        <p>हिन्दी · বাংলা · ગુજરાતી · ಕನ್ನಡ · മലയാളം · मराठी · ଓଡ଼ିଆ · ਪੰਜਾਬੀ · தமிழ் · తెలుగు · Hinglish → ALL compile to <code>77fd09e2e794ae6ebd7645dc2be8f00ff6d9384ab4a42b065d155fd2a4e796e9</code></p>
+      </div>
+    </div>
+    <div class="footer"><span>JUGAAD · Track 05</span><span>2 / 7</span></div>
+  </section>
+
+  <!-- Slide 3: Trust Boundary Architecture -->
+  <section class="slide">
+    <div>
+      <span class="kicker">Architecture</span>
+      <h2>LLM proposes. Compiler decides. Z3 proves. Runtime executes.</h2>
+      <div class="flow">
+        <div class="node"><strong>1. Hear / Read</strong><span>Saaras v4 (codemix)<br>Dictate · Doc AI</span></div>
+        <span class="arrow">→</span>
+        <div class="node"><strong>2. Extract</strong><span>Sarvam 105B<br>+ Token Factory check</span></div>
+        <span class="arrow">→</span>
+        <div class="node trust"><strong>3. Compile</strong><span>compiler.py + ir.py<br>Strict typed schema</span></div>
+        <span class="arrow">→</span>
+        <div class="node trust"><strong>4. Prove</strong><span>Z3 verifier.py<br>Conflicts, MUS, diff</span></div>
+        <span class="arrow">→</span>
+        <div class="node safe"><strong>5. Execute</strong><span>runtime.py + SQLite<br>Receipt before dispatch</span></div>
+      </div>
+      <div class="grid-3" style="margin-top:28px;">
+        <div class="card">
+          <h3>Fail-closed by design</h3>
+          <p>Hallucinated fields fail at compile time. Unresolved conflicts return HTTP <code>409</code> at execute time. Ambiguous replies trigger re-ask without mutating policy.</p>
+        </div>
+        <div class="card">
+          <h3>Evidence-bound text</h3>
+          <p>No LLM generates explanations or numbers. Receipt narratives and witness questions come deterministically from IR, Z3 witness, or receipt. Mayura uses sentinel token locking.</p>
+        </div>
+        <div class="card">
+          <h3>Idempotent receipts</h3>
+          <p>Dry Run previews with zero side effects. Execute commits receipt + idempotency key in SQLite before dispatch. Replays return the exact receipt with 0 new dispatches.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>JUGAAD · Track 05</span><span>3 / 7</span></div>
+  </section>
+
+  <!-- Slide 4: 9 Sarvam Products -->
+  <section class="slide">
+    <div>
+      <span class="kicker">Sarvam AI Depth</span>
+      <h2>9 documented Sarvam products, every one load-bearing</h2>
+      <table style="margin-top:16px;">
+        <thead><tr><th>Product</th><th>Model / Endpoint</th><th>Role in JUGAAD</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sarvam 105B</strong></td><td><code>sarvam-105b-conversations</code></td><td>Structured JSON-schema rule extraction (~350ms p50)</td><td>Live eval §3.16</td></tr>
+          <tr><td><strong>Saaras v4</strong></td><td><code>saaras:v4</code> (<code>codemix</code>)</td><td>Spoken rules &amp; clarification answers → transcript</td><td>3/3 synthetic voice</td></tr>
+          <tr><td><strong>Bulbul TTS</strong></td><td><code>bulbul:v4-flash</code> / <code>v3</code></td><td>Speaks questions &amp; receipts (10 Indian langs + en-IN)</td><td>3/3 synthetic voice</td></tr>
+          <tr><td><strong>Mayura / Translate</strong></td><td><code>mayura:v1</code> · <code>/translate</code></td><td>Placeholder-locked translation (<code>₹5,001</code>, names immutable)</td><td>Contract-tested*</td></tr>
+          <tr><td><strong>Sarvam Prism</strong></td><td><code>sarvam-prism</code> · <code>/v2/systemone</code></td><td>Calibrated probability gate for replies &amp; rule scope</td><td>Contract-tested*</td></tr>
+          <tr><td><strong>Token Factory</strong></td><td><code>gemma4</code>, <code>embeddinggemma-2</code></td><td>Cross-model Z3 consensus diff + duplicate similarity</td><td>Contract-tested*</td></tr>
+          <tr><td><strong>Dictate</strong></td><td><code>dictate-v1</code> · <code>/v2/dictate</code></td><td>Clean multi-rule dictation (maps Odia <code>od-IN</code>→<code>or-IN</code>)</td><td>Contract-tested*</td></tr>
+          <tr><td><strong>Document AI</strong></td><td><code>sarvam-vision-v1</code></td><td>Parse shop policy sheets into reading-order blocks</td><td>Contract-tested*</td></tr>
+          <tr><td><strong>Voice Agents</strong></td><td>OpenAPI 3.1 tool adapter</td><td><code>/agent/openapi.json</code> + blueprint for Samvaad calls</td><td>HTTP tested*</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px; color:#64748b; margin-top:10px;">*Offline contract-tested against docs.sarvam.ai schemas; live API runs for the 6 newly wired products await a fresh <code>SARVAM_API_KEY</code>.</p>
+    </div>
+    <div class="footer"><span>JUGAAD · Track 05</span><span>4 / 7</span></div>
+  </section>
+
+  <!-- Slide 5: Evidence & Measured Results -->
+  <section class="slide">
+    <div>
+      <span class="kicker">Honest Evidence</span>
+      <h2>Measured live extraction, solver cross-checks &amp; browser tests</h2>
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="card">
+          <div class="stat">15 / 16</div>
+          <div class="stat-label">Live Dev behavioral equiv (<code>16/16</code> compiled, <code>362 ms</code> p50, <code>sarvam-105b-conversations</code>)</div>
+        </div>
+        <div class="card">
+          <div class="stat">13 / 18</div>
+          <div class="stat-label">Live Heldout first-run, zero tuning (<code>18/18</code> compiled, <code>346 ms</code> p50; 4 mismatches, 1 indeterminate)</div>
+        </div>
+        <div class="card emerald">
+          <div class="stat">190 / 190</div>
+          <div class="stat-label">Automated tests OK (compiler, Z3 vs brute-force 0 mismatches, HTTP, headless browser, 10 langs)</div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="card">
+          <h3>Live synthetic voice acceptance</h3>
+          <ul>
+            <li><strong>3 / 3 consecutive dry-run passes</strong> (9 Sarvam calls each, 0 retries)</li>
+            <li>Suppress run: 6,712 ms · Notify runs: 7,603 ms &amp; 7,416 ms</li>
+            <li>Verified Sunday ₹5,001 conflict, Sharma exception, ₹5,000 boundary</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Independent solver verification</h3>
+          <ul>
+            <li>Brute-force cross-check over 588-state grid: <strong>0 mismatches</strong></li>
+            <li>Z3 <code>analyze()</code> timings: 10 rules ≈ 0.09s · 25 ≈ 0.26s · 50 ≈ 0.73s</li>
+            <li>Semantic diff catches Marathi 5000→8000 edit: witness <code>Mon, Kumar, ₹5,001</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>JUGAAD · Track 05</span><span>5 / 7</span></div>
+  </section>
+
+  <!-- Slide 6: Limits & Prior Art -->
+  <section class="slide">
+    <div>
+      <span class="kicker">Transparency &amp; Positioning</span>
+      <h2>What is NOT proven yet (and how we differ from prior art)</h2>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card amber">
+          <h3>Explicit non-claims</h3>
+          <ul>
+            <li>No real human microphone/speech WER evaluation yet (voice runs used synthetic Bulbul audio)</li>
+            <li>No real WhatsApp/SMS/telephony delivery (local recording dispatcher only)</li>
+            <li>7 newly added Indian-language sessions/prompts are template-based, pending native-speaker review</li>
+            <li>Live calls for the 6 newly wired Sarvam APIs await a fresh <code>SARVAM_API_KEY</code></li>
+            <li>Vercel <code>/tmp/jugaad.db</code> is ephemeral; local/Docker uses durable SQLite</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Novelty &amp; prior art (desk review, 2026-12-24)</h3>
+          <p>Individual components have prior art (CNLs, LLM→DSL rules, SMT policy checks, IoT conflict detection, Indic voice agents). We did not find an existing system closing the full loop for spoken code-mixed Indic everyday rules: <strong>speech → canonical typed IR → Z3 boundary witness → localized 1-question rewrite → deterministic receipt</strong>.</p>
+          <p style="margin-top:10px; font-size:14px; color:#52606d;">Literature finding only — not a legal novelty or patent claim. Full dossier in <code>research/gap-and-novelty.md</code>.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>JUGAAD · Track 05</span><span>6 / 7</span></div>
+  </section>
+
+  <!-- Slide 7: Try It Live -->
+  <section class="slide hero">
+    <div>
+      <span class="kicker">Try It Right Now (No API Key Needed)</span>
+      <h2 style="font-size:48px;">Reproduce the entire loop in 90 seconds</h2>
+      <div class="grid-2" style="margin-top:26px;">
+        <div class="card" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.18);">
+          <h3 style="color:#5eead4;">Live Web App</h3>
+          <p style="color:#e2e8f0; font-size:18px;"><code>https://jugaad-eight.vercel.app</code></p>
+          <p style="color:#cbd5e1; margin-top:10px;">1. Click any of the 11 language chips — same fingerprint.<br>2. Inspect Z3 ₹5,001 Sunday conflict &amp; resolve.<br>3. Dry Run → Execute → Replay (0 new dispatches).<br>4. Click Step 4: prove 5000 → 8000 Marathi edit differs.</p>
+        </div>
+        <div class="card" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.18);">
+          <h3 style="color:#5eead4;">Source, Video &amp; Local CLI</h3>
+          <p style="color:#e2e8f0; font-size:16px;">Repo: <code>github.com/Vedant817/jugaad</code></p>
+          <p style="color:#e2e8f0; font-size:16px; margin-top:8px;">Video: <code>releases/tag/v0.1.0</code> (73s 1080p MP4)</p>
+          <p style="color:#cbd5e1; margin-top:12px;"><code>python -m unittest discover -s tests</code><br><code>python -m jugaad.cli demo</code></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Built for Sarvam AI Year-End Hackathon · Dec 25–30, 2026</span>
+      <span>7 / 7</span>
+    </div>
+  </section>
+
+</body>
+</html>

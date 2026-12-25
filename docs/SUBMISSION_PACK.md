@@ -7,13 +7,16 @@
 
 ---
 
-## 1. Leaderboard Update Form (`https://www.sarvam.ai/year-end-hackathon#update`)
+## 1. Leaderboard Update Form (`https://www.sarvam.ai/year-end-hackathon#update`) — **SUBMITTED (2026-12-25)**
 
-- **Registered email:** _(fill your Luma registration email)_
+Confirmation received: *"We've got your update. Review takes about 3 hours, with no reviews from 12 AM to 8 AM IST. Once it's approved, your points will show on the leaderboard."*
+
+- **Registered email:** `vedantmahajan271@gmail.com` (verified on official leaderboard as `Vedant Mahajan`, `veda•••271@gmail.com`)
 - **Name:** Vedant Mahajan
 - **GitHub repo (public):** `https://github.com/Vedant817/jugaad`
 - **Live link:** `https://jugaad-eight.vercel.app`
 - **Demo video:** `https://github.com/Vedant817/jugaad/releases/tag/v0.1.0`
+- **Pitch deck:** `docs/JUGAAD_PITCH_DECK.pdf` (7-slide PDF, also attached to release `v0.1.0`)
 - **Sarvam products selected (9 — all wired in code with documented endpoints):**
   - Sarvam 105B (`POST /v2/chat/completions`, `sarvam-105b-conversations`) — live dev/heldout evaluated (§3.16)
   - Saaras (`POST /speech-to-text`, `saaras:v4`, `codemix`) — 3/3 synthetic voice passes (§3.16)
