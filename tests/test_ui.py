@@ -223,6 +223,53 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn(".scenario-card", css)
         self.assertIn(".scenario-card-title", css)
 
+    def test_hero_outcome_copy_and_trust_chips(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Outcome-first H1; site title and brand text semantics are preserved.
+        self.assertIn(
+            '<h1 id="demoHeading" class="hero-title">'
+            "Speak your shop rules. Z3 proves them before they run.</h1>",
+            html,
+        )
+        self.assertIn("<title>JUGAAD — Spoken Shopkeeper Rules, Verified</title>", html)
+        self.assertIn('<p class="brand-title">JUGAAD</p>', html)
+
+        # Subline names only the verified flow claims.
+        for phrase in (
+            "Speak or type rules in Hinglish or 10 Indian languages",
+            "Z3 proves conflicts before anything runs",
+            "one question settles ambiguity",
+            "deterministic receipt",
+        ):
+            self.assertIn(phrase, html)
+
+        # Trust chips are static list items under the single primary CTA.
+        self.assertEqual(html.count('id="startDemoBtn"'), 1)
+        self.assertEqual(html.count(">Start the demo</button>"), 1)
+        self.assertLess(html.index('id="startDemoBtn"'), html.index('class="trust-chips"'))
+        self.assertLess(html.index('class="trust-chips"'), html.index('id="thingsToTryCard"'))
+        self.assertLess(html.index('class="trust-chips"'), html.index('id="step1Card"'))
+        for label in (
+            "10 Sarvam products",
+            "Works offline — no key needed",
+            "Deterministic receipts",
+        ):
+            self.assertIn(f"<li>{label}</li>", html)
+
+        # Hero/chip styling exists, compacted inside the small-viewport block.
+        self.assertIn(".hero-title", css)
+        self.assertIn(".trust-chips", css)
+        self.assertIn(".trust-chips li", css)
+        # Trailing small-viewport block (after the base hero rules) compacts hero/chips.
+        mobile_css = css[css.rindex("@media (max-width: 640px)"):]
+        self.assertIn(".hero-title", mobile_css)
+        self.assertIn(".btn-hero", mobile_css)
+        self.assertIn(".trust-chips li", mobile_css)
+
     def test_rejects_unknown_or_traversal_ui_paths(self):
         for bad_path in ("/ui/missing.js", "/ui/../service.py", "/ui/index.html"):
             status, _, body = self._request(bad_path)

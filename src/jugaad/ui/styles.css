@@ -1080,6 +1080,36 @@ textarea {
   color: var(--muted);
 }
 
+/* Hero outcome copy + trust chips (P3) */
+.hero-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw + 0.9rem, 1.75rem);
+  line-height: 1.2;
+}
+
+.hero-sub {
+  margin-top: 0.4rem;
+}
+
+.trust-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.trust-chips li {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-line);
+  background: var(--surface-tint);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
 .demo-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1170,4 +1200,27 @@ textarea {
 .scenario-card-outcome {
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* Hero outcome copy + trust chips (P3): compact hero on small viewports.
+   Trailing block so these win over the base hero rules above. */
+@media (max-width: 640px) {
+  .demo-hero {
+    gap: 0.5rem;
+  }
+
+  .hero-title {
+    font-size: 1.325rem;
+  }
+
+  .btn-hero {
+    min-height: 44px;
+    padding: 0.55rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .trust-chips li {
+    font-size: 0.78rem;
+    padding: 0.2rem 0.55rem;
+  }
 }

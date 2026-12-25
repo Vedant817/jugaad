@@ -15,7 +15,7 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">J</span>
         <div>
-          <h1 class="brand-title">JUGAAD</h1>
+          <p class="brand-title">JUGAAD</p>
           <p class="brand-sub">Spoken shopkeeper rules, checked before they run</p>
         </div>
       </div>
@@ -42,13 +42,18 @@
       <!-- GUIDED DEMO -->
       <section class="ledger-card demo-hero" aria-labelledby="demoHeading">
         <div>
-          <h2 id="demoHeading">Guided demo</h2>
-          <p class="demo-sub">One click runs the Hinglish sample end to end — compile &amp; verify, Z3 witness, &ldquo;Skip Sunday&rdquo;, verified clean, receipt. Works offline in fixture mode, no key needed.</p>
+          <h1 id="demoHeading" class="hero-title">Speak your shop rules. Z3 proves them before they run.</h1>
+          <p class="demo-sub hero-sub">Speak or type rules in Hinglish or 10 Indian languages — one click runs the Hinglish sample end to end. Z3 proves conflicts before anything runs, one question settles ambiguity, and you get a deterministic receipt.</p>
         </div>
         <div class="demo-actions">
           <button type="button" id="startDemoBtn" class="btn btn-primary btn-hero">Start the demo</button>
           <button type="button" id="cancelDemoBtn" class="btn btn-outline" hidden>Cancel demo</button>
         </div>
+        <ul class="trust-chips" aria-label="Trust highlights">
+          <li>10 Sarvam products</li>
+          <li>Works offline — no key needed</li>
+          <li>Deterministic receipts</li>
+        </ul>
         <div id="demoStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
         <ol id="demoProgress" class="demo-progress" aria-label="Guided demo progress" hidden>
           <li data-demo-step="compile">Compile &amp; Verify</li>

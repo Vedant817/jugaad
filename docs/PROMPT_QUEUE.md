@@ -36,7 +36,7 @@ the polished, single-CTA live demos above are the exception and read as
   scenarios (Sunday·Kumar witness, Sharma exception, Monday ₹5,001 boundary,
   Marathi ₹5,000→₹8,000 diff, speak/type Tamil rule), each auto-filling the
   workspace. *Acceptance:* each card drives the existing flows; no new backend.
-- [ ] **P3 — Hero outcome copy + trust chips**: H1 outcome-first ("Speak your
+- [x] **P3 — Hero outcome copy + trust chips**: H1 outcome-first ("Speak your
   shop rules. Z3 proves them before they run."), subline naming 10 languages +
   Hinglish, chips: 10 Sarvam products · works offline, no key · deterministic
   receipts. Single primary CTA scrolls to Step 1. *Acceptance:* above-the-fold
