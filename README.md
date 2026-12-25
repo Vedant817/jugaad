@@ -16,6 +16,18 @@ Speak a rule in the language you think in. JUGAAD turns it into canonical typed 
 
 ---
 
+## The live UI in 3 beats
+
+Captured from the deployed app ([jugaad-eight.vercel.app](https://jugaad-eight.vercel.app), offline fixture mode — no key needed to try it):
+
+| 1–2 · Z3 finds the witness, asks one question | 3 · Resolved, then executed with a receipt |
+| --- | --- |
+| ![Z3 boundary witness Sunday Kumar ₹5,001 with one Hinglish question and quick replies](docs/assets/live-witness.png) | ![Verified clean after preferring R2, with deterministic execution receipt](docs/assets/live-executed.png) |
+
+1. **Compile & Verify** — two Hinglish rules compile to typed IR (fingerprint `77fd09e2…`); Z3 reports **1 conflict** and the boundary witness **Sunday · Kumar · ₹5,001 · 00:00**.
+2. **One question** — *"Agar Sunday ho aur Kumar ji ka udhaar ₹5,001 ho, toh kya aapko notification chahiye?"* with quick replies (the same question can be re-asked via Mayura translate / Bulbul TTS).
+3. **Resolve → execute** — the answer compiles into an exception, Z3 re-proves **Verified clean**, and execution produces a deterministic receipt (`rcpt_ac853f…`) instead of an LLM guess. Full gallery: `docs/assets/live-hero.png`, `docs/assets/live-clarified.png`.
+
 ## Why this exists
 
 LLM voice agents can understand "Sunday ko kisi ke liye notification nahi chahiye", but they cannot prove what happens when that rule collides with "udhaar 5000 se zyada ho toh notify karo", and they should not be trusted to execute the result.
