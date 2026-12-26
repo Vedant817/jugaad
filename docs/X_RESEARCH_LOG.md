@@ -627,3 +627,81 @@ Takeaways for JUGAAD:
    @__iamsiddhesh__'s kids-tell-the-story game all start from an
    artefact someone else hands over. JUGAAD's first-run should open on
    a shareable link / messy input, not an account form.
+
+## Run — 2026-12-26 18:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 14 unique post
+URLs (one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, newest
+2026-12-25 10:09 IST — unchanged since the 17:10 IST run, i.e. no new wall
+submissions. Skipped/updates only: @mr_sinhaaaa unnamed Day-2 teaser
+(previously skipped), BachatBol BUY/WAIT/SKIP update (@MRTAG08, logged
+13:11 IST), NamasteParent 6-product pipeline update (@SubhavMathur, its
+pill-safety post logged unnamed at 14:03 IST). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-26)
+
+- **TwinVest collar** (@woustachemax7) — https://x.com/woustachemax7/status/2136802204245962895
+  — a little collar button hears you name a brand and paper-trades the
+  company behind it; live at twinvest-collar.vercel.app (folded origin
+  post: https://x.com/woustachemax7/status/2136453795806839243). Products:
+  Sarvam Prism. Pattern: Day-2 update "learned to listen" with a
+  25-brand cheat sheet and a word-list vs Prism spotting comparison,
+  15s video.
+- **Aangan** (@illeeche) — https://x.com/illeeche/status/2136801801747956177
+  — a 3D pixel home for the whole family, everyone gets their own room,
+  and a photo of a real item becomes something in the house. Products:
+  unstated in post. Pattern: image-led post, photo-in → in-home object,
+  "make you want to call home" hook.
+- **PaisaGuard** (@chetanaditya_) — https://x.com/chetanaditya_/status/2136800607134728609
+  — verify every bill before paying: a sample broadband agreement and
+  invoice compared, ₹411.82 flagged for review. Products: Sarvam
+  Document AI, Sarvam 105B. Pattern: counted rupee flag as the demo
+  result, 27s video.
+- **OhoMed** (@DebiprasadSena) — https://x.com/DebiprasadSena/status/2136800040605863989
+  — scan a medicine or prescription and hear it explained in your own
+  language, 11 languages, built for rural India. Products: unstated in
+  post. Pattern: scan-in → spoken explanation, 1:47 video-led post.
+- **Taal** (@SawhneySatvik) — https://x.com/SawhneySatvik/status/2136799601227403762
+  — a coach you can actually interrupt; folded reply
+  (https://x.com/SawhneySatvik/status/2136799603269996732): mid-squat,
+  asks "which leg?", the body freezes and waits, "show me from the
+  side" turns it — didn't touch the screen once. Products: unstated in
+  post. Pattern: interruptible voice control with a visible freeze/wait
+  state, no-touch demo in 12–15s clips.
+- **HaqDesk** (@Ankitkrr002) — https://x.com/Ankitkrr002/status/2136796728246591494
+  — a 30s Hinglish/regional voice rant becomes a legally cited Nodal
+  Officer escalation + NCH packet with zero bank logins; live at
+  haqdesk.vercel.app, Loom demo linked. Products: Dictate (voice-to-
+  JSON), Prism (44ms law gate), Sarvam 105B (legal draft), Bulbul v4
+  Flash + WaveSurfer.js (regional voice reply), across 10 Indian
+  languages. Folded thread: no brand named → Prism routes to /quick-fix
+  over a 150-brand Postgres DB
+  (https://x.com/Ankitkrr002/status/2136796732130525297); formal-English
+  email ≤1,000 chars, mailto-safe, while Bulbul speaks the user's
+  language (https://x.com/Ankitkrr002/status/2136796734143758827);
+  unlisted brands → 105B resolves & caches the official domain, or
+  routes to India's National Consumer Helpline 1915 with a copy-ready
+  NCH packet — "zero dead-ends"
+  (https://x.com/Ankitkrr002/status/2136796736165433718). Pattern:
+  five-post thread launch, every failure path ends in a usable fallback.
+
+Takeaways for JUGAAD:
+
+1. **Zero dead-ends is now a headline claim with a fallback artefact.**
+   HaqDesk never dead-ends: unnamed brand → /quick-fix over a 150-brand
+   DB; unlisted brand → cached domain or a copy-ready 1915 NCH packet.
+   JUGAAD's demo should script one no-match path that ends in a usable
+   handoff packet, not an error toast.
+2. **Interruptible voice UX shows its state.** Taal freezes and waits
+   mid-rep, turns on a spoken command, no touch; @woustachemax7
+   publishes a word-list vs Prism A/B over 25 brands. JUGAAD's demo
+   should show one interruption handled on camera and carry one named
+   detection metric, not just a smooth success run.
+3. **Counted flags + photo/scan-in artefacts open the demo.** PaisaGuard
+   flags exactly ₹411.82 in 27s; Aangan turns a photo into an in-home
+   object; OhoMed scans a prescription into a spoken explanation.
+   JUGAAD's ≤30s demo should open on its messiest bill/photo/voice
+   input and close on the checked, confirmed, undoable state.
