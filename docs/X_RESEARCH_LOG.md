@@ -277,3 +277,83 @@ Takeaways for JUGAAD:
    shocked/angry reactions, and Bolo Board's ink-on-naming all make state
    change visible/audible in ≤21s. JUGAAD's ≤30s demo should end on one
    visible state flip (draft → confirmed → undoable), not narration alone.
+
+## Run — 2026-12-26 14:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, newest
+unchanged since the 13:11 IST run (top post already logged), i.e. no new
+wall submissions. Skipped/updates only: Akhada Live coach-listens update
+(@ArnabhSinha, logged 12:01 IST), TagCheck checker rebuild (@DeeExchang17812,
+seed-logged), Skill Compiler Document AI/Dictate tests (@AbhimanyuRB2,
+logged), leaderboard-rank post (@jindal10_jindal), unnamed workout-form
+teaser (@anujships), unnamed agent gag (@VivekGoudAdula) and unnamed teaser
+(@mr_sinhaaaa, previously skipped). No ads, giveaways, or @Vedant817 posts
+logged.
+
+### New on X Latest (2026-12-26)
+
+- **DhanSense** (@akshatgupta010) — https://x.com/akshatgupta010/status/2136741940100260057
+  — Day-2 financial data layer: IndexedDB with Dexie, financial profile,
+  transaction management, CSV ingestion. Products: unstated in post.
+  Pattern: architecture→working-code checklist named in the post.
+- **Bareeki** (@iShree45) — https://x.com/iShree45/status/2136741138442989575
+  — a second AI judge double-checking verdicts dropped the test score
+  57/58 → 55/58, lost its vote, and now only checks that read amounts match
+  the photo. Products: unstated. Pattern: published regression → demoted
+  verifier, "Test first, then ship."
+- **Unstuck** (@Himanshi2111) — https://x.com/Himanshi2111/status/2136741077218680934
+  — screenshot a doubt, tap and ask instead of switching apps to type a
+  paragraph. Products: unstated. Pattern: friction narrative → one-tap
+  voice ask, GIF-led post.
+- **Pill-safety voice AI** (unnamed, @SubhavMathur) — https://x.com/SubhavMathur/status/2136740878475747391
+  — a parent says "I missed my morning pill, I'll just take it now"; a
+  polite voice AI would say "okay!", so Decisions API was wired as a second
+  opinion plus 64 safety trap tests. Products: Sarvam Decisions API (their
+  6th Sarvam product). Pattern: dangerous-agreement trap as the demo hook,
+  trap-test count as the metric.
+- **PostMoreOnline** (@DHRUVRA10192233) — https://x.com/DHRUVRA10192233/status/2136738413151944704
+  — live at PostMoreOnline.fly.dev; each Sarvam product mapped to one job.
+  Products: 105B writing, embeddings trend ranking, Saaras dictation,
+  Translate, Bulbul audio, Document AI resume reading, Dubbing. Pattern:
+  full-stack product map in one post, live domain first.
+- **RepBolo** (@anurag_s00) — https://x.com/anurag_s00/status/2136737179128983584
+  — whole workout by voice: photo of the trainer's chart → today's plan;
+  "Bench khaali nahi hai" swaps the exercise; live at repbolo.vercel.app.
+  Products: unstated in post. Pattern: photo-in + Hinglish command swap,
+  1:20 demo video.
+- **Take a Part** (@sidkhuntia_) — https://x.com/sidkhuntia_/status/2136735026851221924
+  — Premchand scenes with not one made-up word: 105B drafted who says what,
+  every line checked, deploy fails if the script differs from the source;
+  live at takeapart.sidkhuntia.in, scenes play back as radio plays with
+  your own voice in the cast. Products: sarvam-105b, speech-to-text.
+  Pattern: deploy-gate fidelity check (folded posts:
+  https://x.com/sidkhuntia_/status/2136734774563946500 — STT hints removed
+  after a silent clip returned the expected line — and
+  https://x.com/sidkhuntia_/status/2136734525678096672).
+- **Kirdaar** (@nitishagar) — https://x.com/nitishagar/status/2136734600160510084
+  — a page of an Indian story becomes a shadow-puppet play, replayed with
+  your voice in the cast. Products: Bulbul narration. Pattern: finished
+  50s YouTube Short as the artefact instead of screenshots.
+
+Takeaways for JUGAAD:
+
+1. **Second opinions are now a headline feature, demoted on evidence.**
+   Bareeki's second judge lost its vote after scoring 55/58 and now only
+   verifies amounts against the photo; the pill-safety agent adds a
+   Decisions API second opinion + 64 trap tests. JUGAAD's confirm step
+   should show a fail-closed check (and one rejected case) in the demo, not
+   only a success toast.
+2. **Honest bug metrics keep compounding credibility.** Bareeki publishes
+   its regression, Take a Part removed STT hints after a silent clip
+   hallucinated the expected line, TagCheck's rebuild reports untagged
+   3/80. JUGAAD's credibility strip should carry one before/after number
+   and one named bug + fix.
+3. **Photo-in, voice-command demos read complete in one post.** RepBolo
+   (trainer-chart photo → plan, Hinglish swap command, live link, 1:20
+   video), Unstuck (tap-and-ask GIF) and Kirdaar (page → play with your
+   voice, 50s Short) all open on the input artefact. JUGAAD's demo should
+   open on its messiest real input and close on the confirmed/undoable
+   state flip.
