@@ -1943,6 +1943,61 @@
     return `Policy read-back: notify owner when balance > ${formatMoney(policy.threshold)} (strict >), excluding Sharma. ${policy.sundayText}. Recipient: owner. Fingerprint ${shortFp(fingerprint)} · Ledger ${INBOX_LEDGER_REVISION}`;
   }
 
+  // Zero dead-ends handoff packet (T5): a no-match row still ends in a usable
+  // artefact the owner can paste anywhere. Copy-only — nothing is sent.
+  function buildInboxHandoffPacket(prepared, row) {
+    const policy = inboxPolicyByKey(prepared.policyKey);
+    const reason = row.reason || "No rule fired for this row";
+    const lines = [
+      "JUGAAD follow-up handoff",
+      `Customer: ${row.name}`,
+      `Balance: ${formatMoney(row.balance)}`,
+      `Day: ${titleCase(row.day)}`,
+      "Outcome: No match under current policy",
+      `Why: ${reason}`,
+      `Policy: ${inboxReadbackText(policy, prepared.fingerprint)}`,
+      `Fingerprint: ${shortFp(prepared.fingerprint)}`,
+      `Ledger: ${prepared.revision || INBOX_LEDGER_REVISION}`,
+      `Source: ${policy.utterances.join(" | ")}`
+    ];
+    return lines.join("\n");
+  }
+
+  async function copyInboxHandoffPacket(packet, statusEl, packetBox) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(packet);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = packet;
+        ta.readOnly = true;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand ? document.execCommand("copy") : false;
+        ta.remove();
+        if (!ok) throw new Error("clipboard unavailable");
+      }
+      if (statusEl) {
+        statusEl.textContent = "Handoff packet copied — paste it anywhere; nothing was sent.";
+        setHidden(statusEl, false);
+      }
+    } catch (_) {
+      if (packetBox) {
+        packetBox.value = packet;
+        setHidden(packetBox, false);
+        packetBox.focus();
+        packetBox.select();
+      }
+      if (statusEl) {
+        statusEl.textContent = "Handoff packet ready — copy the text below; nothing was sent.";
+        setHidden(statusEl, false);
+      }
+    }
+  }
+
   // localStorage key scheme: "jugaad-inbox-task:<fingerprint>:<ledger-revision>:<customer-name>:<balance>:<day>"
   // e.g. jugaad-inbox-task:<fingerprint>:sample-ledger-v1:Kumar:5001:monday
   function inboxTaskKey(fingerprint, revision, row) {
@@ -2059,12 +2114,36 @@
           row.outcome,
           row.reason
         ];
+        let reasonCell = null;
         cells.forEach((value, cellIndex) => {
           const td = document.createElement("td");
           td.textContent = value;
           if (cellIndex === 3) td.className = `inbox-outcome inbox-outcome-${outcomeClass}`;
+          if (cellIndex === 4) reasonCell = td;
           tr.appendChild(td);
         });
+        if (row.outcome === "No match" && reasonCell) {
+          const wrap = document.createElement("div");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-outline btn-sm inbox-handoff-btn";
+          btn.textContent = "Copy handoff packet";
+          const status = document.createElement("span");
+          status.className = "inbox-handoff-status";
+          setHidden(status, true);
+          const packetBox = document.createElement("textarea");
+          packetBox.className = "inbox-handoff-packet";
+          packetBox.readOnly = true;
+          packetBox.setAttribute("readonly", "");
+          packetBox.rows = 6;
+          packetBox.setAttribute("aria-label", "Handoff packet");
+          setHidden(packetBox, true);
+          btn.addEventListener("click", () => {
+            copyInboxHandoffPacket(buildInboxHandoffPacket(prepared, row), status, packetBox);
+          });
+          wrap.append(btn, status, packetBox);
+          reasonCell.appendChild(wrap);
+        }
         tbody.appendChild(tr);
       }
     }

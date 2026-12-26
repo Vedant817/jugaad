@@ -123,6 +123,15 @@ the polished, single-CTA live demos above are the exception and read as
   fail-closed); probe after the fix: unclear rejected 422, injection
   rejected 422 with fingerprint unchanged and conflict remaining, clear
   answer accepted (R1, conflicts=0).
+- [x] **T5 — Zero dead-ends handoff packet (no-match rows)**: every inbox row
+  classified "No match" gets a per-row "Copy handoff packet" button that builds
+  a plain-text packet (customer, balance, day, outcome, why, policy read-back,
+  short fingerprint, `sample-ledger-v1`, source utterances joined with ` | `)
+  and copies it via `navigator.clipboard.writeText` with a textarea fallback;
+  clipboard failure shows the packet in a readonly textarea instead of erroring
+  silently, and a one-line status confirms nothing was sent. Source:
+  X-research 2026-12-26 18:03 takeaway #1 (zero dead-ends ends in a usable
+  handoff packet, not an error toast).
 
 ## Daily external actions (not agent-autonomous)
 

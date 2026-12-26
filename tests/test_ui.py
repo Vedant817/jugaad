@@ -797,6 +797,78 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn(".inbox-table-wrap", css)
         self.assertIn(".inbox-generated-example", css)
 
+    def test_no_match_handoff_packet_copies_zero_dead_ends(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Inbox block is placed after wireEvents so the P2/P10 slices (which
+        # end at wireEvents) keep their no-apiJson guarantees.
+        inbox_start = js.index("Owner inbox (Track 05")
+        inbox_js = js[inbox_start:js.index("async function init", inbox_start)]
+
+        # Per-row button rendered only for rows classified "No match".
+        self.assertIn('row.outcome === "No match"', inbox_js)
+        self.assertIn('btn.textContent = "Copy handoff packet"', inbox_js)
+        self.assertIn("Copy handoff packet", inbox_js)
+        self.assertIn("buildInboxHandoffPacket(prepared, row)", inbox_js)
+        self.assertIn("copyInboxHandoffPacket(", inbox_js)
+
+        # Packet template: every field label of the plain-text packet.
+        for label in (
+            "JUGAAD follow-up handoff",
+            "Customer: ",
+            "Balance: ",
+            "Day: ",
+            "Outcome: No match under current policy",
+            "Why: ",
+            "Policy: ",
+            "Fingerprint: ",
+            "Ledger: ",
+            "Source: ",
+        ):
+            self.assertIn(label, inbox_js)
+        self.assertIn('policy.utterances.join(" | ")', inbox_js)
+        self.assertIn("sample-ledger-v1", inbox_js)
+        # Why falls back to the row's rendered reason / a neutral line.
+        self.assertIn('row.reason || "No rule fired for this row"', inbox_js)
+        self.assertIn("inboxReadbackText(policy, prepared.fingerprint)", inbox_js)
+        self.assertIn("shortFp(prepared.fingerprint)", inbox_js)
+
+        # Clipboard path with textarea fallback, plus a readonly selectable
+        # packet box shown (not a silent error) when copying fails.
+        self.assertIn("navigator.clipboard.writeText", inbox_js)
+        self.assertIn("navigator.clipboard && navigator.clipboard.writeText", inbox_js)
+        self.assertIn('document.createElement("textarea")', inbox_js)
+        self.assertIn('document.execCommand("copy")', inbox_js)
+        self.assertIn("packetBox.readOnly = true", inbox_js)
+        self.assertIn("packetBox.select()", inbox_js)
+        self.assertIn(
+            "Handoff packet copied — paste it anywhere; nothing was sent.",
+            inbox_js,
+        )
+
+        # The packet builder itself makes no sending/dispatch claim, and the
+        # handoff block introduces no new execute / non-dry-run call.
+        builder_start = inbox_js.index("function buildInboxHandoffPacket(prepared, row)")
+        builder_end = inbox_js.index("function renderInboxPolicyLine()", builder_start)
+        handoff_js = inbox_js[builder_start:builder_end]
+        packet_builder = handoff_js[:handoff_js.index("async function copyInboxHandoffPacket")]
+        self.assertNotIn("dispatch", packet_builder)
+        self.assertNotIn("sent", packet_builder)
+        self.assertNotIn("/execute", handoff_js)
+        self.assertNotIn("apiJson(", handoff_js)
+        self.assertNotIn("dry_run: false", inbox_js)
+        self.assertNotIn("dry_run:false", inbox_js)
+
+        self.assertIn(".inbox-handoff-btn", css)
+        self.assertIn(".inbox-handoff-status", css)
+        self.assertIn(".inbox-handoff-packet", css)
+        # Button is generated per no-match row by JS, not static HTML.
+        self.assertNotIn("Copy handoff packet", html)
+
     def test_rejects_unknown_or_traversal_ui_paths(self):
         for bad_path in ("/ui/missing.js", "/ui/../service.py", "/ui/index.html"):
             status, _, body = self._request(bad_path)
