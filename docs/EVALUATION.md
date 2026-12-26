@@ -1,6 +1,6 @@
 # JUGAAD Evaluation and Evidence (v0.1 prototype)
 
-Last updated: 2026-12-25 (added frozen live dev + first heldout JSON evidence and 3/3 synthetic voice acceptance passes in §3.16; earlier intermediate snapshot preserved in §3.15).
+Last updated: 2026-12-26 (added measured line coverage over the fast suite in §3.18, P2-13; frozen live dev + first heldout JSON evidence and 3/3 synthetic voice acceptance passes in §3.16; earlier intermediate snapshot preserved in §3.15).
 
 Scope: the offline prototype, earlier intermediate dev snapshot (§3.15), and frozen live dev + first heldout snapshot (§3.16). **No human-speech benchmark, demo video, or external notification delivery proof exists.** This file separates what is proven from what is merely designed or claimed.
 
@@ -228,6 +228,38 @@ Per-language frozen extraction counts (`exact` / `behavioral_equiv` of `in_scope
 
 **UNVERIFIED (no key).** `SARVAM_API_KEY` is not set in this environment (`SARVAM_API_KEY_SET=False`), and `.venv\Scripts\python scripts\live_smoke.py` exited with code `2` (`SKIPPED: SARVAM_API_KEY is not set. Use FixtureParser offline or export a key for live calls.`) without making any network calls. Frozen §3.16 evidence files (`docs/evidence/2026-12-25-{dev,heldout}.json`) remain untouched. Fresh-heldout evaluation, live calls for the 6 newly wired Sarvam APIs (`translate`, `prism`, `token_factory`, `dictate`, `document_ai`, live Samvaad), and a 10–20 clip voice round-trip latency eval require exporting `SARVAM_API_KEY`.
 
+### 3.18 Measured line coverage over the fast suite (2026-12-26, P2-13)
+
+**Measurement only — no threshold is set or gated on.** `coverage.py` is not installed in this repo's `.venv` (`.venv/Scripts/python.exe -c "import coverage; print(coverage.__version__)"` → exit 1, `ModuleNotFoundError: No module named 'coverage'`), and no dependency was added, so the stdlib `trace` module (Python 3.14.10) was used as the fallback. Suite scope is the CI fast suite: the 21 modules from `scripts/run_tests.py --suite fast` (all `tests/test_*.py` except the slow `test_browser_voice_check` and `test_record_demo`), run in one process instead of CI's per-module subprocesses — same modules and tests, different grouping. Stdlib/venv directories were `--ignore-dir`-excluded so only repo code was traced:
+
+```bash
+MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8 PYTHONPATH=src timeout 290 .venv/Scripts/python.exe -m trace --count --summary --missing --module --ignore-dir 'C:\Python314\Lib' --ignore-dir 'C:\Users\vedan\Documents\Resources\Code\jugaad\.venv\Lib' --coverdir=C:/Users/vedan/AppData/Local/Temp/opencode/p213-cover unittest tests.test_aiprise_policy tests.test_auth_logging tests.test_bruteforce tests.test_compiler tests.test_demo tests.test_durability tests.test_eval_metrics tests.test_eval_set tests.test_explanation tests.test_invariants tests.test_ir tests.test_multilingual_stack tests.test_parsers tests.test_postgres_store tests.test_properties tests.test_runtime tests.test_sarvam tests.test_service tests.test_ui tests.test_verifier tests.test_voice_acceptance
+# exit 0 (trace catches SystemExit, so the verdict is the stderr line:) Ran 214 tests in 48.892s — OK
+```
+
+`src/jugaad` only (trace-executable lines; hit counts cross-checked exactly against the generated `.cover` files):
+
+| Module | Lines | Covered | Cov% |
+|---|---:|---:|---:|
+| `jugaad.agent_tools` | 88 | 88 | 100.0% |
+| `jugaad.cli` | 98 | 87 | 88.8% |
+| `jugaad.compiler` | 233 | 210 | 90.1% |
+| `jugaad.demo` | 187 | 183 | 97.9% |
+| `jugaad.explanation` | 220 | 197 | 89.5% |
+| `jugaad.fixtures` | 82 | 77 | 93.9% |
+| `jugaad.ir` | 299 | 293 | 98.0% |
+| `jugaad.parsers` | 96 | 90 | 93.8% |
+| `jugaad.runtime` | 237 | 221 | 93.2% |
+| `jugaad.sarvam` | 997 | 866 | 86.9% |
+| `jugaad.service` | 816 | 613 | 75.1% |
+| `jugaad.store` | 209 | 191 | 91.4% |
+| `jugaad.verifier` | 995 | 888 | 89.2% |
+| **Total** | **4,557** | **4,004** | **87.9%** |
+
+`jugaad/__init__.py` and `jugaad/__main__.py` produced no trace rows (the latter runs only via `python -m jugaad` subprocesses, which `trace` does not follow) and are excluded from the denominator. By the same token, any code executed only in test-spawned subprocesses (CLI/`serve`/hard-kill durability child processes) is untraced and understates `cli.py`/`service.py` entrypoints. `trace`'s executable-line definition also differs from `coverage.py`'s, so read 87.9% as this measured number, not a coverage.py figure.
+
+**What remains uncovered:** concentrated in `service.py` (203 missed lines — several endpoint validation/error paths, the sessions-listing handler, and the `serve()` entrypoint), `sarvam.py` (131 — gzip/`Content-Encoding` and HTTP-error handling in the request plumbing and the consensus error path), and `verifier.py` (107 — Z3-backend solver-construction branches the monadic fast path usually bypasses); `agent_tools.py` is fully covered and every other module is at 88% or above.
+
 ---
 
 ## 4. Test inventory (123-test snapshot, 2026-12-25)
@@ -276,7 +308,7 @@ Per-language frozen extraction counts (`exact` / `behavioral_equiv` of `in_scope
 - **Construct validity:** `FixtureParser` entries share the same candidate rule shapes used elsewhere; tests may over-fit the shopkeeper schema and witness shape. Mitigation: `test_ir`/`test_compiler`/`test_runtime`/`test_verifier` add synthetic schemas, enums, bools and integer-enum cases.
 - **Solver oracle risk:** verification tests compare against expected values hand-computed by the author, not against an independent second solver. Planned mitigation: brute-force enumeration agreement on small bounded domains (see next experiments).
 - **Determinism tied to Z3 version:** witness tests pin values produced with z3-solver 5.5.0; other versions could pick a different optimal integer or model. The algorithm remains deterministic in shape, but pinned expectations may need review on upgrade. (Per-call `z3.Context()` isolation added 2026-12-25 in P0-1 to remove shared global-context thread/teardown risk.)
-- **No property-based/fuzz tests** yet; no coverage measurement yet; error paths are tested by curated cases.
+- **Coverage is measured, not gated:** line coverage over the fast suite is recorded in §3.18 (87.9% by stdlib `trace`, not `coverage.py`); error paths are tested by curated cases, and property coverage is seeded/curated rather than fuzzed.
 - **Template tests** assert substrings (`₹5,001`, `Kumar`, localized Sunday) not full sentence quality or native-speaker naturalness.
 - **Runtime tests** cover single-threaded in-memory semantics only; no crash/concurrency simulation.
 - **Demo tests** assert the exact narrative used for presentation; they ensure consistency of evidence, not external correctness.

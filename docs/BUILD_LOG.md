@@ -270,3 +270,11 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
 - Verification:
   - `PYTHONIOENCODING=utf-8 PYTHONPATH=src .venv/Scripts/python.exe -m unittest tests.test_properties tests.test_sarvam` → exit 0 (`Ran 46 tests in 3.263s — OK`)
   - `.venv/Scripts/python.exe scripts/run_tests.py --suite fast` → exit 0 (`SUITE fast: 21/21 modules passed in 42.28s`)
+
+## 2026-12-26 — P2-13: Measured line coverage over the fast suite
+
+- `coverage.py` is not installed in `.venv` (`.venv/Scripts/python.exe -c "import coverage; print(coverage.__version__)"` → exit 1, `ModuleNotFoundError: No module named 'coverage'`); no dependency added. Used the stdlib fallback `python -m trace --count --summary --missing --module` over the 21 fast-suite modules (same scope as `scripts/run_tests.py --suite fast` / CI; single process rather than CI's per-module subprocesses). Full command, caveats, and per-module table in `docs/EVALUATION.md` §3.18.
+- Verification:
+  - trace run → exit 0 (`Ran 214 tests in 48.892s — OK`; `trace` catches `SystemExit`, so the verdict is the stderr line)
+  - Summary cross-checked exactly against the generated `.cover` files (hit/missed counts agree per module).
+- Result: **87.9%** line coverage (4,004/4,557 trace-executable lines) over the 13 `src/jugaad` modules with trace rows. Lowest: `jugaad.service` 75.1% (613/816), `jugaad.sarvam` 86.9% (866/997), `jugaad.cli` 88.8% (87/98); `jugaad.agent_tools` 100.0% (88/88). Measurement only — no threshold set.
