@@ -1080,3 +1080,68 @@ Takeaways for JUGAAD:
    languages. JUGAAD onboarding/demo should open on its messiest
    input artefact with the voice path visible, and close on the
    checked, confirmed, undoable state.
+
+## Run — 2026-12-26 23:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 11 unique post
+URLs (one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 118 posts, newest
+2026-12-25 10:09 IST (@ChandanaMu84801, logged 12:01 IST) — newest
+unchanged since the 22:03 IST run, i.e. no new wall submissions.
+Skipped/updates only: Kharcha.exe live update (@VisXhal06, logged
+17:10 IST; now sample bills only), Kissa access-loss PR fix
+(@janvi_0x, Kissa logged 12:01 and 13:11 IST), two-language
+quote-verification fix (@yashchat007, handle logged 20:04 IST),
+leaderboard-rank meta post (@tabishcodes), unnamed project recording
+with setup praise (@dibbayajyoti), and a cycling-break post from the
+Rebound handle below. No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-26)
+
+- **Ghar Ki Awaaz** (@SS_7106) — https://x.com/SS_7106/status/2136879757203759506
+  — Day 2: speaks your language everywhere, not just the messages but
+  every button, menu and hint; Nani sees it all in Odia, Mausi in
+  Tamil. Products: unstated in post. Pattern: full-UI localisation
+  (chrome, not just content) named per elder.
+- **Rebound** (@ShivamBhadane12) — https://x.com/ShivamBhadane12/status/2136879705479692647
+  — has a library now: every book opens in 3D, turn pages, bookmark,
+  write notes, pick up where you stopped; books in English, Hindi and
+  Marathi, add your own PDFs. Products: unstated in post. Pattern:
+  3D-book artefact with resume/bookmark/notes as the Day-2 feature.
+- **Reachable** (@dnyaneshstwt) — https://x.com/dnyaneshstwt/status/2136878158519669116
+  — calls shops in the shopkeeper's language to find who has the item
+  (quoted origin post 8h earlier, 30s video): one translation dropped
+  the only fact that mattered, so English now shows under each Marathi
+  line and Prism checks item, yes/no, price and place — missing facts
+  caught 28/32 (was 17/32). Folded post: a Hindi reply in a Marathi
+  test now switches the agent to Hindi via Sarvam language ID when
+  unsure — detected right 32/32, switched 12/12 (was 3/12)
+  (https://x.com/dnyaneshstwt/status/2136877929917538542). Products:
+  Sarvam Prism, Sarvam language ID. Pattern: line-under-line bilingual
+  check plus counted before/after fact- and language-detection metrics.
+- **Riffle** (@amancooks) — https://x.com/amancooks/status/2136878020313153918
+  — finished a chapter and remember nothing: Riffle brings stories
+  you've read back as little questions while you scroll, a chance to
+  see what actually stuck. Products: unstated in post. Pattern:
+  recall questions embedded in the scroll feed itself.
+
+Takeaways for JUGAAD:
+
+1. **Verification now carries denominators and before/after counts.**
+   Reachable publishes 28/32 missing facts caught (was 17/32) and
+   32/32 language detection, 12/12 switches (was 3/12), with Prism
+   checking item/yes-no/price/place against the line shown.
+   JUGAAD's credibility strip should show fields checked vs the
+   source line, with one before/after number.
+2. **Language follows the other party, labels every reply.** Reachable
+   switches to Hindi when the shop answers in Hindi (language ID when
+   unsure); Ghar Ki Awaaz localises every button, menu and hint, not
+   just messages. JUGAAD onboarding/demo should label each reply's
+   language and localise its chrome hints, keeping codemix input as-is.
+3. **Artefact-first resume and recall.** Rebound's 3D book you can
+   resume, bookmark and annotate (plus your own PDFs), and Riffle's
+   recall questions inside the scroll, make the artefact the home
+   screen. JUGAAD's demo should open on its messiest bill/photo/voice
+   input, keep it resumable, and close on the checked, confirmed,
+   undoable state.
