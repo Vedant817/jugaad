@@ -1375,3 +1375,57 @@ Takeaways for JUGAAD:
    for recall grading. JUGAAD's demo should carry one latency or
    pause number and label each reply's language/voice, keeping
    codemix input as-is.
+
+## Run — 2026-12-27 02:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 22 unique posts
+incl. thread replies and a quoted embed rendered as a separate article
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 118 posts,
+byte-identical (md5 `933b071792bdf026dd8182968bc0994b`) to the previous
+fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801, logged
+12:01 IST), unchanged since the 01:12 IST run, i.e. no new wall
+submissions. Skipped/updates only: Docket DM-selling video
+(@QubitSuperposed, seed-logged), GullyLingo meter-hint extension
+(@Ibrahimsultan__, logged 01:12 IST), GODFIN #66/6427 leaderboard
+post (@NaraharikripaM, logged 13:11 IST), Paper Playground BTS video
+(@Kcodess, logged 22:03 IST), Parley auto-driver ₹250 scenario
+(@0xSwastikBiswas, logged 20:04 IST), CutCheck (logged 01:12 IST,
+same URL), a "Have you all joined?" announcement (@SuvamoyBuilds), a
+language-switching manifesto with no named app (@Syanx24), a Sarvam
+design-cowork opinion with no project (@tantrumsofsadhu), and a
+tiny-bugs post from @siddzzzzzzz (generic update to logged Pakka).
+No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Vakta** (@saipy_10) — https://x.com/saipy_10/status/2136923051170431059
+  — focusing on mobile-friendly UI after saturating desktop screen
+  ideas; for a talk or pitch, Vakta will help you become a better
+  speaker in 2027, using @SarvamAI "at heart of it". Products: Sarvam
+  AI (unspecified in post). Pattern: mobile-first UI pivot as the
+  whole post, image-led, announcement-stage with no live/demo link
+  shown.
+
+Takeaways for JUGAAD:
+
+1. **Phone-width first run is a stated pivot, not polish.** Vakta's
+   post is entirely "mobile friendly UI after saturating desktop"
+   (image-led); cf. @yashchat007's measured 634px → 0px mobile
+   overflow (logged 20:04 IST). JUGAAD's demo/onboarding should be
+   captured and checked at mobile width first, with the phone UI as
+   the hero artefact.
+2. **Re-cut one live run as scenario + BTS, don't chase new
+   features.** Parley's update reopens the same live link on a new
+   scene ("auto driver says ₹250. You freeze... learn one line
+   first: 'Swalpa kammi maadi'", 50s), and Paper Playground wraps
+   Day 2 in a 1:37 BTS "how the models work" video. JUGAAD's launch
+   sequence can post the same checked/confirmed/undoable run as a
+   scenario hook and a BTS explainer.
+3. **Named artefact is the threshold for the scroll.** This run's
+   Latest top is mostly updates to logged projects; the unlogged
+   remainder is a joined? announcement, an unnamed
+   language-switching thesis (@Syanx24) and a design-tool opinion —
+   none carried a named app with a demo or live link. JUGAAD's post
+   should lead with its named artefact and live URL, thesis second.
