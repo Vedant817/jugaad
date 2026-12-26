@@ -1145,3 +1145,96 @@ Takeaways for JUGAAD:
    screen. JUGAAD's demo should open on its messiest bill/photo/voice
    input, keep it resumable, and close on the checked, confirmed,
    undoable state.
+
+## Run — 2026-12-27 00:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 21 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 118 posts, newest
+2026-12-25 10:09 IST (@ChandanaMu84801, logged 12:01 IST) — newest
+unchanged since the 23:11 IST run, i.e. no new wall submissions.
+Skipped/updates only: Scam Dojo next-up list (@Manvinder0987, previously
+skipped unnamed scam-call-simulator at 21:11/22:03 IST; still
+roadmap-only, no demo/product detail), Undiyal SEBI-learning update
+(@Dineshd05451865, logged 17:10 IST), Taal silent-answer and 4-model
+updates (@SawhneySatvik, logged 18:03 IST), a "taking shape" post with
+no pitch (@syedsohail23253, Bola vs Likha named only), and a vague
+building post with no named app (@TanviShimpi). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Bujila** (@_bikramjeet) — https://x.com/_bikramjeet/status/2136892106606338353
+  — tapping MCQs doesn't prove understanding: a confused AI classmate
+  named Pip asks kids to explain the lesson back, scored live.
+  Products: Sarvam 105B, Sarvam Prism. Folded: Raise Hand — ask a doubt
+  by voice or text, or snap a homework question with Document AI for
+  step-by-step hints, then resume right where you paused
+  (https://x.com/_bikramjeet/status/2136892753720266867); 10 Indian
+  languages wired via Bulbul, Saaras & Mayura Translate so every child
+  learns in their own voice
+  (https://x.com/_bikramjeet/status/2136892899577254180). Pattern:
+  explain-back scored live + snap-a-question hints +
+  resume-where-you-paused, image-led thread.
+- **PRAMAAN** (@zenitsu_uchiha1) — https://x.com/zenitsu_uchiha1/status/2136891873004576835
+  — "Your name shouldn't be the hardest thing for AI to get right":
+  event badges you create by speaking in your own language, with your
+  name in your own script and a voice read-back you can correct.
+  Products: unstated in post (Sarvam tagged). Pattern: name-accuracy
+  hook, own-script spelling + correctable read-back as the headline.
+- **Blurt** (@Vtbossss; teammate @waheed_hanzalah) — https://x.com/Vtbossss/status/2136891765047415000
+  — Day-2 voice reading journal you talk to: Saaras speech-to-text,
+  start as a guest with no login, your words stay out of our logs,
+  next: recordings over 30 seconds; GitHub linked. Folded:
+  @waheed_hanzalah on saying the why behind a highlight out loud
+  (https://x.com/waheed_hanzalah/status/2136891505885528344) and
+  teaser posts from both handles
+  (https://x.com/waheed_hanzalah/status/2136890979244544479,
+  https://x.com/waheed_hanzalah/status/2136890770170978434,
+  https://x.com/Vtbossss/status/2136891403263492200,
+  https://x.com/Vtbossss/status/2136891071758221497,
+  https://x.com/Vtbossss/status/2136890731235340341). Products: Saaras.
+  Pattern: guest/no-login + no-logs privacy checklist in the post,
+  the >30s limit named honestly as next. (@waheed_hanzalah's Blurt
+  side-note was skipped at 17:10 IST; first logged entry now.)
+- **Niptara** (@ashhan97) — https://x.com/ashhan97/status/2136892443845136645
+  — Day-3 stress tests: 6/6 real-world evals passed, 3/3 Chrome UI
+  checks passed, 10 languages live + Hindi Q&A, "Scam alert" + "FYI
+  only" stamps, stripped <ocr> tags while keeping currency, a11y +
+  11px polish. Products: unstated in post. Pattern: counted
+  eval/UI-check checklist with stamped verdict labels as the whole
+  post. Distinct from Nipta (@Prithvi_muclb, logged 13:11 IST).
+- **Culnisense** (@boneshwar_vk20, with @beingambrish0) — https://x.com/boneshwar_vk20/status/2136892425809666065
+  — a hands-free AI cooking companion that watches your pan and talks
+  you through every step in your own language. Products: unstated in
+  post (Sarvam tagged). Pattern: announcement-stage pitch only
+  ("excited to be building"), watch-the-pan + own-language
+  talk-through hook, no demo or live link yet.
+- **BhaavTest** (@CodesPasta) — https://x.com/CodesPasta/status/2136891135800889480
+  — scaling to 10 Indian languages surfaced a Mayura bug: it repeated
+  phrases when translating from Hindi; switching the source to English
+  fixed it. Products: Mayura. Pattern: scaling bug published with its
+  workaround as the whole post; no product pitch or demo given.
+
+Takeaways for JUGAAD:
+
+1. **Explain-back and correctable read-back are the retention loop.**
+   Bujila's Pip asks kids to explain the lesson back (105B + Prism
+   scored live) and resumes where they paused; Blurt sells saying the
+   why behind a highlight out loud; PRAMAAN makes the voice read-back
+   correctable by design. JUGAAD's demo checklist should end with an
+   explain-back / correct-the-read-back step before the undoable save.
+2. **Guest-first onboarding with a stated privacy boundary.**
+   Blurt's post checklist is "start as a guest, no login / your words
+   stay out of our logs / next: recordings over 30s" with the repo
+   linked; Bujila's Raise Hand resumes mid-lesson instead of
+   restarting. JUGAAD's first run should reach a usable result with
+   no account form, state what is not logged, and name its next limit.
+3. **Counted checks plus a named workaround carry the post.**
+   Niptara publishes 6/6 evals, 3/3 UI checks and verdict stamps;
+   BhaavTest publishes the Mayura-from-Hindi repeat bug and its
+   English-source workaround; Taal's update (logged project) counts
+   77 of 128 silent answers fixed by forcing do+say at 0.2s cost.
+   JUGAAD's credibility strip should carry one denominator, one
+   stamped verdict, and one bug→workaround pair.
