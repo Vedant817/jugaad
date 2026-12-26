@@ -48,7 +48,7 @@ the polished, single-CTA live demos above are the exception and read as
 - [x] **P5 — Roman/Hinglish-first onboarding copy**: sample area leads with
   "Type or speak Hinglish — no Hindi keyboard needed" (Suno pattern); keep
   native-script samples one tap away. *Acceptance:* copy-only + sample order.
-- [ ] **P6 — Safety/consent line at Execute**: "Nothing leaves this browser /
+- [x] **P6 — Safety/consent line at Execute**: "Nothing leaves this browser /
   server until you press Execute; receipts are stored locally; replay is
   idempotent" microcopy by the Execute button + README limits alignment.
   *Acceptance:* copy matches actual service behavior (verify in `service.py`).

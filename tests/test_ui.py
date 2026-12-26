@@ -350,6 +350,31 @@ class UiAssetAndServingTests(unittest.TestCase):
 
         self.assertIn(".sample-lead-in", css)
 
+    def test_execute_consent_line_adjacent_to_execute_button(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Exact line appears once, inside Step 3 directly after the Execute
+        # button row (see service.execute: dry-run never dispatches/persists
+        # a receipt, the default dispatcher only records in-process, and
+        # idempotent replay returns the stored receipt with no new dispatch).
+        step3_start = html.index('id="step3Card"')
+        step3 = html[step3_start:html.index('id="step4Card"', step3_start)]
+        line = (
+            "Nothing is sent anywhere until you press Execute. "
+            "Receipts are recorded locally; replaying the same key never re-sends."
+        )
+        self.assertEqual(step3.count(line), 1)
+        self.assertEqual(html.count(line), 1)
+        self.assertIn(f'<p class="exec-consent-note">{line}</p>', step3)
+        self.assertIn('id="execBtn" class="btn btn-primary">Execute &amp; Save Receipt</button>', step3)
+        self.assertLess(step3.index('id="execBtn"'), step3.index(line))
+        self.assertLess(step3.index(line), step3.index('id="executeError"'))
+
+        self.assertIn(".exec-consent-note", css)
+
     def test_rejects_unknown_or_traversal_ui_paths(self):
         for bad_path in ("/ui/missing.js", "/ui/../service.py", "/ui/index.html"):
             status, _, body = self._request(bad_path)

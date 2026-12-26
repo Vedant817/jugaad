@@ -783,6 +783,13 @@ textarea {
   margin-top: 1rem;
 }
 
+/* Execute consent line (P6): small reassurance under the Step 3 buttons */
+.exec-consent-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 /* Right Rail */
 .rail-title {
   font-size: 1rem;
