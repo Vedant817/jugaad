@@ -1515,3 +1515,62 @@ byte-identical (md5 `933b071792bdf026dd8182968bc0994b`) to the
 the 03:11 IST run, i.e. no new wall submissions.
 
 - No new relevant posts in this run.
+
+## Run — 2026-12-27 05:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+md5 `e445b23d6c37d493e52e471af6bca444` — newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), newest unchanged
+since the 04:03 IST run, i.e. no new wall submissions. Skipped/updates
+only: Niptara voice-note UI update (@ashhan97, logged 00:03 IST), Blurt
+"one more fix" update (@waheed_hanzalah, logged 00:03 IST), Apna Circuit
+screenshot update (@ManjeetPathak06, logged 01:12 IST; screenshot update
+noted 03:11 IST), Kutumb (same URL logged 03:11 IST), the SMRITI
+five-post update cluster (@paramssandhu, logged 12:01 IST on
+2026-12-26), Bujila Day-3 Assamese voice-model question
+(@_bikramjeet, logged 00:03 IST), Scope Creep (same URL logged
+03:11 IST), Vakta (same URL logged 02:03 IST), "Have you all joined?"
+announcement (@SuvamoyBuilds, previously skipped), language-switching
+manifesto with no named app (@Syanx24, previously skipped), Docket
+DM-selling post (@QubitSuperposed, seed-logged), GullyLingo meter-hint
+update (@Ibrahimsultan__, logged 01:12 IST), GODFIN leaderboard post
+(@NaraharikripaM, logged 13:11 IST on 2026-12-26), Sarvam Cowork design
+opinion with no project (@tantrumsofsadhu, previously skipped), and a
+neutral-vs-"can't tell" clarification post with no named app or demo
+(@PragadhishRaaj). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **DOIT** (@garvit_coder) — https://x.com/garvit_coder/status/2136961752617349308
+  — DOIT v1.2.0 is live: speak in English, Hindi, or Hinglish and it
+  actually finishes the work on Windows; introduced yesterday, today
+  adds a one-click installer, a faster voice loop and spoken
+  corrections (rest of that sentence truncated in the feed). Products:
+  Sarvam AI (unspecified in the visible post text; @SarvamAI tagged).
+  Pattern: versioned day-after ship — one-click installer, faster loop
+  and correction handling as the headline, 33s video-led post.
+
+Takeaways for JUGAAD:
+
+1. **Completion plus one-click setup is the Day-3 headline.** DOIT
+   v1.2.0 does not sell chatting; it sells "actually finishes the work
+   on Windows", with the one-click installer, faster voice loop and
+   spoken corrections named in the post. JUGAAD's launch/demo should
+   lead with the finished, confirmed job, keep install/setup friction
+   out of the first screen, and carry the live URL in the post itself.
+2. **Same project, new input artefact = new post.** Apna Circuit's
+   update switches scam tips from pasted text to screenshots
+   (Sarvam Vision + Prism, 2–3s), Niptara updates its voice-note UI,
+   and SMRITI re-cuts a one-take live film — already-logged projects
+   re-enter the feed through a modality or UI change, not a new app.
+   JUGAAD can sequence its bill/photo input, voice note and confirm
+   screen as separate posts cut from one run.
+3. **Name the can't-tell state separately.** @PragadhishRaaj's whole
+   post exists to separate "neutral" from "can't tell" after
+   respondents conflated them. JUGAAD's confirm step should offer an
+   explicit can't-tell/unsure path distinct from skip/neutral, so an
+   ambiguous amount is never forced into a wrong confirmation.
