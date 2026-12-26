@@ -98,6 +98,56 @@
         <div id="thingsToTryStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
       </section>
 
+      <!-- OWNER INBOX (Track 05 T1-T3): synthetic ledger via dry runs only -->
+      <section id="ownerInboxCard" class="ledger-card" aria-labelledby="ownerInboxHeading">
+        <h2 id="ownerInboxHeading">Who needs a follow-up today?</h2>
+        <p class="demo-sub">A synthetic sample ledger computed live against the selected policy via dry runs; nothing is sent anywhere. Saving follow-up tasks is local-only, in this browser's storage on this device.</p>
+        <p id="inboxPolicyLine" class="inbox-policy-line" role="status" aria-live="polite">Current inbox policy: ₹5,000 (hinglish_resolved_5000).</p>
+        <p id="inboxReadback" class="inbox-readback" hidden></p>
+        <p id="inboxStaleNote" class="inbox-stale-note" role="status" hidden>Approval stale — prepare again</p>
+        <div class="inbox-actions">
+          <button type="button" id="inboxPrepareBtn" class="btn btn-primary">Prepare today's follow-ups</button>
+          <button type="button" id="inboxSaveBtn" class="btn btn-secondary" disabled>Save follow-up tasks on this device</button>
+          <button type="button" id="inboxCompareBtn" class="btn btn-outline">Compare ₹5,000 → ₹8,000</button>
+        </div>
+        <div class="inbox-actions inbox-actions-secondary">
+          <button type="button" id="inboxApprove8000Btn" class="btn btn-secondary" disabled>Approve ₹8,000 list</button>
+          <button type="button" id="inboxUndoBtn" class="btn btn-outline" disabled>Undo — back to ₹5,000</button>
+        </div>
+        <div id="inboxStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+        <p id="inboxCounts" class="inbox-counts" hidden></p>
+        <p id="inboxSavedCount" class="inbox-saved-count" hidden></p>
+        <div id="inboxTableWrap" class="inbox-table-wrap" hidden>
+          <table class="owner-inbox-table">
+            <caption class="sr-only">Sample ledger rows sorted with Notify first, computed by dry runs</caption>
+            <thead>
+              <tr>
+                <th scope="col">Customer</th>
+                <th scope="col">Day</th>
+                <th scope="col">Balance</th>
+                <th scope="col">Outcome</th>
+                <th scope="col">Reason</th>
+              </tr>
+            </thead>
+            <tbody id="inboxTableBody"></tbody>
+          </table>
+        </div>
+        <div id="inboxUnresolved" class="alert alert-warn" role="alert" hidden></div>
+        <div id="inboxCompareResult" hidden>
+          <h3>₹5,000 → ₹8,000: ledger rows that change</h3>
+          <p id="inboxCompareCounts" class="inbox-counts"></p>
+          <ul id="inboxChangedList" class="inbox-changed-list"></ul>
+          <p id="inboxGeneratedExample" class="inbox-generated-example"></p>
+          <p class="inbox-note">If no ledger rows had changed, the generated example above would still be shown; the changed-rows list computed by dry runs is authoritative for ledger rows.</p>
+        </div>
+        <details id="inboxHowDetails" class="ir-details">
+          <summary>How do you know?</summary>
+          <div id="inboxHowBody" class="inbox-how-body">
+            <p class="empty-note">Prepare today's follow-ups to see the source utterances and full fingerprint for the prepared policy.</p>
+          </div>
+        </details>
+      </section>
+
       <!-- MANUAL STEP PROGRESS (P7): persistent rail, states driven by renderManualProgress() -->
       <ol id="manualProgress" class="demo-progress manual-progress" aria-label="Step progress">
         <li data-manual-step="rules" data-state="current" class="is-active">Step 1 · Rules</li>

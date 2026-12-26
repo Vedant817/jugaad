@@ -92,6 +92,24 @@ the polished, single-CTA live demos above are the exception and read as
   entries suggested showing the original input and these transitions. The [30-second demo](evidence/teach-back.mp4)
   uses local browser captures and typed answers. It stops before execution.
 
+## Track 05 strategy builds
+
+- [x] **T1 — Owner inbox ("Who needs a follow-up today?")**: synthetic sample ledger
+  (`sample-ledger-v1`) computed live against the selected policy through the existing
+  compile → analyze → dry-run execute path; notify/suppress/no-match rows sorted
+  Notify-first with winner reasons, and owner follow-up tasks saved only on this
+  device (browser storage, deduped by fingerprint+revision+row key). Per
+  `TRACK_05_STRATEGY.md` build order 1.
+- [x] **T2 — Threshold compare + approve/undo**: compare the sample ledger under
+  both ₹5,000 and ₹8,000 resolved policies (notify counts and changed rows),
+  approve the ₹8,000 list as the inbox policy or undo back to ₹5,000; any switch
+  invalidates the prior approval (stale — prepare again) and approval alone
+  creates no tasks. Per `TRACK_05_STRATEGY.md` build order 2.
+- [x] **T3 — Generated vs ledger evidence**: show the Z3 semantic-diff smallest
+  counterexample labelled "Generated example (not a ledger row)" separately from
+  the dry-run changed-rows list, which stays authoritative for ledger rows even
+  when no rows change. Per `TRACK_05_STRATEGY.md` build order 3.
+
 ## Daily external actions (not agent-autonomous)
 
 - Day-2..5 posts from `docs/SUBMISSION_PACK.md` (agent prepares; posting needs

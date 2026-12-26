@@ -1357,3 +1357,126 @@ textarea {
 #teachbackResolved .btn {
   margin-top: 0.6rem;
 }
+
+/* Owner inbox (Track 05 T1-T3): ledger table sorted Notify first */
+.inbox-policy-line {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.inbox-readback {
+  margin: 0.65rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule-line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 0.88rem;
+}
+
+.inbox-stale-note {
+  margin: 0.65rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: #78350f;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.inbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.inbox-actions-secondary {
+  margin-top: 0.6rem;
+}
+
+.inbox-counts,
+.inbox-saved-count {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.inbox-table-wrap {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+
+.owner-inbox-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.owner-inbox-table th,
+.owner-inbox-table td {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid var(--rule-line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.owner-inbox-table th {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.inbox-outcome {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.inbox-outcome-notify {
+  color: var(--emerald);
+}
+
+.inbox-outcome-suppress {
+  color: var(--amber);
+}
+
+.inbox-outcome-no-match {
+  color: var(--muted);
+}
+
+.inbox-changed-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.inbox-generated-example {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--amber-border);
+  border-radius: 8px;
+  background: var(--amber-bg);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.inbox-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.inbox-how-heading {
+  margin: 0.6rem 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.inbox-how-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+}

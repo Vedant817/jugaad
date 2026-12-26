@@ -567,6 +567,109 @@ class UiAssetAndServingTests(unittest.TestCase):
         mobile_css = css[css.rindex("@media (max-width: 640px)"):]
         self.assertIn(".manual-progress li", mobile_css)
 
+    def test_owner_inbox_track05_dry_run_ledger_and_threshold_compare(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Card sits after Things to try, before the manual rail and Step 1.
+        self.assertIn('id="ownerInboxCard"', html)
+        self.assertLess(html.index('id="thingsToTryCard"'), html.index('id="ownerInboxCard"'))
+        self.assertLess(html.index('id="ownerInboxCard"'), html.index('id="manualProgress"'))
+        self.assertLess(html.index('id="ownerInboxCard"'), html.index('id="step1Card"'))
+        inbox_html = html[html.index('id="ownerInboxCard"'):html.index('id="manualProgress"')]
+        self.assertIn('<h2 id="ownerInboxHeading">Who needs a follow-up today?</h2>', inbox_html)
+        self.assertIn("synthetic sample ledger", inbox_html)
+        self.assertIn("computed live against the selected policy via dry runs", inbox_html)
+        self.assertIn("nothing is sent anywhere", inbox_html)
+        self.assertIn("<summary>How do you know?</summary>", inbox_html)
+        self.assertIn("authoritative for ledger rows", inbox_html)
+        self.assertIn('id="inboxSaveBtn" class="btn btn-secondary" disabled', inbox_html)
+
+        # All five actions are real buttons with the specced labels.
+        for button_id, label in (
+            ("inboxPrepareBtn", "Prepare today's follow-ups"),
+            ("inboxSaveBtn", "Save follow-up tasks on this device"),
+            ("inboxCompareBtn", "Compare ₹5,000 → ₹8,000"),
+            ("inboxApprove8000Btn", "Approve ₹8,000 list"),
+            ("inboxUndoBtn", "Undo — back to ₹5,000"),
+        ):
+            self.assertIn(f'id="{button_id}"', inbox_html)
+            self.assertIn(f'>{label}</button>', inbox_html)
+
+        # Inbox block is placed after wireEvents so the P2/P10 slices (which
+        # end at wireEvents) keep their no-apiJson guarantees.
+        inbox_start = js.index("Owner inbox (Track 05")
+        inbox_js = js[inbox_start:js.index("async function init", inbox_start)]
+
+        # Exact sample ledger rows (name/day/balance) from the strategy table.
+        self.assertIn("sample-ledger-v1", inbox_js)
+        for name, day, balance in (
+            ("Kumar", "monday", 5000),
+            ("Kumar", "monday", 5001),
+            ("Sharma", "monday", 9000),
+            ("Kumar", "sunday", 6000),
+            ("Meera", "monday", 8000),
+            ("Ravi", "monday", 8001),
+        ):
+            self.assertIn(f'name: "{name}", day: "{day}", balance: {balance}', inbox_js)
+
+        # Source utterances are copied verbatim from the resolved fixtures.
+        repo_root = Path(__file__).resolve().parents[1]
+        for fixture in ("hinglish_resolved_5000", "marathi_edit_resolved_8000"):
+            data = json.loads(
+                (repo_root / "fixtures" / "sessions" / f"{fixture}.json").read_text(encoding="utf-8")
+            )
+            for utterance in data["utterances"]:
+                self.assertIn(utterance["text"], inbox_js)
+
+        # Dry-run only: every execute in the inbox block is a dry run, and the
+        # shared Step-3 runExecute helper is never reused here.
+        self.assertIn("dry_run: true", inbox_js)
+        self.assertIn("idempotency_key: null", inbox_js)
+        self.assertNotIn("dry_run: false", inbox_js)
+        self.assertNotIn("dry_run:false", inbox_js)
+        self.assertNotIn("dryRun=false", inbox_js)
+        self.assertNotIn("runExecute(", inbox_js)
+        for endpoint in ("/compile", "/analyze", "/execute", "/diff"):
+            self.assertIn(endpoint, inbox_js)
+        self.assertIn('session: "hinglish_resolved_5000"', inbox_js)
+        self.assertIn('session: "marathi_edit_resolved_8000"', inbox_js)
+        self.assertIn('effects.notify_owner === "notify"', inbox_js)
+        self.assertIn("state.inboxCache[cacheKey]", inbox_js)
+
+        # Read-back, stale-approval, local save dedupe and generated-example
+        # labelling strings the flow depends on.
+        for phrase in (
+            "strict >",
+            "excluding Sharma",
+            "otherwise Sunday suppression applies",
+            "Approval stale — prepare again",
+            "jugaad-inbox-task:",
+            "localStorage",
+            "0 new tasks — already saved",
+            "Generated example (not a ledger row)",
+            "approval alone creates no tasks",
+        ):
+            self.assertIn(phrase, inbox_js)
+
+        # Wiring for all five buttons (in the shared wireEvents).
+        for button_id, handler in (
+            ("inboxPrepareBtn", "prepareInbox"),
+            ("inboxSaveBtn", "saveInboxTasks"),
+            ("inboxCompareBtn", "compareInboxThresholds"),
+            ("inboxApprove8000Btn", "approveInbox8000"),
+            ("inboxUndoBtn", "undoInboxTo5000"),
+        ):
+            self.assertIn(f'$("{button_id}").addEventListener("click", {handler})', js)
+
+        self.assertIn(".owner-inbox-table", css)
+        self.assertIn(".inbox-outcome-notify", css)
+        self.assertIn(".inbox-table-wrap", css)
+        self.assertIn(".inbox-generated-example", css)
+
     def test_rejects_unknown_or_traversal_ui_paths(self):
         for bad_path in ("/ui/missing.js", "/ui/../service.py", "/ui/index.html"):
             status, _, body = self._request(bad_path)

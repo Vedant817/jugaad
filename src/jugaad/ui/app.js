@@ -121,7 +121,11 @@
     demoCancelled: false,
     diffDone: false,
     teachbackActive: false,
-    teachbackOriginal: null
+    teachbackOriginal: null,
+    inboxPolicyKey: "hinglish_resolved_5000",
+    inboxPrepared: null,
+    inboxCache: {},
+    inboxCompared: false
   };
 
   const $ = (id) => document.getElementById(id);
@@ -1596,6 +1600,12 @@
 
     $("compileBtn").addEventListener("click", compileAndAnalyze);
     if ($("diffDemoBtn")) $("diffDemoBtn").addEventListener("click", runSemanticDiffDemo);
+    if ($("inboxPrepareBtn")) $("inboxPrepareBtn").addEventListener("click", prepareInbox);
+    if ($("inboxSaveBtn")) $("inboxSaveBtn").addEventListener("click", saveInboxTasks);
+    if ($("inboxCompareBtn")) $("inboxCompareBtn").addEventListener("click", compareInboxThresholds);
+    if ($("inboxApprove8000Btn")) $("inboxApprove8000Btn").addEventListener("click", approveInbox8000);
+    if ($("inboxUndoBtn")) $("inboxUndoBtn").addEventListener("click", undoInboxTo5000);
+    renderInboxPolicyLine();
     if ($("consensusBtn")) $("consensusBtn").addEventListener("click", runConsensusCheck);
     if ($("translateQuestionBtn")) $("translateQuestionBtn").addEventListener("click", translateQuestionLocked);
     $("clarifyBtn").addEventListener("click", applyClarification);
@@ -1693,6 +1703,522 @@
     });
     $("replayBtn").addEventListener("click", () => runExecute(false));
     $("refreshReceiptsBtn").addEventListener("click", refreshReceipts);
+  }
+
+  // -- Owner inbox (Track 05 T1-T3) ---------------------------------------
+  // Synthetic sample ledger computed ONLY through dry runs of the existing
+  // runtime: /compile -> /analyze -> /execute with dry_run: true for every
+  // row. Nothing here sends a notification. Saving writes task records to
+  // this device's browser storage (localStorage), never a server claim.
+
+  const INBOX_LEDGER_REVISION = "sample-ledger-v1";
+  const INBOX_LEDGER = [
+    { name: "Kumar", day: "monday", balance: 5000 },
+    { name: "Kumar", day: "monday", balance: 5001 },
+    { name: "Sharma", day: "monday", balance: 9000 },
+    { name: "Kumar", day: "sunday", balance: 6000 },
+    { name: "Meera", day: "monday", balance: 8000 },
+    { name: "Ravi", day: "monday", balance: 8001 }
+  ];
+
+  const INBOX_POLICIES = {
+    hinglish_resolved_5000: {
+      key: "hinglish_resolved_5000",
+      threshold: 5000,
+      lang: "hi-Latn",
+      utterances: [
+        "Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, toh mujhe bata dena. Lekin Sharma ji ko exclude kar dena.",
+        "Sunday ko notification nahi chahiye, lekin agar Sharma ji ke alawa kisi ka udhaar 5000 se zyada ho toh bata dena."
+      ],
+      sundayText: "Sunday behaviour: notify the owner only when balance > ₹5,000 and the customer is not Sharma; otherwise Sunday suppression applies"
+    },
+    marathi_edit_resolved_8000: {
+      key: "marathi_edit_resolved_8000",
+      threshold: 8000,
+      lang: "mr-IN",
+      utterances: [
+        "जेव्हा कोणत्याही ग्राहकाचे उधार 8000 पेक्षा जास्त असेल, तेव्हा मला कळवा. पण शर्मा यांना वगळा.",
+        "रविवारी सूचना नको, पण शर्मा यांना वगळून कोणाचे उधार 8000 पेक्षा जास्त असेल तर कळवा."
+      ],
+      sundayText: "Sunday behaviour: notify the owner only when balance > ₹8,000 and the customer is not Sharma; otherwise Sunday suppression applies"
+    }
+  };
+
+  function inboxPolicyByKey(policyKey) {
+    return INBOX_POLICIES[policyKey] || INBOX_POLICIES.hinglish_resolved_5000;
+  }
+
+  function inboxCurrentPolicy() {
+    return inboxPolicyByKey(state.inboxPolicyKey);
+  }
+
+  function inboxRowLabel(row) {
+    return `${row.name}, ${titleCase(row.day)} · ${formatMoney(row.balance)}`;
+  }
+
+  function inboxOutcomeOrder(outcome) {
+    if (outcome === "Notify") return 0;
+    if (outcome === "Suppress") return 1;
+    return 2;
+  }
+
+  function inboxCounts(rows) {
+    const counts = { Notify: 0, Suppress: 0, "No match": 0 };
+    for (const row of rows || []) {
+      if (counts[row.outcome] !== undefined) counts[row.outcome] += 1;
+    }
+    return counts;
+  }
+
+  function classifyInboxReceipt(receipt) {
+    const effects = (receipt && receipt.effects) || {};
+    // The runtime encodes notify_owner as boolean true (notify) / false
+    // (suppress_notify winner); accept the string spellings defensively too.
+    if (effects.notify_owner === "notify" || effects.notify_owner === true) return "Notify";
+    if (
+      Object.prototype.hasOwnProperty.call(effects, "suppress_notify") ||
+      effects.notify_owner === "suppress_notify" ||
+      effects.notify_owner === false
+    ) {
+      return "Suppress";
+    }
+    return "No match";
+  }
+
+  function inboxReasonText(row, outcome, receipt) {
+    const winner = receipt && receipt.winners ? receipt.winners.notify_owner : null;
+    if (outcome === "Notify") {
+      return `${winner || "notify_owner"} won notify_owner — notify the owner: balance is above the threshold and the customer is not Sharma.`;
+    }
+    if (outcome === "Suppress") {
+      return `${winner || "notify_owner"} won notify_owner — suppress the owner notification: this is the Sunday suppression case for this policy.`;
+    }
+    return "No rule fired — no effect: balance is not above the threshold, or the customer is Sharma (excluded).";
+  }
+
+  function inboxReadbackText(policy, fingerprint) {
+    return `Policy read-back: notify owner when balance > ${formatMoney(policy.threshold)} (strict >), excluding Sharma. ${policy.sundayText}. Recipient: owner. Fingerprint ${shortFp(fingerprint)} · Ledger ${INBOX_LEDGER_REVISION}`;
+  }
+
+  // localStorage key scheme: "jugaad-inbox-task:<fingerprint>:<ledger-revision>:<customer-name>:<balance>:<day>"
+  // e.g. jugaad-inbox-task:<fingerprint>:sample-ledger-v1:Kumar:5001:monday
+  function inboxTaskKey(fingerprint, revision, row) {
+    return `jugaad-inbox-task:${fingerprint}:${revision}:${row.name}:${row.balance}:${row.day}`;
+  }
+
+  function countSavedInboxTasks(prepared) {
+    if (!prepared) return 0;
+    let total = 0;
+    try {
+      for (const row of prepared.rows) {
+        if (row.outcome !== "Notify") continue;
+        if (window.localStorage.getItem(inboxTaskKey(prepared.fingerprint, prepared.revision, row))) total += 1;
+      }
+    } catch (_) {
+      return 0;
+    }
+    return total;
+  }
+
+  function setInboxStatus(message, isError) {
+    showInlineFeedback($("inboxStatus"), message, Boolean(isError));
+  }
+
+  function updateInboxPrimaryButtons() {
+    const prepared = Boolean(state.inboxPrepared);
+    const prepareBtn = $("inboxPrepareBtn");
+    const saveBtn = $("inboxSaveBtn");
+    if (prepareBtn) {
+      prepareBtn.classList.toggle("btn-primary", !prepared);
+      prepareBtn.classList.toggle("btn-secondary", prepared);
+    }
+    if (saveBtn) {
+      saveBtn.classList.toggle("btn-primary", prepared);
+      saveBtn.classList.toggle("btn-secondary", !prepared);
+    }
+  }
+
+  function renderInboxPolicyLine() {
+    const policy = inboxCurrentPolicy();
+    const line = $("inboxPolicyLine");
+    if (line) {
+      line.textContent = `Current inbox policy: ${formatMoney(policy.threshold)} (${policy.key}).`;
+    }
+    const approveBtn = $("inboxApprove8000Btn");
+    if (approveBtn) {
+      approveBtn.disabled = !(state.inboxCompared && state.inboxPolicyKey !== "marathi_edit_resolved_8000");
+    }
+    const undoBtn = $("inboxUndoBtn");
+    if (undoBtn) {
+      undoBtn.disabled = state.inboxPolicyKey === "hinglish_resolved_5000";
+    }
+  }
+
+  function invalidateInboxApproval() {
+    state.inboxPrepared = null;
+    const saveBtn = $("inboxSaveBtn");
+    if (saveBtn) saveBtn.disabled = true;
+    const note = $("inboxStaleNote");
+    if (note) {
+      note.textContent = "Approval stale — prepare again";
+      setHidden(note, false);
+    }
+    updateInboxPrimaryButtons();
+  }
+
+  function renderInboxHow(entries) {
+    const body = $("inboxHowBody");
+    if (!body) return;
+    body.replaceChildren();
+    for (const entry of entries || []) {
+      const heading = document.createElement("p");
+      heading.className = "inbox-how-heading";
+      heading.textContent = `${entry.policy.key} — full fingerprint ${entry.fingerprint}`;
+      body.appendChild(heading);
+      const list = document.createElement("ul");
+      list.className = "inbox-how-list";
+      for (const utterance of entry.policy.utterances) {
+        const li = document.createElement("li");
+        li.textContent = `“${utterance}”`;
+        list.appendChild(li);
+      }
+      body.appendChild(list);
+    }
+  }
+
+  function renderInboxResults(prepared) {
+    const policy = inboxPolicyByKey(prepared.policyKey);
+    const readback = $("inboxReadback");
+    if (readback) {
+      readback.textContent = inboxReadbackText(policy, prepared.fingerprint);
+      setHidden(readback, false);
+    }
+    const countsEl = $("inboxCounts");
+    if (countsEl) {
+      countsEl.textContent = `Notify: ${prepared.counts.Notify} · Suppress: ${prepared.counts.Suppress} · No match: ${prepared.counts["No match"]} · Ledger ${prepared.revision} · Fingerprint ${shortFp(prepared.fingerprint)}`;
+      setHidden(countsEl, false);
+    }
+    setHidden($("inboxUnresolved"), true);
+    const tbody = $("inboxTableBody");
+    if (tbody) {
+      tbody.replaceChildren();
+      const sorted = [...prepared.rows].sort((a, b) => {
+        const byOutcome = inboxOutcomeOrder(a.outcome) - inboxOutcomeOrder(b.outcome);
+        return byOutcome !== 0 ? byOutcome : a.index - b.index;
+      });
+      for (const row of sorted) {
+        const tr = document.createElement("tr");
+        const outcomeClass = row.outcome === "Notify" ? "notify" : row.outcome === "Suppress" ? "suppress" : "no-match";
+        const cells = [
+          row.name,
+          titleCase(row.day),
+          formatMoney(row.balance),
+          row.outcome,
+          row.reason
+        ];
+        cells.forEach((value, cellIndex) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          if (cellIndex === 3) td.className = `inbox-outcome inbox-outcome-${outcomeClass}`;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+    }
+    setHidden($("inboxTableWrap"), false);
+    const savedEl = $("inboxSavedCount");
+    if (savedEl) {
+      const savedTotal = countSavedInboxTasks(prepared);
+      savedEl.textContent = savedTotal
+        ? `Saved on this device: ${savedTotal} follow-up task(s) in this browser's storage (localStorage only — no server claim, nothing sent).`
+        : "";
+      setHidden(savedEl, !savedTotal);
+    }
+    renderInboxHow([{ policy, fingerprint: prepared.fingerprint }]);
+    const saveBtn = $("inboxSaveBtn");
+    if (saveBtn) saveBtn.disabled = false;
+    updateInboxPrimaryButtons();
+  }
+
+  function renderInboxUnresolved(result, message) {
+    state.inboxPrepared = null;
+    const saveBtn = $("inboxSaveBtn");
+    if (saveBtn) saveBtn.disabled = true;
+    const unresolved = $("inboxUnresolved");
+    if (unresolved) {
+      unresolved.textContent = message;
+      setHidden(unresolved, false);
+    }
+    const countsEl = $("inboxCounts");
+    if (countsEl) {
+      countsEl.textContent = "Notify: 0 · Suppress: 0 · No match: 0 · 0 tasks prepared (fail closed)";
+      setHidden(countsEl, false);
+    }
+    setHidden($("inboxReadback"), true);
+    setHidden($("inboxTableWrap"), true);
+    const tbody = $("inboxTableBody");
+    if (tbody) tbody.replaceChildren();
+    if (result && result.fingerprint) {
+      renderInboxHow([{ policy: inboxPolicyByKey(result.policyKey), fingerprint: result.fingerprint }]);
+    }
+    updateInboxPrimaryButtons();
+  }
+
+  async function prepareInboxPolicy(policyKey) {
+    const policy = inboxPolicyByKey(policyKey);
+    const compiled = await apiJson("/compile", "POST", {
+      utterances: policy.utterances,
+      lang_hint: policy.lang,
+      parser: "fixture"
+    });
+    const fingerprint = compiled.data.fingerprint;
+    const cacheKey = `${policyKey}@${fingerprint}`;
+    if (state.inboxCache[cacheKey]) return state.inboxCache[cacheKey];
+    const analyzed = await apiJson("/analyze", "POST", {
+      fingerprint,
+      lang: policy.lang
+    });
+    const analysis = analyzed.data.analysis || {};
+    const conflicts = analysis.conflicts || [];
+    const dead = analysis.dead_rules || [];
+    if (conflicts.length > 0 || dead.length > 0) {
+      const unresolvedResult = { policyKey, fingerprint, clean: false, analysis, rows: [], counts: inboxCounts([]) };
+      state.inboxCache[cacheKey] = unresolvedResult;
+      return unresolvedResult;
+    }
+    const rows = [];
+    for (let i = 0; i < INBOX_LEDGER.length; i += 1) {
+      const row = INBOX_LEDGER[i];
+      const { data } = await apiJson("/execute", "POST", {
+        fingerprint,
+        event: "balance_updated",
+        state: {
+          customer: { name: row.name, balance: row.balance },
+          context: { day: row.day, hour: 10 }
+        },
+        dry_run: true,
+        idempotency_key: null
+      });
+      const receipt = data.receipt || {};
+      const outcome = classifyInboxReceipt(receipt);
+      rows.push({
+        index: i,
+        name: row.name,
+        day: row.day,
+        balance: row.balance,
+        outcome,
+        reason: inboxReasonText(row, outcome, receipt),
+        winner: receipt.winners ? receipt.winners.notify_owner || null : null,
+        receiptId: receipt.receipt_id || null
+      });
+    }
+    const result = { policyKey, fingerprint, clean: true, analysis, rows, counts: inboxCounts(rows) };
+    state.inboxCache[cacheKey] = result;
+    return result;
+  }
+
+  async function prepareInbox() {
+    const prepareBtn = $("inboxPrepareBtn");
+    if (prepareBtn) prepareBtn.disabled = true;
+    invalidateInboxApproval();
+    setHidden($("inboxUnresolved"), true);
+    setInboxStatus(
+      `Preparing today's follow-ups with the ${formatMoney(inboxCurrentPolicy().threshold)} policy — compiling, checking, then dry-running every ledger row. Nothing is sent anywhere.`,
+      false
+    );
+    try {
+      const result = await prepareInboxPolicy(state.inboxPolicyKey);
+      if (!result.clean) {
+        const conflictCount = (result.analysis.conflicts || []).length;
+        const deadCount = (result.analysis.dead_rules || []).length;
+        renderInboxUnresolved(
+          result,
+          `Unresolved policy — ${conflictCount} conflict(s), ${deadCount} dead rule(s). Fail closed: 0 tasks prepared. Resolve the policy in Steps 1–2, then prepare again.`
+        );
+        setInboxStatus("Unresolved policy: 0 tasks prepared (fail closed). Save remains disabled.", true);
+        return;
+      }
+      state.inboxPrepared = {
+        policyKey: result.policyKey,
+        fingerprint: result.fingerprint,
+        revision: INBOX_LEDGER_REVISION,
+        rows: result.rows,
+        counts: result.counts,
+        clean: true
+      };
+      setHidden($("inboxStaleNote"), true);
+      renderInboxResults(state.inboxPrepared);
+      setInboxStatus(
+        `Prepared ${result.counts.Notify} notify row(s) for the owner from ${INBOX_LEDGER.length} dry runs. Nothing is sent anywhere — save locally only when ready.`,
+        false
+      );
+    } catch (err) {
+      const e = extractError(err);
+      renderInboxUnresolved(null, `Could not prepare follow-ups (${e.type}: ${e.message}). 0 tasks prepared (fail closed).`);
+      setInboxStatus(`Could not prepare follow-ups (${e.type}: ${e.message}). 0 tasks prepared (fail closed).`, true);
+    } finally {
+      if (prepareBtn) prepareBtn.disabled = false;
+      updateInboxPrimaryButtons();
+    }
+  }
+
+  function saveInboxTasks() {
+    const prepared = state.inboxPrepared;
+    if (
+      !prepared ||
+      prepared.policyKey !== state.inboxPolicyKey ||
+      prepared.revision !== INBOX_LEDGER_REVISION ||
+      !prepared.fingerprint
+    ) {
+      invalidateInboxApproval();
+      setInboxStatus("Approval stale — prepare again before saving.", true);
+      return;
+    }
+    const notifyRows = prepared.rows.filter((row) => row.outcome === "Notify");
+    let created = 0;
+    try {
+      for (const row of notifyRows) {
+        const key = inboxTaskKey(prepared.fingerprint, prepared.revision, row);
+        if (window.localStorage.getItem(key)) continue;
+        window.localStorage.setItem(
+          key,
+          JSON.stringify({
+            fingerprint: prepared.fingerprint,
+            ledgerRevision: prepared.revision,
+            customer: { name: row.name, balance: row.balance },
+            context: { day: row.day, hour: 10 },
+            outcome: row.outcome,
+            recipient: "owner",
+            storage: "this device browser storage only"
+          })
+        );
+        created += 1;
+      }
+    } catch (err) {
+      setInboxStatus(`Could not save on this device (${err.message || err}).`, true);
+      return;
+    }
+    const savedTotal = countSavedInboxTasks(prepared);
+    const savedEl = $("inboxSavedCount");
+    if (savedEl) {
+      savedEl.textContent = `Saved on this device: ${savedTotal} follow-up task(s) in this browser's storage (localStorage only — no server claim, nothing sent).`;
+      setHidden(savedEl, false);
+    }
+    if (created === 0) {
+      setInboxStatus(`0 new tasks — already saved. ${savedTotal} task(s) already on this device for this approval.`, false);
+    } else {
+      setInboxStatus(`Saved ${created} new task(s) on this device. Total saved for this approval: ${savedTotal}.`, false);
+    }
+  }
+
+  async function compareInboxThresholds() {
+    const compareBtn = $("inboxCompareBtn");
+    if (compareBtn) compareBtn.disabled = true;
+    setInboxStatus("Comparing ₹5,000 → ₹8,000: dry-running the ledger under both policies and asking Z3 for the smallest generated example…", false);
+    try {
+      const before = await prepareInboxPolicy("hinglish_resolved_5000");
+      const after = await prepareInboxPolicy("marathi_edit_resolved_8000");
+      if (!before.clean || !after.clean) {
+        state.inboxCompared = false;
+        renderInboxUnresolved(
+          before.clean ? after : before,
+          "Comparison stopped: one of the two policies is unresolved. Fail closed: 0 tasks prepared, approve stays disabled."
+        );
+        setInboxStatus("Comparison stopped: unresolved policy (fail closed).", true);
+        return;
+      }
+      let generatedText = "Generated example (not a ledger row): Z3 diff returned no counterexample.";
+      try {
+        const { data } = await apiJson("/diff", "POST", {
+          old: { session: "hinglish_resolved_5000" },
+          new: { session: "marathi_edit_resolved_8000" }
+        });
+        const differences = (data.report && data.report.differences) || [];
+        if (data.report && data.report.equivalent) {
+          generatedText = "Generated example (not a ledger row): none — Z3 proved the two policies equivalent.";
+        } else if (differences.length > 0) {
+          const diff = differences[0];
+          const witness = diff.witness || {};
+          const customer = witness.customer || {};
+          const context = witness.context || {};
+          const parts = [];
+          if (context.day) parts.push(titleCase(context.day));
+          if (customer.name) parts.push(String(customer.name));
+          if (typeof customer.balance === "number") parts.push(formatMoney(customer.balance));
+          const explanation = (data.explanations && data.explanations[0]) || "";
+          const oldText = diff.old_value === null || diff.old_value === undefined ? "no effect" : String(diff.old_value);
+          const newText = diff.new_value === null || diff.new_value === undefined ? "no effect" : String(diff.new_value);
+          generatedText = `Generated example (not a ledger row): ${parts.join(" · ")} — old value ${oldText}, new value ${newText}.${explanation ? ` ${explanation}` : ""}`;
+        }
+      } catch (diffErr) {
+        generatedText = `Generated example (not a ledger row): diff unavailable (${extractError(diffErr).message}).`;
+      }
+      const changed = [];
+      before.rows.forEach((beforeRow, i) => {
+        const afterRow = after.rows[i];
+        if (afterRow && beforeRow.outcome !== afterRow.outcome) {
+          changed.push({ row: beforeRow, before: beforeRow.outcome, after: afterRow.outcome });
+        }
+      });
+      state.inboxCompared = true;
+      const countsEl = $("inboxCompareCounts");
+      if (countsEl) {
+        countsEl.textContent = `Notify before (₹5,000): ${before.counts.Notify} · Notify after (₹8,000): ${after.counts.Notify} · Changed ledger rows: ${changed.length}`;
+      }
+      const list = $("inboxChangedList");
+      if (list) {
+        list.replaceChildren();
+        if (changed.length === 0) {
+          const li = document.createElement("li");
+          li.textContent = "No ledger rows changed.";
+          list.appendChild(li);
+        } else {
+          for (const entry of changed) {
+            const li = document.createElement("li");
+            li.textContent = `${inboxRowLabel(entry.row)}: ${entry.before} -> ${entry.after}`;
+            list.appendChild(li);
+          }
+        }
+      }
+      const generatedEl = $("inboxGeneratedExample");
+      if (generatedEl) generatedEl.textContent = generatedText;
+      setHidden($("inboxCompareResult"), false);
+      renderInboxHow([
+        { policy: INBOX_POLICIES.hinglish_resolved_5000, fingerprint: before.fingerprint },
+        { policy: INBOX_POLICIES.marathi_edit_resolved_8000, fingerprint: after.fingerprint }
+      ]);
+      setInboxStatus(
+        `Comparison ready: ${changed.length} ledger row(s) change from ₹5,000 to ₹8,000. Approve the ₹8,000 list only when ready — approval alone creates no tasks.`,
+        false
+      );
+    } catch (err) {
+      state.inboxCompared = false;
+      const e = extractError(err);
+      setInboxStatus(`Comparison failed (${e.type}: ${e.message}).`, true);
+    } finally {
+      if (compareBtn) compareBtn.disabled = false;
+      renderInboxPolicyLine();
+    }
+  }
+
+  function approveInbox8000() {
+    state.inboxPolicyKey = "marathi_edit_resolved_8000";
+    invalidateInboxApproval();
+    renderInboxPolicyLine();
+    setInboxStatus(
+      "₹8,000 list approved as the inbox policy. No tasks were created by approval alone — press Prepare today's follow-ups, then Save, to save tasks on this device.",
+      false
+    );
+  }
+
+  function undoInboxTo5000() {
+    state.inboxPolicyKey = "hinglish_resolved_5000";
+    invalidateInboxApproval();
+    renderInboxPolicyLine();
+    setInboxStatus(
+      "Back to the ₹5,000 inbox policy (draft selection restored). Re-prepare before Save; this undo does not retract anything already saved on this device.",
+      false
+    );
   }
 
   async function init() {
