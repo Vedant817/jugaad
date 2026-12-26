@@ -1134,6 +1134,13 @@ textarea {
   font-size: inherit;
 }
 
+/* One-sentence pipeline arrow-line (T6): visually secondary under the chips */
+.pipeline-line {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 .demo-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1250,6 +1257,10 @@ textarea {
 
   .credibility-strip {
     font-size: 0.75rem;
+  }
+
+  .pipeline-line {
+    font-size: 0.78rem;
   }
 
   .manual-progress li {

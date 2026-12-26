@@ -562,6 +562,52 @@ class UiAssetAndServingTests(unittest.TestCase):
         mobile_css = css[css.rindex("@media (max-width: 640px)"):]
         self.assertIn(".credibility-strip", mobile_css)
 
+    def test_pipeline_arrow_line_in_hero_once(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Exact arrow-line string appears once (as the visible text) in the
+        # hero, in a single .pipeline-line element directly under the trust
+        # chips and above the credibility strip — not a second CTA.
+        line = "Saaras hears → 105B proposes → Z3 proves → Bulbul asks → receipt confirms"
+        self.assertEqual(html.count(line), 1)
+        self.assertEqual(html.count('class="pipeline-line"'), 1)
+        self.assertEqual(html.count("pipeline-line"), 1)
+        pipeline_start = html.index('class="pipeline-line"')
+        self.assertIn(f">{line}</p>", html)
+        self.assertLess(html.index('class="trust-chips"'), pipeline_start)
+        self.assertLess(pipeline_start, html.index('class="credibility-strip"'))
+        self.assertLess(pipeline_start, html.index('id="thingsToTryCard"'))
+        self.assertLess(pipeline_start, html.index('id="step1Card"'))
+
+        # aria-label carries the same text (arrows entity-encoded in the
+        # attribute so the raw exact string count above stays one; the
+        # rendered attribute value decodes to the same line).
+        tag = html[html.index("<p ", pipeline_start - 30):html.index(">", pipeline_start)]
+        self.assertIn('aria-label="', tag)
+        aria_value = tag.split('aria-label="', 1)[1].split('"', 1)[0]
+        self.assertEqual(aria_value.replace("&#8594;", "→"), line)
+
+        # H1/subline/chips/strip wording is otherwise untouched.
+        self.assertIn(
+            '<h1 id="demoHeading" class="hero-title">'
+            "Speak your shop rules. Z3 proves them before they run.</h1>",
+            html,
+        )
+        for label in (
+            "10 Sarvam products",
+            "Works offline — no key needed",
+            "Deterministic receipts",
+        ):
+            self.assertIn(f"<li>{label}</li>", html)
+        self.assertIn("13/16→15/16 after guard fix (strict > weakened to >=)", html)
+        self.assertEqual(html.count('id="startDemoBtn"'), 1)
+
+        self.assertIn(".pipeline-line", css)
+        self.assertIn("color: var(--muted)", css)
+
     def test_hinglish_first_sample_lead_in_copy(self):
         status, _, body = self._request("/")
         self.assertEqual(status, 200)

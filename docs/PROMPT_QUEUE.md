@@ -132,6 +132,12 @@ the polished, single-CTA live demos above are the exception and read as
   silently, and a one-line status confirms nothing was sent. Source:
   X-research 2026-12-26 18:03 takeaway #1 (zero dead-ends ends in a usable
   handoff packet, not an error toast).
+- [x] **T6 — One-sentence pipeline arrow-line (hero)**: one compact, visually
+  secondary `.pipeline-line` directly under the hero trust chips —
+  "Saaras hears → 105B proposes → Z3 proves → Bulbul asks → receipt confirms"
+  (aria-label same text); H1/subline/chips/strip wording otherwise unchanged.
+  Source: X-research 2026-12-26 19:11 takeaway #1 (the pipeline is now told
+  as one sentence; JUGAAD's demo should carry one arrow-line).
 
 ## Daily external actions (not agent-autonomous)
 
