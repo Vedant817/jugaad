@@ -278,3 +278,13 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   - trace run → exit 0 (`Ran 214 tests in 48.892s — OK`; `trace` catches `SystemExit`, so the verdict is the stderr line)
   - Summary cross-checked exactly against the generated `.cover` files (hit/missed counts agree per module).
 - Result: **87.9%** line coverage (4,004/4,557 trace-executable lines) over the 13 `src/jugaad` modules with trace rows. Lowest: `jugaad.service` 75.1% (613/816), `jugaad.sarvam` 86.9% (866/997), `jugaad.cli` 88.8% (87/98); `jugaad.agent_tools` 100.0% (88/88). Measurement only — no threshold set.
+
+## 2026-12-26 — P2-10: Seeded benchmark — accuracy vs brute-force oracle + solver scaling
+
+- New standalone `scripts/bench_seeded.py` (existing `scripts/bench_bruteforce.py` untouched — its purpose is small-program cross-check including equivalence; the seeded benchmark is a published-table artifact, so it imports the former's grid/generator/oracle verbatim instead of muddying it). Seed `20261226`, 27 programs (10×10-rule concentrated accuracy programs over the same atom vocabulary, 9×25-rule + 8×50-rule via `bench_bruteforce.random_program`); oracle = imported 588-state grid `brute_conflicts`/`brute_dead`. Timing: `time.perf_counter`, 5 reps/program, analysis cache cleared per rep. No new test added (standalone benchmark script; `tests/test_bruteforce.py` coverage of the imported oracle unchanged). No `src/jugaad` changes. Full tables/caveats in `docs/EVALUATION.md` §3.19.
+- Verification:
+  - `MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8 PYTHONPATH=src .venv/Scripts/python.exe scripts/bench_seeded.py` → exit 0, stderr empty, `elapsed_s 0.39` (accuracy block identical on immediate rerun)
+  - `MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8 PYTHONPATH=src .venv/Scripts/python.exe scripts/bench_bruteforce.py --programs 40` → exit 0 (`"mismatches": []`; single-run 0.5/0.9/2.1 ms — corroborates current fast-path scale vs §3.12's pre-fast-path figures)
+  - `MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8 PYTHONPATH=src .venv/Scripts/python.exe -m unittest tests.test_bruteforce -v` → exit 0 (`Ran 3 tests in 0.659s — OK`)
+  - Demo byte-check: `PYTHONPATH=src .venv/Scripts/python.exe -m jugaad.cli demo` vs `examples/demo-output.txt` → exit 0, `BYTE_MATCH` (untouched)
+- Result: conflict accuracy on 10-rule programs **TP 154 / FP 0 / FN 0 / TN 71** over 225 eligible pairs (precision/recall 1.0, 0 dead mismatches); `analyze()` median-of-medians **0.7 ms (10 rules) / 0.8 ms (25) / 2.2 ms (50)**, p95 0.9/1.3/2.7 ms — this dev box, single-process, current `auto` backend.

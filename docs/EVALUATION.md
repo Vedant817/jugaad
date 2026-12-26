@@ -1,6 +1,6 @@
 # JUGAAD Evaluation and Evidence (v0.1 prototype)
 
-Last updated: 2026-12-26 (added measured line coverage over the fast suite in §3.18, P2-13; frozen live dev + first heldout JSON evidence and 3/3 synthetic voice acceptance passes in §3.16; earlier intermediate snapshot preserved in §3.15).
+Last updated: 2026-12-26 (added seeded benchmark — accuracy vs brute-force oracle + solver scaling — in §3.19, P2-10; measured line coverage over the fast suite in §3.18, P2-13; frozen live dev + first heldout JSON evidence and 3/3 synthetic voice acceptance passes in §3.16; earlier intermediate snapshot preserved in §3.15).
 
 Scope: the offline prototype, earlier intermediate dev snapshot (§3.15), and frozen live dev + first heldout snapshot (§3.16). **No human-speech benchmark, demo video, or external notification delivery proof exists.** This file separates what is proven from what is merely designed or claimed.
 
@@ -260,6 +260,31 @@ MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8 PYTHONPATH=src timeout 290 .venv/Scrip
 
 **What remains uncovered:** concentrated in `service.py` (203 missed lines — several endpoint validation/error paths, the sessions-listing handler, and the `serve()` entrypoint), `sarvam.py` (131 — gzip/`Content-Encoding` and HTTP-error handling in the request plumbing and the consensus error path), and `verifier.py` (107 — Z3-backend solver-construction branches the monadic fast path usually bypasses); `agent_tools.py` is fully covered and every other module is at 88% or above.
 
+### 3.19 Seeded benchmark: conflict accuracy vs brute-force oracle + solver scaling (2026-12-26, P2-10)
+
+**Benchmark only — synthetic generated programs, this-machine timings.** `scripts/bench_seeded.py` (new; `scripts/bench_bruteforce.py` left untouched) imports that script's 588-state grid, guard generator and `brute_conflicts`/`brute_dead` oracle verbatim. Fixed seed `20261226`; 27 programs total (10×10-rule, 9×25-rule, 8×50-rule), deterministic from the seed. The 10-rule accuracy programs share one event/priority/effect (`balance_updated` / priority 0 / `notify_owner` true-vs-false) over the same atom vocabulary so most pairs pass the verifier's conflict pre-filter; the 25/50-rule timing programs use `bench_bruteforce.random_program` unchanged. Timing protocol: `time.perf_counter`, 5 reps per program, analysis cache cleared before every rep (measures solver work, not memo hits); per-size figures are the median of per-program medians (p95 = nearest-rank over those medians):
+
+```bash
+MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8 PYTHONPATH=src .venv/Scripts/python.exe scripts/bench_seeded.py
+# exit 0, stderr empty; elapsed_s 0.39 (Python 3.14.10, Windows-11-10.0.26300-SP0, this dev box)
+```
+
+Conflict-detection accuracy vs the brute-force oracle on the 10-rule programs (pairwise over the 225 pairs passing the same event/effect/priority/different-value pre-filter the verifier uses; 10/10 programs exact, `mismatch_programs: []`, `dead_mismatches: []`; accuracy block byte-identical on an immediate rerun — timings are run-specific, accuracy is deterministic):
+
+| TP | FP | FN | TN | Precision | Recall |
+|---:|---:|---:|---:|---:|---:|
+| 154 | 0 | 0 | 71 | 1.0 | 1.0 |
+
+`analyze()` timing (ms; median/p95 over per-program medians of 5 reps):
+
+| Rules | Programs | Median | p95 | Min | Max |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 10 | 0.7 | 0.9 | 0.5 | 0.9 |
+| 25 | 9 | 0.8 | 1.3 | 0.6 | 1.3 |
+| 50 | 8 | 2.2 | 2.7 | 2.0 | 2.7 |
+
+**Caveats:** (1) Synthetic generated programs only; accuracy is scoped to the generated atom vocabulary for which the 588-state grid is complete (§3.12) — a guard satisfiable only off-grid (e.g. `balance=5002, name="Zed"`) would differ by design. (2) The 10-rule programs are deliberately concentrated in one effect bucket; they measure conflict-pair verdicts, not mixed-policy behaviour (the 25/50-rule timing programs are mixed-effect). (3) Timings are single-process on this dev box (Windows 11, Python 3.14.10, z3-solver via the current `auto` backend) — no cross-machine claims. They run ~100× below §3.12's 94/256/726 ms figures, which predate the monadic fast path; a same-day `scripts/bench_bruteforce.py --programs 40` single-run corroborates the current scale (0.5/0.9/2.1 ms, exit 0, `"mismatches": []`). (4) No caps or truncation were needed: total runtime 0.39 s, far under the ~3-minute budget.
+
 ---
 
 ## 4. Test inventory (123-test snapshot, 2026-12-25)
@@ -322,7 +347,7 @@ MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8 PYTHONPATH=src timeout 290 .venv/Scrip
 3. **Independent solver cross-check (done 2026-12-25, §3.12):** `scripts/bench_bruteforce.py` compares `analyze`/`semantic_diff` against brute-force enumeration on a complete grid for the generated vocabulary; 0 mismatches on seeded runs. Remaining: property-test over wider vocabularies/schemas.
 4. **Clarification robustness (partially done 2026-12-25, §3.14):** 19 extra spoken-style variants probed; one dangerous false positive (`mat bata dena`) found and fixed. Remaining: spoken/ASR variants per language through STT; keep tracking false positives separately from rejections.
 5. **Voice round trip:** measure STT WER-type errors on 10–20 clips and end-to-end latency (STT → extraction → compile → analyze → TTS); record Bulbul voice samples for naturalness review by native speakers.
-6. **Seeded rule-set benchmark:** 20–30 curated multi-rule programs with known conflicts/dead rules/overrides/equivalences; measure detection accuracy and solver time at 10/25/50 rules.
+6. **Seeded rule-set benchmark (done 2026-12-26, §3.19):** `scripts/bench_seeded.py` — 27 seeded programs at 10/25/50 rules; conflict accuracy vs brute-force oracle on the 10-rule programs (TP 154/FP 0/FN 0/TN 71 over eligible pairs) and median-of-5 `analyze()` timings per size on this dev box.
 7. **Durability crash tests:** service SQLite store added 2026-12-25 (restart persistence proven); remaining: kill between receipt insert and dispatch; verify replay/recovery does not double-notify; multi-process safety.
 8. **User study:** 5–10 shopkeepers/operators speak 3 rules each; measure task completion, number of clarification questions, trust rating, and time vs manual setup. Consent and PII handling required.
 
