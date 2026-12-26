@@ -545,3 +545,85 @@ Takeaways for JUGAAD:
    markets figure→exact-PDF-page verification. JUGAAD's demo confirm step
    should surface its wipe/TTL and an auditable pre-save list, then close
    on the undoable state flip.
+
+## Run — 2026-12-26 17:10 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, newest
+2026-12-25 10:09 IST — unchanged since the 16:03 IST run, i.e. no new wall
+submissions. Skipped/updates only: Bolo Board one-tap-own-language update
+(@limb404, logged 13:11 IST), TagCheck 161/210 update (@DeeExchang17812,
+seed-logged), @mr_sinhaaaa rank 193 unnamed teaser (previously skipped),
+Kal Se Pakka Day-2 checklist (@VivekGoudAdula, previously skipped),
+@Priyankarpal numbers reply (logged 16:03 IST), @venkatpriyanka_
+first-app slogan-only announcement, and @waheed_hanzalah Blurt side-note
+announcement with no pitch/product. No ads, giveaways, or @Vedant817
+posts logged.
+
+### New on X Latest (2026-12-26)
+
+- **Story-side game** (unnamed, @__iamsiddhesh__) — https://x.com/__iamsiddhesh__/status/2136788219094315455
+  — kids tell grandfather what they saw ("he doubts every wolf"), Sarvam
+  makes up his side live; 31s video. Products: unstated in post.
+  Pattern: story told by children, AI plays the disbelieving grandfather.
+- **Nudge** (@whosuxhi) — https://x.com/whosuxhi/status/2136787361321369803
+  — speech recognition, intent detection and spoken replies connected,
+  now refining how they work together. Products: Sarvam AI (unspecified).
+  Pattern: three-component voice pipeline named in one line.
+- **Kalaji voice-limit note** (@podsandkapi) — https://x.com/podsandkapi/status/2136786584825643100
+  — Saaras takes 30s of audio at a time so long voice notes were cut
+  mid-sentence; switched long ones to Dictate; live at kalaji.dev.
+  Products: Saaras, Dictate. Pattern: product-limit bug published with
+  the workaround as the post.
+- **Tamil-numbers game** (@AnbalaganMannan) — https://x.com/AnbalaganMannan/status/2136781548561281395
+  — two-minute game: listen to five clips, type the digits, compare with
+  Saaras; no Tamil needed, every key shows the sound; live at
+  anbumannan.github.io/sodhanai/app. Products: Saaras. Pattern:
+  benchmark turned into a playable human-vs-AI game.
+- **SunoNa** (@iamdesirarman) — https://x.com/iamdesirarman/status/2136780230471934224
+  — send family a link; they tap, hear a warm question in their language
+  and speak; stories land in a private Family Vault with one-tap WhatsApp
+  follow-up. Products: unstated in post. Pattern: no-install link
+  onboarding for elders, vault + WhatsApp as the follow-through.
+- **Undiyal** (@Dineshd05451865) — https://x.com/Dineshd05451865/status/2136777455969140870
+  — tested on own ICICI statement: 705 transactions, 276 landed in
+  "Other"; identifying UPI payees proved harder than the tracker itself.
+  Products: unstated in post. Pattern: real-data failure count as the
+  Day-2 update.
+- **Kharcha.exe** (@VisXhal06) — https://x.com/VisXhal06/status/2136775955666583689
+  — one rule: AI never does the maths; Sarvam reads the bill and explains
+  it, plain code splits the increase into more days / daily use / cost
+  per unit, and you confirm every number. Products: Sarvam (bill
+  reading, unspecified). Pattern: deterministic maths + explain-only AI
+  + per-number confirmation.
+- **Ghar FM** (@aureeyey, Team Cracked) — https://x.com/aureeyey/status/2136774978196656332
+  — "We could have cloned Dadi's voice in every language. We said no":
+  hear her real voice first, then the translation in a Bulbul voice that
+  never pretends to be her. Folded posts: Prism spots a "slipped in the
+  bathroom" voice note and tells family to call her — 15/15 test notes
+  right (https://x.com/aureeyey/status/2136774907929452620); photo of old
+  letters → Document AI finds the words → family hears them in their own
+  language (https://x.com/aureeyey/status/2136774815935783133).
+  Products: Bulbul, Prism, Document AI. Pattern: refusal to clone as the
+  headline, real-voice-first ordering.
+
+Takeaways for JUGAAD:
+
+1. **Anti-impersonation is now an explicit product choice, not copy.**
+   Ghar FM refuses to clone Dadi's voice and plays the real recording
+   before a clearly separate Bulbul translation; Suno (seed-logged)
+   markets its consent guardrail the same way. JUGAAD should label real
+   vs synthetic audio in its demo and show its consent stop on camera.
+2. **Published limits with denominators keep beating adjectives.**
+   @podsandkapi names Saaras's 30s cut and the Dictate workaround;
+   Undiyal publishes 276/705 transactions stuck in "Other"; TagCheck's
+   update carries 161/210. JUGAAD's credibility strip should carry one
+   denominator, one named product limit, and its workaround.
+3. **Zero-install, link-first onboarding for the family member who
+   won't sign up.** SunoNa's tap-and-speak link into a private vault,
+   Ghar FM's photo-of-letters → hear-it-in-your-language, and
+   @__iamsiddhesh__'s kids-tell-the-story game all start from an
+   artefact someone else hands over. JUGAAD's first-run should open on
+   a shareable link / messy input, not an account form.
