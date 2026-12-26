@@ -73,7 +73,7 @@ the polished, single-CTA live demos above are the exception and read as
   multiple amounts, negations, time words, and otherwise ambiguous
   amounts); no unverified numbers added; strip stays one compact wrapping
   row; numbers traceable to `docs/EVALUATION.md` §3.15/§3.16; UI tests pass.
-- [ ] **P10 — Teach-back step in "Things to try"** (spec only, not yet
+- [x] **P10 — Teach-back step in "Things to try"** (spec only, not yet
   implemented): script one messy-input scenario ending in an undoable
   confirmation + an explain-back prompt at the end of the demo checklist
   (source: X-research 2026-12-26 takeaway #3 — approval/undo and teach-back

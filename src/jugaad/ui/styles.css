@@ -1330,3 +1330,30 @@ textarea {
     transform: none;
   }
 }
+
+/* Teach-back banner (P10): prompt above the witness slip, restatement + undo
+   after a verified-clean resolution. Sibling of the conflict card so it stays
+   visible when the witness slip hides on resolution. */
+.teachback-banner {
+  margin-bottom: 0.85rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--indigo);
+  background: var(--indigo-soft);
+  border-radius: 8px;
+}
+
+.teachback-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.teachback-text {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+#teachbackResolved .btn {
+  margin-top: 0.6rem;
+}

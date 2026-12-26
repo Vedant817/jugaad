@@ -68,7 +68,7 @@
       <!-- THINGS TO TRY (P2) -->
       <section id="thingsToTryCard" class="ledger-card" aria-labelledby="thingsToTryHeading">
         <h2 id="thingsToTryHeading">Things to try</h2>
-        <p class="demo-sub">Five one-click scenarios. Each loads a sample policy or try-case through the normal flows and stops there — press Dry Run or Execute yourself when you are ready.</p>
+        <p class="demo-sub">Six one-click scenarios. Each loads a sample policy or try-case through the normal flows and stops there — press Dry Run or Execute yourself when you are ready.</p>
         <div class="scenario-grid" role="group" aria-label="Things to try scenarios">
           <button type="button" class="scenario-card" data-scenario="sunday-kumar-witness">
             <span class="scenario-card-title">Sunday · Kumar witness</span>
@@ -89,6 +89,10 @@
           <button type="button" class="scenario-card" data-scenario="tamil-rule">
             <span class="scenario-card-title">Tamil rule</span>
             <span class="scenario-card-outcome">Tamil sample (தமிழ்) loaded and compiled</span>
+          </button>
+          <button type="button" class="scenario-card" data-scenario="teachback">
+            <span class="scenario-card-title">Teach it back</span>
+            <span class="scenario-card-outcome">Answer the witness question in your own words — the rule updates, then undo it</span>
           </button>
         </div>
         <div id="thingsToTryStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
@@ -233,6 +237,15 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
           <div>
             <strong>All clear — no ambiguity found</strong>
             <p id="cleanSummary">Z3 proved your rules do not overlap with opposing actions. Ready to test or execute below.</p>
+          </div>
+        </div>
+
+        <div id="teachbackBanner" class="teachback-banner" role="status" aria-live="polite" hidden>
+          <span class="teachback-kicker">Teach it back</span>
+          <p id="teachbackPrompt" class="teachback-text">Explain it back: Sunday ko Kumar ka udhaar ₹5,001 ho toh notification bhejni chahiye ya nahi? Type your answer in your own words below, then Apply. Or tap a quick reply below — both fill the same answer box.</p>
+          <div id="teachbackResolved" hidden>
+            <p id="teachbackRestatement" class="teachback-text"></p>
+            <button type="button" id="teachbackUndoBtn" class="btn btn-outline btn-sm">Undo — restore original rules</button>
           </div>
         </div>
 

@@ -119,7 +119,9 @@
     receiptAudioUrl: null,
     demoRunning: false,
     demoCancelled: false,
-    diffDone: false
+    diffDone: false,
+    teachbackActive: false,
+    teachbackOriginal: null
   };
 
   const $ = (id) => document.getElementById(id);
@@ -301,6 +303,7 @@
     state.questions = [];
     state.clarifyCount = 0;
     state.lastResolution = null;
+    hideTeachback();
     if (state.lastReceiptResult) {
       state.receiptStale = true;
     }
@@ -852,6 +855,9 @@
         state.questions = [];
       }
       renderAll();
+      if (state.teachbackActive) {
+        updateTeachbackAfterApply(answer);
+      }
     } catch (err) {
       const errObj = extractError(err);
       if (err.status === 422) {
@@ -969,6 +975,7 @@
     setHidden(cancelBtn, false);
     setHidden($("demoProgress"), false);
     clearDemoHighlights();
+    hideTeachback();
 
     try {
       setDemoStep("compile", "step1Card");
@@ -1392,6 +1399,7 @@
   function loadPreset(presetKey) {
     const preset = PRESETS[presetKey];
     if (!preset) return false;
+    hideTeachback();
     document.querySelectorAll("[data-preset]").forEach((b) => {
       b.classList.toggle("is-active", b.getAttribute("data-preset") === presetKey);
     });
@@ -1419,10 +1427,90 @@
     }
   }
 
+  // -- Teach-back scenario (P10) -------------------------------------------
+  // States: hidden (teachbackActive false) -> prompt (banner above the
+  // witness slip, directing the user to the existing answer input + Apply
+  // Answer flow and the existing quick replies below it) -> resolved
+  // (plain-language restatement + Undo, only after applyClarification
+  // reaches verified-clean) -> prompt again on undo. No parallel answer
+  // system and no execution anywhere in this block: the scenario stops
+  // before Execute so the user stays in control.
+
+  function resetTeachbackPrompt() {
+    setHidden($("teachbackPrompt"), false);
+    setHidden($("teachbackResolved"), true);
+  }
+
+  function hideTeachback() {
+    state.teachbackActive = false;
+    state.teachbackOriginal = null;
+    resetTeachbackPrompt();
+    setHidden($("teachbackBanner"), true);
+  }
+
+  function showTeachbackPrompt() {
+    state.teachbackActive = true;
+    resetTeachbackPrompt();
+    setHidden($("teachbackBanner"), false);
+  }
+
+  function scrollTeachbackIntoView() {
+    const banner = $("teachbackBanner");
+    if (banner && typeof banner.scrollIntoView === "function") {
+      banner.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    } else {
+      scrollCardIntoView("step2Card");
+    }
+  }
+
+  function teachbackRestatement(answerText) {
+    const rules = (state.program && state.program.rules) || [];
+    const preferred = rules.find((r) => r.id === state.lastResolution) || null;
+    let outcome;
+    if (preferred && preferred.then && preferred.then.kind === "notify") {
+      outcome = "Sunday ko notification bhej di jayegi, chahe udhaar ₹5,001 ho";
+    } else if (preferred && preferred.then && preferred.then.kind === "suppress_notify") {
+      outcome = "Sunday ko notification nahi jayegi, chahe udhaar ₹5,001 ho";
+    } else if (/nahi|mat|skip/i.test(answerText || "")) {
+      outcome = "Sunday ko notification nahi jayegi, chahe udhaar ₹5,001 ho";
+    } else {
+      outcome = "Sunday ko notification bhej di jayegi, chahe udhaar ₹5,001 ho";
+    }
+    return `Resolved: ${outcome} — kyunki aapne kaha: '${answerText}'`;
+  }
+
+  function updateTeachbackAfterApply(answerText) {
+    if (!state.teachbackActive || state.stale || !state.analysis) return;
+    const conflicts = state.analysis.conflicts || [];
+    const dead = state.analysis.dead_rules || [];
+    if (conflicts.length > 0 || dead.length > 0) return;
+    const el = $("teachbackRestatement");
+    if (el) el.textContent = teachbackRestatement(answerText);
+    setHidden($("teachbackPrompt"), true);
+    setHidden($("teachbackResolved"), false);
+    setHidden($("teachbackBanner"), false);
+  }
+
+  async function undoTeachback() {
+    if (!state.teachbackOriginal) return;
+    $("utterances").value = state.teachbackOriginal;
+    $("answer").value = "";
+    await compileAndAnalyze();
+    const statusEl = $("thingsToTryStatus");
+    if (state.stale || !state.fingerprint || !state.analysis) {
+      showInlineFeedback(statusEl, "Undo stopped: re-compiling the original rules failed — see the Step 1 error.", true);
+      return;
+    }
+    showTeachbackPrompt();
+    showInlineFeedback(statusEl, "Undo done: original Hinglish rules restored — the Sunday · Kumar conflict is back. Answer the witness question again in your own words.", false);
+    scrollTeachbackIntoView();
+  }
+
   async function runThingsToTry(scenarioKey) {
     if (state.demoRunning) return;
-    const known = ["sunday-kumar-witness", "sharma-exception", "monday-5001-boundary", "marathi-diff", "tamil-rule"];
+    const known = ["sunday-kumar-witness", "sharma-exception", "monday-5001-boundary", "marathi-diff", "tamil-rule", "teachback"];
     if (!known.includes(scenarioKey)) return;
+    hideTeachback();
     const statusEl = $("thingsToTryStatus");
 
     if (scenarioKey === "marathi-diff") {
@@ -1439,7 +1527,16 @@
       return;
     }
 
-    if (scenarioKey === "sharma-exception") {
+    if (scenarioKey === "teachback") {
+      if ((state.analysis.conflicts || []).length === 0) {
+        showInlineFeedback(statusEl, "Teach it back stopped: the Hinglish sample produced no witness to explain back — see Step 2.", true);
+        return;
+      }
+      state.teachbackOriginal = $("utterances").value;
+      showTeachbackPrompt();
+      showInlineFeedback(statusEl, "Teach it back: Hinglish sample compiled — explain the Sunday · Kumar witness back in your own words in Step 2 (answer box below the banner), then Apply. Nothing runs until you press Execute yourself.", false);
+      scrollTeachbackIntoView();
+    } else if (scenarioKey === "sharma-exception") {
       applyTryCase({ name: "Sharma", balance: "6000", day: "sunday", hour: "11", key: "demo-sunday-sharma-6000" });
       showInlineFeedback(statusEl, "Sharma exception: Hinglish sample compiled; Step 3 try-case set to Sunday · Sharma · ₹6,000.", false);
       scrollCardIntoView("step3Card");
@@ -1502,6 +1599,7 @@
     if ($("consensusBtn")) $("consensusBtn").addEventListener("click", runConsensusCheck);
     if ($("translateQuestionBtn")) $("translateQuestionBtn").addEventListener("click", translateQuestionLocked);
     $("clarifyBtn").addEventListener("click", applyClarification);
+    if ($("teachbackUndoBtn")) $("teachbackUndoBtn").addEventListener("click", undoTeachback);
 
     document.querySelectorAll(".quick-answer").forEach((btn) => {
       btn.addEventListener("click", () => {

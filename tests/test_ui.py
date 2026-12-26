@@ -176,15 +176,17 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn('id="step4Card"', html)
         self.assertLess(html.index('id="thingsToTryCard"'), html.index('id="step1Card"'))
 
-        # Five real buttons with stable hooks, labels and outcome lines.
+        # Six real buttons with stable hooks, labels and outcome lines
+        # (the sixth, teachback, is specced in detail by the P10 test below).
         expected = {
             "sunday-kumar-witness": ("Sunday · Kumar witness", "Sunday · Kumar · ₹5,001"),
             "sharma-exception": ("Sharma exception", "Sunday · Sharma · ₹6,000"),
             "monday-5001-boundary": ("Monday ₹5,001 boundary", "Monday · Kumar · ₹5,001"),
             "marathi-diff": ("Marathi ₹5,000 → ₹8,000 diff", "semantic diff"),
             "tamil-rule": ("Tamil rule", "Tamil sample"),
+            "teachback": ("Teach it back", "Answer the witness question in your own words"),
         }
-        self.assertEqual(html.count('data-scenario="'), 5)
+        self.assertEqual(html.count('data-scenario="'), 6)
         for scenario, (label, outcome) in expected.items():
             self.assertIn(
                 f'<button type="button" class="scenario-card" data-scenario="{scenario}">',
@@ -222,6 +224,126 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn(".scenario-grid", css)
         self.assertIn(".scenario-card", css)
         self.assertIn(".scenario-card-title", css)
+
+    def test_teachback_scenario_reuses_clarification_and_stops_before_execute(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Sixth card, last in the grid: stable hook, label and outcome line.
+        self.assertEqual(html.count('data-scenario="'), 6)
+        self.assertIn(
+            '<button type="button" class="scenario-card" data-scenario="teachback">',
+            html,
+        )
+        self.assertIn('class="scenario-card-title">Teach it back</span>', html)
+        self.assertIn(
+            "Answer the witness question in your own words — the rule updates, then undo it",
+            html,
+        )
+        self.assertLess(
+            html.index('data-scenario="tamil-rule"'),
+            html.index('data-scenario="teachback"'),
+        )
+        self.assertLess(
+            html.index('data-scenario="teachback"'),
+            html.index('id="thingsToTryStatus"'),
+        )
+
+        # Teach-back banner sits in Step 2, above the witness slip (so the
+        # existing answer input really is "below"), as a sibling that stays
+        # visible after resolution hides the conflict card.
+        step2_start = html.index('id="step2Card"')
+        step2 = html[step2_start:html.index('id="step3Card"', step2_start)]
+        for required_id in (
+            "teachbackBanner",
+            "teachbackPrompt",
+            "teachbackResolved",
+            "teachbackRestatement",
+            "teachbackUndoBtn",
+        ):
+            self.assertIn(f'id="{required_id}"', step2)
+        self.assertLess(step2.index('id="teachbackBanner"'), step2.index('id="conflictCard"'))
+        self.assertLess(step2.index('id="teachbackBanner"'), step2.index('id="answer"'))
+        self.assertIn('id="teachbackRestatement" class="teachback-text"></p>', step2)
+        self.assertIn(
+            'id="teachbackUndoBtn" class="btn btn-outline btn-sm">Undo — restore original rules</button>',
+            step2,
+        )
+        self.assertEqual(step2.count("Undo — restore original rules"), 1)
+
+        # Explain-back prompt directs the user at the existing editable
+        # answer input + Apply Answer flow, not a parallel system.
+        prompt = (
+            "Explain it back: Sunday ko Kumar ka udhaar ₹5,001 ho toh "
+            "notification bhejni chahiye ya nahi? Type your answer in your "
+            "own words below, then Apply."
+        )
+        self.assertIn(prompt, step2)
+        self.assertIn('id="answer" type="text"', step2)
+        self.assertIn('id="clarifyBtn" class="btn btn-primary">Apply Answer</button>', step2)
+
+        # Existing quick replies are reused, not duplicated: exactly one
+        # chip per canned answer, and the banner adds no chip of its own.
+        banner = step2[step2.index('id="teachbackBanner"'):step2.index('id="conflictCard"')]
+        self.assertNotIn("quick-answer", banner)
+        self.assertEqual(step2.count('data-answer="Sunday ko bhi bhej do"'), 1)
+        self.assertEqual(step2.count('data-answer="Sunday ko notification nahi chahiye"'), 1)
+        self.assertIn('class="chip-btn quick-answer" data-answer="Sunday ko bhi bhej do"', step2)
+
+        # Scenario wiring reuses loadPreset + compileAndAnalyze (Hinglish
+        # preset via the shared branch), captures the loaded transcript for
+        # undo, shows the prompt and scrolls the banner into view.
+        p10_start = js.index("Teach-back scenario (P10)")
+        wire_start = js.index("function wireEvents()", p10_start)
+        p10_js = js[p10_start:wire_start]
+        self.assertIn('"teachback"', p10_js)
+        self.assertIn("state.teachbackOriginal = $(\"utterances\").value;", p10_js)
+        self.assertIn("showTeachbackPrompt();", p10_js)
+        self.assertIn("scrollTeachbackIntoView();", p10_js)
+        self.assertIn('banner.scrollIntoView({ block: "nearest", behavior: "smooth" })', p10_js)
+        self.assertIn("function showTeachbackPrompt()", p10_js)
+        self.assertIn("function hideTeachback()", p10_js)
+
+        # The banner updates only through the existing applyClarification
+        # flow (button, Enter and quick replies all funnel through it):
+        # the hook runs after renderAll and checks verified-clean state.
+        self.assertIn("updateTeachbackAfterApply(answer);", js)
+        self.assertIn("if (state.teachbackActive) {", js)
+        self.assertIn("function updateTeachbackAfterApply(answerText)", p10_js)
+        self.assertIn("conflicts.length > 0 || dead.length > 0", p10_js)
+        self.assertIn(
+            "Sunday ko notification nahi jayegi, chahe udhaar ₹5,001 ho", p10_js
+        )
+        self.assertIn("Sunday ko notification bhej di jayegi, chahe udhaar ₹5,001 ho", p10_js)
+        self.assertIn("Resolved: ${outcome} — kyunki aapne kaha: '${answerText}'", p10_js)
+        self.assertIn('preferred.then.kind === "suppress_notify"', p10_js)
+        self.assertIn('preferred.then.kind === "notify"', p10_js)
+
+        # Undo restores the original loaded transcript through the existing
+        # compile/analyze path (conflict returns) and resets to prompt.
+        undo_start = js.index("async function undoTeachback()")
+        undo_js = js[undo_start:js.index("async function runThingsToTry", undo_start)]
+        self.assertIn('$("utterances").value = state.teachbackOriginal;', undo_js)
+        self.assertIn("await compileAndAnalyze();", undo_js)
+        self.assertIn("showTeachbackPrompt();", undo_js)
+        self.assertIn(
+            '$("teachbackUndoBtn").addEventListener("click", undoTeachback)',
+            js,
+        )
+
+        # P10 stops before Execute (P2-style guard): no execute/receipt
+        # call and no direct API calls anywhere in the teach-back block.
+        self.assertNotIn("runExecute(", p10_js)
+        self.assertNotIn("apiJson(", p10_js)
+        self.assertNotIn("/execute", p10_js)
+        self.assertNotIn("/clarify", p10_js)
+
+        self.assertIn(".teachback-banner", css)
+        self.assertIn(".teachback-kicker", css)
+        self.assertIn(".teachback-text", css)
 
     def test_hero_outcome_copy_and_trust_chips(self):
         status, _, body = self._request("/")
