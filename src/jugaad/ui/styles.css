@@ -803,6 +803,13 @@ textarea {
   color: var(--muted);
 }
 
+/* Synthetic-audio label (T9): muted note under each Bulbul TTS player */
+.synthetic-audio-label {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 /* Right Rail */
 .rail-title {
   font-size: 1rem;

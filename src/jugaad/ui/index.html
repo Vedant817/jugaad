@@ -55,7 +55,7 @@
           <li>Deterministic receipts</li>
         </ul>
         <p class="pipeline-line" aria-label="Saaras hears &#8594; 105B proposes &#8594; Z3 proves &#8594; Bulbul asks &#8594; receipt confirms">Saaras hears → 105B proposes → Z3 proves → Bulbul asks → receipt confirms</p>
-        <p class="credibility-strip">16/16 dev compiled · 15/16 equivalent · 18/18 heldout compiled · 13/18 equivalent · ~350ms p50 live extraction · fingerprint <code>77fd09e2…</code> · 200+ tests · 3/3 synthetic voice passes · dev 13/16→15/16 after guard fix (strict > weakened to >=) · limitation: guard abstains on ambiguous amounts (multiple/negated/time)</p>
+        <p class="credibility-strip">16/16 dev compiled · 15/16 equivalent · 18/18 heldout compiled · 13/18 equivalent · ~350ms p50 live extraction · fingerprint <code>77fd09e2…</code> · 200+ tests · 3/3 synthetic voice passes · dev 13/16→15/16 after guard fix (strict > weakened to >=) · limitation: guard abstains on ambiguous amounts (multiple/negated/time) · Saaras REST ≤30s/clip → split or Batch (≤2h)</p>
         <div id="demoStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
         <ol id="demoProgress" class="demo-progress" aria-label="Guided demo progress" hidden>
           <li data-demo-step="compile">Compile &amp; Verify</li>
@@ -335,6 +335,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
             <p id="questionText" class="question-text"></p>
             <span id="questionLangLabel" class="question-lang-label" hidden></span>
             <audio id="questionAudio" class="audio-player" controls hidden></audio>
+            <p class="synthetic-audio-label">Synthetic voice (Bulbul TTS) — computer-generated, not a recording of a person.</p>
             <div id="ttsStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
           </div>
 
@@ -521,6 +522,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
             </div>
             <p id="rcptExplanation" class="explanation-text"></p>
             <audio id="receiptAudio" class="audio-player" controls hidden></audio>
+            <p class="synthetic-audio-label">Synthetic voice (Bulbul TTS)</p>
             <div id="receiptTtsStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
           </div>
 

@@ -165,6 +165,21 @@ the polished, single-CTA live demos above are the exception and read as
   Agents == the form's "Cowork" product is **UNCONFIRMED** publicly as of
   2026-12-26 — no product credit claimed.
 
+- [x] **T9 — Synthetic-audio labelling + Saaras 30s limit in credibility strip**:
+  static muted labels at both Bulbul TTS speak controls — Step-2 full label
+  under Listen (Bulbul TTS)/`questionAudio` ("Synthetic voice (Bulbul TTS) —
+  computer-generated, not a recording of a person.") and receipt short label
+  at Speak receipt/`receiptAudio` ("Synthetic voice (Bulbul TTS)") — plus one
+  appended credibility-strip segment ("Saaras REST ≤30s/clip → split or Batch
+  (≤2h)"); frontend copy only, no audio/backend behaviour changes. Source:
+  X-research 2026-12-26 17:10 takeaway #1 (anti-impersonation labelling:
+  Ghar FM plays the real recording before a clearly separate Bulbul
+  translation; Suno markets its consent guardrail) + takeaway #2 (published
+  limits with denominators and a workaround). Saaras limits per
+  https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/overview
+  ("Limits": REST `POST /speech-to-text` max 30 seconds per request; Batch
+  up to 2 hours/file, 20 files/job).
+
 ## Daily external actions (not agent-autonomous)
 
 - Day-2..5 posts from `docs/SUBMISSION_PACK.md` (agent prepares; posting needs

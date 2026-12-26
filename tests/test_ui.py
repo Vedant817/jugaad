@@ -562,6 +562,59 @@ class UiAssetAndServingTests(unittest.TestCase):
         mobile_css = css[css.rindex("@media (max-width: 640px)"):]
         self.assertIn(".credibility-strip", mobile_css)
 
+    def test_synthetic_audio_labels_and_saaras_limit_segment(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # T9 (X-research 2026-12-26 17:10 takeaway #1): synthetic audio is
+        # labelled at both Bulbul TTS speak controls (Step-2 Listen and
+        # receipt Speak receipt) -- audio behaviour itself is unchanged.
+        full_label = (
+            "Synthetic voice (Bulbul TTS) — computer-generated, "
+            "not a recording of a person."
+        )
+        short_label = "Synthetic voice (Bulbul TTS)"
+        step2_start = html.index('id="step2Card"')
+        step2 = html[step2_start:html.index('id="step3Card"', step2_start)]
+        self.assertEqual(step2.count(full_label), 1)
+        self.assertEqual(html.count(full_label), 1)
+        self.assertIn(f'<p class="synthetic-audio-label">{full_label}</p>', step2)
+        self.assertLess(step2.index('id="speakBtn"'), step2.index(full_label))
+        self.assertLess(step2.index(full_label), step2.index('id="answerRecordBtn"'))
+
+        receipt_start = html.index('id="receiptRailCard"')
+        receipt = html[receipt_start:html.index('id="historyHeading"', receipt_start)]
+        self.assertEqual(
+            receipt.count(f'<p class="synthetic-audio-label">{short_label}</p>'), 1
+        )
+        self.assertLess(receipt.index('id="speakReceiptBtn"'), receipt.index(short_label))
+        self.assertLess(receipt.index(short_label), receipt.index('id="receiptTtsStatus"'))
+
+        # One label per speak control: 1 full (Step 2) + 1 short (receipt);
+        # the full label contains the short string, so the short-string
+        # count equals the number of speak controls labelled.
+        speak_controls = html.count('id="speakBtn"') + html.count('id="speakReceiptBtn"')
+        self.assertEqual(speak_controls, 2)
+        self.assertEqual(html.count(short_label), speak_controls)
+        self.assertEqual(html.count('class="synthetic-audio-label"'), speak_controls)
+
+        # T9 (takeaway #2): exactly one Saaras limit segment in the strip,
+        # appended after the existing segments (P9 ones still exactly once;
+        # full assertions live in the credibility-strip test above).
+        strip_start = html.index('<p class="credibility-strip">')
+        strip = html[strip_start:html.index("</p>", strip_start)]
+        segment = "Saaras REST ≤30s/clip → split or Batch (≤2h)"
+        self.assertIn(segment, strip)
+        self.assertEqual(strip.count(segment), 1)
+        self.assertEqual(html.count(segment), 1)
+        self.assertEqual(
+            strip.count("13/16→15/16 after guard fix (strict > weakened to >=)"), 1
+        )
+
+        self.assertIn(".synthetic-audio-label", css)
+
     def test_pipeline_arrow_line_in_hero_once(self):
         status, _, body = self._request("/")
         self.assertEqual(status, 200)
