@@ -1358,6 +1358,17 @@ textarea {
   margin-top: 0.6rem;
 }
 
+/* Try-to-fool-it banner (T4): sibling of the teach-back banner, above the
+   witness slip, so it stays visible after a stop or a resolution. */
+.fool-banner {
+  border-color: var(--amber-border);
+  background: var(--amber-bg);
+}
+
+#foolResolved .btn {
+  margin-top: 0.6rem;
+}
+
 /* Owner inbox (Track 05 T1-T3): ledger table sorted Notify first */
 .inbox-policy-line {
   margin: 0.5rem 0 0;

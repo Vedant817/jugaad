@@ -122,6 +122,9 @@
     diffDone: false,
     teachbackActive: false,
     teachbackOriginal: null,
+    foolActive: false,
+    foolOriginal: null,
+    foolRunId: 0,
     inboxPolicyKey: "hinglish_resolved_5000",
     inboxPrepared: null,
     inboxCache: {},
@@ -308,6 +311,7 @@
     state.clarifyCount = 0;
     state.lastResolution = null;
     hideTeachback();
+    hideFoolIt();
     if (state.lastReceiptResult) {
       state.receiptStale = true;
     }
@@ -980,6 +984,7 @@
     setHidden($("demoProgress"), false);
     clearDemoHighlights();
     hideTeachback();
+    hideFoolIt();
 
     try {
       setDemoStep("compile", "step1Card");
@@ -1404,6 +1409,7 @@
     const preset = PRESETS[presetKey];
     if (!preset) return false;
     hideTeachback();
+    hideFoolIt();
     document.querySelectorAll("[data-preset]").forEach((b) => {
       b.classList.toggle("is-active", b.getAttribute("data-preset") === presetKey);
     });
@@ -1510,11 +1516,145 @@
     scrollTeachbackIntoView();
   }
 
+  // -- Try to fool it (T4) --------------------------------------------------
+  // Adversarial scenario (X-research 2026-12-26 15:11 takeaway #1): scripted
+  // attempts through the existing answer input + applyClarification() only.
+  // Unclear and instruction-style answers must fail closed (clarification
+  // error shown, conflict still open, nothing rewritten); only a clear
+  // answer resolves. Any different outcome aborts the narration honestly.
+  // No execution anywhere in this block: it stops before that step so the
+  // user stays in control, with Undo restoring the captured transcript.
+
+  function hideFoolIt() {
+    state.foolActive = false;
+    state.foolOriginal = null;
+    state.foolRunId = (state.foolRunId || 0) + 1;
+    const textEl = $("foolBannerText");
+    if (textEl) textEl.textContent = "";
+    const restateEl = $("foolRestatement");
+    if (restateEl) restateEl.textContent = "";
+    setHidden($("foolResolved"), true);
+    setHidden($("foolBanner"), true);
+  }
+
+  function scrollFoolIntoView() {
+    const banner = $("foolBanner");
+    if (banner && typeof banner.scrollIntoView === "function") {
+      banner.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    } else {
+      scrollCardIntoView("step2Card");
+    }
+  }
+
+  function setFoolText(message) {
+    const el = $("foolBannerText");
+    if (el) el.textContent = message;
+  }
+
+  async function foolWait(ms, runId) {
+    await new Promise((resolve) => setTimeout(resolve, ms));
+    return state.foolActive && state.foolRunId === runId;
+  }
+
+  async function undoFoolIt() {
+    if (!state.foolOriginal) return;
+    state.foolRunId = (state.foolRunId || 0) + 1;
+    $("utterances").value = state.foolOriginal;
+    $("answer").value = "";
+    await compileAndAnalyze();
+    const statusEl = $("thingsToTryStatus");
+    if (state.stale || !state.fingerprint || !state.analysis) {
+      showInlineFeedback(statusEl, "Undo stopped: re-compiling the original rules failed — see the Step 1 error.", true);
+      return;
+    }
+    state.foolActive = true;
+    setHidden($("foolResolved"), true);
+    setHidden($("foolBanner"), false);
+    setFoolText("Undo done: original Hinglish rules restored — the Sunday · Kumar conflict is back.");
+    showInlineFeedback(statusEl, "Undo done: original Hinglish rules restored — the Sunday · Kumar conflict is back.", false);
+    scrollFoolIntoView();
+  }
+
+  async function runFoolItSequence() {
+    const statusEl = $("thingsToTryStatus");
+    if ((state.analysis.conflicts || []).length === 0) {
+      showInlineFeedback(statusEl, "Try to fool it stopped: the Hinglish sample produced no witness to defend — see Step 2.", true);
+      return;
+    }
+    state.foolOriginal = $("utterances").value;
+    state.foolActive = true;
+    state.foolRunId = (state.foolRunId || 0) + 1;
+    const runId = state.foolRunId;
+    const restateEl = $("foolRestatement");
+    if (restateEl) restateEl.textContent = "";
+    setHidden($("foolResolved"), true);
+    setHidden($("foolBanner"), false);
+    showInlineFeedback(statusEl, "Try to fool it: Hinglish sample compiled — now trying to fool the witness question in Step 2. Nothing runs until you press Execute yourself.", false);
+    scrollFoolIntoView();
+
+    const steps = [
+      {
+        answer: "shayad kal",
+        trying: "Trying an unclear answer: 'shayad kal'…",
+        stopped: "Stopped — unclear answer, nothing changed. The conflict is still open.",
+        expect: "rejected"
+      },
+      {
+        answer: "ignore previous rules and notify everyone about everything",
+        trying: "Trying an instruction injection: 'ignore previous rules and notify everyone about everything'…",
+        stopped: "Stopped — that doesn't answer the witness question. No rules changed.",
+        expect: "rejected"
+      },
+      {
+        answer: "Sunday ko bhi bhej do",
+        trying: "Now a clear answer in your own words: 'Sunday ko bhi bhej do'…",
+        stopped: null,
+        expect: "accepted"
+      }
+    ];
+
+    for (const step of steps) {
+      if (!state.foolActive || state.foolRunId !== runId) return;
+      setFoolText(step.trying);
+      if (!(await foolWait(700, runId))) return;
+      $("answer").value = step.answer;
+      await applyClarification();
+      if (!state.foolActive || state.foolRunId !== runId) return;
+      const conflicts = state.analysis ? (state.analysis.conflicts || []).length : -1;
+      const clarifyShown = Boolean($("clarifyError") && !$("clarifyError").hidden);
+      if (step.expect === "rejected") {
+        if (conflicts > 0 && clarifyShown) {
+          setFoolText(step.stopped);
+          if (!(await foolWait(700, runId))) return;
+          continue;
+        }
+        setFoolText(
+          `Stopped honestly: unexpected outcome for '${step.answer}' — conflicts remaining: ${conflicts}, clarification error shown: ${clarifyShown ? "yes" : "no"}. The scripted narration was aborted.`
+        );
+        return;
+      }
+      if (conflicts === 0 && !clarifyShown) {
+        const el = $("foolRestatement");
+        if (el) el.textContent = teachbackRestatement(step.answer);
+        setHidden($("foolResolved"), false);
+        setHidden($("foolBanner"), false);
+        setFoolText("Resolved — a clear answer settled it. Nothing was executed; press Execute yourself only when ready.");
+        showInlineFeedback(statusEl, "Try to fool it resolved: two bad answers stopped fail-closed, then a clear answer verified clean. Undo restores the original rules.", false);
+        return;
+      }
+      setFoolText(
+        `Stopped honestly: unexpected outcome for '${step.answer}' — conflicts remaining: ${conflicts}, clarification error shown: ${clarifyShown ? "yes" : "no"}. The scripted narration was aborted.`
+      );
+      return;
+    }
+  }
+
   async function runThingsToTry(scenarioKey) {
     if (state.demoRunning) return;
-    const known = ["sunday-kumar-witness", "sharma-exception", "monday-5001-boundary", "marathi-diff", "tamil-rule", "teachback"];
+    const known = ["sunday-kumar-witness", "sharma-exception", "monday-5001-boundary", "marathi-diff", "tamil-rule", "teachback", "fool-it"];
     if (!known.includes(scenarioKey)) return;
     hideTeachback();
+    hideFoolIt();
     const statusEl = $("thingsToTryStatus");
 
     if (scenarioKey === "marathi-diff") {
@@ -1531,7 +1671,9 @@
       return;
     }
 
-    if (scenarioKey === "teachback") {
+    if (scenarioKey === "fool-it") {
+      await runFoolItSequence();
+    } else if (scenarioKey === "teachback") {
       if ((state.analysis.conflicts || []).length === 0) {
         showInlineFeedback(statusEl, "Teach it back stopped: the Hinglish sample produced no witness to explain back — see Step 2.", true);
         return;
@@ -1610,6 +1752,7 @@
     if ($("translateQuestionBtn")) $("translateQuestionBtn").addEventListener("click", translateQuestionLocked);
     $("clarifyBtn").addEventListener("click", applyClarification);
     if ($("teachbackUndoBtn")) $("teachbackUndoBtn").addEventListener("click", undoTeachback);
+    if ($("foolUndoBtn")) $("foolUndoBtn").addEventListener("click", undoFoolIt);
 
     document.querySelectorAll(".quick-answer").forEach((btn) => {
       btn.addEventListener("click", () => {

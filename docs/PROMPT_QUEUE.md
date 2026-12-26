@@ -109,6 +109,20 @@ the polished, single-CTA live demos above are the exception and read as
   counterexample labelled "Generated example (not a ledger row)" separately from
   the dry-run changed-rows list, which stays authoritative for ledger rows even
   when no rows change. Per `TRACK_05_STRATEGY.md` build order 3.
+- [x] **T4 — Try to fool it (adversarial scenario)**: seventh "Things to try"
+  card scripts three answers through the existing answer input +
+  clarification flow before any confirm: an unclear answer and an
+  instruction-injection answer both stop fail-closed (error shown, conflict
+  still open, no rules changed), then a clear answer resolves to
+  verified-clean with a teach-back restatement and Undo restoring the
+  original rules; stops before Execute. Source: X-research 2026-12-26 15:11
+  takeaway #1 (adversarial/clarifying beats are the demo: "Try to fool it",
+  on-camera clarification before confirm). Backend prerequisite: the
+  instruction-style acceptance bug found by the Step-0 probe was fixed in
+  `8faed78` (`interpret_answer()` rejects override/broadcast phrasing
+  fail-closed); probe after the fix: unclear rejected 422, injection
+  rejected 422 with fingerprint unchanged and conflict remaining, clear
+  answer accepted (R1, conflicts=0).
 
 ## Daily external actions (not agent-autonomous)
 
