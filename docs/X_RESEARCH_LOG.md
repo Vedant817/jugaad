@@ -357,3 +357,97 @@ Takeaways for JUGAAD:
    voice, 50s Short) all open on the input artefact. JUGAAD's demo should
    open on its messiest real input and close on the confirmed/undoable
    state flip.
+
+## Run — 2026-12-26 15:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, newest
+2026-12-25 10:09 IST — unchanged since the 14:03 IST run, i.e. no new wall
+submissions. Skipped: leaderboard-points question (@Namz_10_, meta, no
+project), frontend/backend opinion post (@anujsuteri), spec-first process
+post with no named app (@_shyampoudel, Medium), and an "I'm building"
+announcement naming only track/stack (@DD_Dineshraj). No ads, giveaways,
+or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-26)
+
+- **Shloka Tutor** (@PratyTech) — https://x.com/PratyTech/status/2136758789101715849
+  — prayer progress as a mala: learn a verse by heart and its bead turns
+  yellow; 43 beads for the Hanuman Chalisa, 108 for the Vishnu
+  Sahasranamam; live at shloka-tutor.vercel.app. Products: unstated in post.
+  Pattern: progress artefact (bead count) + live domain, image-led post.
+- **Likh Ke Do** (@JeetCode06) — https://x.com/JeetCode06/status/2136758134115119212
+  — reads your own insurance policy and checks it against what the agent
+  promised, in 8 Indian languages and English. Products: unstated in post.
+  Pattern: adversarial invite in the hook ("Try to fool it") with the live
+  link (sarvam-two.vercel.app) in the post itself.
+- **Bachat Voice** (@mdkamranalam000) — https://x.com/mdkamranalam000/status/2136758059112501619
+  — Day-2 voice expense pipeline running end-to-end; GitHub linked.
+  Products: Bulbul v4 Flash → Saaras v4 (codemix transcript) → sarvam-105b
+  (Zod-validated expense JSON). Pattern: pipeline-arrow claim plus a
+  typed-output guarantee (Zod-validated JSON) named in the post. Distinct
+  from BachatBol (@MRTAG08) logged at 13:11 IST.
+- **BoloCircuit** (@ITS_Divyansh_u) — https://x.com/ITS_Divyansh_u/status/2136757622175150337
+  — don't just ask AI for the answer: say what you think is wrong, test it
+  on the circuit, then prove your fix worked; folded origin post
+  (https://x.com/ITS_Divyansh_u/status/2136757280867815812) frames it as an
+  AI-assisted lab where students troubleshoot circuits in their own
+  language (Learn a New Skill track). Products: unstated in post. Pattern:
+  principle post + origin post as a two-post thread.
+- **Shopline** (@ChandanAILab) — https://x.com/ChandanAILab/status/2136756920468095418
+  — say "2 kg atta, ek doodh" and it asks back "500ml or 1L?" in your
+  language, then lands the order on the shopkeeper's dashboard; closes by
+  asking "Would you use this at your kirana?" Products: unstated in post.
+  Pattern: the clarifying question is the 27s video demo, audience
+  question as the CTA.
+- **Mystery phone line** (unnamed, @jobjoseph99) — https://x.com/jobjoseph99/status/2136756724736598078
+  — asked in English to speak Hindi, it refused — in Tamil; after being
+  told about both languages it understood Hindi but answered in Tamil;
+  now every reply is told its language. Products: unstated in post.
+  Pattern: two-stage language-routing bug published as the content, fix is
+  a per-reply language tag.
+- **Premchand in the Mac Dock** (unnamed app, @inguzdev) — https://x.com/inguzdev/status/2136755490726232403
+  — dissatisfied with 36/50 (rank 59), pulled an all-nighter improving
+  accessibility; "Premchand lives in your Mac Dock. Tell him about your
+  day, he tells you a story." Products: unstated in post. Pattern: rank
+  complaint → accessibility sprint → ambient dock widget, carried by a
+  1:33 video. Distinct from Take a Part (@sidkhuntia_) logged at 14:03 IST.
+- **Lekha** (@ranjeetrdhumal) — https://x.com/ranjeetrdhumal/status/2136754482390118749
+  — Indian households lose ₹15k–₹25k/yr to illegal service charges and
+  forgotten renewals; a bill-leak auditor & refund coach live at
+  lekha.ranjeetrdhumal.workers.dev, open source on Cloudflare Workers + D1.
+  Folded thread posts: 21-second demo catching an illegal 10% service
+  charge via a WhatsApp/Telegram bot simulation, syncing to D1 and
+  replying aloud in Hindi (https://x.com/ranjeetrdhumal/status/2136754742256685288);
+  a 10-model chain — Document AI + Gemma 4 Vision for receipts, Prism leak
+  scores, 105B auditing, EmbeddingGemma 2 semantic search, Mayura + Bulbul
+  v3 for 22 Indian languages (https://x.com/ranjeetrdhumal/status/2136754859256787274);
+  a live merchant-negotiation roleplay (105B-Conversations + Saaras v4 +
+  Bulbul v3) to rehearse a refund demand by voice (https://x.com/ranjeetrdhumal/status/2136755110222930171);
+  and a v2 with a minimal light UI, Recurring Subscription Trap Radar,
+  live Telegram/WhatsApp webhooks, CSV exports and Bearer API keys
+  (https://x.com/ranjeetrdhumal/status/2136755304079523858). Pattern: five-post
+  thread launch opening on a quantified loss claim, demo .mp4 linked in-post.
+
+Takeaways for JUGAAD:
+
+1. **Adversarial and clarifying beats are the demo now.** "Try to fool it"
+   (Likh Ke Do), Shopline's on-camera "500ml or 1L?" clarification, and
+   Lekha's rehearse-the-refund roleplay all invite the viewer to push back
+   before the product succeeds. JUGAAD's demo should script one attempt to
+   fool it and one bot clarification question before the confirm step.
+2. **Language routing is a published bug class with a named fix.** The
+   mystery phone line failed twice (refused in Tamil, answered in Tamil)
+   until every reply was told its language; Bachat Voice names its codemix
+   transcript feeding Zod-validated JSON. JUGAAD's credibility strip should
+   show per-reply language labelling and validated structured output, not
+   just multilingual claims.
+3. **Quantified hooks + visible progress artefacts carry short posts.**
+   Lekha opens on ₹15k–₹25k/yr lost and catches a 10% charge in 21s;
+   Shloka Tutor's 43/108-bead mala makes progress countable at a glance;
+   Lekha's five-post thread and BoloCircuit's principle+origin pair show a
+   launch can be sequenced across posts. JUGAAD's ≤30s demo should open on
+   one number and close on a countable state flip (draft → confirmed →
+   undoable).
