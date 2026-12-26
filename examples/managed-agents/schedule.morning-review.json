@@ -1,0 +1,14 @@
+{
+  "name": "JUGAAD morning ledger review",
+  "agentId": "<AGENT_ID>",
+  "channelId": "<CHANNEL_ID>",
+  "scheduleSpec": "0 9 * * 1-5",
+  "timezone": "Asia/Kolkata",
+  "overlapPolicy": "skip",
+  "maxRuntimeSec": 300,
+  "deliveryTarget": {
+    "channel": "web",
+    "address": "default"
+  },
+  "promptTemplate": "Morning ledger review (draft only). Call JUGAAD compile-and-verify, then dry-run execute ONLY (dry_run true). Never run a non-dry execute and never send any customer message. Read the synthetic sample-ledger outcomes (6 rows, columns above Rs5000 / above Rs8000): Kumar Mon Rs5000 No match/No match; Kumar Mon Rs5001 Notify/No match; Sharma Mon Rs9000 No match/No match; Kumar Sun Rs6000 Notify/Suppress; Meera Mon Rs8000 Notify/No match; Ravi Mon Rs8001 Notify/Notify. Produce a draft follow-up list grouped Notify / Suppress / No-match with a one-line reason per row citing balance, day and threshold. This scheduled run is unattended and cannot ask for approval mid-run, so stop at the draft. End with exactly: Draft only — owner approval required before any send"
+}

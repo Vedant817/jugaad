@@ -150,6 +150,21 @@ the polished, single-CTA live demos above are the exception and read as
   translate-once-per-language as a cost/onboarding claim). No credibility-strip
   or backend changes.
 
+- [x] **T8 — Managed Agents morning-review prep bundle (draft-only, unverified)**:
+  ready-to-submit `POST /v2/crons` payload template
+  (`examples/managed-agents/schedule.morning-review.json`: weekday 09:00
+  `Asia/Kolkata`, `overlapPolicy: skip`, 300s cap, `<AGENT_ID>`/`<CHANNEL_ID>`
+  placeholders) whose `promptTemplate` requires JUGAAD compile-and-verify +
+  dry-run-only execute, never sends any customer message, and stops at a
+  Notify/Suppress/No-match draft ending "Draft only — owner approval required
+  before any send"; offline validator (`scripts/verify_managed_agents_prep.py`)
+  + tests. Per `TRACK_05_STRATEGY.md` build order 6; docs:
+  https://docs.sarvam.ai/managed-agents/features/schedules and
+  https://docs.sarvam.ai/managed-agents/features/tools-overview. **Execution
+  UNVERIFIED** (no Sarvam key/account; nothing submitted or run) and Managed
+  Agents == the form's "Cowork" product is **UNCONFIRMED** publicly as of
+  2026-12-26 — no product credit claimed.
+
 ## Daily external actions (not agent-autonomous)
 
 - Day-2..5 posts from `docs/SUBMISSION_PACK.md` (agent prepares; posting needs
