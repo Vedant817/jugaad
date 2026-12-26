@@ -785,3 +785,129 @@ Takeaways for JUGAAD:
    JUGAAD's ≤30s demo should open on its messiest bill/photo/voice
    input and close on the checked, confirmed, undoable state, with
    the live link in the post.
+
+## Run — 2026-12-26 20:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 24 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+byte-identical (md5) to the 18:02 IST fetch — unchanged since the 19:11 IST
+run, i.e. no new wall submissions. Skipped: leaderboard-rank meta post
+(@n4vxnn), slogan-only UI post (@anushkabuilds), stat-only commission post
+with no named app (@NeelakandanNC), and updates to already-logged projects
+(baxi touchscreen (@imakiir, logged 13:11 IST), Kalaji rank update
+(@podsandkapi, logged 17:10 IST), Ask My Wallet screenshot-UPI mode
+(@rajeshkmoorthy, logged 12:01 IST)). No ads, giveaways, or @Vedant817 posts
+logged (@vedantsomw4nshi's Kiran below is a different account).
+
+### New on X Latest (2026-12-26)
+
+- **Parley** (@0xSwastikBiswas) — https://x.com/0xSwastikBiswas/status/2136832655509565769
+  — learn everyday phrases for a new Indian city in 10 languages: voice
+  checks, AI coach, photo reading, roleplays; live at
+  parley.swastikbiswas962.workers.dev. Products: 8 Sarvam products
+  (unspecified in post). Pattern: live-domain-first launch with the feature
+  bundle and product count in the post itself.
+- **thereabouts** (@architjagadeb05) — https://x.com/architjagadeb05/status/2136832556578517333
+  — "google maps wants an address. india gives you 'metro se seedha aao,
+  medical shop ke baad left, phir temple ke saamne'": say it like that, get
+  a pin on the map. Products: unstated in post. Pattern: colloquial
+  landmark directions as the input, quoted direction as the hook,
+  image-led post.
+- **Kiran** (@vedantsomw4nshi) — https://x.com/vedantsomw4nshi/status/2136831881358503968
+  — an interview coach to make prep accessible for people with
+  disabilities, now iterating with real feedback from job-seekers with
+  disabilities (quoted origin post 21h earlier). Products: unstated in
+  post. Pattern: quote-post update led by named-user feedback, not a
+  feature list.
+- **MatterWright** (@aryagupta_ag) — https://x.com/aryagupta_ag/status/2136831135288287447
+  — described a desk controller in Tamil; 105B turned that into
+  requirements and MatterWright made the board, case and firmware files;
+  the firmware runs in a browser emulator, no physical one built yet.
+  Products: Sarvam 105B. Pattern: spoken regional-language description →
+  hardware files → emulator demo, honest not-built-yet status in post.
+- **SwasthyaOS** (@subhamag20) — https://x.com/subhamag20/status/2136830859055595885
+  — Day-1 thread opener for the Hit the Gym track: fitness apps fail in
+  India on home/hostel diets (dal, roti, poha, chilla) and unread blood
+  test PDFs (low Vitamin D, B12…). Products: unstated in the visible post
+  text. Pattern: three-reasons problem list with two concrete inputs
+  (Indian diet, lab PDF) as the (1/n) hook.
+- **Spiik** (@solidmyke, 4 folded posts) — https://x.com/solidmyke/status/2136830819838878042
+  — a speaking coach where 105B sometimes added advice the speaker never
+  said, so code now picks the advice and limits talk length and 105B only
+  finds the words. Folded: Sarvam's 30s audio cap on a 60s talk — cut at a
+  quiet moment, every word's time shifted back, or the pace is silently
+  wrong (https://x.com/solidmyke/status/2136830758706929998); Saaras kept
+  5/5 fillers in one computer-voice clip and 2/5 in another, so the filler
+  count is called an estimate (https://x.com/solidmyke/status/2136830692227215494);
+  Hindi idea in, English feedback out via Saaras listening + translating,
+  read from a script in Lagos, 15s demo
+  (https://x.com/solidmyke/status/2136830448458469623). Products: Sarvam
+  105B, Saaras. Pattern: a four-post bug series — hallucinated additions,
+  30s cap, filler retention — each with a named guardrail or honest limit.
+- **SubSplit** (@the_pyushjain) — https://x.com/the_pyushjain/status/2136830232997060709
+  — splitting a ₹2,000 dinner shouldn't leave ₹420 in card offers behind:
+  group money agents over Swiggy/Zomato/District/Blinkit offers with
+  card-limit fallbacks and Hindi/Telugu voice receipts, 50s video.
+  Products: unstated in post (@SarvamAI tagged). Pattern: quantified
+  money-left-behind hook, offer stack + fallback named in one line.
+- **UI-overflow fix** (unnamed, @yashchat007) — https://x.com/yashchat007/status/2136829814619185411
+  — thought the hackathon UI was done until a narrow mobile viewport
+  caught a 634px horizontal overflow on the tab bar; tightened wrapping
+  and padding to 0px overflow across mobile and desktop. Products:
+  unstated in post. Pattern: measured responsive bug → 0px claim as the
+  whole post, no project pitch.
+- **Antakshri AI** (@heyyitsMeenal, 3 folded posts) — https://x.com/heyyitsMeenal/status/2136828781272932489
+  — sing in 10 Indian languages or English, solo against the AI or with up
+  to 9 friends, 327 songs known by name, 5 Sarvam models behind it; folded
+  Prism second-judge post: keyboard mashing scores 98% gibberish, a Tamil
+  film song 4% (https://x.com/heyyitsMeenal/status/2136828978015182926);
+  UI update: giant panels now small boxes, Indian-script letters drift
+  behind them, timer pauses while you sing, A/B question to the audience
+  (https://x.com/heyyitsMeenal/status/2136828211627692529). Products:
+  Sarvam Prism plus 4 unspecified Sarvam models. Pattern: second-judge
+  rejection metric + counted song catalogue, then a calmer-screen A/B.
+- **Samvaad** (@OneAutumnMaple, 2 folded posts) — https://x.com/OneAutumnMaple/status/2136828716101849422
+  — removing unnecessary steps: someone with a script gets usable audio
+  without learning an entire editing studio first; folded post: the studio
+  is still there to change a voice or tweak a line, but optional now
+  instead of a step everyone must go through (3/3,
+  https://x.com/OneAutumnMaple/status/2136828723865571798); GitHub linked.
+  Products: unstated in post. Pattern: mandatory-path removal as the
+  headline, advanced studio demoted to optional.
+- **Jhooth** (audiobook-lies game, @SachSbu8) — https://x.com/SachSbu8/status/2136826514226442657
+  — read a short folk tale; the narrator reads it back with three lies
+  inside and you shout "Jhooth!" when you hear one; new today: hide your
+  own lies and send them to a friend; play link in post. Products:
+  unstated in post. Pattern: listen-and-catch-the-lie loop plus a
+  create-and-send-to-a-friend step, live domain in the post.
+- **Vaani** (@n_sornapudi) — https://x.com/n_sornapudi/status/2136826115474022823
+  — 11 speech languages, personalised sign teaching, one shared
+  conversation; live at vaani-sign.vercel.app with GitHub linked.
+  Products: unstated in post. Pattern: three short clauses (languages,
+  personalisation, shared conversation) with the live domain and repo in
+  the post itself.
+
+Takeaways for JUGAAD:
+
+1. **Guardrails are now published as demotions with numbers.** Spiik
+   stops 105B adding unsaid advice, calls its filler count an estimate
+   after 5/5 vs 2/5 retention, and works around the 30s cap by cutting at
+   a quiet moment; Antakshri's Prism second judge scores keyboard mashing
+   98% gibberish vs a Tamil song at 4%; @yashchat007 carries 634px → 0px
+   mobile overflow. JUGAAD's demo/credibility strip should show one
+   rejected or limited case with its number and workaround, not only a
+   clean success run.
+2. **Shortest path first, power optional.** Samvaad demotes its editing
+   studio to optional so a script yields usable audio immediately;
+   MatterWright stops at a browser emulator and says no physical build
+   yet; thereabouts takes the address exactly as spoken. JUGAAD onboarding
+   should reach a usable, confirmable result in the first run and keep
+   advanced controls out of the mandatory path.
+3. **Live link + countable proof in the post itself.** Parley and Vaani
+   put the live domain (and repo) in the tweet; Antakshri counts 327
+   songs, SubSplit opens on ₹420 left behind in a ₹2,000 split, Jhooth
+   ends on shout-the-lie → send-your-own-lie. JUGAAD's launch post should
+   carry the live URL and a ≤30s demo that opens on its messiest input
+   and closes on the checked, confirmed, undoable state.
