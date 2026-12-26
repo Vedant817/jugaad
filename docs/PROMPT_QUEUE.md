@@ -139,6 +139,17 @@ the polished, single-CTA live demos above are the exception and read as
   Source: X-research 2026-12-26 19:11 takeaway #1 (the pipeline is now told
   as one sentence; JUGAAD's demo should carry one arrow-line).
 
+- [x] **T7 — Per-reply language label + translate-once cache**: the witness
+  question carries a "Reply language: <Label> (<code>)" chip derived from the
+  current `#lang` selection used for analysis (all 12 options labelled),
+  hidden with the question area on clean/no-question states; `translateQuestionLocked()`
+  checks an in-memory `Map` keyed `${lang}|${questionText}` before the
+  `/translate` call and caches only on success, so a repeated line in the
+  same language is served without a second bill. Source: X-research
+  2026-12-26 19:11 takeaway #2 (replies labelled by language;
+  translate-once-per-language as a cost/onboarding claim). No credibility-strip
+  or backend changes.
+
 ## Daily external actions (not agent-autonomous)
 
 - Day-2..5 posts from `docs/SUBMISSION_PACK.md` (agent prepares; posting needs

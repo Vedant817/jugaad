@@ -608,6 +608,80 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn(".pipeline-line", css)
         self.assertIn("color: var(--muted)", css)
 
+    def test_per_reply_language_label_and_translate_once_cache(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Chip present once, inside the conflict card (Step 2, same card as
+        # the question), directly after the question text.
+        self.assertEqual(html.count('id="questionLangLabel"'), 1)
+        step2_start = html.index('id="step2Card"')
+        step2 = html[step2_start:html.index('id="step3Card"', step2_start)]
+        self.assertEqual(step2.count('id="questionLangLabel"'), 1)
+        conflict = step2[step2.index('id="conflictCard"'):]
+        self.assertLess(conflict.index('id="questionText"'), conflict.index('id="questionLangLabel"'))
+        self.assertLess(conflict.index('id="questionLangLabel"'), conflict.index('id="questionAudio"'))
+
+        # Label mapping covers every #lang option; spec'd examples verbatim.
+        for mapping in (
+            '"hi-Latn": "Hinglish"',
+            '"hi-IN": "Hindi"',
+            '"bn-IN": "Bengali"',
+            '"gu-IN": "Gujarati"',
+            '"kn-IN": "Kannada"',
+            '"ml-IN": "Malayalam"',
+            '"mr-IN": "Marathi"',
+            '"od-IN": "Odia"',
+            '"pa-IN": "Punjabi"',
+            '"ta-IN": "Tamil"',
+            '"te-IN": "Telugu"',
+            '"en-IN": "English"',
+        ):
+            self.assertIn(mapping, js)
+        self.assertIn("function replyLanguageLabel(langCode)", js)
+        self.assertIn("`Reply language: ${label} (${code})`", js)
+        self.assertIn("function renderQuestionLanguageLabel()", js)
+
+        # Hooked into the existing render path that sets the question text;
+        # hidden with the question area on no-question/clean states.
+        analysis_start = js.index("function renderAnalysis()")
+        analysis_js = js[analysis_start:js.index("function renderExecuteGate()", analysis_start)]
+        self.assertIn('$("questionText").textContent = state.questions[0] || "";', analysis_js)
+        self.assertLess(
+            analysis_js.index('$("questionText").textContent = state.questions[0] || "";'),
+            analysis_js.index("renderQuestionLanguageLabel();"),
+        )
+        self.assertIn('setHidden($("questionLangLabel"), true)', analysis_js)
+        self.assertIn('setHidden(chip, false)', js)
+
+        # Translate-once cache: Map keyed `${lang}|${text}`, checked before
+        # the /translate call, early return on hit, populated only on success.
+        self.assertIn("const translateOnceCache = new Map();", js)
+        translate_start = js.index("async function translateQuestionLocked()")
+        translate_js = js[translate_start:js.index("async function parsePolicyDocument", translate_start)]
+        self.assertIn("const cacheKey = `${lang}|${text}`;", translate_js)
+        self.assertIn("translateOnceCache.get(cacheKey)", translate_js)
+        self.assertIn("if (cached !== undefined) {", translate_js)
+        self.assertIn('"Translated (cached)"', translate_js)
+        self.assertLess(
+            translate_js.index("translateOnceCache.get(cacheKey)"),
+            translate_js.index('apiJson("/translate"'),
+        )
+        self.assertIn("translateOnceCache.set(cacheKey, data.translated_text);", translate_js)
+        self.assertLess(
+            translate_js.index('apiJson("/translate"'),
+            translate_js.index("translateOnceCache.set(cacheKey, data.translated_text);"),
+        )
+        # Cache miss keeps the existing API call shape and error handling.
+        self.assertIn("target_language_code: lang", translate_js)
+        self.assertIn('const lang = $("lang").value || "hi-IN";', translate_js)
+        self.assertIn('showInlineFeedback(statusEl, `${e.type}: ${e.message}`, true);', translate_js)
+
+        self.assertIn(".question-lang-label", css)
+
     def test_hinglish_first_sample_lead_in_copy(self):
         status, _, body = self._request("/")
         self.assertEqual(status, 200)

@@ -96,6 +96,26 @@
     "en-IN": "en-IN"
   };
 
+  // Per-reply language labels (T7): covers every option in the #lang select.
+  const REPLY_LANGUAGE_LABELS = {
+    "hi-Latn": "Hinglish",
+    "hi-IN": "Hindi",
+    "bn-IN": "Bengali",
+    "gu-IN": "Gujarati",
+    "kn-IN": "Kannada",
+    "ml-IN": "Malayalam",
+    "mr-IN": "Marathi",
+    "od-IN": "Odia",
+    "pa-IN": "Punjabi",
+    "ta-IN": "Tamil",
+    "te-IN": "Telugu",
+    "en-IN": "English"
+  };
+
+  // Translate-once-per-language cache (T7): keyed `${lang}|${questionText}`,
+  // populated only on a successful /translate response.
+  const translateOnceCache = new Map();
+
   const MAX_AUDIO_BYTES = 10 * 1024 * 1024;
   const MAX_CLARIFY_LOOP = 3;
 
@@ -412,6 +432,19 @@
     }
   }
 
+  function replyLanguageLabel(langCode) {
+    const code = langCode || ($("lang") ? $("lang").value : "") || "hi-Latn";
+    const label = REPLY_LANGUAGE_LABELS[code] || titleCase(code.split("-")[0]);
+    return `Reply language: ${label} (${code})`;
+  }
+
+  function renderQuestionLanguageLabel() {
+    const chip = $("questionLangLabel");
+    if (!chip) return;
+    chip.textContent = replyLanguageLabel($("lang") ? $("lang").value : null);
+    setHidden(chip, false);
+  }
+
   function renderAnalysis() {
     const empty = $("analysisEmpty");
     const clean = $("analysisClean");
@@ -427,6 +460,7 @@
         : "Compile your rules to check for overlaps, contradictions, or dead rules with Z3.";
       setHidden(clean, true);
       setHidden(card, true);
+      setHidden($("questionLangLabel"), true);
       setHidden(extra, true);
       setHidden(progress, true);
       return;
@@ -439,6 +473,7 @@
 
     if (conflicts.length === 0 && dead.length === 0) {
       setHidden(card, true);
+      setHidden($("questionLangLabel"), true);
       clean.classList.add("is-verified-clean");
       setHidden(clean, false);
       setHidden(progress, true);
@@ -454,6 +489,7 @@
       renderWitnessFacts(c.witness);
       $("conflictProofText").textContent = state.explanations[0] || "";
       $("questionText").textContent = state.questions[0] || "";
+      renderQuestionLanguageLabel();
 
       if (state.clarifyCount > 0 || conflicts.length > 1) {
         progress.textContent = `${conflicts.length} conflict(s) remaining · step ${state.clarifyCount + 1} of ${MAX_CLARIFY_LOOP}`;
@@ -465,6 +501,7 @@
       clean.classList.remove("is-verified-clean");
       setHidden(clean, true);
       setHidden(card, true);
+      setHidden($("questionLangLabel"), true);
       setHidden(progress, true);
     }
 
@@ -1219,14 +1256,23 @@
     const text = ($("questionText").textContent || "").trim();
     const statusEl = $("ttsStatus");
     if (!text) return;
+    const lang = $("lang").value || "hi-IN";
+    const cacheKey = `${lang}|${text}`;
+    const cached = translateOnceCache.get(cacheKey);
+    if (cached !== undefined) {
+      $("questionText").textContent = cached;
+      showInlineFeedback(statusEl, "Translated (cached)", false);
+      return;
+    }
     const btn = $("translateQuestionBtn");
     btn.disabled = true;
     showInlineFeedback(statusEl, "Translating with Mayura (locking ₹ amounts & names)…", false);
     try {
       const { data } = await apiJson("/translate", "POST", {
         text,
-        target_language_code: $("lang").value || "hi-IN"
+        target_language_code: lang
       });
+      translateOnceCache.set(cacheKey, data.translated_text);
       $("questionText").textContent = data.translated_text;
       showInlineFeedback(
         statusEl,

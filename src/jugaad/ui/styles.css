@@ -739,6 +739,19 @@ textarea {
   color: var(--ink);
 }
 
+/* Per-reply language label (T7): chip under the witness question */
+.question-lang-label {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  border: 1px solid var(--rule-line);
+}
+
 .audio-player {
   width: 100%;
   margin-top: 0.6rem;
