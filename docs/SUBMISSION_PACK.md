@@ -123,12 +123,12 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 
 **D3-1:** > Day 3 of #SarvamYearEndHackathon: guided demo + teach-back shipped. One click: sample rules → Z3 witness → answer in your own words → verified clean → receipt. Try it live: https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs
 
-**D3-2:** > Loophole found & fixed: our strict-threshold guard only understood digits — 'ek hazar se zyada' slipped through. Now word-numbers in Hinglish + English join the fail-closed check. Ambiguous amounts still abstain. @SarvamAI #SarvamYearEndHackathon
+**D3-2:** > Loophole fixed: our guard only understood digits — 'ek hazar se zyada' slipped through. Now Hinglish + English word-numbers join the fail-closed check; ambiguous amounts abstain. Live: https://jugaad-eight.vercel.app @SarvamAI #SarvamYearEndHackathon
 
-**D3-3:** > 223 tests green · 87.9% line coverage measured · seeded benchmark: 225 pairs, TP154/FP0/FN0 vs brute-force oracle. Receipts before polish. Numbers in EVALUATION §3.18–3.19. @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+**D3-3:** > 223 tests green · 87.9% line coverage measured · seeded benchmark: 225 pairs, TP154/FP0/FN0 vs brute-force oracle. Receipts before polish. Numbers in EVALUATION §3.18–3.19. Live: https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
-**D3-4:** > Bulbul v4 Pro vs Flash, wired right: Flash for live replies, Pro (limited access) for recorded narration with emotion tags — same endpoint, 500-char guard in code. @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+**D3-4:** > Bulbul v4 Pro vs Flash, wired right: Flash for live replies, Pro (limited access) for recorded narration with emotion tags — same endpoint, 500-char guard in code. Live: https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
-**D3-5:** > Honest limits, published: guard abstains on ambiguous amounts · live voice needs a key · human-speech accuracy unmeasured. Protocol written, results not invented. Trust is the product. @SarvamAI #SarvamYearEndHackathon
+**D3-5:** > Honest limits, published: guard abstains on ambiguous amounts · live voice needs a key · human-speech accuracy unmeasured. Protocol written, results not invented. Trust is the product. Live: https://jugaad-eight.vercel.app @SarvamAI #SarvamYearEndHackathon
 
 **Fire checklist (Day 3):** post all 5 via Browse on Brave (X logged in; serialize, verify "Your post was sent" toast per post, capture URLs) → POST each URL to `/api/post` → one fresh `/api/submit` update (same 10 products, video = guided-demo mp4) → record URLs here with date.
