@@ -191,6 +191,20 @@ the polished, single-CTA live demos above are the exception and read as
   only (not a strip claim): parent-verified 390px overflow = 0
   (`scrollWidth == innerWidth` at 390px, 2026-12-26).
 
+- [x] **T11 — Judge-ready 5-step click path + shot list in Judge Brief**: compact
+  "Judge click-path (under a minute, no tutorial)" subsection directly after
+  the Watch-first block in `docs/JUDGE_BRIEF.md` (live link → Start the demo /
+  Compile & Verify → Z3 Boundary Witness Sunday · Kumar · ₹5,001 → All clear /
+  Teach it back / Undo → owner inbox Prepare/Compare ₹5,000 → ₹8,000/Save on
+  this device), plus a one-line-per-video shot list using only verified
+  release/local assets (guided demo ~10s, checkpoint2-polished 15s captioned,
+  offline CLI 73s, `docs/evidence/teach-back.mp4` ~30s, stops before
+  execution); UI labels matched to `src/jugaad/ui/index.html` exactly
+  ("Save follow-up tasks on this device", "Teach it back",
+  "Undo — restore original rules"). Docs only. Source: X-research
+  2026-12-27 01:12 takeaway #1 ("a judge should not need a tutorial":
+  five-step README click path plus a shot list).
+
 ## Daily external actions (not agent-autonomous)
 
 - Day-2..5 posts from `docs/SUBMISSION_PACK.md` (agent prepares; posting needs

@@ -10,6 +10,23 @@
 - 🌐 [Try it live](https://jugaad-eight.vercel.app) — works with no key in offline fixture mode; pick the Hinglish sample and press **Compile & Verify**.
 - 🎞️ [Offline CLI walkthrough, 73s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-offline-walkthrough.mp4) — full terminal flow.
 
+### Judge click-path (under a minute, no tutorial)
+
+1. Open the [live link](https://jugaad-eight.vercel.app) above (already in Watch first).
+2. Press **Start the demo** (guided mode) — or use the manual flow: leave the Hinglish sample selected and press **Compile & Verify**.
+3. Read the **Z3 Boundary Witness** (Sunday · Kumar · ₹5,001) and answer its one question in your own words (or a quick reply), then **Apply Answer**.
+4. See **All clear — no ambiguity found** / **Verified clean** + the plain-language restatement; try **Teach it back** or **Undo — restore original rules** if you want the conflict back.
+5. Open **Who needs a follow-up today?** (owner inbox): press **Prepare today's follow-ups**, **Compare ₹5,000 → ₹8,000**, then **Save follow-up tasks on this device** (nothing is sent anywhere).
+
+**Shot list (what each video shows)**
+
+| Video | Shows |
+|---|---|
+| [Guided demo (~10s)](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-guided-demo.mp4) | Start the demo: witness → answer → verified → receipt. |
+| [Checkpoint 2 polished (15s, captioned)](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-checkpoint2-polished.mp4) | Collide → witness ₹5,001 → one question → verified → receipt. |
+| [Offline CLI walkthrough (73s)](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-offline-walkthrough.mp4) | Full terminal flow. |
+| [Teach-back safety clip (~30s)](evidence/teach-back.mp4) | Unclear/injection answers stop fail-closed + undo; stops before execution. |
+
 ---
 
 ## 1. Track 05 Pitch: Why a shopkeeper needs this
