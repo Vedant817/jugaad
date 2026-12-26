@@ -288,3 +288,12 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   - `MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8 PYTHONPATH=src .venv/Scripts/python.exe -m unittest tests.test_bruteforce -v` → exit 0 (`Ran 3 tests in 0.659s — OK`)
   - Demo byte-check: `PYTHONPATH=src .venv/Scripts/python.exe -m jugaad.cli demo` vs `examples/demo-output.txt` → exit 0, `BYTE_MATCH` (untouched)
 - Result: conflict accuracy on 10-rule programs **TP 154 / FP 0 / FN 0 / TN 71** over 225 eligible pairs (precision/recall 1.0, 0 dead mismatches); `analyze()` median-of-medians **0.7 ms (10 rules) / 0.8 ms (25) / 2.2 ms (50)**, p95 0.9/1.3/2.7 ms — this dev box, single-process, current `auto` backend.
+
+## 2026-12-26 — P2-14: User-study protocol doc (consent/PII) — protocol only, no results
+
+- New `docs/USER_STUDY_PROTOCOL.md`: aim/research questions (witness comprehension, teach-back, receipt/execute trust, language comfort), 5–10 Indian-language shop operators (inclusion/exclusion, flat non-contingent compensation), plain-language consent outline with separate audio opt-in, synthetic-data-only recording rules, local-only storage with encrypted-at-rest audio and a 30-day audio deletion timeline, pseudonym anonymisation; five scripted ~20-minute tasks (own-language rules, teach-back, approve/undo, execute + receipt explain-back, ₹5,000→₹8,000 semantic-diff transfer) with success criteria fixed before any session; measures (task success/time, comprehension probes, named SUS instrument, qualitative notes template) and a descriptive-only analysis plan. One-line pointer added in `docs/EVALUATION.md` §8 naming it as the remedy for the user-demand gap. README limits read for consistency (no edit needed — it already states no human-speech proof).
+- No code changes / no tests applicable — docs only. No participants recruited, no sessions run, no findings, scores, or quotes claimed anywhere in the new document.
+- Verification:
+  - `PYTHONIOENCODING=utf-8 PYTHONPATH=src .venv/Scripts/python.exe -m unittest tests.test_ui tests.test_service` → `Ran 23 tests in 7.872s — OK`
+  - Demo byte-check: `PYTHONPATH=src .venv/Scripts/python.exe -m jugaad.cli demo` (output to temp dir) vs `examples/demo-output.txt` → `BYTE_MATCH` (6922 bytes both)
+- Do not claim results from this item: until a real study is run under the protocol, `EVALUATION.md` class E remains **Absent**.
