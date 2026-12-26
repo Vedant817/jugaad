@@ -59,6 +59,34 @@ the polished, single-CTA live demos above are the exception and read as
 - [ ] **P8 — Chaptered demo video**: re-record the live walkthrough with
   caption cards per beat (Witness → One question → Receipt) and replace the
   release asset (same URL). *Acceptance:* mp4 ≤5MB, plays in GitHub release.
+- [x] **P9 — Credibility before/after + named limitation**: extend the P4
+  credibility strip with one concrete before/after and one named limitation
+  (X-research 2026-12-26 takeaway #2: verifiable claims and honest bug notes
+  beat adjectives). *Why:* the strip already carries frozen §3.16 numbers;
+  adding the guard-fix delta (strict `se zyada` `>` weakened to `>=`, dev
+  equivalence 13/16 → 15/16 in §3.15 → §3.16) and the guard's stated limits
+  makes the claim checkable instead of adjectival. *Acceptance:* strip
+  contains `13/16→15/16 after guard fix (strict > weakened to >=)` exactly
+  once and `guard abstains on ambiguous amounts (multiple/negated/time)`
+  exactly once (accurate to the guard in `sarvam.py`: it abstains on
+  multiple amounts, negations, time words, and otherwise ambiguous
+  amounts); no unverified numbers added; strip stays one compact wrapping
+  row; numbers traceable to `docs/EVALUATION.md` §3.15/§3.16; UI tests pass.
+- [ ] **P10 — Teach-back step in "Things to try"** (spec only, not yet
+  implemented): script one messy-input scenario ending in an undoable
+  confirmation + an explain-back prompt at the end of the demo checklist
+  (source: X-research 2026-12-26 takeaway #3 — approval/undo and teach-back
+  patterns, e.g. Kissa preview → approve/discard → undo, Samjhe?/Samjhao
+  explain-back with gap-only re-explanation). *Why:* lets a judge go from
+  messy spoken-style input to a confirm/discard moment they control, then
+  restate the compiled rule in their own words before executing.
+  *Acceptance (when implemented):* one additional final "Things to try"
+  card loads a single messy input and drives only existing flows; it stops
+  before Execute so the user can edit/discard the result (the undo path);
+  an explain-back prompt (e.g. "In your own words, who gets notified and
+  when?") appears at the end of the scenario; no auto-execute and no new
+  backend unless separately specced; UI tests cover card presence/order
+  and the no-auto-execute stop.
 
 ## Daily external actions (not agent-autonomous)
 

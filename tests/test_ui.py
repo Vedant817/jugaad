@@ -299,6 +299,16 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn("fingerprint <code>77fd09e2…</code>", strip)
         self.assertEqual(strip.count("77fd09e2"), 1)
 
+        # P9 (X-research takeaway #2): one verified before/after (strict
+        # "se zyada" > weakened to >=; dev equivalence 13/16 in §3.15 →
+        # 15/16 in §3.16) and one named limitation, each exactly once.
+        before_after = "13/16→15/16 after guard fix (strict > weakened to >=)"
+        limitation = "guard abstains on ambiguous amounts (multiple/negated/time)"
+        for phrase in (before_after, limitation):
+            self.assertIn(phrase, strip)
+            self.assertEqual(strip.count(phrase), 1)
+            self.assertEqual(html.count(phrase), 1)
+
         self.assertIn(".credibility-strip", css)
         mobile_css = css[css.rindex("@media (max-width: 640px)"):]
         self.assertIn(".credibility-strip", mobile_css)
