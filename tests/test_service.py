@@ -5,6 +5,7 @@ import json
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -38,6 +39,17 @@ class ServiceFlowTests(unittest.TestCase):
 
     def _compile(self):
         return self.svc.compile({"utterances": hinglish_utterances(), "parser": "fixture", "lang_hint": "hi-Latn"})
+
+    def test_prism_cannot_override_explicit_refusal(self):
+        fp = self._compile()["fingerprint"]
+        with patch.object(self.svc, "sarvam_configured", return_value=True), patch.object(self.svc, "_sarvam") as client:
+            client.return_value.classify_clarification_answer.return_value = {
+                "above_threshold": True, "decision": True, "choice": "notify",
+            }
+            with self.assertRaises(ServiceError) as failure:
+                self.svc.clarify({"fingerprint": fp, "answer": "ਨਾ ਭੇਜੋ", "use_prism": True})
+            self.assertEqual(failure.exception.status, 422)
+        self.assertEqual(len(self.svc.analyze({"fingerprint": fp})["analysis"]["conflicts"]), 1)
 
     def test_compile_analyze_clarify_execute_replay(self):
         compiled = self._compile()

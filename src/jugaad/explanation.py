@@ -241,8 +241,7 @@ def localize_with_sarvam(
 _NEGATIVE_PATTERNS = [re.compile(p) for p in (
     r"(?<![a-z])nahi[n]?(?![a-z])",
     r"(?<![a-z])nako(?![a-z])",
-    r"(?<![a-z])mat\s*bhej",
-    r"(?<![a-z])mat\s*bata",
+    r"(?<![a-z])mat(?:bhej|bata|(?![a-z]))",
     r"(?<![a-z])venaam(?![a-z])",
     r"(?<![a-z])vendam(?![a-z])",
     r"(?<![a-z])don'?t(?![a-z])",
@@ -254,20 +253,24 @@ _NEGATIVE_PATTERNS = [re.compile(p) for p in (
     r"(?<![a-z])never(?![a-z])",
     r"नहीं",
     r"नको",
-    r"मत\s*भेज",
-    r"न\s*भेज",
+    r"मत\s*(?:भेज|बता)",
+    r"(?:^|\s)मत(?:\s|$)",
+    r"ना?\s*भेज",
+    r"(?:^|\s)ना?\s*बता",
     r"वेनाम",
     r"வேண்டாம்",
     r"बंद",
     r"না",
     r"નથી",
     r"નહિ",
+    r"નહીં",
     r"ಬೇಡ",
     r"വേണ്ട",
     r"ନାହିଁ",
     r"ନକର",
     r"ਨਹੀਂ",
     r"ਵੱਧ\s*ਨਾ",
+    r"(?:^|\s)ਨਾ(?:ਭੇਜ|\s|$)",
     r"వద్దు",
     r"పంపవద్దు",
 )]
@@ -323,7 +326,10 @@ def interpret_answer(answer: str) -> bool:
     """
     if not isinstance(answer, str) or not answer.strip():
         raise ClarificationError("empty clarification answer")
-    text = " ".join(unicodedata.normalize("NFC", answer).casefold().split())
+    text = unicodedata.normalize("NFC", answer).casefold().replace("’", "'")
+    # ASR may insert a pause between a negation and its verb. Preserve
+    # combining marks in Indic scripts and apostrophes in contractions.
+    text = " ".join(re.sub(r"[,.;:!?।…–—-]+", " ", text).split())
     negative = any(pattern.search(text) for pattern in _NEGATIVE_PATTERNS)
     positive = any(pattern.search(text) for pattern in _POSITIVE_PATTERNS)
     if negative:

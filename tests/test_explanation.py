@@ -66,6 +66,13 @@ class AnswerInterpretationTests(unittest.TestCase):
         self.assertIs(interpret_answer("नहीं चाहिए"), False)
         self.assertIs(interpret_answer("notification nahi chahiye"), False)
 
+    def test_negated_send_survives_transcription_punctuation(self):
+        for phrase in ("ना भेजो", "मत बताओ", "ਨਾ ਭੇਜੋ", "મોકલો નહીં",
+                       "मत, भेजो", "mat, bhejo", "please don’t notify",
+                       "please don't send", "मत बता देना", "भेजना मत"):
+            with self.subTest(phrase=phrase):
+                self.assertIs(interpret_answer(phrase), False)
+
     def test_unreadable_answers_raise(self):
         for text in ("", "   ", "hmm maybe later", "शायद"):
             with self.subTest(text=text):

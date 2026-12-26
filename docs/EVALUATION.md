@@ -287,6 +287,15 @@ Conflict-detection accuracy vs the brute-force oracle on the 10-rule programs (p
 
 ---
 
+### 3.20 Clarification safety and fresh evaluation inputs (2026-12-26)
+
+Run from the repository root with the project virtual environment active.
+
+- `python scripts/eval_clarification.py` scored **20/20 authored text probes** across ten Indian languages. One positive and one negative answer per language yielded 0 mistaken sends in 10 negative cases, 0 mistaken suppressions and 0 rejections. These probes exercise the local interpreter. They cannot establish speech accuracy or population error rates.
+- `python scripts/eval_clarification.py --live` requests 20 Bulbul syntheses and 20 Saaras transcriptions. It records per-language decisions, exact transcript mismatches after NFC normalization and trimming, and median elapsed time from synthesis through interpretation. Empty transcriptions count as rejections. A provider failure aborts the report. **UNVERIFIED (missing SARVAM_API_KEY)**.
+- `python scripts/eval_extraction.py --eval-file eval/fresh-heldout.jsonl --split heldout --mode golden` compiled and self-matched 10/10 new reference programs. These cover five balance thresholds and five weekday exceptions, one utterance per language. Native-speaker review is pending. Reserve the set for evaluation. The first model run with `--mode live` remains **UNVERIFIED (missing SARVAM_API_KEY)**. The original frozen reports are unchanged.
+- The AiPrise fixture tests compare the resolved program against an independent decision table at 135 combinations of ownership, industry, annual revenue and domain age. These are illustrative rules, with no external compliance service involved.
+
 ## 4. Test inventory (123-test snapshot, 2026-12-25)
 
 *Snapshot recorded before `tests/test_eval_metrics.py`, `tests/test_ui.py`, and `tests/test_voice_acceptance.py` were added (14 test files total now; run `python -m unittest discover -s tests` for the current count).*

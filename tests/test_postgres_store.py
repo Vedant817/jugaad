@@ -107,6 +107,19 @@ def _make_fake_connect():
 
 
 class PostgresStoreTests(unittest.TestCase):
+    def test_read_transactions_end_even_on_failure(self):
+        conn = _make_fake_connect()("unused")
+        store = PostgresStore("unused", connect=lambda _: conn)
+        self.addCleanup(store.close)
+        before = conn.commits
+        store.counts()
+        self.assertGreater(conn.commits, before)
+        with mock.patch.object(_FakePgCursor, "execute", side_effect=RuntimeError("read failed")):
+            with self.assertRaisesRegex(RuntimeError, "read failed"):
+                store.counts()
+        self.assertEqual(conn.rollbacks, 1)
+        store.counts()
+
     def test_open_store_selection_and_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
             db = Path(tmp) / "a.db"
@@ -128,8 +141,21 @@ class PostgresStoreTests(unittest.TestCase):
         self.assertIsInstance(pg, PostgresStore)
         pg.close()
 
-        with self.assertRaises(ValueError):
+        with self.assertRaises(ValueError) as error:
             open_store(database_url="mysql://u:p@localhost/jugaad")
+        self.assertNotIn("u:p@", str(error.exception))
+
+    def test_startup_does_not_print_database_url(self):
+        from jugaad.service import serve
+        with mock.patch("jugaad.service.open_store") as factory, mock.patch(
+            "jugaad.service.create_server"
+        ) as server, mock.patch("sys.stderr") as stderr:
+            factory.return_value.database_url = "postgresql://u:p@localhost/jugaad"
+            server.return_value.server_address = ("127.0.0.1", 8000)
+            serve()
+            output = "".join(call.args[0] for call in stderr.write.call_args_list)
+            self.assertIn("PostgreSQL", output)
+            self.assertNotIn("u:p@", output)
 
     def test_postgres_missing_psycopg_raises_actionable_error(self):
         with mock.patch.dict("sys.modules", {"psycopg": None}):

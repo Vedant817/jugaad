@@ -275,14 +275,14 @@ class PostgresStore(_SQLStore):
             try:
                 cur.execute(sql, params)
                 out = cur.fetchone() if fetch == "one" else cur.fetchall() if fetch == "all" else None
-                if commit:
-                    self._conn.commit()
+                # Psycopg starts a transaction even for SELECT. Each call owns
+                # the connection only until this lock is released.
+                self._conn.commit()
                 return out
             except Exception as exc:
-                if commit:
-                    self._conn.rollback()
-                    if exc.__class__.__name__ in ("UniqueViolation", "IntegrityError"):
-                        raise DuplicateKeyError(str(exc)) from exc
+                self._conn.rollback()
+                if commit and exc.__class__.__name__ in ("UniqueViolation", "IntegrityError"):
+                    raise DuplicateKeyError(str(exc)) from exc
                 raise
             finally:
                 cur.close()
@@ -305,5 +305,5 @@ def open_store(
             return PostgresStore(url, connect=pg_connect)
         if url.startswith("sqlite:///"):
             return Store(url[len("sqlite:///"):])
-        raise ValueError(f"unsupported JUGAAD_DATABASE_URL scheme: {url!r}")
+        raise ValueError("unsupported JUGAAD_DATABASE_URL scheme")
     return Store(db_path or os.environ.get("JUGAAD_DB") or "jugaad.db")

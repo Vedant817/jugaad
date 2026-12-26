@@ -38,6 +38,7 @@ from .explanation import (
     explain_conflict,
     explain_diff,
     explain_receipt,
+    interpret_answer,
     localize_with_sarvam,
     resolve_from_answer,
 )
@@ -318,6 +319,13 @@ class JugaadService:
                 from .verifier import resolve_conflict
 
                 desired = prism_info["decision"]
+                try:
+                    local_choice = interpret_answer(answer)
+                except ClarificationError:
+                    # Prism can still handle speech outside the local cue list.
+                    local_choice = None
+                if local_choice is not None and local_choice != desired:
+                    raise ClarificationError("Prism and the local answer disagree. Please clarify again.")
                 matches = [
                     rid
                     for rid, val in ((conflict.rule_a, conflict.value_a), (conflict.rule_b, conflict.value_b))
@@ -979,7 +987,7 @@ def create_server(service: JugaadService, host: str = "127.0.0.1", port: int = 8
 
 def serve(host: str = "127.0.0.1", port: int = 8000, db_path: str | None = None) -> None:
     store = open_store(db_path)
-    target = getattr(store, "database_url", None) or getattr(store, "path", "jugaad.db")
+    target = "PostgreSQL" if getattr(store, "database_url", None) else store.path
     service = JugaadService(store=store)
     server = create_server(service, host, port)
     print(f"JUGAAD service on http://{host}:{server.server_address[1]}  (store: {target})", file=sys.stderr)

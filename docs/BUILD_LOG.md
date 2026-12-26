@@ -308,3 +308,12 @@ remain **UNVERIFIED** pending a fresh `SARVAM_API_KEY`):
   - `PYTHONIOENCODING=utf-8 PYTHONPATH=src .venv/Scripts/python.exe -m unittest tests.test_samvaad_bundle tests.test_multilingual_stack` → exit 0 (`Ran 21 tests in 1.265s — OK`)
   - Demo byte-check: `.venv/Scripts/python.exe -m jugaad.cli demo` to temp file vs `examples/demo-output.txt` → `DEMO_BYTE_MATCH` (6922 bytes both)
 - **UNVERIFIED:** actual Samvaad import of these artifacts and any live voice call through Samvaad — no `SARVAM_API_KEY`/Samvaad account is available in this environment and none was provided. Only the HTTPS tool contract behind the bundle is verified above.
+
+## 2026-12-26 — Hackathon and AiPrise follow-up
+
+- P2-12. Nine of ten refusal regression cases failed before the punctuation and negative-cue fix. All ten now pass. Disagreement between Prism and a recognized local answer returns 422 and leaves the conflict open. The disagreement regression uses a mocked Prism response.
+- P1-8. Added ten fresh extraction examples and a separate paired clarification evaluator. See [evaluation §3.20](EVALUATION.md#320-clarification-safety-and-fresh-evaluation-inputs-2026-12-26) for denominators, commands and live limits.
+- P1-4. Checked 135 KYB boundary combinations with the fixture policy. The full demo still covers replay and one delivery.
+- P1-6. Removed connection URLs from startup and invalid-scheme messages. End PostgreSQL transactions on successful reads and roll back failed reads before releasing the lock. A fake connection reproduced the missing commit. `python -m unittest tests.test_postgres_store tests.test_durability` exited 0 with 8 tests OK after the change. Compose configuration validated. PostgreSQL boot remains UNVERIFIED (Docker engine unavailable).
+- P11. [Safety walkthrough](evidence/teach-back.mp4) uses six edited offline browser captures. The browser returned 422 for an unclear answer, suppressed the Sunday notification on correction and restored the conflict on Undo with zero dispatches. FFprobe reported 30 seconds and 667,493 bytes.
+- `python scripts/run_tests.py --suite all` exited 0 with 25/25 modules passing in 80.17s before the final PostgreSQL transaction change. The CLI demo matched all 6,922 archived bytes.
