@@ -705,3 +705,83 @@ Takeaways for JUGAAD:
    object; OhoMed scans a prescription into a spoken explanation.
    JUGAAD's ≤30s demo should open on its messiest bill/photo/voice
    input and close on the checked, confirmed, undoable state.
+
+## Run — 2026-12-26 19:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 18 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, newest
+2026-12-25 10:09 IST — unchanged since the 18:03 IST run, i.e. no new wall
+submissions. Skipped/updates only: @AnbalaganMannan secret-number mode
+(a Bulbul update to the Tamil-numbers game logged at 17:10 IST), Saath
+five-post thread updates (@Blackmamba0517, seed-logged: a different voice
+for each of 11 languages, a letter draft where nothing goes out on its
+own, a post-call summary, and Dost disclosing it is an AI in its first
+line), TagCheck say-your-script-aloud update (@DeeExchang17812,
+seed-logged), BachatBol ₹40-chai update (@MRTAG08, logged 13:11 IST),
+designer-meme video with no project (@anxshka), photo-only "Charts look
+good" post (@anujsuteri, previously skipped), and a slow-Sunday
+"I'm building" announcement naming no app (@praveenax). No ads,
+giveaways, or @Vedant817 posts logged (own launch post seen and skipped).
+
+### New on X Latest (2026-12-26)
+
+- **Jambavan / on-the-line call** (unnamed, @hprasad98) — https://x.com/hprasad98/status/2136818375657672763
+  — Hanuman could cross the ocean but had forgotten; Jambavan reminded
+  him, so this one stays on the call while you do the things you put
+  off; made-up story, real replies; live domain shown truncated as
+  …on-the-line-production.up.railway.app. Products: unstated in post.
+  Pattern: mythic reminder character + stays-on-call accountability,
+  56s video-led post.
+- **Unstuck (Mac voice)** (@KamaleshAI) — https://x.com/KamaleshAI/status/2136817698827100473
+  — "Hey Unstuck, open Notes" and it opens Notes on the Mac; Saaras
+  hears it, Sarvam-105B decides what to do, Bulbul answers out loud.
+  Products: Saaras, Sarvam-105B, Bulbul. Pattern: "One sentence, three
+  models" pipeline named in the post, image-led. Distinct from
+  @Himanshi2111's Unstuck logged at 14:03 IST.
+- **Kitaab Club** (@kushjain_17) — https://x.com/kushjain_17/status/2136815096915734704
+  — snap a highlighted book page, keep the line, ask for it later by
+  voice; "Tell me what's missing", 12 features in 2 days, 22+ Indian
+  languages. Products: Sarvam AI (unspecified in post). Pattern:
+  snap-in → voice recall, feature/language counts, audience-gap ask
+  as the CTA.
+- **Touchless-screen intents** (unnamed, @beingambrish0) — https://x.com/beingambrish0/status/2136814611026575612
+  — someone talking to a screen they can't touch might be giving an
+  order, asking a question, or just have the TV on; Sarvam 105B sorts
+  each utterance into one of 14 intents and writes the reply in a
+  single call. Folded post (https://x.com/beingambrish0/status/2136814532676997514):
+  ten languages shouldn't mean ten translation bills — Sarvam
+  Translate plus a per-language cache translates each line once,
+  however often it is used, with backoff on 429s. Products: Sarvam
+  105B, Sarvam Translate. Pattern: single-call intent sorting +
+  translate-once cache as a cost trick, GIF-led pair.
+- **Kal Karunga** (@rookiie7) — https://x.com/rookiie7/status/2136814579938410966
+  — Day-2: say a task in Tanglish or Hinglish, Sarvam hears it and
+  speaks a reminder in your own language; today it learned 10 Indian
+  languages; GitHub repo linked. Products: unstated in post (Sarvam,
+  generic). Pattern: codemix input → own-language spoken reminder,
+  Day-2 language-count expansion with the repo in the post.
+
+Takeaways for JUGAAD:
+
+1. **The pipeline is now told as one sentence.** @KamaleshAI's "One
+   sentence, three models" (Saaras hears → 105B decides → Bulbul
+   answers) and @beingambrish0's 14-intent single 105B call both name
+   the routing in the post itself. JUGAAD's launch post/demo should
+   carry one arrow-line for its own pipeline and show one utterance
+   visibly routed (order vs question vs ignore) before the confirm.
+2. **Translate-once caching and codemix-in/own-language-out are
+   cost/onboarding claims, not adjectives.** @beingambrish0 translates
+   each line once per language with 429 backoff; Kal Karunga takes a
+   Tanglish/Hinglish task and speaks the reminder back in the user's
+   own language across 10 languages. JUGAAD's onboarding should show
+   the messy codemix input kept as-is, each reply labelled by language,
+   and a repeated line served without a second bill.
+3. **Stay-with-you loops and snap-in recall make the artefact the
+   demo.** @hprasad98's Jambavan stays on the call while you do the
+   put-off thing (56s, made-up story / real replies); Kitaab Club
+   snaps a highlighted page and answers for it later by voice.
+   JUGAAD's ≤30s demo should open on its messiest bill/photo/voice
+   input and close on the checked, confirmed, undoable state, with
+   the live link in the post.
