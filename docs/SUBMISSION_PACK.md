@@ -109,7 +109,7 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 - [ ] Track: Resolution 05 — Stop Procrastinating
 - [ ] Repo (public): https://github.com/Vedant817/jugaad
 - [ ] Live demo: https://jugaad-eight.vercel.app
-- [ ] Videos: live UI walkthrough (13s) `releases/download/v0.1.0/jugaad-live-walkthrough.mp4` + offline CLI (73s) `jugaad-offline-walkthrough.mp4`; release page: https://github.com/Vedant817/jugaad/releases/tag/v0.1.0
+- [ ] Videos: guided demo (10s, live “Start the demo” flow — witness → one question → verified clean → receipt) `releases/download/v0.1.0/jugaad-guided-demo.mp4` + live UI walkthrough (13s) `releases/download/v0.1.0/jugaad-live-walkthrough.mp4` + offline CLI (73s) `jugaad-offline-walkthrough.mp4`; release page: https://github.com/Vedant817/jugaad/releases/tag/v0.1.0
 - [ ] Pitch deck: `docs/JUGAAD_PITCH_DECK.pdf` (also on release) · Judge entry: `docs/JUDGE_BRIEF.md`
 - [ ] Products (10, official names): Sarvam 105B · Token Factory · Sarvam Prism · Saaras · Bulbul · Dictate · Mayura / Sarvam Translate · Document AI · Voice Agents · Content Studio (do NOT claim Cowork — no public API)
 - [ ] Languages: 10 Indian + Hinglish + en-IN (see `/languages`)

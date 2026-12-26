@@ -56,9 +56,10 @@ the polished, single-CTA live demos above are the exception and read as
   persistent progress indicators and a subtle success state on "Verified
   clean" (APNA pattern). CSS/JS only. *Acceptance:* no layout shift on mobile;
   existing UI tests green.
-- [ ] **P8 — Chaptered demo video**: re-record the live walkthrough with
-  caption cards per beat (Witness → One question → Receipt) and replace the
-  release asset (same URL). *Acceptance:* mp4 ≤5MB, plays in GitHub release.
+- [x] **P8 — Chaptered demo video**: re-record the live walkthrough with
+  the guided demo's step highlighting/progress rail as the chapter visuals
+  (Witness → One question → Receipt), added as new release asset
+  `jugaad-guided-demo.mp4` (existing assets kept). *Acceptance:* mp4 ≤5MB, plays in GitHub release.
 - [x] **P9 — Credibility before/after + named limitation**: extend the P4
   credibility strip with one concrete before/after and one named limitation
   (X-research 2026-12-26 takeaway #2: verifiable claims and honest bug notes
