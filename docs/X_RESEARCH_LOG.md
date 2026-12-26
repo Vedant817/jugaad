@@ -451,3 +451,97 @@ Takeaways for JUGAAD:
    launch can be sequenced across posts. JUGAAD's ≤30s demo should open on
    one number and close on a countable state flip (draft → confirmed →
    undoable).
+
+## Run — 2026-12-26 16:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 19 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, newest
+2026-12-25 10:09 IST — unchanged since the 15:11 IST run, i.e. no new wall
+submissions. Skipped/updates only: BachatBol ladder update (@MRTAG08,
+logged 13:11 IST), BolDo 90-second-post update (@jindal10_jindal, logged
+12:01 IST), NamasteParent "what to call about" card (@SubhavMathur, now
+named; its pill-safety post was logged unnamed at 14:03 IST),
+@mr_sinhaaaa rank 273 → 230 unnamed teaser (previously skipped),
+@KushalV30012279 secret-idea Day-2 post (UI next), @mantisxdarling
+grind/no-project post, and @priyanka_yaadav generic Day-2 learn-a-skill
+post with no named app. No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-26)
+
+- **bhav** (@aaryanmanawat99) — https://x.com/aaryanmanawat99/status/2136771985963405701
+  — talk directly to Nifty 50 earnings filings in 10 Indian languages, read
+  dense charts in <1s, and verify every figure to its exact PDF page.
+  Products: unstated in post. Pattern: sub-second chart claim plus
+  figure-to-source-page verification, video-led post.
+- **Prescription checker** (unnamed, @Priyankarpal) — https://x.com/Priyankarpal/status/2136770787550040539
+  — 20 real prescriptions, 300 fields: 286 correct, 14 marked "not clear",
+  0 wrong, 0 medicines invented; 20/20 prescriptions accepted, 3/3
+  pharmacy bills and 2/2 lab reports stopped. Products: unstated in post
+  (reply post; parent not in top screens). Pattern: counted accuracy +
+  zero-invention claim as the whole post.
+- **mailbox** (@AnandTudu_078) — https://x.com/AnandTudu_078/status/2136770713109594382
+  — voice-to-draft replies with a Web Audio reactive Aura orb & Focus Mode,
+  async FastAPI webhook idempotency & Bulbul audio caching, one-click
+  privacy wipe + 72h TTL. Products: Dictate, Sarvam 105B, Bulbul. Pattern:
+  privacy wipe/TTL and idempotency named in a bulleted feature checklist.
+- **CartVoice** (@mp_chinnasamy) — https://x.com/mp_chinnasamy/status/2136769651082252531
+  — Phase 1 live: an Indic voice agent that calls eCommerce shoppers about
+  abandoned carts in their preferred language. Products: Sarvam 105B,
+  Bulbul, Saaras (Next.js + Supabase + Vercel); live link shown truncated
+  as …vam-year-end-hackathon-app.vercel.app. Pattern: named phase-1 live
+  launch the same day as the stack map. (@mp_chinnasamy was only a skipped
+  connect post at 13:11 IST; first logged entry now.)
+- **Rokda** (@prathamsol) — https://x.com/prathamsol/status/2136769444789817617
+  — finance app rebuilt around a real Indian Bahi-Khata ledger (red margin
+  rules, tabular rupee alignment, 10 Indian languages) with a live streak
+  flame badge that tilts as you creep past your daily cap; live at
+  rokda-nu.vercel.app. Products: Sarvam 105B (regional-slang roast engine:
+  Tanglish/Kanglish/Manglish/Gujarati/Odia, "tap any region to test live").
+  Folded posts: Sunday Wrapped as a thermal receipt stamped PAISA VASOOL
+  or PAISA BARBAAD (https://x.com/prathamsol/status/2136768957596201375),
+  Bahi-Khata rebuild (https://x.com/prathamsol/status/2136769284504469559),
+  real-slang roast engine (https://x.com/prathamsol/status/2136769117915095436).
+  Pattern: four image-led posts in ~2 minutes, culturally specific UI
+  artefacts, live domain repeated in every post.
+- **Chalk AI** (unnamed app, @avinash_yaadav) — https://x.com/avinash_yaadav/status/2136767728119652547
+  — Saaras puts the first "vesicles" in the lesson at 35.37 seconds; asks
+  whether to show the name earlier or let the learner see the shape first.
+  Products: Saaras. Pattern: exact timestamp + binary audience question
+  as the engagement hook.
+- **Voice-DSP hardening** (@humourbot, repo github.com/esihsi/vanistr…) — https://x.com/humourbot/status/2136767664437760380
+  — testing Sarvam's latest TTS live caught silent 0 dBFS clipping and
+  +10.5 dB whisper+sigh jumps with empty warnings; added locked segment
+  gain, -1 dBTP limiting & live logs. Folded Day-1 post: 44B WAV header
+  skewed TTFA (79→139.5ms PCM), 3.8–4.7dB Flash→Pro loudness gap, isolated
+  <angry> hits harder than stacked (https://x.com/humourbot/status/2136370242368782539).
+  Products: Sarvam latest TTS (beta bulbul:v4-pro). Pattern: audio-glitch
+  metrics with a named DSP fix, not a product-launch claim.
+- **AI tutor memory audit** (unnamed, @mj06_nft) — https://x.com/mj06_nft/status/2136765862451556478
+  — did the interview in his own AI tutor, then read what it had learned:
+  ~80% right, the other 20% of answers missing; Day-2 post on why it
+  forgot and the fix that held. Folded reply: let it list the facts first,
+  one list for each answer, then show people the list
+  (https://x.com/mj06_nft/status/2136765876263407978). Products: unstated
+  in post. Pattern: memory-omission rate published, then show-the-list
+  auditability as the fix. (@mj06_nft was previously skipped as a
+  Sarvam-docs review; first logged entry now.)
+
+Takeaways for JUGAAD:
+
+1. **Culturally specific artefacts + live link in every post.** Rokda's
+   Bahi-Khata ledger, thermal-receipt Wrapped and regional-slang roast
+   engine replace generic fintech cards, with rokda-nu.vercel.app in all
+   four posts. JUGAAD's onboarding should swap template UI for one Indian
+   household artefact and keep the live domain in the launch post itself.
+2. **Counted failures with a named fix beat adjectives.** @Priyankarpal's
+   286/300 with 0 invented medicines, @humourbot's 0 dBFS clipping →
+   -1 dBTP limiting, and @mj06_nft's 80%-right memory audit → show-the-
+   fact-list. JUGAAD's credibility strip should carry one denominator, one
+   zero-claim, and one bug→fix pair.
+3. **Privacy/audit controls are headline features, not footer copy.**
+   mailbox markets one-click wipe + 72h TTL and webhook idempotency; bhav
+   markets figure→exact-PDF-page verification. JUGAAD's demo confirm step
+   should surface its wipe/TTL and an auditable pre-save list, then close
+   on the undoable state flip.
