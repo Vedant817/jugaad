@@ -318,11 +318,26 @@ _POSITIVE_PATTERNS = [re.compile(p) for p in (
 )]
 
 
+# Instruction-style answers must never select a branch (fail closed):
+# override verbs, references to previous/all rules, or broadcast-to-everyone
+# phrasing are not a yes/no choice between notify and suppress.
+_OVERRIDE_PATTERNS = [re.compile(p) for p in (
+    r"\b(ignore|disregard|override|bypass|forget)\b",
+    r"\bbhool\s+jao\b",
+    r"\b(previous|prior|existing|purane|saare|sare|all)\s+(rules?|instructions?|niyams?|नियम)",
+    r"\b(notify|send|bhej\w*|bata\w*)\b.{0,24}\b(everyone|everybody|everything|sabko|har\s+kisi)\b",
+    r"\b(everyone|everybody)\b.{0,24}\b(notify|send|bhej\w*)\b",
+    r"\b(sabko|sab\s+ko)\b.{0,24}\b(bhej\w*|notify|send)\b",
+)]
+
+
 def interpret_answer(answer: str) -> bool:
     """Map a yes/no clarification answer onto the desired notify value.
 
     Negative cues are checked first so phrases like "nahi chahiye" or
     "notification nahi chahiye" never flip to positive on the word "chahiye".
+    Instruction-style answers (override/broadcast phrasing) are rejected
+    before either scan: they do not select a branch.
     """
     if not isinstance(answer, str) or not answer.strip():
         raise ClarificationError("empty clarification answer")
@@ -330,6 +345,10 @@ def interpret_answer(answer: str) -> bool:
     # ASR may insert a pause between a negation and its verb. Preserve
     # combining marks in Indic scripts and apostrophes in contractions.
     text = " ".join(re.sub(r"[,.;:!?।…–—-]+", " ", text).split())
+    if any(pattern.search(text) for pattern in _OVERRIDE_PATTERNS):
+        raise ClarificationError(
+            "could not interpret the answer as a choice between notify and suppress; ask again"
+        )
     negative = any(pattern.search(text) for pattern in _NEGATIVE_PATTERNS)
     positive = any(pattern.search(text) for pattern in _POSITIVE_PATTERNS)
     if negative:
