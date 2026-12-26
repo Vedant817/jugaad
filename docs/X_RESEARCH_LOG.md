@@ -1238,3 +1238,140 @@ Takeaways for JUGAAD:
    77 of 128 silent answers fixed by forcing do+say at 0.2s cost.
    JUGAAD's credibility strip should carry one denominator, one
    stamped verdict, and one bug→workaround pair.
+
+## Run — 2026-12-27 01:12 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 35 unique post
+URLs incl. thread replies and quoted embeds (one X tab, group
+`x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 118 posts, newest
+2026-12-25 10:09 IST (@ChandanaMu84801, logged 12:01 IST) — unchanged
+since the 00:03 IST run, i.e. no new wall submissions. Skipped/updates
+only: paper playground 10+-language update (@Kcodess, logged 22:03 IST;
+only Hindi/English speaker-checked, "dm what sounds wrong"), Kissa 3D
+room updates (@SandeepanNandi, logged 13:11 IST: room keeps the language
+it was remembered in with English underneath, a five-step README click
+path reproducing the core mechanic in ~1 minute plus a demo shot list,
+and a 19s live-link demo at kissa-sage.vercel.app/demo — describe a
+courtyard in Hindi, keep it, undo it), Parley language/coach/photo GIF
+updates (@0xSwastikBiswas, logged 20:04 IST), Docket Catch-up and
+mobile one-tap updates (@QubitSuperposed, seed-logged), unnamed
+cooking/voice-cloning post with UI effort and #job/#connect
+(@Pure_prathamesh), "Do IT" Day-2 polishing post with no
+pitch/product text (@ChinmayBoradee), reply-only uncle jokes with no
+parent pitch visible (@zugzwangworld), and a "Krisha" coming-soon
+teaser (@AntrikshNarang1). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **CutCheck** (@rohitpatill01) — https://x.com/rohitpatill01/status/2136908783393939851
+  — your health insurer cut your claim; CutCheck checks every cut
+  against your own policy and shows the proof on the real pages, in 11
+  languages; live at cutcheck-seven.vercel.app. Products: unstated in
+  post. Pattern: grievance question as the hook, "real run on the live
+  site" 15s video-led post with the live domain in the tweet.
+- **Grandma's Voicemail** (@Justyn_FX) — https://x.com/Justyn_FX/status/2136904376404918664
+  — Day-3: Instant Voice Cloning is live, 4-chunk relays speak in a
+  cloned voice across Indian languages; reply hook and Warmth Ledger
+  next. Folded quoted Day-2 post: speaker_gender wired end-to-end so
+  Hindi verb agreement and Bulbul voices flip cleanly (Male/Female),
+  4-chunk relays run with logs, seam cleanup next
+  (https://x.com/Justyn_FX/status/2136668132559237310). Products:
+  Bulbul, voice cloning (unspecified in post). Pattern: cloned-voice
+  relay shipped Day-3 with the gender-agreement wiring named as the
+  Day-2 proof; first logged entry now.
+- **Mempa** (@shwetkm) — https://x.com/shwetkm/status/2136901841237725340
+  — voice-first AI reading agent that helps you finish what you start,
+  against tools that summarise articles you never read; thread top
+  post wires 6 Sarvam APIs at mempa.online/readloop
+  (https://x.com/shwetkm/status/2136902569301869033). Folded replies:
+  saaras:v4 nails live Hinglish/Indic code-mixing mid-sentence,
+  bulbul:v4-flash sounds warm with low latency, sarvam-prism (~44ms,
+  0 output tokens) grades recall, sarvam-vision parses dense PDFs
+  (https://x.com/shwetkm/status/2136902956901716437); builder feedback
+  asks for short-lived browser tokens for saaras:v4 WS STT (no custom
+  relay), stricter JSON/tool-calling on sarvam-105b, and a unified
+  schema/speaker list across bulbul:v3/v4-flash
+  (https://x.com/shwetkm/status/2136903055824335210). Products: Saaras
+  v4, Sarvam 105B, Bulbul v4-flash, Prism, Vision — 6 APIs claimed.
+  Pattern: origin pitch + wired-stack thread with per-product
+  observations and a named API-feedback list.
+- **Coding game with Bittu** (unnamed, @ayush__64) — https://x.com/ayush__64/status/2136902254649397440
+  — a coding game where your knowledge powers the world: write and run
+  real code, build your village, teach Bittu with your voice, unlock
+  raids by proving you understand, awaken Sagar. Products: unstated
+  in post. Pattern: five-item feature checklist with named characters
+  (Bittu, Sagar) as the whole pitch, no live link shown.
+- **Pakka** (@siddzzzzzzz) — https://x.com/siddzzzzzzz/status/2136900425832132810
+  — officially live, built solo with all 11 Sarvam products, private
+  per-browser sessions and green CI; "watching an idea actually run on
+  someone else's phone". Folded thread: an 18-case Hinglish/Bengali
+  Prism eval at 94.4% accuracy, 0 false positives on polite filler
+  ("haan yaar pakka milte hain"), ~80ms warm latency
+  (https://x.com/siddzzzzzzz/status/2136900824945348988); tested around
+  family, an AI that interrupts dinner with "kab aur kaha?" gets turned
+  off, so Pakka stays quiet unless addressed and handles "raat ko" /
+  "shaam ko" naturally
+  (https://x.com/siddzzzzzzz/status/2136900623329333307); product
+  philosophy — Pakka drafts, schedules and prepares the first step,
+  but you still hit send, pay manually, and can't snooze exams or bills
+  (https://x.com/siddzzzzzzz/status/2136900931262492689). Products: all
+  11 Sarvam products (unspecified in main post), Prism. Pattern:
+  live-launch post carried by a counted eval, a family-room failure
+  lesson and a human-only irreversible-steps rule.
+- **Rishta Vaani** (domain-named, @Nikzzz055) — https://x.com/Nikzzz055/status/2136900074697597425
+  — tested the app as Nani: buttons so big she couldn't see the
+  messages; now it looks like the chat apps she knows — bubbles, a
+  smaller mic in the middle, text still big enough to read; live at
+  rishta-vaani.onrender.com. Folded: two dated translation bugs
+  published with before/after ("Ananya says good." → "Ananya says, well
+  done."; "How are you son?" → "How are you, Annu? Okay?"), closing
+  "Better, not perfect."
+  (https://x.com/Nikzzz055/status/2136899787098337722). Products:
+  unstated in post. Pattern: elder-persona test drove a named UI
+  redesign, bugs published as corrected pairs.
+- **Maya** (@jayadithyx16) — https://x.com/jayadithyx16/status/2136896900964159864
+  — an Android voice agent for English and Tanglish (Stop
+  Procrastinating track): say "Hey Maya" to set timers, skip YouTube
+  feeds, or confirm WhatsApp drafts by voice. Products: unstated in
+  post. Pattern: anti-scroll hook with three concrete voice jobs, the
+  WhatsApp-draft confirm named as one of them.
+- **Apna Circuit** (@ManjeetPathak06) — https://x.com/ManjeetPathak06/status/2136895391799107880
+  — "Stock tip aaya, saath mein payment request bhi? Pehle check
+  karo": paste the message and Sarvam Prism looks for 11 signs of
+  investment fraud, showing the exact words that give it away; live
+  at apna-circuit-tau.vercel.app/check. Products: Sarvam Prism.
+  Pattern: paste-a-scam gate with the incriminating words quoted back,
+  live check URL in the post.
+- **GullyLingo pause A/B** (@Ibrahimsultan__) — https://x.com/Ibrahimsultan__/status/2136894900482560489
+  — same Hindi question, same answer, sound on: trimming only the
+  quiet tail of the question makes the reply start 1.25 seconds
+  sooner; "Which pause feels more natural? Try both in GullyLingo"
+  (xibbax.github.io/GullyLingo/…, truncated in post). Products:
+  unstated in post. Pattern: one-variable audio A/B with a timed
+  latency delta as the whole post.
+
+Takeaways for JUGAAD:
+
+1. **Judge-ready in about a minute, tested as the elder.** Kissa's
+   update ships a five-step README click path plus a shot list
+   ("a judge should not need a tutorial") and a 19s live-link demo;
+   Rishta Vaani redesigned its UI after testing as Nani (bubbles,
+   smaller mic, still-large text) and Pakka runs live on someone
+   else's phone. JUGAAD's demo/onboarding should carry a ≤5-step
+   click path, a shot list, and one elder-persona fix.
+2. **Quiet unless addressed, humans own the irreversible step.**
+   Pakka stays quiet unless addressed after failing at the family
+   dinner table, and its rule is draft/schedule by voice but you hit
+   send and pay manually — exams and bills can't be snoozed; its
+   Prism gate carries 94.4% on 18 cases with 0 false positives.
+   JUGAAD's demo should show one interruption refused and one
+   irreversible action left to the human, with the gate's denominator.
+3. **Audio behaviour is measured, not claimed.** GullyLingo's trimmed
+   quiet tail moves the reply 1.25s sooner in a sound-on A/B;
+   Grandma's Voicemail wires speaker_gender so Hindi agreement flips
+   with the Bulbul voice; Mempa cites Prism at ~44ms / 0 output tokens
+   for recall grading. JUGAAD's demo should carry one latency or
+   pause number and label each reply's language/voice, keeping
+   codemix input as-is.
