@@ -558,6 +558,17 @@ class UiAssetAndServingTests(unittest.TestCase):
             self.assertEqual(strip.count(phrase), 1)
             self.assertEqual(html.count(phrase), 1)
 
+        # T10 (X-research 2026-12-26 20:04 takeaway #1): one demotion-with-
+        # numbers segment appended after the Saaras segment (BUILD_LOG P2-12:
+        # Prism disagreement returns 422 and leaves the conflict open).
+        demotion = "Prism disagreement → 422, conflict stays open"
+        saaras_segment = "Saaras REST ≤30s/clip → split or Batch (≤2h)"
+        self.assertIn(demotion, strip)
+        self.assertEqual(strip.count(demotion), 1)
+        self.assertEqual(html.count(demotion), 1)
+        self.assertLess(strip.index(saaras_segment), strip.index(demotion))
+        self.assertTrue(strip.endswith(demotion))
+
         self.assertIn(".credibility-strip", css)
         mobile_css = css[css.rindex("@media (max-width: 640px)"):]
         self.assertIn(".credibility-strip", mobile_css)

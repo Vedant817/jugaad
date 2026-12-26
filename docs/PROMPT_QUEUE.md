@@ -180,6 +180,17 @@ the polished, single-CTA live demos above are the exception and read as
   ("Limits": REST `POST /speech-to-text` max 30 seconds per request; Batch
   up to 2 hours/file, 20 files/job).
 
+- [x] **T10 — Prism disagreement demotion segment in credibility strip**: one
+  appended credibility-strip segment ("Prism disagreement → 422, conflict stays
+  open") after the Saaras segment; frontend copy only, no backend behaviour
+  changes. Source: X-research 2026-12-26 20:04 takeaway #1 (guardrails
+  published as demotions with numbers — Spiik/Antakshri pattern). Wording
+  verified by `docs/BUILD_LOG.md` P2-12 ("Disagreement between Prism and a
+  recognized local answer returns 422 and leaves the conflict open") and
+  `tests.test_service::test_prism_cannot_override_explicit_refusal`. Context
+  only (not a strip claim): parent-verified 390px overflow = 0
+  (`scrollWidth == innerWidth` at 390px, 2026-12-26).
+
 ## Daily external actions (not agent-autonomous)
 
 - Day-2..5 posts from `docs/SUBMISSION_PACK.md` (agent prepares; posting needs
