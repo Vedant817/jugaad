@@ -1429,3 +1429,76 @@ Takeaways for JUGAAD:
    language-switching thesis (@Syanx24) and a design-tool opinion —
    none carried a named app with a demo or live link. JUGAAD's post
    should lead with its named artefact and live URL, thesis second.
+
+## Run — 2026-12-27 03:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 118 posts,
+byte-identical (md5 `933b071792bdf026dd8182968bc0994b`) to the 02:03 IST
+fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801, logged
+12:01 IST), unchanged since the 02:03 IST run, i.e. no new wall
+submissions. Skipped/updates only: Blurt "one more fix" update
+(@waheed_hanzalah, Blurt logged 00:03 IST), Apna Circuit screenshot
+update (@ManjeetPathak06, logged 01:12 IST; Sarvam Vision + Prism,
+2–3s on test screenshots), SMRITI five-post update cluster
+(@paramssandhu, logged 12:01 IST: 15s one-take live film opening in
+~2s vs 4s that morning, full Tamil UI incl. error messages — 308
+lines into ten languages, "Enter" read as "enter your data" then
+short strings fixed — librarian empty-hands fix via a Sarvam Cowork
+agent returning three real Gujarati lokkatha books, camera learning
+to step back with all 52 scenes checked, and a 2-minute origin film),
+Bujila Day-3 Assamese voice-model question (@_bikramjeet, logged
+00:03 IST; emotions is where it breaks, 2:25 video), Vakta (same URL
+logged 02:03 IST), "Have you all joined?" announcement
+(@SuvamoyBuilds, previously skipped), language-switching manifesto
+with no named app (@Syanx24, previously skipped), Docket DM-selling
+post (@QubitSuperposed, seed-logged), GullyLingo meter-hint update
+(@Ibrahimsultan__, logged 01:12 IST), GODFIN #66 leaderboard post
+(@NaraharikripaM, logged 13:11 IST), Sarvam Cowork design opinion
+with no project (@tantrumsofsadhu, previously skipped), Paper
+Playground BTS video (@Kcodess, logged 22:03 IST), Parley auto-driver
+scenario (@0xSwastikBiswas, logged 20:04 IST), and CutCheck (same URL
+logged 01:12 IST). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Kutumb** (@Pure_prathamesh) — https://x.com/Pure_prathamesh/status/2136933161095532736
+  — test call over LiveKit Cloud: from the moment a speaker stops to
+  the listener hearing it translated in the speaker's cloned voice,
+  2.8s for the first sentence, 2.2s after; next, move the agent to
+  Mumbai. Products: unstated in post (voice cloning unspecified;
+  LiveKit Cloud is the call infra). Pattern: counted end-to-end
+  latency, first sentence vs subsequent, as the whole post.
+  (@Pure_prathamesh was previously skipped as an unnamed post at
+  01:12 IST; first logged entry now.)
+- **Scope Creep** (@thisissdhruv) — https://x.com/thisissdhruv/status/2136924669173493814
+  — "everyone's building AI agents that make calls for you — i built
+  one that calls you": negotiate with HR, stand up to your boss, ask
+  out your crush, or convince your desi dad, all in Hinglish; live at
+  scope-creep-three.vercel.app. Products: unstated in post (Sarvam
+  accounts tagged on the media). Pattern: reversal hook (the agent
+  calls *you*) with a named job list, live domain in the post, 34s
+  video-led post.
+
+Takeaways for JUGAAD:
+
+1. **Latency is now a counted pair, not an adjective.** Kutumb
+   publishes 2.8s for the first sentence and 2.2s after it on a live
+   test call; SMRITI's update claims opening in ~2s against 4s that
+   morning, and Apna Circuit's screenshot reads take 2–3s. JUGAAD's
+   demo/post should carry one cold-vs-warm end-to-end number measured
+   on screen.
+2. **Localise the chrome and publish the string bug.** SMRITI's
+   update switches *all* of it to Tamil, even error messages, while
+   admitting 105B rendered "Enter" as "enter your data" across its
+   308 lines into ten languages until the short ones were fixed.
+   JUGAAD onboarding should localise buttons/errors too and show one
+   corrected short-string case with its count.
+3. **Reversal hook + live domain + short video in the post itself.**
+   Scope Creep opens on the reversal ("calls you", not "calls for
+   you"), names Hinglish jobs, and puts scope-creep-three.vercel.app
+   and a 34s video in the tweet. JUGAAD's launch post should lead
+   with its one job/reversal, the live URL, and a ≤30s demo closing
+   on the checked, confirmed, undoable state.
