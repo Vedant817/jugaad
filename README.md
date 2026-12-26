@@ -220,7 +220,7 @@ All endpoints and model IDs below come from `docs.sarvam.ai` pages (verified 202
 | 6 | **Token Factory** | `gemma4`, `embeddinggemma-2` | `POST /v2/chat/completions`, `POST /v2/embeddings` | Cross-model consensus check via Z3 `semantic_diff` + duplicate embeddings | Contract-tested offline (live pending key) |
 | 7 | **Dictate** | `dictate-v1` | `POST /v2/dictate` | Clean formatted multi-rule dictation (maps Odia `od-IN` → `or-IN`) | Contract-tested offline (live pending key) |
 | 8 | **Document AI** | `sarvam-vision-v1` | `POST /doc-ai/v1/job/parse` | Parse printed/handwritten shop policy sheets into ordered blocks | Contract-tested offline (live pending key) |
-| 9 | **Voice Agents (Samvaad)** | HTTPS API tools | `GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*` | OpenAPI 3.1 tool adapter & blueprint so Samvaad delegates correctness to Z3 | Tested over HTTP with optional bearer token |
+| 9 | **Voice Agents (Samvaad)** | HTTPS API tools | `GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*` | OpenAPI 3.1 tool adapter & blueprint so Samvaad delegates correctness to Z3; production import bundle in `examples/samvaad/` | Tested over HTTP with optional bearer token; bundle + live HTTPS contract verified by `scripts/verify_samvaad_bundle.py` (actual Samvaad import UNVERIFIED — no key/account) |
 | 10 | **Content Studio (Dubbing)** | Dubbing API | `POST /dubbing/jobs`, `GET /dubbing/jobs/{id}` | Dub rule-briefing videos & walkthroughs into 10 Indian langs (`+ en-IN, as-IN`, `od-IN → or-IN`, `editor_flow=false`) | Contract-tested offline (live pending key) |
 
 *(Honest omission: `Cowork` is a hosted web workspace with no standalone public REST API in `docs.sarvam.ai`, so it is not claimed or wired.)*

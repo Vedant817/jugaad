@@ -1,0 +1,153 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "JUGAAD Deterministic Policy Tools",
+    "version": "0.1.0",
+    "description": "HTTPS API tools for Sarvam Voice Agents (Samvaad). The agent orchestrates conversation only; JUGAAD compiles, proves conflicts with Z3, asks witness-based clarifications, and executes conflict-free policies with durable receipts."
+  },
+  "servers": [
+    {
+      "url": "https://jugaad-eight.vercel.app"
+    }
+  ],
+  "paths": {
+    "/agent/tools/compile-and-verify": {
+      "post": {
+        "operationId": "jugaad_compile_and_verify",
+        "summary": "Compile spoken rules and formally verify conflicts with Z3",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "utterances"
+                ],
+                "properties": {
+                  "utterances": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "lang": {
+                    "type": "string",
+                    "default": "hi-Latn"
+                  },
+                  "parser": {
+                    "type": "string",
+                    "enum": [
+                      "fixture",
+                      "sarvam"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Compiled fingerprint, Z3 analysis, and localized witness question(s)"
+          },
+          "422": {
+            "description": "Parse or schema compile failure (fail-closed)"
+          }
+        }
+      }
+    },
+    "/agent/tools/clarify": {
+      "post": {
+        "operationId": "jugaad_clarify_conflict",
+        "summary": "Apply user's yes/no answer to the boundary witness conflict and re-verify",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "fingerprint",
+                  "answer"
+                ],
+                "properties": {
+                  "fingerprint": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "lang": {
+                    "type": "string",
+                    "default": "hi-Latn"
+                  },
+                  "use_prism": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rewritten conflict-free program fingerprint and re-analysis"
+          },
+          "422": {
+            "description": "Ambiguous or unreadable answer (re-ask user)"
+          }
+        }
+      }
+    },
+    "/agent/tools/execute": {
+      "post": {
+        "operationId": "jugaad_execute_policy",
+        "summary": "Dry-run or execute a conflict-free policy with an idempotent receipt",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "fingerprint",
+                  "event",
+                  "state"
+                ],
+                "properties": {
+                  "fingerprint": {
+                    "type": "string"
+                  },
+                  "event": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "object"
+                  },
+                  "dry_run": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "idempotency_key": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic receipt and verbatim explanation"
+          },
+          "409": {
+            "description": "Blocked because program still has unresolved conflicts"
+          }
+        }
+      }
+    }
+  }
+}
