@@ -911,3 +911,106 @@ Takeaways for JUGAAD:
    ends on shout-the-lie → send-your-own-lie. JUGAAD's launch post should
    carry the live URL and a ≤30s demo that opens on its messiest input
    and closes on the checked, confirmed, undoable state.
+
+## Run — 2026-12-26 21:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, newest
+2026-12-25 10:09 IST (top post @ChandanaMu84801, logged 12:01 IST) —
+unchanged since the 20:04 IST run, i.e. no new wall submissions.
+Skipped/updates only: BachatBol ten-sticks update (@MRTAG08, logged
+13:11 IST), Undiyal 21-payments update (@Dineshd05451865, logged
+17:10 IST), Jambavan checkpoint-2 update (@hprasad98, logged 19:11 IST;
+now Prism decides when he speaks), Chalk AI now-named draw-the-answer
+update (@avinash_yaadav, logged unnamed at 16:03 IST), Readro vague
+Day-2 update with no pitch/product specifics (@the_madhankumar),
+unnamed bank-plan pitch fragment (@NeelakandanNC, previously skipped
+handle), and unnamed scam-call-simulator announcement with no
+demo/product/media (@Manvinder0987). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-26)
+
+- **Sasayaku** (@ArenaOfGods_) — https://x.com/ArenaOfGods_/status/2136849676863447206
+  — asked his voice agent for a tongue twister in a whisper and it
+  actually whispered it; a voice agent that saves your to-dos when you
+  just say them. Products: Saaras, Sarvam 105B, Sarvam's latest TTS.
+  Pattern: delivery behaviour as the demo (14s video); folded post
+  (https://x.com/ArenaOfGods_/status/2136849199102886200): no OpenVINO
+  Sarvam-30B existed, so he made one, 128 GB down to 17.8 GB on his
+  Intel AI PC, Hugging Face linked.
+- **Parakh** (@defnotutkarsh) — https://x.com/defnotutkarsh/status/2136849558852579584
+  — most freshers never get a reply, ghosted by keyword filters before
+  anyone hears them, and hiring teams can't call 300 resumes either;
+  Parakh gives every applicant a fair voice screen, live at
+  parakh-voice.vercel.app. Products: 5 Sarvam APIs, incl. Bulbul v4
+  call opener (quoted Day-1 post
+  https://x.com/defnotutkarsh/status/2136495056433582491: paste a JD,
+  drop candidate PDFs, Hinglish/regional voice screens). Pattern:
+  fairness/ghosting hook over a paste-JD + drop-PDFs onboarding,
+  44s video-led post with the live domain in the tweet.
+- **Textbook-vs-classroom Hindi** (unnamed, @suyash_w) — https://x.com/suyash_w/status/2136849278845038872
+  — one science line translated into Hindi two ways: textbook
+  ("प्रकाश संश्लेषण से पौधे अपना भोजन बनाते हैं") vs classroom
+  codemix ("Photosynthesis से plants अपना food बनाते हैं"); "Only one
+  is how your teacher actually talked." Products: unstated in post.
+  Pattern: register A/B as the whole content, 51s sound-on video.
+- **Akshara** (@vishal__0604) — https://x.com/vishal__0604/status/2136846801336758330
+  — launching soon: a universal reading engine turning any book or
+  research paper into Read · Comic · Listen, synced to the exact same
+  paragraph across Web & Mobile. Products: unstated in post.
+  Pattern: tri-format, paragraph-synced reading claim carried by a
+  15s video-led teaser, launching-soon status stated in the post.
+- **KARKA** (@ashubrothaaa46) — https://x.com/ashubrothaaa46/status/2136846766633054447
+  — behind its 3D language-learning experience: 5 Sarvam AI
+  integrations, 170 automated tests passed, Supabase Edge Function,
+  real-time speaking feedback, positional environmental audio; code
+  linked. Products: 5 Sarvam integrations (unspecified in this post),
+  Document AI and Mayura (folded post
+  https://x.com/ashubrothaaa46/status/2136843530803003591: a restaurant
+  menu becomes the language teacher — Scan & Learn with Document AI +
+  instant Mayura translation, 30s video). Pattern: behind-the-build
+  checklist with a test count, everyday text as the learning input.
+- **Goldy** (@oikantik_basu) — https://x.com/oikantik_basu/status/2136846714955063375
+  — "Abhi time kya hai?" / "এখন কটা বাজে?" — Goldy now answers both
+  using your phone's clock; stuck on a sentence in your book, Sarvam
+  105B puts it in simpler words and Bulbul reads the explanation
+  aloud; live at goldenskaraoke.in. Products: Sarvam 105B, Bulbul.
+  Pattern: device-grounded clock answer instead of a model-guessed
+  time, simplify-then-read-aloud loop, live domain in the post.
+- **Pukaar** (@404priyanshu) — https://x.com/404priyanshu/status/2136846339657130112
+  — AI has spent years answering questions; its next frontier is
+  making the calls we put off: an AI consumer advocate for India,
+  starting with electricity complaints. "Less chatting. More doing."
+  Products: unstated in post. Pattern: one named vertical (electricity
+  complaints) with the call-making job as the hook, 15s video-led post.
+- **DevAtlas** (@JAjayakumar8574) — https://x.com/JAjayakumar8574/status/2136843168679354830
+  — Day-2 fix: Sarvam 105B truncated Kannada replies due to reasoning
+  token limits; increased token budget, switched to plain-text
+  parsing, and added 503 voice fallback + audio retry; live at
+  devatlas-three.vercel.app, code linked. Products: Sarvam 105B.
+  Pattern: named regional-language truncation bug → budget/parsing
+  fix + voice fallback, live and repo in the post (reply post; parent
+  not in the top screens).
+
+Takeaways for JUGAAD:
+
+1. **Register and grounding now beat "multilingual" adjectives.**
+   @suyash_w's textbook-vs-classroom codemix A/B (51s), Goldy's
+   phone-clock answer instead of a guessed time, and DevAtlas's
+   Kannada truncation fix all show the language actually handled.
+   JUGAAD's demo should keep its codemix input as-is, ground one
+   field in the source file/device, and carry one named limit + fix.
+2. **Delivery behaviour is demoable proof.** Sasayaku's agent
+   actually whispers the tongue twister on camera (14s); KARKA turns
+   a menu photo into the lesson (30s). JUGAAD's ≤30s demo should end
+   on one observable delivery trait or state flip — heard, not just
+   claimed — before the checked, confirmed, undoable close.
+3. **Counted build proof + live link in the tweet itself.** KARKA
+   carries 170 automated tests, 5 integrations and its repo; Parakh
+   puts parakh-voice.vercel.app under a fairness hook in a 44s video;
+   Pukaar names one vertical job (electricity-complaint calls) in
+   15s. JUGAAD's launch post should carry the live URL, one job, and
+   one counted proof, with the repo second.
