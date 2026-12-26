@@ -1014,3 +1014,69 @@ Takeaways for JUGAAD:
    Pukaar names one vertical job (electricity-complaint calls) in
    15s. JUGAAD's launch post should carry the live URL, one job, and
    one counted proof, with the repo second.
+
+## Run — 2026-12-26 22:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 12 unique post
+URLs incl. quoted-post embeds (one X tab, group `x-research`, closed
+after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+byte-identical (md5 `f312c614e35f24db0a10d2a49fb9308a`) to the 20:02 IST
+fetch — unchanged since the 21:11 IST run, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST), i.e. no new wall submissions.
+Skipped/updates only: @Manvinder0987's scam-call-simulator improvement
+list (previously skipped unnamed announcement at 21:11 IST; now a 46s
+video over the quoted post), Aangan slogan update (@illeeche, logged
+18:03 IST), MatterWright preview-before-build update (@aryagupta_ag,
+logged 20:04 IST), DhanSense bills/SpendGuard/CSV-preview update
+(@akshatgupta010, logged 14:03 IST), and Unstuck
+engineering-locked/first-feature update (@Himanshi2111, logged
+14:03 IST). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-26)
+
+- **paper playground** (@Kcodess) — https://x.com/Kcodess/status/2136861767796195646
+  — Day-2 update: now hears paper names right, marks your explain-back
+  better, plus a 2027 resolution plan; video shows where your voice
+  goes in Tamil, Bengali, Telugu and Hindi. Products: unstated in post.
+  Pattern: two named hearing/marking fixes carried by a 1:37 voice-path
+  video.
+- **YT Video Support / UI Revamp** (unnamed app, @ShubhamDananna4) — https://x.com/ShubhamDananna4/status/2136858948137591106
+  — clips and plays the video that matters most, then ask and deep
+  dive to understand it; folded post three minutes earlier: a UI revamp
+  moving away from just a text box
+  (https://x.com/ShubhamDananna4/status/2136858430891811233). Live at
+  samjhao-yzrt.onrender.com in both posts. Products: unstated in post.
+  Pattern: feature post + UI-revamp pair within minutes, live domain
+  repeated in every post, 47s + 30s videos.
+- **DeciBell** (@redcode333) — https://x.com/redcode333/status/2136858871650263383
+  — a gym-resolution app launching for 2027; join the waitlist at
+  decibell-smoky.vercel.app. Products: unstated in post (no feature
+  detail given). Pattern: waitlist-first launch, live domain and
+  launch-year hook in the post, 13s video.
+- **Sarvam Ekam oral motor exercises** (unnamed app, @anishxsharma) — https://x.com/anishxsharma/status/2136858602388525064
+  — 2nd-checkpoint 15s demo, YouTube linked; the video is titled
+  "SARVAM EKAM ORAL MOTOR EXERCISES (SOME) Module". Products: unstated
+  in post text (Sarvam in the module name). Pattern: checkpoint demo
+  carried by an off-post YouTube link instead of an embedded video.
+
+Takeaways for JUGAAD:
+
+1. **Preview-before-save and named corrections are the update genre.**
+   @Kcodess now "hears paper names right, marks your explain-back
+   better"; MatterWright's update shows new size, board and cost
+   before changing anything; DhanSense previews CSV imports before
+   saving. JUGAAD's demo should show its pre-save check and one named
+   hearing/marking correction, not only a clean success run.
+2. **Paired posts with the live domain in every post.** @ShubhamDananna4
+   posts YT Video Support and a UI revamp three minutes apart, both
+   carrying samjhao-yzrt.onrender.com; DeciBell opens its waitlist
+   domain in the tweet. JUGAAD's launch should sequence feature +
+   UI/demo posts minutes apart, with the live URL in each.
+3. **Moving away from the textbox is itself a headline.** The UI
+   revamp post sells "away from just a text box" as the Day-2 change,
+   and @Kcodess's video traces where the voice goes across four
+   languages. JUGAAD onboarding/demo should open on its messiest
+   input artefact with the voice path visible, and close on the
+   checked, confirmed, undoable state.
