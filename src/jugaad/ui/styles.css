@@ -1251,4 +1251,82 @@ textarea {
   .credibility-strip {
     font-size: 0.75rem;
   }
+
+  .manual-progress li {
+    font-size: 0.78rem;
+    padding: 0.2rem 0.55rem;
+  }
+}
+
+/* Manual step progress rail + verified-clean success state (P7).
+   Pill colours reuse the guided-demo .demo-progress li.is-active/.is-done
+   rules; transitions are opacity/colour only and the global
+   prefers-reduced-motion block above disables them. */
+.manual-progress li {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+.manual-progress li[data-state="complete"]::before {
+  content: "✓ ";
+}
+
+.step-state-pill {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-line);
+  background: var(--surface-tint);
+  color: var(--muted);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.step-state-pill[data-step-state="current"] {
+  background: var(--indigo-soft);
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.step-state-pill[data-step-state="complete"] {
+  background: var(--emerald-bg);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+}
+
+.ledger-card.is-step-current {
+  border-color: var(--indigo);
+}
+
+.ledger-card.is-step-complete {
+  border-color: var(--emerald-border);
+}
+
+.clean-banner {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.clean-banner.is-verified-clean {
+  animation: verified-clean-in 220ms ease both;
+}
+
+.ledger-card.is-verified-clean {
+  border-color: var(--emerald-border);
+}
+
+.rail-badge {
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+@keyframes verified-clean-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

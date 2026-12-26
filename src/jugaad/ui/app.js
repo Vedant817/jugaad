@@ -118,7 +118,8 @@
     questionAudioUrl: null,
     receiptAudioUrl: null,
     demoRunning: false,
-    demoCancelled: false
+    demoCancelled: false,
+    diffDone: false
   };
 
   const $ = (id) => document.getElementById(id);
@@ -408,6 +409,7 @@
     const progress = $("conflictProgress");
 
     if (!state.analysis || state.stale) {
+      clean.classList.remove("is-verified-clean");
       setHidden(empty, false);
       empty.textContent = state.stale
         ? "Rules were edited. Compile & Verify to check the updated policy with Z3."
@@ -426,12 +428,14 @@
 
     if (conflicts.length === 0 && dead.length === 0) {
       setHidden(card, true);
+      clean.classList.add("is-verified-clean");
       setHidden(clean, false);
       setHidden(progress, true);
       $("cleanSummary").textContent = state.lastResolution
         ? `Resolved by preferring ${state.lastResolution}. Z3 proved no conflicts remain.`
         : "Z3 proved your rules do not overlap with opposing actions. Ready to test or execute below.";
     } else if (conflicts.length > 0) {
+      clean.classList.remove("is-verified-clean");
       setHidden(clean, true);
       setHidden(card, false);
       const c = conflicts[0];
@@ -447,6 +451,7 @@
         setHidden(progress, true);
       }
     } else {
+      clean.classList.remove("is-verified-clean");
       setHidden(clean, true);
       setHidden(card, true);
       setHidden(progress, true);
@@ -536,7 +541,72 @@
     $("railResolution").textContent = state.lastResolution ? `Preferred ${state.lastResolution}` : "None yet";
   }
 
+  // -- Manual step progress (P7) -------------------------------------------
+  // States derive from the same state compileAndAnalyze()/applyClarification()
+  // /runExecute() already maintain; renderManualProgress() is hooked into
+  // renderReceipt(), which every one of those paths (and markStale via
+  // renderAll) already calls. The first incomplete step is "current".
+
+  function manualStepStates() {
+    const conflicts = state.analysis ? (state.analysis.conflicts || []).length : 0;
+    const dead = state.analysis ? (state.analysis.dead_rules || []).length : 0;
+    const receipt = state.lastReceiptResult && state.lastReceiptResult.receipt;
+    const complete = {
+      rules: Boolean(state.program && state.fingerprint && !state.stale),
+      check: Boolean(state.program && state.fingerprint && !state.stale && state.analysis && conflicts === 0 && dead === 0),
+      run: Boolean(receipt && !receipt.dry_run && !state.receiptStale),
+      diff: Boolean(state.diffDone)
+    };
+    const states = {};
+    let seenCurrent = false;
+    for (const key of ["rules", "check", "run", "diff"]) {
+      if (complete[key]) {
+        states[key] = "complete";
+      } else if (!seenCurrent) {
+        states[key] = "current";
+        seenCurrent = true;
+      } else {
+        states[key] = "upcoming";
+      }
+    }
+    return states;
+  }
+
+  function renderManualProgress() {
+    const states = manualStepStates();
+    const stateLabel = { complete: "Complete", current: "Current", upcoming: "Upcoming" };
+    document.querySelectorAll("[data-manual-step]").forEach((el) => {
+      const st = states[el.getAttribute("data-manual-step")] || "upcoming";
+      el.dataset.state = st;
+      el.classList.toggle("is-done", st === "complete");
+      el.classList.toggle("is-active", st === "current");
+      if (st === "current") {
+        el.setAttribute("aria-current", "step");
+      } else {
+        el.removeAttribute("aria-current");
+      }
+    });
+    const cardMap = { rules: "step1Card", check: "step2Card", run: "step3Card", diff: "step4Card" };
+    const badgeMap = { rules: "step1State", check: "step2State", run: "step3State", diff: "step4State" };
+    for (const key of Object.keys(cardMap)) {
+      const st = states[key];
+      const card = $(cardMap[key]);
+      if (card) {
+        card.classList.toggle("is-step-complete", st === "complete");
+        card.classList.toggle("is-step-current", st === "current");
+      }
+      const badge = $(badgeMap[key]);
+      if (badge) {
+        badge.dataset.stepState = st;
+        badge.textContent = stateLabel[st];
+      }
+    }
+    const step2Card = $("step2Card");
+    if (step2Card) step2Card.classList.toggle("is-verified-clean", states.check === "complete");
+  }
+
   function renderReceipt() {
+    renderManualProgress();
     const empty = $("receiptEmpty");
     const card = $("receiptCard");
     const badge = $("receiptModeBadge");
@@ -1056,6 +1126,8 @@
         old: { session: "hinglish_resolved_5000" },
         new: { session: "marathi_edit_resolved_8000" }
       });
+      state.diffDone = true;
+      renderManualProgress();
       if (data.report && data.report.equivalent) {
         showInlineFeedback(out, "Equivalent: Z3 proved both policies behave identically on every valid state.", false);
       } else {

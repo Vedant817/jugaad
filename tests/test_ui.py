@@ -385,6 +385,66 @@ class UiAssetAndServingTests(unittest.TestCase):
 
         self.assertIn(".exec-consent-note", css)
 
+    def test_persistent_manual_step_progress_and_verified_clean_success(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # Persistent manual rail above Step 1, reusing the guided-demo pill
+        # styling classes; always visible (no hidden attribute).
+        rail = '<ol id="manualProgress" class="demo-progress manual-progress" aria-label="Step progress">'
+        self.assertIn(rail, html)
+        self.assertLess(html.index(rail), html.index('id="step1Card"'))
+        self.assertEqual(html.count('data-manual-step="'), 4)
+        for step, label in (
+            ("rules", "Step 1 · Rules"),
+            ("check", "Step 2 · Check &amp; resolve"),
+            ("run", "Step 3 · Test &amp; run"),
+            ("diff", "Step 4 · Semantic diff"),
+        ):
+            self.assertIn(f'data-manual-step="{step}"', html)
+            self.assertIn(label, html)
+        self.assertIn('data-manual-step="rules" data-state="current" class="is-active"', html)
+
+        # Per-card state pills, one per manual step card.
+        for badge_id in ("step1State", "step2State", "step3State", "step4State"):
+            self.assertIn(f'id="{badge_id}" class="step-state-pill"', html)
+        self.assertLess(html.index('id="step1Card"'), html.index('id="step1State"'))
+        self.assertLess(html.index('id="step1State"'), html.index('id="step2Card"'))
+        self.assertLess(html.index('id="step4State"'), html.index('id="receiptRailCard"'))
+
+        # State derivation + rendering hooks driven by existing flow state:
+        # compiled (program/fingerprint, not stale), verified clean (no
+        # conflicts/dead rules), committed non-dry receipt, completed diff.
+        self.assertIn("function manualStepStates()", js)
+        self.assertIn("function renderManualProgress()", js)
+        self.assertIn("renderManualProgress();", js)
+        self.assertIn("el.dataset.state = st;", js)
+        self.assertIn("badge.dataset.stepState = st;", js)
+        self.assertIn("state.diffDone = true;", js)
+        self.assertIn("state.program && state.fingerprint && !state.stale", js)
+        self.assertIn("!receipt.dry_run && !state.receiptStale", js)
+        # Hooked from renderReceipt, which compile/clarify/execute already call.
+        receipt_start = js.index("function renderReceipt()")
+        self.assertIn("renderManualProgress();", js[receipt_start:receipt_start + 120])
+
+        # Verified-clean success treatment on the existing clean banner +
+        # Step 2 card, toggled by the existing renderAnalysis clean branch.
+        self.assertIn('clean.classList.add("is-verified-clean")', js)
+        self.assertIn("is-verified-clean", js)
+
+        # CSS: rail/step pills reuse demo-progress colours; success fade is
+        # opacity-based and covered by the existing reduced-motion rule.
+        self.assertIn(".manual-progress", css)
+        self.assertIn(".step-state-pill", css)
+        self.assertIn(".clean-banner.is-verified-clean", css)
+        self.assertIn("@keyframes verified-clean-in", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        mobile_css = css[css.rindex("@media (max-width: 640px)"):]
+        self.assertIn(".manual-progress li", mobile_css)
+
     def test_rejects_unknown_or_traversal_ui_paths(self):
         for bad_path in ("/ui/missing.js", "/ui/../service.py", "/ui/index.html"):
             status, _, body = self._request(bad_path)

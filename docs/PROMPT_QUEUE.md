@@ -52,7 +52,7 @@ the polished, single-CTA live demos above are the exception and read as
   server until you press Execute; receipts are stored locally; replay is
   idempotent" microcopy by the Execute button + README limits alignment.
   *Acceptance:* copy matches actual service behavior (verify in `service.py`).
-- [ ] **P7 — Step progress rail + success micro-interactions**: Steps 1–4 get
+- [x] **P7 — Step progress rail + success micro-interactions**: Steps 1–4 get
   persistent progress indicators and a subtle success state on "Verified
   clean" (APNA pattern). CSS/JS only. *Acceptance:* no layout shift on mobile;
   existing UI tests green.

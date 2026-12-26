@@ -94,11 +94,20 @@
         <div id="thingsToTryStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
       </section>
 
+      <!-- MANUAL STEP PROGRESS (P7): persistent rail, states driven by renderManualProgress() -->
+      <ol id="manualProgress" class="demo-progress manual-progress" aria-label="Step progress">
+        <li data-manual-step="rules" data-state="current" class="is-active">Step 1 · Rules</li>
+        <li data-manual-step="check" data-state="upcoming">Step 2 · Check &amp; resolve</li>
+        <li data-manual-step="run" data-state="upcoming">Step 3 · Test &amp; run</li>
+        <li data-manual-step="diff" data-state="upcoming">Step 4 · Semantic diff</li>
+      </ol>
+
       <!-- STEP 1: RULES -->
       <section id="step1Card" class="ledger-card" aria-labelledby="step1Heading">
         <div class="card-head">
           <div>
             <span class="step-badge">Step 1</span>
+            <span id="step1State" class="step-state-pill" data-step-state="current">Current</span>
             <h2 id="step1Heading">Speak or write your rules</h2>
           </div>
           <div class="preset-row" role="group" aria-label="Offline fixture presets">
@@ -209,6 +218,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
         <div class="card-head">
           <div>
             <span class="step-badge">Step 2</span>
+            <span id="step2State" class="step-state-pill" data-step-state="upcoming">Upcoming</span>
             <h2 id="step2Heading">Check &amp; resolve conflict</h2>
           </div>
           <span id="conflictProgress" class="meta-pill" hidden></span>
@@ -287,6 +297,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
         <div class="card-head">
           <div>
             <span class="step-badge">Step 3</span>
+            <span id="step3State" class="step-state-pill" data-step-state="upcoming">Upcoming</span>
             <h2 id="step3Heading">Test &amp; run safely</h2>
           </div>
           <div class="preset-row" role="group" aria-label="Test shopkeeper scenarios">
@@ -353,6 +364,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
         <div class="card-head">
           <div>
             <span class="step-badge">Step 4</span>
+            <span id="step4State" class="step-state-pill" data-step-state="upcoming">Upcoming</span>
             <h2 id="step4Heading">Prove what changed (semantic diff)</h2>
           </div>
           <div class="preset-row">
