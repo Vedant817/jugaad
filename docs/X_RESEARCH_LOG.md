@@ -1884,3 +1884,87 @@ Takeaways for JUGAAD:
    with no quoted task or outcome. JUGAAD's posts should quote
    its messiest real input and close on the checked, confirmed,
    undoable result, not on an AI-powered label.
+
+## Run — 2026-12-27 13:15 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 18 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+12:44/12:45 IST fetches — newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), unchanged since
+the 12:45 IST run, i.e. no new wall submissions. Skipped/updates
+only: RepBolo four-post cluster (@anurag_s00, logged 14:03 IST on
+2026-12-26 — "Sirf 30 minute hain" plan-shrinks post, per-reply
+model/latency "shows its work" post, 60-kilo-holds-until-clean post
+(105B reads, rules pick the number), and the named coach "Josh"
+card/PR post), Tamil street-word game update (@kelashikvenkat,
+logged 13:11 IST on 2026-12-26), BachatBol string-length update
+(@MRTAG08, logged 13:11 IST on 2026-12-26), baxi one-minute
+everything video (@abhishiv17, logged 13:11 IST on 2026-12-26),
+Vakta built post (@saipy_10, logged 02:03 IST today), OhoMed Day-3
+update (@DebiprasadSena, logged 18:03 IST on 2026-12-26; 135 labels
+tested, 118 matched instantly), paper playground five-rungs
+explainer (@Kcodess, logged 22:03 IST on 2026-12-26), Asset Saathi
+scenario post (@kamaljaiswal, logged 12:01 IST on 2026-12-26), and
+Unstuck Mac three-bugs update (@KamaleshAI, logged 19:11 IST on
+2026-12-26; wait/check-the-board-then-say-done fix). No ads,
+giveaways, or @Vedant817 posts logged (own post seen and skipped).
+
+### New on X Latest (2026-12-27)
+
+- **Awaaz Relay** (@APrashun) — https://x.com/APrashun/status/2137091450081091754
+  — live and tested with a synthetic question: Saaras caught Papa's
+  words, he typed "Haan Papa, kal subah milte hain", checked the
+  Hindi and heard Bulbul say it back; live at
+  awaaz-relay-eight.vercel.app/app. Products: Saaras, Bulbul.
+  Pattern: synthetic-question test with a typed check before the
+  heard read-back. Folded post: a base64-audio upload bug in the
+  Sarvam SDK found while testing speech input, PR #41 opened with a
+  fix and regression test checked with mocked requests
+  (https://x.com/APrashun/status/2137089805402218702).
+- **GRIT** (@yapologistx) — https://x.com/yapologistx/status/2137091437527482874
+  — "health advice, proven on you": voice logging in 10 Indian
+  languages; deterministic Bayesian two-week body tests (zero LLM
+  math); bilingual doctor briefs via a read-only MCP server.
+  Products: Saaras, Bulbul. Pattern: three-bullet stack map with a
+  deterministic-math claim and a read-only guardrail, image-led post.
+- **Dose Call** (domain-named, @dibbayajyoti) — https://x.com/dibbayajyoti/status/2137090822923591819
+  — "thinking of taking care of your parents with claude? thank me
+  later": preview live at preview-5tqt--dose-call.amplify.app, 27s
+  video. Products: unstated in post text ("claude" in the hook;
+  Sarvam tagged). Pattern: domain-led parents-care hook, the video
+  carries the pitch, no feature list in the text. (@dibbayajyoti was
+  previously skipped as an unnamed "Project Demo" video with no
+  pitch at 12:44/12:45 IST today; first logged entry now.)
+- **Hisab AI voice lab** (@erhiteshkumar) — https://x.com/erhiteshkumar/status/2137087874113916934
+  — asks Tamil, Telugu, Bengali, Gujarati, Kannada and Punjabi
+  speakers for their ears: hear four short lines in two hidden AI
+  voices, pick the one that fits the mood; no sign-up, at
+  rehearsal.hisabai.in/#voicelab. Products: unstated in post (two
+  hidden AI voices; Sarvam tagged). Pattern: blind voice A/B that
+  recruits native ears, no-sign-up onboarding as the whole post.
+
+Takeaways for JUGAAD:
+
+1. **An upstream fix with a regression test is a linkable claim.**
+   Awaaz Relay's folded post opens Sarvam SDK PR #41 (base64 decode
+   before upload) checked with mocked requests, and GRIT pairs a
+   zero-LLM-math Bayesian test claim with read-only MCP briefs.
+   JUGAAD's credibility strip should name its deterministic step and
+   carry one bug→fix/test line, not "powered by Sarvam".
+2. **Blind A/B with no sign-up turns the first run into the test.**
+   Hisab's voice lab asks for ears, hides the two voices, and needs
+   no account to pick a mood fit. JUGAAD onboarding/demo should let
+   a first-time user make one real choice on its messiest input
+   before any sign-up, closing on the checked, confirmed, undoable
+   state.
+3. **Type-check first, hear second — and show the work per turn.**
+   Awaaz Relay types the Hindi, checks it, then hears Bulbul read
+   it back (synthetic test declared in the post); RepBolo's update
+   (logged project) now shows under every reply which models
+   handled the turn and how long each took. JUGAAD's demo should
+   keep the transcript, model/language labels and one latency on
+   screen through the confirm step, and name demo data honestly.
