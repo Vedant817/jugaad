@@ -2386,3 +2386,91 @@ Takeaways for JUGAAD:
    question. JUGAAD's credibility strip/demo should carry one
    replayable failing case with its count, one sample-input path
    that needs no mic, and never re-ask a fact already in the source.
+
+## Run — 2026-12-27 18:05 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected; first tab detached when the
+debugging bar was dismissed, retry opened one tab, group
+`x-research`, closed after reading) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 12 unique
+posts, plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+17:11 IST fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 17:11 IST run,
+i.e. no new wall submissions. Skipped/updates only: Tolu quotes
+update (@yashvt9404, logged 16:04 IST today; ₹34,000 vs ₹39,000 to
+move a 2BHK, the "cheaper" mover ends ₹7,000 more for the same job,
+tolu.ringback-cloud.workers.dev/quotes/, 26s video), Awaaz Relay
+offline test (@APrashun, logged 13:15 IST today; hospital Wi-Fi
+drop — Tamil and large text back after reload, last draft gone,
+show-text works offline, speech needs internet), Shloka Tutor
+old-spellings update (@PratyTech, logged 15:11 IST on 2026-12-26;
+महाबीर taught explicitly so STT writing modern महावीर does not
+mark a right answer wrong), Kutumb voice-clone avatar update
+(@Pure_prathamesh, logged 03:11 IST today; avatar resembling your
+cloned voice, usable as profile pic, 10s video), Kal Se Pakka
+Day-3 post (@VivekGoudAdula, Mummy logged 14:03 IST today; "she
+can see me, hear me, understands my excuses", photo), BoloCircuit
+leaderboard #156 of 6,427 / top 2.5% post (@ITS_Divyansh_u, logged
+15:11 IST on 2026-12-26), two no-project build-lesson posts
+(@aka_mr_black, first appearance; 1M-context fill-to-20% lesson
+and an AI-mistakes/tool-choice doc-reading post, truncated as
+rendered), and an "almost there....." photo teaser
+(@haseethvardhan, previously skipped). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Samvaad** (@Devansh61437261) —
+  https://x.com/Devansh61437261/status/2137164828083138901
+  — Day 1: customers send voice notes in their language, owners
+  reply in theirs, and the reply goes back as voice; GitHub
+  linked (github.com/Kingslayer843/…, truncated in post).
+  Products: Saaras, Sarvam 105B, Bulbul. Pattern: own-language
+  in → own-language out, with the reply returned as voice rather
+  than text; repo in the tweet, photo-led. Distinct from Samvaad
+  (@OneAutumnMaple, logged 20:04 IST on 2026-12-26).
+- **System-design viva** (unnamed, @priyanka_yaadav) —
+  https://x.com/priyanka_yaadav/status/2137164706196652247
+  — explain one system design out loud, then answer "What
+  happens if this part breaks?"; get stuck here, not in the
+  interview; live at systemviva.onrender.com. Products:
+  unstated in post. Pattern: two-beat spoken drill (explain,
+  then failure-mode follow-up) with the live domain in the
+  post. (@priyanka_yaadav was previously skipped as a generic
+  Day-2 learn-a-skill post with no named app at 16:03 IST on
+  2026-12-26; first logged entry now.)
+- **Chintu teacher-help** (@Vrushali0988) —
+  https://x.com/Vrushali0988/status/2137164193254277455
+  — "Teacher help" today: slower questions, simpler words, two
+  choices, or the adult explains while Chintu waits; photo-led.
+  Products: unstated in post. Pattern: kid-paced mode menu
+  (pace / simplify / two-choice / adult takes over) posted as
+  the day's feature slice; first appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **Run the offline test on camera and publish what survives.**
+   Awaaz Relay (update) drops hospital Wi-Fi mid-use: Tamil and
+   large text come back after reload, the last draft is gone,
+   show-text works offline and speech needs internet — named in
+   the post with the live link. JUGAAD's demo/credibility strip
+   should include one disconnect/reload beat stating exactly
+   what survives and what is lost, draft included.
+2. **Never mark a right answer wrong for a spelling variant.**
+   Shloka Tutor (update) teaches the old महाबीर spellings after
+   spotting that STT writes modern महावीर and the app would
+   mark the Chalisa's own word wrong. JUGAAD's codemix
+   normalisation should keep the user's exact name/wording
+   through the confirm step and offer a corrected variant,
+   not silently overwrite it.
+3. **Close the loop in the same medium, at the listener's
+   pace.** @Devansh61437261's Samvaad sends the reply back as
+   voice in the owner's own language, not as a transcript;
+   Chintu's teacher-help offers slower questions, simpler
+   words, two choices, or an adult explaining while the child
+   waits. JUGAAD's read-back/confirm step should play in the
+   user's language and pace, with a simpler/two-choice mode
+   offered before the family member has to speak.
