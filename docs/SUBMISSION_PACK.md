@@ -109,7 +109,7 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 - [ ] Track: Resolution 05 — Stop Procrastinating
 - [ ] Repo (public): https://github.com/Vedant817/jugaad
 - [ ] Live demo: https://jugaad-eight.vercel.app
-- [ ] Videos: guided demo (10s, live “Start the demo” flow — witness → one question → verified clean → receipt) `releases/download/v0.1.0/jugaad-guided-demo.mp4` + live UI walkthrough (13s) `releases/download/v0.1.0/jugaad-live-walkthrough.mp4` + offline CLI (73s) `jugaad-offline-walkthrough.mp4`; release page: https://github.com/Vedant817/jugaad/releases/tag/v0.1.0
+- [ ] Videos: ₹1 threshold challenge (25s, captioned — Owner Inbox) `releases/download/v0.1.0/JUGAAD-one-rupee.mp4` + guided demo (10s, live “Start the demo” flow) `releases/download/v0.1.0/jugaad-guided-demo.mp4` + live UI walkthrough (13s) `releases/download/v0.1.0/jugaad-live-walkthrough.mp4` + offline CLI (73s) `jugaad-offline-walkthrough.mp4`; release page: https://github.com/Vedant817/jugaad/releases/tag/v0.1.0
 - [ ] Pitch deck: `docs/JUGAAD_PITCH_DECK.pdf` (also on release) · Judge entry: `docs/JUDGE_BRIEF.md`
 - [ ] Products (10, official names): Sarvam 105B · Token Factory · Sarvam Prism · Saaras · Bulbul · Dictate · Mayura / Sarvam Translate · Document AI · Voice Agents · Content Studio (do NOT claim Cowork — no public API)
 - [ ] Languages: 10 Indian + Hinglish + en-IN (see `/languages`)
@@ -140,3 +140,24 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 - D3-4: https://x.com/Vedant817/status/2137085312660898233
 - D3-5: https://x.com/Vedant817/status/2137085378574377024
 - Fresh 10-product leaderboard update also submitted 2026-12-27 (video = guided-demo mp4).
+
+---
+
+## 7. Day 4 Post Drafts (fire Dec 28 after 00:00 IST, ≤280 chars & all 3 tags verified)
+
+**D4-1 (attach `JUGAAD-one-rupee.mp4` from release `v0.1.0`):**
+> Change one number — ₹5,000 → ₹8,000 — and which shop reminders vanish? Try the ₹1 probe live on JUGAAD: 6 ledger rows, 4→1 follow-ups, 0 duplicates, nothing sent. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**D4-2 (Samvaad HMAC + simulated trace):**
+> Samvaad Voice Agents adapter hardened: OpenAPI 3.1 (3 tools) + on_start/on_end webhooks with HMAC-SHA256 Sarvam-Signature, 300s replay check & local trace simulator. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**D4-3 (Managed Agents / Cowork platform client):**
+> Built a draft-only Managed Agents client (chat.sarvamclaw.sarvam.ai): sandbox/code_mode off, overlapPolicy=skip, dry-run morning review only. Live run awaits key. https://github.com/Vedant817/jugaad @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**D4-4 (Verification & privacy):**
+> 268 offline tests passing · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0). Privacy: sample ledger & saved tasks stay only in browser localStorage with one-click Clear. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**D4-5 (Honest pre-final status):**
+> Day 4 of #SarvamYearEndHackathon: 268 tests green, 10 Indian langs, 25s ₹1 demo video on release v0.1.0. Still unverified (stated openly): live Samvaad call & human mic WER. Code: https://github.com/Vedant817/jugaad @SarvamAI @SarvamForDevs
+
+**Day 4 reminder:** Day-3 cap (5/5 posts) is already credited (15/15 total = 60 pts, `dp=15`). Do NOT post these before 00:00 IST Dec 28. Attach `docs/evidence/JUGAAD-one-rupee.mp4` natively to D4-1 when posting, and submit one `#update` pointing video at `https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4` (and include `Cowork` **only** once live-verified with a key).
