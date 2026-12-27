@@ -2862,3 +2862,99 @@ Takeaways for JUGAAD:
    on its messiest real utterance with the live URL and a ≤30s
    demo, label text vs voice language per reply, and not rely on
    the repeated card alone as proof.
+
+## Run — 2026-12-27 23:12 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique
+posts incl. a quoted embed rendered as a separate article (one X
+tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+22:04 IST fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 22:04 IST run,
+i.e. no new wall submissions. Skipped/updates only: Maya update
+(@jayadithyx16, logged 01:12 IST today; on-device wake word, local
+phonebook, Volume Down kill switch, 0-1ms STT | 220ms 105B plan |
+290ms TTS, 12s video), Kutumb post (@Pure_prathamesh, logged
+03:11 IST today; Aai speaks Marathi, Rohan hears English ~2s later
+still in her own voice, 12 languages, kutumb-mu.vercel.app, 1:35
+video), Taal updates (@SawhneySatvik, logged 18:03 IST on
+2026-12-26; shoulder tap removes floor press/row/shoulder press
+and tells you why — "not a doctor. it does tell you when to go see
+one" — 16s, and food/sleep logging where an off-list tablet entry
+asks before adding, 19s), Family Mystery stranger run
+(@jobjoseph99, logged unnamed at 15:11 IST on 2026-12-26; played
+with no help, first call failed, second ended early, third found
+all six clues, opening too long to cut next), Reachable updates
+(@dnyaneshstwt, logged 23:11 IST on 2026-12-26; five-model map —
+Saaras hears, 105B runs the call, Bulbul speaks, Mayura
+translates, Prism checks the price — an agent-doesn't-grade-itself
+post where Prism reads the full transcript after the call and a
+price counts only if the shopkeeper said it, and place-picks-
+language Gandhipuram → Tamil / Mysuru → Kannada with one live
+Coimbatore search of 5 calls finding a 750W drill for ₹2,600),
+Aangan peek (@illeeche, logged 18:03 IST on 2026-12-26;
+laziest-member dog photo teaser), Kissa signed-in room test
+(@janvi_0x, Kissa logged 12:01/13:11 IST on 2026-12-26; Hindi
+caption below the English original, which stayed readable),
+Kitaab Club Day-3 update (@kushjain_17, logged 19:11 IST on
+2026-12-26; tap-a-word meaning, finished-book wrap, edit/export,
+daily line, install-like-an-app, kitaab-club.netlify.app), a
+reply-only collaboration try-it-out link with no pitch or product
+in the text (@dogcatgoatsheep, first appearance;
+sarvam-year-end-hackathon.amplify.app), an unnamed
+show-off-what-you-own page post with no app, product or link
+(@NeelakandanNC, previously skipped), and a new-rank meta post
+(@Harshit_1210). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Commentary Box push-ups** (@JayDevSG) —
+  https://x.com/JayDevSG/status/2137237770397741345
+  — "New in Commentary Box: push-ups!": the AI watches a 3D
+  athlete, counts each full push-up, and a Sarvam commentator
+  calls the set live, in a choice of nine languages; live at
+  commentary-box-uvpy.onrender.com. Products: Sarvam commentator
+  (specific product unspecified in post). Pattern: counted
+  full-rep detection → live spoken commentary, live domain in
+  the tweet.
+- **Pendy** (@abiram028) —
+  https://x.com/abiram028/status/2137237292817449193
+  — we all have that one task kept for "later": a to-do app only
+  reminds you, it doesn't help you start, so when you click
+  "Later" Pendy asks why and helps you with the first step;
+  "See you soon". Products: unstated in post. Pattern: the
+  Later click itself is the intervention point — ask why, then
+  shrink to the first step — announcement-stage with no live
+  link, demo or product shown.
+
+Takeaways for JUGAAD:
+
+1. **Kill switch, stage timings, and grading after the call.**
+   Maya's update names on-device wake word, a local phonebook and
+   a Volume Down kill switch, split as 0-1ms STT | 220ms 105B
+   plan | 290ms TTS; Reachable refuses to let the agent grade
+   itself — Prism reads the full transcript after the call and a
+   price counts only if the shopkeeper said it. JUGAAD's demo
+   should show a visible stop/undo control, label the model and
+   latency per turn, and close on the source-checked, confirmed,
+   undoable save.
+2. **Ask before adding the off-list item; say why, and when to
+   escalate.** Taal's food post notes food and sleep but pauses
+   because "the tablet isn't on the list, so it asks before
+   adding it"; its shoulder post removes three exercises, tells
+   you why, and names the see-a-doctor threshold. JUGAAD's
+   confirm step should keep codemix input as-is, pause on an
+   ambiguous or off-list field with a can't-tell path, and
+   explain each change it makes.
+3. **The no-help stranger run, routed by place/language, ends on
+   a counted live result.** Family Mystery's stranger fails
+   twice, succeeds on the third try over all six clues, and the
+   fix named is cutting the too-long opening; Reachable picks
+   the call language from the place and counts one live search
+   (5 calls, a 750W drill for ₹2,600); Commentary Box counts
+   each full push-up live in nine languages. JUGAAD's ≤30s demo
+   should be that no-instructions first run on its messiest
+   input, label each reply's language, and close on one counted
+   checked result with the live URL in the post.
