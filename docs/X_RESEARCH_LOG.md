@@ -2294,3 +2294,95 @@ Takeaways for JUGAAD:
    remaining/counted number, show one mid-flow correction, and
    close on the checked, confirmed, undoable state with the live
    URL in the post itself.
+
+## Run — 2026-12-27 17:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 21 unique
+posts incl. thread replies and a quoted embed rendered as a separate
+article (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+16:04 IST fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 16:04 IST run,
+i.e. no new wall submissions. Skipped/updates only: BhaavTest field
+report (@CodesPasta, logged 00:03 IST today; Bulbul v3 read the
+hyphen in "अभी-अभी" as "माइनस" in 9 of 14 takes, every finding a
+playable clip at bhaavtest.vercel.app/report), Kuber leaderboard
+#144 post (@ankan_coder, logged 16:04 IST today), Kalaji mom-list
+update (@podsandkapi, logged 17:10 IST on 2026-12-26; bill due
+dates, medicines left, reading bills, insurance — "Building it
+today", kalaji.dev), Samvaad leaderboard #54 post (@OneAutumnMaple,
+logged 20:04 IST on 2026-12-26), Reading Circle updates
+(@zugzwangworld, logged 15:11 IST today; Part 8 pull-a-string 1:06
+video and a Sherlock-strings reply), BolDo updates
+(@jindal10_jindal, logged 12:01 IST on 2026-12-26; no-mic sample
+note in Hindi/Tamil/English, weekly post count, thread split only
+at sentence ends, and Prism-scored openings with a false claim
+swapped for a true one), HaqDesk Day-3 cluster (@Ankitkrr002,
+logged 18:03 IST on 2026-12-26; mayura:v1 10-language studio
+selector + 30s mic auto-stop, Dictate-degraded → Saaras v4 translate
+fallback, PDFs/images parsed in-memory only and never saved, and
+invoice facts merged with voice so it skips "Which airline?" —
+7 Sarvam products now live, Loom linked), DhanSense-AI
+MoneyRunway/MoneyLeak update (@akshatgupta010, logged 14:03 IST on
+2026-12-26; all calculations local), a DevRel-report opinion with
+no project (@mr_sinhaaaa, previously skipped), and **ApniBoli**
+live/link-soon announcement with no pitch, product, demo or link
+(@punisher152 — first appearance, skipped as announcement-only).
+No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **heyy.coach** (@suyash_w, 2 folded posts) —
+  https://x.com/suyash_w/status/2137150600509038949
+  — "The course takes 7 weeks. You have 2": instead of letting the
+  learner fail, heyy.coach asks "Move my goal" or "Cut it down for
+  me", and a cut shows what it keeps week by week first, with cut
+  lessons staying open as optional. Folded origin post: every course
+  used to start at lesson 1; now it starts with what you want to be
+  able to do, by when, why it matters and how much time you have —
+  90 seconds, then a quiz so you skip what you already know, 51s
+  video (https://x.com/suyash_w/status/2137150304642863392).
+  Products: unstated in posts (@SarvamAI tagged). Pattern:
+  90-second goal/time onboarding + skip-known quiz, then a
+  preview-before-cut with the kept plan shown week by week and cut
+  material demoted to optional. (@suyash_w was previously logged
+  unnamed for the textbook-vs-classroom Hindi A/B at 21:11 IST on
+  2026-12-26; first logged entry for heyy.coach now.)
+- **AI awkward-call agent** (unnamed, @Tanixhqq31) —
+  https://x.com/Tanixhqq31/status/2137150690653012359
+  — "Too busy to call home? Send a quick message through AI": it
+  says it's an AI, asks if they want to hear it, then passes it on;
+  quoted origin post has it asking in Hindi or English and bringing
+  back what they really said
+  (https://x.com/Tanixhqq31/status/2137143037293977835). Products:
+  unstated in posts (Sarvam tagged). Pattern: self-disclosure +
+  consent ask before the message, then the verbatim reply brought
+  back, carried by a 31s video-led post; no app name or live link
+  in the post text.
+
+Takeaways for JUGAAD:
+
+1. **Onboard in 90 seconds on the goal, preview the cut before
+   applying it.** heyy.coach replaces lesson-1-first with
+   want/by-when/why/time, a skip-what-you-know quiz, then shows the
+   kept plan week by week with cut lessons optional. JUGAAD's first
+   run should collect its one goal and time budget up front, preview
+   the trimmed plan before saving, and keep skipped material
+   reachable rather than deleted.
+2. **Say you're the AI, ask permission, bring back their exact
+   words.** @Tanixhqq31's agent discloses itself and asks if they
+   want to hear it in Hindi or English before passing the message
+   on, then returns what was really said. JUGAAD's demo should show
+   the same disclosure/consent beat on camera and keep the family
+   reply transcript visible and verbatim through the confirm step.
+3. **Every claim gets a playable clip and a no-mic path.** BhaavTest
+   retests each bug so every finding has a playable clip (9/14
+   hyphen takes); BolDo adds a no-mic sample note and swaps a
+   Prism-flagged false opening for a true one, while HaqDesk merges
+   invoice-PDF facts with voice instead of re-asking a known
+   question. JUGAAD's credibility strip/demo should carry one
+   replayable failing case with its count, one sample-input path
+   that needs no mic, and never re-ask a fact already in the source.
