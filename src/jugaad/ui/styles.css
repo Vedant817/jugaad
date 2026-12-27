@@ -1175,9 +1175,36 @@ textarea {
   font-weight: 600;
 }
 
-/* Credibility strip (P4): frozen live-eval numbers (EVALUATION §3.16) */
-.credibility-strip {
+/* Credibility strip (P4/T13): frozen live-eval numbers tucked cleanly behind Proof & limits */
+.credibility-details {
   margin: 0;
+  border-top: 1px solid var(--rule-line);
+  padding-top: 0.5rem;
+}
+
+.credibility-details summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--indigo);
+  list-style: none;
+}
+
+.credibility-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.credibility-details summary::after {
+  content: " ▾";
+  font-size: 0.72rem;
+}
+
+.credibility-details[open] summary::after {
+  content: " ▴";
+}
+
+.credibility-strip {
+  margin: 0.45rem 0 0;
   font-size: 0.8rem;
   color: var(--muted);
 }

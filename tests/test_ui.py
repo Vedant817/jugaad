@@ -534,14 +534,15 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertLess(strip_start, html.index('id="step1Card"'))
 
         # Only frozen EVALUATION §3.16 numbers plus measured §3.18/§3.19 stats
-        # and the verified 269-test suite count.
+        # and the verified 270-test suite count, tucked in collapsed Proof & limits.
+        self.assertIn('<details class="credibility-details">', html)
         for phrase in (
             "16/16 dev compiled",
             "15/16 equivalent",
             "18/18 heldout compiled",
             "13/18 equivalent",
             "~350ms p50 live extraction",
-            "269 tests",
+            "270 tests",
             "87.9% line cov",
             "225 seeded pairs (TP154/FP0/FN0)",
             "3/3 synthetic voice passes",

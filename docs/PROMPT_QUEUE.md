@@ -220,7 +220,7 @@ the polished, single-CTA live demos above are the exception and read as
   sits comfortably above the fold on 390px phones. `#serverModePill` keeps the
   exact `Offline Fixture Mode (no SARVAM_API_KEY)` label. Source: 2026-12-27
   Checkpoint 3 first-fold audit (`stranger_390.png`, `stranger_1280.png`).
-- [ ] **T13 — Calm collapsible hero stats (`Proof & limits`)**: wrap the dense
+- [x] **T13 — Calm collapsible hero stats (`Proof & limits`)**: wrap the dense
   7-line `<p class="credibility-strip">` inside a collapsed `<details
   class="credibility-details">` with a one-line summary (`269 tests · 10 Indian
   langs · ₹0 sent · Proof & limits`) so non-technical testers see one clear
