@@ -1736,3 +1736,86 @@ Takeaways for JUGAAD:
    re-enter the feed above it all carry a clip, a delete-flow sequence
    or a repo. JUGAAD's launch post should carry the live URL and a
    ≤30s demo closing on the checked, confirmed, undoable state.
+
+## Run — 2026-12-27 12:44 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 16 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to
+the 05:11/06:04/07:11/08:04 IST fetches — newest 2026-12-25
+10:09 IST (@ChandanaMu84801, logged 12:01 IST on 2026-12-26),
+unchanged since the 08:04 IST run, i.e. no new wall submissions.
+Skipped/updates only: baxi updates (@imakiir, logged 13:11 IST on
+2026-12-26 — try all 23 languages before sign-in, heybaxi.vercel.app;
+@abhishiv17 three posts: an Android app carrying every old chat,
+3 → 8 → 23 languages via Sarvam Translate with no sign-in needed,
+and browser access via "look around first"), Akhada Live Day-3
+update (@ArnabhSinha, logged 12:01 IST on 2026-12-26; instant rep
+commentary shipped, Stadium friends-watch being built), an 8s
+"Project Demo" video with no pitch text (@dibbayajyoti, previously
+skipped), TagCheck update (@DeeExchang17812, seed-logged; 20 of 22
+clips letter-right, the other two 1% and 3% off), leaderboard
+#247/6,427 meta post (@Ashishx29), Dolphin go-live announcements
+with no pitch/product/demo (@Ashishx29 quoting @haseethvardhan),
+Kiran update (@vedantsomw4nshi, logged 20:04 IST on 2026-12-26;
+disability-access framing vs Gemini Neon, 31s video), and a
+reply-only chapter-quiz post with no named app and no parent in
+the top screens (@udbhateja). No ads, giveaways, or @Vedant817
+posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Seat 14B** (@anandb711, domain-named) — https://x.com/anandb711/status/2137083572716810276
+  — "You can show him photos now": a half-marathon medal photo gets
+  an in-character reply from the old bus driver ("You ran that
+  whole distance? My bus would need diesel!"), the joke written
+  while he was still saying "Mm..."; live at seat-14b.vercel.app.
+  Products: unstated in post. Pattern: photo-in → character reply
+  with a mid-utterance generation claim, 18s video-led post with
+  the live domain in the tweet.
+- **Character-first classics** (unnamed, @varshathomass) — https://x.com/varshathomass/status/2137083033350246718
+  — "Classics can feel like homework. So I flipped it: meet the
+  character first, get curious, then read the page. Not to replace
+  the book, but to make you open it." Products: unstated in post.
+  Pattern: character-before-text reading hook, image-led post, no
+  app name, live link or demo shown in the post text.
+- **Kadam** (@xDwko) — https://x.com/xDwko/status/2137080423700439042
+  — Ramesh writes in Hindi, Meena writes in Kannada, Savitri reads
+  both in English; Kadam now has groups to find people to walk or
+  do yoga with, see everyone's minutes for today, and chat in your
+  own language. Products: Mayura (translation). Pattern: each
+  member writes in their own language, today's minutes visible to
+  the group, image-led post.
+- **SignSafe** (@hvmathan) — https://x.com/hvmathan/status/2137077870803447908
+  — Checkpoint 3: handing SignSafe to a first-time user today with
+  zero instructions to see where they hesitate or get surprised;
+  raw feedback to be shared and a real UX fix shipped before
+  midnight; live card at signsafe.apps.grok.bot. Products:
+  unstated in post. Pattern: zero-instruction first-user test as
+  the checkpoint post, feedback → same-day-fix promise (no product
+  pitch given in the post text).
+
+Takeaways for JUGAAD:
+
+1. **First run before sign-in, tested with zero instructions.**
+   SignSafe's checkpoint is handing the app to a first-time user
+   with no instructions and shipping a fix from where they
+   hesitate; baxi's update (logged project) lets anyone try all
+   23 languages before signing in. JUGAAD onboarding should reach
+   a usable, confirmable result pre-signup, and its demo should be
+   the no-instructions run, hesitation included.
+2. **Show the photo/artefact, get the character's reply mid-flow.**
+   Seat 14B opens on a medal photo and lands an in-character joke
+   "while he was still saying Mm" in 18s, live domain in the
+   tweet. JUGAAD's ≤30s demo should open on its messiest
+   bill/photo/voice input and close on the checked, confirmed,
+   undoable state — not on a feature list.
+3. **Each person in their own language, progress visible to all.**
+   Kadam routes Hindi/Kannada/English per member via Mayura with
+   everyone's minutes for today on show, and the character-first
+   classics post leads with a person before the page. JUGAAD
+   should label every reply's language, keep codemix input as-is,
+   and open its demo with the family member/character, form second.
