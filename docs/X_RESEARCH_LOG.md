@@ -1677,3 +1677,62 @@ opinion with no project (@tantrumsofsadhu, previously skipped). No ads,
 giveaways, or @Vedant817 posts logged.
 
 - No new relevant posts in this run.
+
+## Run — 2026-12-27 08:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected after a brief wait) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, md5
+`e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+05:11/06:04/07:11 IST fetches — newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), unchanged since the
+07:11 IST run, i.e. no new wall submissions. Skipped/updates only: Vakta
+speaking-diagnostic post (@saipy_10, logged 02:03 IST; 2137013098334556553 —
+choose an audience, record or upload audio, feedback on hook, throughline
+and voice modulation, 11s video), Samvaad script-understanding update
+(@OneAutumnMaple, logged 20:04 IST on 2026-12-26; more accurate character
+detection, Hinglish pronunciation and natural emotion cues like
+[Whispers] without manual edits, GitHub linked), Kutumb delete-clone post
+(same URL noted at 07:11 IST), Mahabharat game (same URL logged 06:04 IST),
+Samvaad Day-3 update (logged 06:04 IST), Kutumb "works" post (logged
+06:04 IST), Skill Compiler Day-3 update (seed-logged), DOIT v1.2.0 (same
+URL logged 05:11 IST), neutral-vs-"can't tell" clarification
+(@PragadhishRaaj, previously skipped), Niptara voice-note UI update
+(@ashhan97, logged 00:03 IST), Blurt "one more fix" update
+(@waheed_hanzalah, logged 00:03 IST), Apna Circuit screenshot update
+(@ManjeetPathak06, logged 01:12 IST), Kutumb latency test call (same URL
+logged 03:11 IST), and the SMRITI update cluster (@paramssandhu, logged
+12:01 IST on 2026-12-26). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Recall** (@wtf_sparky_) — https://x.com/wtf_sparky_/status/2137001037307552154
+  — unified chapter management, flexible PDF attachments, and multilingual
+  AI-powered note translation for learning. Products: Sarvam AI
+  (unspecified in post). Pattern: three-feature checklist, image-led post,
+  announcement-stage with no live/demo link or specific Sarvam product
+  shown. Distinct from Read and Recall (@azizsaya, logged 12:01 IST on
+  2026-12-26).
+
+Takeaways for JUGAAD:
+
+1. **Let the judge choose the audience/scenario, then score named
+   dimensions.** Vakta's update post (logged project) is built as choose
+   an audience → record or upload → feedback on hook, throughline and
+   voice modulation, shown in an 11s video. JUGAAD's demo should open
+   with one selectable scenario and close with its checks named, rather
+   than a single fixed success narration.
+2. **Messy input understood without manual cleanup is the update genre.**
+   Samvaad's latest post claims character detection, Hinglish
+   pronunciation and emotion cues like [Whispers] without manual edits,
+   GitHub linked in the post. JUGAAD's demo should show its codemix bill/
+   voice input kept as-is and parsed correctly on the first run, with
+   the repo/live link in the tweet.
+3. **A feature checklist alone reads thinner than a named artefact.**
+   This run's only new entry, Recall, names three features but carries
+   no live link, demo or specific Sarvam product; the updates that
+   re-enter the feed above it all carry a clip, a delete-flow sequence
+   or a repo. JUGAAD's launch post should carry the live URL and a
+   ≤30s demo closing on the checked, confirmed, undoable state.
