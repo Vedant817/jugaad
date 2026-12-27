@@ -1574,3 +1574,70 @@ Takeaways for JUGAAD:
    respondents conflated them. JUGAAD's confirm step should offer an
    explicit can't-tell/unsure path distinct from skip/neutral, so an
    ambiguous amount is never forced into a wrong confirmation.
+
+## Run — 2026-12-27 06:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 19 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, md5
+`e445b23d6c37d493e52e471af6bca444` — byte-identical to the 05:11 IST
+fetch (an initial fetch returned a strict 76-post subset of it) —
+newest 2026-12-25 10:09 IST (@ChandanaMu84801, logged 12:01 IST on
+2026-12-26), unchanged since the 05:11 IST run, i.e. no new wall
+submissions. Skipped/updates only: Samvaad Day-3 update
+(@OneAutumnMaple, logged 20:04 IST on 2026-12-26; hosted-version fixes,
+account UI polish, voice-generation workflow, with its Day-2
+public-access post — Google OAuth, database-backed usage, feedback
+form — embedded), Kutumb "works" post (@Pure_prathamesh, logged
+03:11 IST; cloned-voice family call across all 23 Sarvam languages,
+immersive UI), Skill Compiler Day-3 update (@AbhimanyuRB2,
+seed-logged; temperature-0 nondeterminism — now flags unquoted teacher
+instructions and repaired lesson structures before release), DOIT
+v1.2.0 (same URL logged 05:11 IST), neutral-vs-"can't tell"
+clarification (@PragadhishRaaj, previously skipped), Niptara
+voice-note UI update (@ashhan97, logged 00:03 IST), Blurt "one more
+fix" update (@waheed_hanzalah, logged 00:03 IST), Apna Circuit
+screenshot update (@ManjeetPathak06, logged 01:12 IST), Kutumb latency
+test call (same URL logged 03:11 IST), SMRITI five-post update cluster
+(@paramssandhu, logged 12:01 IST on 2026-12-26), Bujila Day-3
+Assamese voice-model question (@_bikramjeet, logged 00:03 IST), Scope
+Creep (same URL logged 03:11 IST), Vakta mobile-UI post (same URL
+logged 02:03 IST), and "Have you all joined?" announcement
+(@SuvamoyBuilds, previously skipped). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Mahabharat game** (unnamed, @SuyashSingh101) —
+  https://x.com/SuyashSingh101/status/2136981797062004908
+  — pivot post ("i pivoted lol"): now making a Mahabharat game picking
+  up on the "Chavrayuh" story of Arjuna (spelling as in post), 2.5D
+  style game engine, using Sarvam's new beta voice API. Products:
+  Sarvam beta voice API (product name unspecified in post;
+  @SarvamAI/@SarvamForDevs tagged). Pattern: public pivot led by a
+  canonical-story hook, with engine, visual style and voice product
+  named upfront — 6s video-led post, no live/demo link in post.
+
+Takeaways for JUGAAD:
+
+1. **Updates are the feed; plan the follow-up posts now.** 18 of 19
+   posts this run were updates, fixes or skips: Samvaad re-enters on
+   hosted-version fixes + account-UI polish, Skill Compiler on a
+   temperature-0 flagging fix, Kutumb graduates from its 03:11 IST
+   latency test to a "works" post (all 23 languages, immersive UI)
+   32 minutes ago. JUGAAD's launch should be sequenced as measured
+   test → works/fix → polish posts cut from one checked run, each
+   carrying the live URL, not a single launch tweet.
+2. **Emotion is now the named quality bar for voice.** The new
+   Mahabharat-game post judges the beta voice API on "really shows
+   the emotion well" in a 6s clip, and Bujila's Day-3 post says
+   "Emotions is where it breaks" for Assamese voices. JUGAAD's demo
+   should label one emotional beat explicitly (a parent's voice note,
+   a reminder's tone) instead of only claiming accuracy.
+3. **A pivot post needs a named artefact or it reads as a teaser.**
+   @SuyashSingh101's pivot carries story, engine and product but no
+   title or live link, so it lands as an announcement-stage clip.
+   If JUGAAD posts a scope change, it should ship it with the named
+   screen, the live URL and the ≤30s demo in the same post.
