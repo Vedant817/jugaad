@@ -1641,3 +1641,39 @@ Takeaways for JUGAAD:
    title or live link, so it lands as an announcement-stage clip.
    If JUGAAD posts a scope change, it should ship it with the named
    screen, the live URL and the ≤30s demo in the same post.
+
+## Run — 2026-12-27 07:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected after a brief wait) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 25 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, md5
+`e445b23d6c37d493e52e471af6bca444` — byte-identical to the 05:11/06:04 IST
+fetches (initial fetch returned a strict 76-post subset, md5
+`e1e16789e447ba863e8bf89fb86d88b5`) — newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), unchanged since the
+06:04 IST run, i.e. no new wall submissions. Skipped/updates only: Kutumb
+delete-clone update (@Pure_prathamesh, logged 03:11 IST; 2136987137979682989 —
+Google sign-in, deleting removes the clone at Sarvam, then the recording,
+then the login, with a privacy page; 9s video), Mahabharat game (same URL
+logged 06:04 IST), Samvaad Day-3 update (@OneAutumnMaple, logged 20:04 IST
+on 2026-12-26), Skill Compiler Day-3 update (@AbhimanyuRB2, seed-logged),
+DOIT v1.2.0 (same URL logged 05:11 IST), neutral-vs-"can't tell"
+clarification (@PragadhishRaaj, previously skipped), Niptara voice-note UI
+update (@ashhan97, logged 00:03 IST), Blurt "one more fix" update
+(@waheed_hanzalah, logged 00:03 IST), Apna Circuit screenshot update
+(@ManjeetPathak06, logged 01:12 IST), Kutumb latency test call (same URL
+logged 03:11 IST), SMRITI five-post update cluster (@paramssandhu, logged
+12:01 IST on 2026-12-26), Bujila Assamese voice question (@_bikramjeet,
+logged 00:03 IST), Scope Creep (same URL logged 03:11 IST), Vakta (same URL
+logged 02:03 IST), "Have you all joined?" announcement (@SuvamoyBuilds,
+previously skipped), language-switching manifesto with no named app
+(@Syanx24, previously skipped), Docket DM-selling post
+(@QubitSuperposed, seed-logged), GullyLingo meter-hint update
+(@Ibrahimsultan__, logged 01:12 IST), GODFIN leaderboard post
+(@NaraharikripaM, logged 13:11 IST on 2026-12-26), and Sarvam Cowork design
+opinion with no project (@tantrumsofsadhu, previously skipped). No ads,
+giveaways, or @Vedant817 posts logged.
+
+- No new relevant posts in this run.
