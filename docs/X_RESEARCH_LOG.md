@@ -2668,3 +2668,91 @@ Takeaways for JUGAAD:
    launch post should lead with its named artefact, the live
    URL and a ≤30s demo opening on its messiest input — slogan
    framing second, repo after that.
+
+## Run — 2026-12-27 21:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique
+posts incl. a quoted embed (one X tab, group `x-research`, closed
+after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+20:04 IST fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 20:04 IST run,
+i.e. no new wall submissions. Skipped/updates only: @Syanx24
+core-experience priority post (previously skipped; still no named
+app), thereabouts new-look update (@architjagadeb05, logged 20:04 IST
+on 2026-12-26; dark-map lights go out till one spot is left), Jhooth
+trial-line update (@SachSbu8, logged 20:04 IST on 2026-12-26; "who
+really chased the jackal, DOGS or CHILDREN?"), BachatBol gullak
+update (@MRTAG08, logged 13:11 IST on 2026-12-26), PostMate Document
+AI parse-job update (@MahajanKri77158, logged 15:11 IST today; one
+language code per job, no codemixed mode, so a handwritten Hinglish
+page is read as one language — "that is the part i do not trust
+yet"), @PragadhishRaaj borrowed-voices Malayalam post (previously
+skipped; still no named app, demo or link in the post text),
+Akhada Live family-watch update (@ArnabhSinha, logged 12:01 IST on
+2026-12-26; Paatti watching live, Drona calls the stop, 48s), an
+unnamed fixed-bug / Day-3-done post with Day-4 accuracy testing
+planned (@rajesh_me2910; no app name or pitch in the text), paper
+playground 750+-papers update (@Kcodess, logged 22:03 IST on
+2026-12-26; upload yours for interactive 3D, "beta, so expect some
+mistakes", 1:07), KARKA offline-tutor fix (@ashubrothaaa46, logged
+21:11 IST on 2026-12-26; "ஒரு டீ குடுங்க" rejected, an Indus Cowork
+review caught the mismatch), @udbhateja stranger-at-the-gym
+checkpoint (previously skipped; still no named app in the post
+text — quiz taken with no help, chapters breaking, fix next, 2:19
+video), Chalk AI neurons-quiz update (@avinash_yaadav, logged
+unnamed at 16:03 IST on 2026-12-26; English then Hindi with the
+answer kept, Replay shows the explaining drawing,
+chalk-sarvam.vercel.app/lesson/neurons, 19s), Reading Circle
+answer-checking explainer (@zugzwangworld, logged 15:11 IST today;
+105B asks, Saaras hears, Prism weighs it against the book's own
+lines, 25s Short), and TagCheck Hindi-splitter build note
+(@DeeExchang17812, seed-logged; splitter cut Hindi words at vowel
+signs, after the fix 24/24 on cue). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **BookedIn** (@PrathamJos11162, quoted by @lokesh_dhariyal) —
+  https://x.com/PrathamJos11162/status/2137210388056088915
+  — "Books that talk back", Reading Relay (explain a chapter, quiz
+  a friend), Book Hunt (name a book, beat the clock) and Topic
+  Battle (silly takes, roasted by AI); "we're only on chapter one".
+  Products: unstated in post. Pattern: four named reading-game
+  modes in one checklist, 1:10 video-led post, teammate quote-post
+  amplifying it; no live domain or specific Sarvam product shown
+  in the post text.
+- **YapUp** (@mathi_thangavel) —
+  https://x.com/mathi_thangavel/status/2137211146587537721
+  — "Speak 30 seconds in any Indian language, get X, LinkedIn,
+  Instagram drafts read back"; "Tell me what breaks. Link below."
+  Products: Saaras, Sarvam 105B, Bulbul. Pattern: one 30-second
+  voice note becomes three platform drafts read back aloud,
+  break-it invite as the CTA; distinct from PostMoreOnline
+  (@DHRUVRA10192233, logged 14:03 IST on 2026-12-26).
+
+Takeaways for JUGAAD:
+
+1. **The stranger run and the harness check are now the test.**
+   @udbhateja hands the app to a gym stranger who quizzes with no
+   help and catches chapters breaking; TagCheck's bug was its own
+   Hindi splitter cutting at vowel signs (24/24 on cue after the
+   fix — "Test your test harness too"); PostMate distrusts
+   Document AI's one-language-code parse on a codemixed page.
+   JUGAAD's demo should be that no-help first run, keep codemix
+   input as-is, and show one harness/limit check with its count.
+2. **One utterance, drafts read back, then quiz a friend.**
+   YapUp turns 30 seconds of speech into X/LinkedIn/Instagram
+   drafts read back via Saaras → 105B → Bulbul and asks what
+   breaks; BookedIn's Reading Relay has you explain a chapter
+   then quiz a friend. JUGAAD's ≤30s demo should end on the
+   heard read-back of its own confirmed result with the
+   transcript visible — the checked, confirmed, undoable state.
+3. **A visible narrowing state carries the interface demo.**
+   thereabouts' update (logged project) lights every candidate
+   place on a dark map and puts the wrong ones out as you keep
+   talking till one spot is left. JUGAAD's demo should show its
+   candidates/checks visibly narrowing to one confirmed entry,
+   not only a text success toast.
