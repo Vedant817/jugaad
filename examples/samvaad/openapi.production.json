@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "JUGAAD Deterministic Policy Tools",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "HTTPS API tools for Sarvam Voice Agents (Samvaad). The agent orchestrates conversation only; JUGAAD compiles, proves conflicts with Z3, asks witness-based clarifications, and executes conflict-free policies with durable receipts."
   },
   "servers": [
@@ -145,6 +145,76 @@
           },
           "409": {
             "description": "Blocked because program still has unresolved conflicts"
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "jugaad_call_on_start": {
+      "post": {
+        "operationId": "jugaad_call_on_start",
+        "summary": "Lifecycle hook (on_start): initialize redacted session defaults (dry_run=true)",
+        "x-sarvam-lifecycle": "on_start",
+        "x-endpoint": "https://jugaad-eight.vercel.app/agent/hooks/on-start",
+        "parameters": [
+          {
+            "name": "Sarvam-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Sarvam-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session greeting, language defaults, and dry-run safety policy"
+          },
+          "401": {
+            "description": "Invalid or stale HMAC-SHA256 webhook signature"
+          }
+        }
+      }
+    },
+    "jugaad_call_on_end": {
+      "post": {
+        "operationId": "jugaad_call_on_end",
+        "summary": "Lifecycle hook (on_end): record redacted call summary (no PII/audio)",
+        "x-sarvam-lifecycle": "on_end",
+        "x-endpoint": "https://jugaad-eight.vercel.app/agent/hooks/on-end",
+        "parameters": [
+          {
+            "name": "Sarvam-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Sarvam-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Redacted call audit acknowledgment"
+          },
+          "401": {
+            "description": "Invalid or stale HMAC-SHA256 webhook signature"
           }
         }
       }

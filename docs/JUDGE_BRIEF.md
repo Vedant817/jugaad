@@ -22,6 +22,7 @@
 
 | Video | Shows |
 |---|---|
+| [₹1 threshold challenge (25s, captioned)](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4) | Owner inbox: 6 ledger entries → ₹5,000 (4 follow-ups) vs ₹8,000 (1 follow-up), duplicate-free dry-run preview. |
 | [Guided demo (~10s)](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-guided-demo.mp4) | Start the demo: witness → answer → verified → receipt. |
 | [Checkpoint 2 polished (15s, captioned)](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-checkpoint2-polished.mp4) | Collide → witness ₹5,001 → one question → verified → receipt. |
 | [Offline CLI walkthrough (73s)](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-offline-walkthrough.mp4) | Full terminal flow. |

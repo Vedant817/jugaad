@@ -1790,9 +1790,21 @@
     if ($("diffDemoBtn")) $("diffDemoBtn").addEventListener("click", runSemanticDiffDemo);
     if ($("inboxPrepareBtn")) $("inboxPrepareBtn").addEventListener("click", prepareInbox);
     if ($("inboxSaveBtn")) $("inboxSaveBtn").addEventListener("click", saveInboxTasks);
+    if ($("inboxClearBtn")) $("inboxClearBtn").addEventListener("click", clearSavedInboxTasks);
     if ($("inboxCompareBtn")) $("inboxCompareBtn").addEventListener("click", compareInboxThresholds);
     if ($("inboxApprove8000Btn")) $("inboxApprove8000Btn").addEventListener("click", approveInbox8000);
     if ($("inboxUndoBtn")) $("inboxUndoBtn").addEventListener("click", undoInboxTo5000);
+    if ($("runSamvaadTraceBtn")) $("runSamvaadTraceBtn").addEventListener("click", runSamvaadTrace);
+    $("balanceProbe").addEventListener("submit", (event) => {
+      event.preventDefault();
+      probeBalance();
+    });
+    $("probeAmount").addEventListener("input", resetProbe);
+    $("probePlus").addEventListener("click", () => {
+      const amount = $("probeAmount");
+      if (amount.validity.valid && amount.valueAsNumber < Number(amount.max)) amount.stepUp();
+      probeBalance();
+    });
     renderInboxPolicyLine();
     if ($("consensusBtn")) $("consensusBtn").addEventListener("click", runConsensusCheck);
     if ($("translateQuestionBtn")) $("translateQuestionBtn").addEventListener("click", translateQuestionLocked);
@@ -1974,15 +1986,12 @@
     return "No match";
   }
 
-  function inboxReasonText(row, outcome, receipt) {
-    const winner = receipt && receipt.winners ? receipt.winners.notify_owner : null;
-    if (outcome === "Notify") {
-      return `${winner || "notify_owner"} won notify_owner — notify the owner: balance is above the threshold and the customer is not Sharma.`;
-    }
-    if (outcome === "Suppress") {
-      return `${winner || "notify_owner"} won notify_owner — suppress the owner notification: this is the Sunday suppression case for this policy.`;
-    }
-    return "No rule fired — no effect: balance is not above the threshold, or the customer is Sharma (excluded).";
+  function inboxReasonText(row, outcome, policy) {
+    const difference = row.balance - policy.threshold;
+    if (outcome === "Suppress") return "Sunday silence applies.";
+    if (row.name === "Sharma") return "Sharma is excluded.";
+    if (difference === 0) return "Exactly at the limit. It must be higher.";
+    return `${formatMoney(Math.abs(difference))} ${difference > 0 ? "above" : "below"} the limit.`;
   }
 
   function inboxReadbackText(policy, fingerprint) {
@@ -2086,7 +2095,7 @@
     const policy = inboxCurrentPolicy();
     const line = $("inboxPolicyLine");
     if (line) {
-      line.textContent = `Current inbox policy: ${formatMoney(policy.threshold)} (${policy.key}).`;
+      line.textContent = `Notify me above ${formatMoney(policy.threshold)} · Exclude Sharma`;
     }
     const approveBtn = $("inboxApprove8000Btn");
     if (approveBtn) {
@@ -2100,6 +2109,11 @@
 
   function invalidateInboxApproval() {
     state.inboxPrepared = null;
+    for (const id of ["inboxTableWrap", "inboxReadback", "inboxSavedCount", "inboxCounts", "inboxUnresolved"]) {
+      setHidden($(id), true);
+    }
+    $("inboxTableBody").replaceChildren();
+    $("inboxHowBody").replaceChildren();
     const saveBtn = $("inboxSaveBtn");
     if (saveBtn) saveBtn.disabled = true;
     const note = $("inboxStaleNote");
@@ -2193,6 +2207,7 @@
         tbody.appendChild(tr);
       }
     }
+    $("inboxTableTitle").textContent = `Prepared list · Above ${formatMoney(policy.threshold)}`;
     setHidden($("inboxTableWrap"), false);
     const savedEl = $("inboxSavedCount");
     if (savedEl) {
@@ -2275,7 +2290,7 @@
         day: row.day,
         balance: row.balance,
         outcome,
-        reason: inboxReasonText(row, outcome, receipt),
+        reason: inboxReasonText(row, outcome, policy),
         winner: receipt.winners ? receipt.winners.notify_owner || null : null,
         receiptId: receipt.receipt_id || null
       });
@@ -2296,6 +2311,7 @@
     );
     try {
       const result = await prepareInboxPolicy(state.inboxPolicyKey);
+      if (result.policyKey !== state.inboxPolicyKey) return;
       if (!result.clean) {
         const conflictCount = (result.analysis.conflicts || []).length;
         const deadCount = (result.analysis.dead_rules || []).length;
@@ -2379,7 +2395,112 @@
     }
   }
 
+  function clearSavedInboxTasks() {
+    let removed = 0;
+    try {
+      const toDelete = [];
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const key = window.localStorage.key(i);
+        if (key && key.startsWith("jugaad-inbox-task:")) toDelete.push(key);
+      }
+      for (const key of toDelete) {
+        window.localStorage.removeItem(key);
+        removed += 1;
+      }
+    } catch (err) {
+      setInboxStatus(`Could not clear local tasks (${err.message || err}).`, true);
+      return;
+    }
+    const savedEl = $("inboxSavedCount");
+    if (savedEl) {
+      savedEl.textContent = "Saved on this device: 0 follow-up task(s).";
+      setHidden(savedEl, false);
+    }
+    setInboxStatus(`Cleared ${removed} saved task(s) from this browser's localStorage. Nothing on any server was affected.`, false);
+  }
+
+  async function runSamvaadTrace() {
+    const out = $("samvaadTraceOut");
+    const btn = $("runSamvaadTraceBtn");
+    if (!out || !btn) return;
+    btn.disabled = true;
+    out.replaceChildren();
+    setHidden(out, false);
+    try {
+      const { data: res } = await apiJson("/agent/simulate-trace", "POST", { lang: $("lang") ? $("lang").value : "hi-Latn" });
+      for (const row of res.trace || []) {
+        const li = document.createElement("li");
+        li.className = row.status >= 400 ? "trace-row is-refused" : "trace-row";
+        const head = document.createElement("div");
+        head.className = "trace-head";
+        const title = document.createElement("strong");
+        title.textContent = `${row.step}`;
+        const badge = document.createElement("span");
+        badge.className = "trace-meta";
+        const hmacNote = row.hmac_verified === true ? " · HMAC ok" : "";
+        badge.textContent = `HTTP ${row.status} · ${row.latency_ms}ms${hmacNote}`;
+        head.appendChild(title);
+        head.appendChild(badge);
+        const desc = document.createElement("div");
+        desc.className = "trace-summary";
+        desc.textContent = row.summary || "";
+        li.appendChild(head);
+        li.appendChild(desc);
+        out.appendChild(li);
+      }
+    } catch (err) {
+      const li = document.createElement("li");
+      li.className = "trace-row is-refused";
+      li.textContent = `Trace failed: ${err.message || err}`;
+      out.appendChild(li);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  let probeRevision = 0;
+  function resetProbe() {
+    probeRevision += 1;
+    $("probeResult").textContent = "";
+    $("probePlus").disabled = $("probeAmount").valueAsNumber >= Number($("probeAmount").max);
+  }
+
+  async function probeBalance() {
+    resetProbe();
+    const revision = probeRevision;
+    const input = $("probeAmount");
+    const result = $("probeResult");
+    if (!input.validity.valid) {
+      result.textContent = "Enter a whole rupee amount from ₹0 to ₹10,00,000.";
+      return;
+    }
+    const balance = input.valueAsNumber;
+    result.textContent = "Checking both rules…";
+    try {
+      const outcomes = await Promise.all(["hinglish_resolved_5000", "marathi_edit_resolved_8000"].map(async (session) => {
+        const { data } = await apiJson("/execute", "POST", {
+          session, event: "balance_updated", dry_run: true,
+          state: { customer: { name: "Kumar", balance }, context: { day: "monday", hour: 10 } }
+        });
+        const effects = data.receipt?.effects;
+        if (!effects || typeof effects !== "object" || Array.isArray(effects) ||
+            (Object.keys(effects).length && typeof effects.notify_owner !== "boolean")) {
+          throw new Error("Missing or invalid receipt");
+        }
+        return classifyInboxReceipt(data.receipt);
+      }));
+      if (revision !== probeRevision) return;
+      result.textContent = `At ${formatMoney(balance)} · ₹5,000 rule: ${outcomes[0]} · ₹8,000 rule: ${outcomes[1]}`;
+    } catch {
+      if (revision === probeRevision) result.textContent = "Couldn’t check both rules. Try again.";
+    }
+  }
+
   async function compareInboxThresholds() {
+    resetProbe();
+    state.inboxCompared = false;
+    renderInboxPolicyLine();
+    setHidden($("inboxCompareResult"), true);
     const compareBtn = $("inboxCompareBtn");
     if (compareBtn) compareBtn.disabled = true;
     setInboxStatus("Comparing ₹5,000 → ₹8,000: dry-running the ledger under both policies and asking Z3 for the smallest generated example…", false);
@@ -2431,7 +2552,7 @@
       state.inboxCompared = true;
       const countsEl = $("inboxCompareCounts");
       if (countsEl) {
-        countsEl.textContent = `Notify before (₹5,000): ${before.counts.Notify} · Notify after (₹8,000): ${after.counts.Notify} · Changed ledger rows: ${changed.length}`;
+        countsEl.textContent = `${before.counts.Notify} → ${after.counts.Notify} owner reminders · ${changed.length} entries change`;
       }
       const list = $("inboxChangedList");
       if (list) {
@@ -2443,7 +2564,7 @@
         } else {
           for (const entry of changed) {
             const li = document.createElement("li");
-            li.textContent = `${inboxRowLabel(entry.row)}: ${entry.before} -> ${entry.after}`;
+            li.textContent = `${inboxRowLabel(entry.row)} · ${entry.before} → ${entry.after}`;
             list.appendChild(li);
           }
         }

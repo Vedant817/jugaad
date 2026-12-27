@@ -7,7 +7,13 @@ schedules API shape ([schedules guide](https://docs.sarvam.ai/managed-agents/fea
 
 | File | What it is |
 |---|---|
+| `agent.morning-review.json` | `POST /v2/agents` draft-only agent template (`camelCase` root, `snake_case` `settings`; `sandbox`/`code_mode` disabled, `clarify` & `schedules` enabled). |
 | `schedule.morning-review.json` | `POST /v2/crons` payload template. `<AGENT_ID>` / `<CHANNEL_ID>` are placeholders to replace with real IDs before submitting. |
+
+REST client & provisioner: `src/jugaad/managed_agents.py` (covers `/v2/agents`,
+`/v2/crons`, and `/v1/crons/{id}/{pause,resume,trigger}` with `X-Panja-Origin: managed_agents`)
+and `scripts/deploy_managed_agent.py` (defaults to `--dry-run`; exits 2 with zero
+network calls if `SARVAM_API_KEY` is unset). Tests: `tests/test_managed_agents_client.py`.
 
 > **Status — PREP ONLY:** this bundle has **not been executed**. No schedule
 > was created, no run happened, and **no Managed Agents / Cowork product

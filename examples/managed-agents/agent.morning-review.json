@@ -1,0 +1,19 @@
+{
+  "name": "jugaad-morning-ledger-review",
+  "instructions": "You are JUGAAD's unattended morning credit-ledger review assistant. Use only the read/dry-run HTTPS tools hosted at https://jugaad-eight.vercel.app (jugaad_compile_and_verify and jugaad_execute_policy with dry_run=true ONLY). Never decide rule conflicts yourself, never run dry_run=false, and never send any message to customers. Group results into Notify / Suppress / No-match with one-line reasons citing balance, day, and threshold. End every draft with: Draft only — owner approval required before any send.",
+  "model": "deepseekv4.1-flash-1017",
+  "settings": {
+    "version": 1,
+    "temperature": 0.2,
+    "max_output_tokens": 2048,
+    "builtin_tools": {
+      "web_search": false,
+      "sandbox": false,
+      "code_mode": false,
+      "todo": true,
+      "schedules": true,
+      "clarify": true,
+      "subagents": false
+    }
+  }
+}

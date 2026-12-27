@@ -26,5 +26,19 @@
     "jugaad_compile_and_verify",
     "jugaad_clarify_conflict",
     "jugaad_execute_policy"
-  ]
+  ],
+  "lifecycle_hooks": {
+    "on_start": "https://jugaad-eight.vercel.app/agent/hooks/on-start",
+    "on_end": "https://jugaad-eight.vercel.app/agent/hooks/on-end"
+  },
+  "webhook_security": {
+    "scheme": "HMAC-SHA256",
+    "signed_payload": "{timestamp}.{raw_body}",
+    "headers": [
+      "Sarvam-Timestamp",
+      "Sarvam-Signature"
+    ],
+    "secret_env": "JUGAAD_SAMVAAD_WEBHOOK_SECRET",
+    "max_skew_seconds": 300
+  }
 }

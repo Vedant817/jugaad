@@ -533,15 +533,17 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertLess(strip_start, html.index('id="thingsToTryCard"'))
         self.assertLess(strip_start, html.index('id="step1Card"'))
 
-        # Only frozen EVALUATION §3.16 numbers; test count uses the rounded
-        # "200+ tests" form (222 test cases counted before this test).
+        # Only frozen EVALUATION §3.16 numbers plus measured §3.18/§3.19 stats
+        # and the verified 268-test suite count.
         for phrase in (
             "16/16 dev compiled",
             "15/16 equivalent",
             "18/18 heldout compiled",
             "13/18 equivalent",
             "~350ms p50 live extraction",
-            "200+ tests",
+            "268 tests",
+            "87.9% line cov",
+            "225 seeded pairs (TP154/FP0/FN0)",
             "3/3 synthetic voice passes",
         ):
             self.assertIn(phrase, strip)
@@ -877,6 +879,40 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
         mobile_css = css[css.rindex("@media (max-width: 640px)"):]
         self.assertIn(".manual-progress li", mobile_css)
+
+    def test_inbox_balance_probe_checks_both_policies_without_saving(self):
+        self.assertIn('id="balanceProbe"', UI_HTML)
+        self.assertIn('id="probeResult"', UI_HTML)
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        probe = js[js.index("async function probeBalance"):js.index("async function compareInboxThresholds")]
+        self.assertIn("dry_run: true", probe)
+        self.assertNotIn("localStorage", probe)
+        for amount, expected in [(5000, [None, None]), (5001, [True, None]),
+                                 (8000, [True, None]), (8001, [True, True])]:
+            outcomes = []
+            for session in ("hinglish_resolved_5000", "marathi_edit_resolved_8000"):
+                result = self.svc.execute({
+                    "session": session, "event": "balance_updated", "dry_run": True,
+                    "state": {"customer": {"name": "Kumar", "balance": amount},
+                              "context": {"day": "monday", "hour": 10}},
+                })
+                outcomes.append(result["receipt"]["effects"].get("notify_owner"))
+            self.assertEqual(outcomes, expected)
+        self.assertEqual(self.store.counts()["receipts"], 0)
+        self.assertFalse(self.svc.dispatched)
+
+    def test_privacy_clear_tasks_and_samvaad_trace_inspector(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        self.assertIn('id="inboxClearBtn"', html)
+        self.assertIn("never enter real customer data", html)
+        self.assertIn('id="runSamvaadTraceBtn"', html)
+        self.assertIn("Not a live Samvaad platform call.", html)
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        self.assertIn("function clearSavedInboxTasks", js)
+        self.assertIn('"/agent/simulate-trace"', js)
+        self.assertIn('apiJson("/agent/simulate-trace", "POST"', js)
 
     def test_owner_inbox_track05_dry_run_ledger_and_threshold_compare(self):
         status, _, body = self._request("/")

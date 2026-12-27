@@ -55,7 +55,7 @@
           <li>Deterministic receipts</li>
         </ul>
         <p class="pipeline-line" aria-label="Saaras hears &#8594; 105B proposes &#8594; Z3 proves &#8594; Bulbul asks &#8594; receipt confirms">Saaras hears → 105B proposes → Z3 proves → Bulbul asks → receipt confirms</p>
-        <p class="credibility-strip">16/16 dev compiled · 15/16 equivalent · 18/18 heldout compiled · 13/18 equivalent · ~350ms p50 live extraction · fingerprint <code>77fd09e2…</code> · 200+ tests · 3/3 synthetic voice passes · dev 13/16→15/16 after guard fix (strict > weakened to >=) · limitation: guard abstains on ambiguous amounts (multiple/negated/time) · Saaras REST ≤30s/clip → split or Batch (≤2h) · Prism disagreement → 422, conflict stays open</p>
+        <p class="credibility-strip">16/16 dev compiled · 15/16 equivalent · 18/18 heldout compiled · 13/18 equivalent · ~350ms p50 live extraction · fingerprint <code>77fd09e2…</code> · 268 tests · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0) · 3/3 synthetic voice passes · dev 13/16→15/16 after guard fix (strict > weakened to >=) · limitation: guard abstains on ambiguous amounts (multiple/negated/time) · Saaras REST ≤30s/clip → split or Batch (≤2h) · Prism disagreement → 422, conflict stays open</p>
         <div id="demoStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
         <ol id="demoProgress" class="demo-progress" aria-label="Guided demo progress" hidden>
           <li data-demo-step="compile">Compile &amp; Verify</li>
@@ -106,15 +106,17 @@
       <!-- OWNER INBOX (Track 05 T1-T3): synthetic ledger via dry runs only -->
       <section id="ownerInboxCard" class="ledger-card" aria-labelledby="ownerInboxHeading">
         <h2 id="ownerInboxHeading">Who needs a follow-up today?</h2>
-        <p class="demo-sub">A synthetic sample ledger computed live against the selected policy via dry runs; nothing is sent anywhere. Saving follow-up tasks is local-only, in this browser's storage on this device.</p>
+        <p class="demo-sub">Review six entries in a synthetic sample ledger. Decisions are computed live against the selected policy via dry runs. Tasks stay in this browser and nothing is sent anywhere.</p>
         <p id="inboxPolicyLine" class="inbox-policy-line" role="status" aria-live="polite">Current inbox policy: ₹5,000 (hinglish_resolved_5000).</p>
         <p id="inboxReadback" class="inbox-readback" hidden></p>
         <p id="inboxStaleNote" class="inbox-stale-note" role="status" hidden>Approval stale — prepare again</p>
         <div class="inbox-actions">
           <button type="button" id="inboxPrepareBtn" class="btn btn-primary">Prepare today's follow-ups</button>
           <button type="button" id="inboxSaveBtn" class="btn btn-secondary" disabled>Save follow-up tasks on this device</button>
+          <button type="button" id="inboxClearBtn" class="btn btn-ghost">Clear saved tasks</button>
           <button type="button" id="inboxCompareBtn" class="btn btn-outline">Compare ₹5,000 → ₹8,000</button>
         </div>
+        <p class="inbox-privacy-note">Privacy: synthetic ledger &amp; saved tasks stay only in this browser (<code>localStorage</code>) — delete anytime. Public demo receipts use ephemeral <code>/tmp</code> storage; never enter real customer data.</p>
         <div class="inbox-actions inbox-actions-secondary">
           <button type="button" id="inboxApprove8000Btn" class="btn btn-secondary" disabled>Approve ₹8,000 list</button>
           <button type="button" id="inboxUndoBtn" class="btn btn-outline" disabled>Undo — back to ₹5,000</button>
@@ -122,7 +124,28 @@
         <div id="inboxStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
         <p id="inboxCounts" class="inbox-counts" hidden></p>
         <p id="inboxSavedCount" class="inbox-saved-count" hidden></p>
+        <div id="inboxCompareResult" hidden>
+          <h3>What changes at ₹8,000?</h3>
+          <p id="inboxCompareCounts" class="inbox-counts"></p>
+          <ul id="inboxChangedList" class="inbox-changed-list"></ul>
+          <form id="balanceProbe" class="balance-probe" novalidate>
+            <label for="probeAmount">Would ₹1 more change the decision?</label>
+            <p id="probeHint">Try a Monday balance for Kumar. This won’t change the ledger.</p>
+            <div class="probe-controls">
+              <input id="probeAmount" type="number" min="0" max="1000000" step="1" value="8000" inputmode="numeric" aria-label="Balance in rupees" aria-describedby="probeHint" required>
+              <button type="button" id="probePlus" class="btn btn-outline">+₹1</button>
+              <button type="submit" class="btn btn-primary">Check both rules</button>
+            </div>
+            <output id="probeResult" for="probeAmount" aria-live="polite"></output>
+          </form>
+          <details class="ir-details">
+            <summary>Show the smallest difference found by Z3</summary>
+            <p id="inboxGeneratedExample" class="inbox-generated-example"></p>
+            <p class="inbox-note">Z3 generates a separate example. The dry runs are authoritative for ledger rows.</p>
+          </details>
+        </div>
         <div id="inboxTableWrap" class="inbox-table-wrap" hidden>
+          <h3 id="inboxTableTitle"></h3>
           <table class="owner-inbox-table">
             <caption class="sr-only">Sample ledger rows sorted with Notify first, computed by dry runs</caption>
             <thead>
@@ -138,13 +161,6 @@
           </table>
         </div>
         <div id="inboxUnresolved" class="alert alert-warn" role="alert" hidden></div>
-        <div id="inboxCompareResult" hidden>
-          <h3>₹5,000 → ₹8,000: ledger rows that change</h3>
-          <p id="inboxCompareCounts" class="inbox-counts"></p>
-          <ul id="inboxChangedList" class="inbox-changed-list"></ul>
-          <p id="inboxGeneratedExample" class="inbox-generated-example"></p>
-          <p class="inbox-note">If no ledger rows had changed, the generated example above would still be shown; the changed-rows list computed by dry runs is authoritative for ledger rows.</p>
-        </div>
         <details id="inboxHowDetails" class="ir-details">
           <summary>How do you know?</summary>
           <div id="inboxHowBody" class="inbox-how-body">
@@ -553,6 +569,12 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
           <a href="/agent/blueprint" target="_blank" rel="noopener">Agent Blueprint</a>
           <a href="/languages" target="_blank" rel="noopener">Languages JSON</a>
         </div>
+        <details id="samvaadTraceDetails" class="ir-details" style="margin-top:0.65rem;">
+          <summary>Samvaad contract trace (simulated)</summary>
+          <p class="inbox-privacy-note" style="margin-top:0.4rem;">Runs <code>on_start → compile → 422 refusal → clarify → dry_run → on_end</code> with an HMAC-SHA256 signature check locally. <strong>Not a live Samvaad platform call.</strong></p>
+          <button type="button" id="runSamvaadTraceBtn" class="btn btn-secondary btn-sm">Run simulated trace</button>
+          <ol id="samvaadTraceOut" class="trace-list" hidden></ol>
+        </details>
       </section>
     </aside>
   </main>

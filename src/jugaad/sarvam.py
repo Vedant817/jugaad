@@ -134,9 +134,9 @@ SARVAM_PRODUCTS: tuple[dict[str, str], ...] = (
     {
         "id": "voice_agents",
         "name": "Voice Agents (Samvaad)",
-        "endpoint": "GET /agent/openapi.json, POST /agent/tools/*",
+        "endpoint": "GET /agent/openapi.json, POST /agent/tools/*, POST /agent/hooks/*",
         "model": "samvaad-openapi-tools",
-        "role": "HTTPS API tool adapter & blueprint so a Samvaad voice agent delegates correctness to JUGAAD",
+        "role": "OpenAPI 3.1 tool adapter, HMAC-SHA256 lifecycle hooks (on_start/on_end), blueprint & redacted trace simulator",
     },
     {
         "id": "content_studio",

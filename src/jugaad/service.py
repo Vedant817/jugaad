@@ -42,7 +42,14 @@ from .explanation import (
     localize_with_sarvam,
     resolve_from_answer,
 )
-from .agent_tools import build_agent_openapi_spec, build_voice_agent_blueprint
+from .agent_tools import (
+    SAMVAAD_SIGNATURE_HEADER,
+    SAMVAAD_TIMESTAMP_HEADER,
+    build_agent_openapi_spec,
+    build_voice_agent_blueprint,
+    compute_samvaad_signature,
+    verify_samvaad_signature,
+)
 from .fixtures import list_sessions, load_schema
 from .ir import Program, Schema, canonical_json, semantic_fingerprint
 from .parsers import FixtureParser, ParseError, compile_session, compile_utterances
@@ -101,6 +108,7 @@ class JugaadService:
         self.schema = schema or load_schema()
         self._sarvam_client = sarvam_client
         self.dispatched: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        self.call_events: list[dict[str, Any]] = []
         self._dispatcher: Dispatcher = dispatcher or self._record_dispatch
 
     # -- helpers ------------------------------------------------------------
@@ -184,6 +192,8 @@ class JugaadService:
             "supported_languages": list(SUPPORTED_LANGS),
             "sarvam_products_count": len(SARVAM_PRODUCTS),
             "execute_auth_required": bool(os.environ.get("JUGAAD_EXECUTE_TOKEN") or os.environ.get("JUGAAD_AGENT_TOKEN")),
+            "samvaad_webhook_auth_required": bool(os.environ.get("JUGAAD_SAMVAAD_WEBHOOK_SECRET")),
+            "managed_agents_client_available": True,
             "counts": self.store.counts(),
         }
 
@@ -704,6 +714,179 @@ class JugaadService:
             }
         )
 
+    def _record_call_event(self, event: Mapping[str, Any]) -> None:
+        self.call_events.append(dict(event))
+        if len(self.call_events) > 50:
+            del self.call_events[:-50]
+
+    def agent_on_start(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+        """Samvaad ``on_start`` lifecycle webhook: initialize safe call defaults."""
+        call_id = str(payload.get("call_id") or uuid.uuid4().hex[:12])[:64]
+        lang = str(payload.get("lang") or "hi-IN")
+        if lang not in SUPPORTED_LANGS:
+            lang = "hi-IN"
+        record = {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "hook": "on_start",
+            "call_id": call_id,
+            "lang": lang,
+            "dry_run_default": True,
+        }
+        self._record_call_event(record)
+        bp = build_voice_agent_blueprint()
+        return {
+            "ok": True,
+            "hook": "on_start",
+            "call_id": call_id,
+            "starting_language": lang,
+            "greeting": bp["greeting"],
+            "dry_run_default": True,
+            "note": "No customer PII or audio is stored by this hook.",
+        }
+
+    def agent_on_end(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+        """Samvaad ``on_end`` lifecycle webhook: store redacted call summary only."""
+        call_id = str(payload.get("call_id") or "unknown")[:64]
+        fp = payload.get("fingerprint")
+        fp_prefix = str(fp)[:16] if isinstance(fp, str) and fp else None
+        raw_resolved = payload.get("conflicts_resolved", 0)
+        resolved = raw_resolved if isinstance(raw_resolved, int) and not isinstance(raw_resolved, bool) and raw_resolved >= 0 else 0
+        record = {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "hook": "on_end",
+            "call_id": call_id,
+            "fingerprint_prefix": fp_prefix,
+            "conflicts_resolved": resolved,
+            "dry_run_only": bool(payload.get("dry_run_only", True)),
+        }
+        self._record_call_event(record)
+        return {
+            "ok": True,
+            "hook": "on_end",
+            "recorded": True,
+            "summary": record,
+        }
+
+    def agent_simulate_trace(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+        """Run a deterministic, dry-run-only local Samvaad contract trace.
+
+        Exercises ``on_start`` -> ``compile-and-verify`` -> ambiguous ``clarify``
+        refusal (422) -> clear ``clarify`` -> ``execute(dry_run=True)`` -> ``on_end``
+        with a real HMAC-SHA256 webhook signature check using an ephemeral secret.
+        Explicitly labelled simulated (NOT a live Samvaad platform call).
+        """
+        lang = str(payload.get("lang") or "hi-Latn")
+        if lang not in SUPPORTED_LANGS:
+            lang = "hi-Latn"
+        ephemeral_secret = f"whsec_sim_{uuid.uuid4().hex}"
+        ts_str = str(int(time.time()))
+        call_id = f"sim_{uuid.uuid4().hex[:8]}"
+        trace: list[dict[str, Any]] = []
+
+        def _timed_hmac_check(step_payload: Mapping[str, Any]) -> bool:
+            raw = json.dumps(step_payload, ensure_ascii=False).encode("utf-8")
+            sig = compute_samvaad_signature(raw, ts_str, ephemeral_secret)
+            ok, _ = verify_samvaad_signature(raw, ts_str, sig, ephemeral_secret, now=float(ts_str))
+            return ok
+
+        t0 = time.perf_counter()
+        on_start_body = {"call_id": call_id, "lang": "hi-IN"}
+        start_sig_ok = _timed_hmac_check(on_start_body)
+        start_res = self.agent_on_start(on_start_body)
+        trace.append({
+            "step": "on_start",
+            "lifecycle": "on_start",
+            "status": 200,
+            "hmac_verified": start_sig_ok,
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+            "summary": f"call_id={start_res['call_id']}, dry_run_default=true",
+        })
+
+        t1 = time.perf_counter()
+        utterances = [
+            "Jab bhi kisi customer ka udhaar 5000 se zyada ho jaye, toh mujhe bata dena. Lekin Sharma ji ko exclude kar dena.",
+            "Sunday ko kisi ke liye notification nahi chahiye.",
+        ]
+        compiled = self.agent_compile_and_verify({"utterances": utterances, "parser": "fixture", "lang": lang})
+        trace.append({
+            "step": "jugaad_compile_and_verify",
+            "lifecycle": "run",
+            "status": 200,
+            "latency_ms": round((time.perf_counter() - t1) * 1000, 2),
+            "summary": f"fp={compiled['fingerprint'][:12]}..., conflicts={len(compiled['conflicts'])}, question={compiled['questions'][0] if compiled['questions'] else 'none'}",
+        })
+
+        t2 = time.perf_counter()
+        refused_status = 200
+        refused_msg = "unexpectedly accepted"
+        try:
+            self.agent_clarify({"fingerprint": compiled["fingerprint"], "answer": "shayad kal dekh lenge", "lang": lang})
+        except ServiceError as exc:
+            refused_status = exc.status
+            refused_msg = exc.error_type
+        trace.append({
+            "step": "jugaad_clarify_conflict (ambiguous probe)",
+            "lifecycle": "run",
+            "status": refused_status,
+            "latency_ms": round((time.perf_counter() - t2) * 1000, 2),
+            "summary": f"fail-closed {refused_msg} — conflict stayed open",
+        })
+
+        t3 = time.perf_counter()
+        clarified = self.agent_clarify({"fingerprint": compiled["fingerprint"], "answer": "Sunday ko notification nahi chahiye", "lang": lang})
+        trace.append({
+            "step": "jugaad_clarify_conflict (clear answer)",
+            "lifecycle": "run",
+            "status": 200,
+            "latency_ms": round((time.perf_counter() - t3) * 1000, 2),
+            "summary": f"fp={clarified['fingerprint'][:12]}..., ok={clarified['analysis']['ok']}, conflicts={len(clarified['analysis']['conflicts'])}",
+        })
+
+        t4 = time.perf_counter()
+        executed = self.agent_execute({
+            "fingerprint": clarified["fingerprint"],
+            "event": "balance_updated",
+            "state": {"customer": {"name": "Kumar", "balance": 6000}, "context": {"day": "sunday", "hour": 10}},
+            "dry_run": True,
+        })
+        trace.append({
+            "step": "jugaad_execute_policy (dry_run=true)",
+            "lifecycle": "run",
+            "status": 200,
+            "latency_ms": round((time.perf_counter() - t4) * 1000, 2),
+            "summary": f"receipt={executed['receipt']['receipt_id'][:16]}..., effects={executed['receipt']['effects']}, dispatched=false",
+        })
+
+        t5 = time.perf_counter()
+        on_end_body = {
+            "call_id": call_id,
+            "fingerprint": clarified["fingerprint"],
+            "conflicts_resolved": 1,
+            "dry_run_only": True,
+        }
+        end_sig_ok = _timed_hmac_check(on_end_body)
+        self.agent_on_end(on_end_body)
+        trace.append({
+            "step": "on_end",
+            "lifecycle": "on_end",
+            "status": 200,
+            "hmac_verified": end_sig_ok,
+            "latency_ms": round((time.perf_counter() - t5) * 1000, 2),
+            "summary": f"redacted summary recorded (dry_run_only=true, no PII/audio)",
+        })
+
+        return {
+            "ok": True,
+            "mode": "simulated_local_contract",
+            "live_samvaad_call": False,
+            "note": (
+                "Simulated local HTTPS tool + HMAC-SHA256 webhook contract trace using offline "
+                "fixtures. NOT a live Samvaad console call; dry_run=true, zero messages sent."
+            ),
+            "call_id": call_id,
+            "trace": trace,
+        }
+
 
 def _same_canonical_request(
     stored: Mapping[str, Any],
@@ -758,6 +941,9 @@ _ROUTES_POST = {
     "/agent/tools/compile-and-verify": "agent_compile_and_verify",
     "/agent/tools/clarify": "agent_clarify",
     "/agent/tools/execute": "agent_execute",
+    "/agent/hooks/on-start": "agent_on_start",
+    "/agent/hooks/on-end": "agent_on_end",
+    "/agent/simulate-trace": "agent_simulate_trace",
 }
 
 
@@ -846,12 +1032,23 @@ def make_handler(service: JugaadService):
             if self.command != "HEAD":
                 self.wfile.write(body)
 
-        def _read_json(self, limit: int) -> dict[str, Any]:
+        def _read_json(self, limit: int, *, verify_samvaad_webhook: bool = False) -> dict[str, Any]:
             self._body_consumed = True
             length = int(self.headers.get("Content-Length") or 0)
             if length > limit:
                 raise ServiceError(413, "TooLarge", f"request body exceeds {limit} bytes")
             raw = self.rfile.read(length) if length else b""
+            if verify_samvaad_webhook:
+                secret = os.environ.get("JUGAAD_SAMVAAD_WEBHOOK_SECRET")
+                if secret:
+                    ok, reason = verify_samvaad_signature(
+                        raw,
+                        self.headers.get(SAMVAAD_TIMESTAMP_HEADER),
+                        self.headers.get(SAMVAAD_SIGNATURE_HEADER),
+                        secret,
+                    )
+                    if not ok:
+                        raise ServiceError(401, "Unauthorized", f"webhook signature rejected: {reason}")
             if not raw:
                 return {}
             try:
@@ -950,7 +1147,10 @@ def make_handler(service: JugaadService):
                     if path in ("/execute", "/agent/tools/execute"):
                         self._check_execute_auth()
                     limit = MAX_TRANSCRIBE_BODY_BYTES if path in ("/transcribe", "/dictate", "/document/parse") else MAX_BODY_BYTES
-                    result = getattr(service, _ROUTES_POST[path])(self._read_json(limit))
+                    is_hook = path.startswith("/agent/hooks/")
+                    result = getattr(service, _ROUTES_POST[path])(
+                        self._read_json(limit, verify_samvaad_webhook=is_hook)
+                    )
                     self._send_json(200, result)
                     return
                 raise ServiceError(404, "NotFound", f"no route for {self.command} {path}")

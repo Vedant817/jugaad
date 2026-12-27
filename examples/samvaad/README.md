@@ -7,8 +7,8 @@ tools for a Sarvam Voice Agent (Samvaad), generated from
 
 | File | What it is |
 |---|---|
-| `openapi.production.json` | OpenAPI 3.1.0 spec. `servers[0].url` is `https://jugaad-eight.vercel.app`; exactly three POST operations (`jugaad_compile_and_verify`, `jugaad_clarify_conflict`, `jugaad_execute_policy`). |
-| `blueprint.production.json` | Voice-agent blueprint: starting/allowed languages, recommended LLM/STT/TTS, greeting, safety system prompt, `tools` (must match the three operationIds), and `openapi_url` = `https://jugaad-eight.vercel.app/agent/openapi.json`. |
+| `openapi.production.json` | OpenAPI 3.1.0 spec. `servers[0].url` is `https://jugaad-eight.vercel.app`; `paths` holds strictly the three LLM-callable POST `run` tools (`jugaad_compile_and_verify`, `jugaad_clarify_conflict`, `jugaad_execute_policy`), while top-level OpenAPI 3.1 `webhooks` documents the `on_start` / `on_end` lifecycle hooks (`POST /agent/hooks/on-start`, `POST /agent/hooks/on-end`). |
+| `blueprint.production.json` | Voice-agent blueprint: starting/allowed languages, recommended LLM/STT/TTS, greeting, safety system prompt, `tools` (must match the three `run` operationIds), `lifecycle_hooks`, `webhook_security` (HMAC-SHA256 `{timestamp}.{raw_body}` via `Sarvam-Timestamp` + `Sarvam-Signature`), and `openapi_url` = `https://jugaad-eight.vercel.app/agent/openapi.json`. |
 
 > **Status — read this first:** an actual Samvaad import and a live voice call
 > through Samvaad are **UNVERIFIED**. No `SARVAM_API_KEY`/Samvaad account is
@@ -89,6 +89,14 @@ send that bearer header through its supported custom-header/secret mechanism
 for the registered tools — this README does not invent a specific Samvaad UI
 path for that, and the token must never be placed in the blueprint, system
 prompt, or these files.
+
+For lifecycle webhooks (`POST /agent/hooks/on-start`, `POST /agent/hooks/on-end`),
+setting `JUGAAD_SAMVAAD_WEBHOOK_SECRET` (the `whsec_...` signing secret returned
+once by Samvaad) enables fail-closed HMAC-SHA256 verification over
+`{timestamp}.{raw_body}` using the `Sarvam-Timestamp` and `Sarvam-Signature`
+headers (timing-safe compare + 300s replay window). A local, clearly labelled
+dry-run simulator is available at `POST /agent/simulate-trace` (NOT a live
+Samvaad platform call).
 
 ## Verification
 

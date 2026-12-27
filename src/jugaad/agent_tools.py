@@ -1,19 +1,75 @@
-"""Sarvam Voice Agents (Samvaad) HTTPS API tool schema and blueprint."""
+"""Sarvam Voice Agents (Samvaad) HTTPS API tool schema, webhook auth, and blueprint."""
 from __future__ import annotations
 
+import hashlib
+import hmac
+import time
 from typing import Any
 
 OPENAPI_VERSION = "3.1.0"
+SAMVAAD_SIGNATURE_HEADER = "Sarvam-Signature"
+SAMVAAD_TIMESTAMP_HEADER = "Sarvam-Timestamp"
+DEFAULT_MAX_SIGNATURE_SKEW_SEC = 300
+
+
+def compute_samvaad_signature(raw_body: bytes | str, timestamp: str, secret: str) -> str:
+    """Compute Sarvam Voice Agents HMAC-SHA256 webhook signature.
+
+    Per docs.sarvam.ai webhook verification guide: HMAC-SHA256 over
+    ``{timestamp}.{raw_body}`` keyed by the ``whsec_`` signing secret.
+    """
+    body_text = raw_body.decode("utf-8") if isinstance(raw_body, (bytes, bytearray)) else str(raw_body)
+    signed = f"{timestamp}.{body_text}".encode("utf-8")
+    return hmac.new(secret.encode("utf-8"), signed, hashlib.sha256).hexdigest()
+
+
+def verify_samvaad_signature(
+    raw_body: bytes | str,
+    timestamp: str | None,
+    signature: str | None,
+    secret: str,
+    *,
+    now: float | None = None,
+    max_skew_seconds: int = DEFAULT_MAX_SIGNATURE_SKEW_SEC,
+) -> tuple[bool, str]:
+    """Verify ``Sarvam-Signature`` + ``Sarvam-Timestamp`` fail-closed.
+
+    Returns ``(ok, reason)``. Accepts raw hex or ``sha256=<hex>`` header formats.
+    """
+    if not secret:
+        return False, "webhook secret not configured"
+    if not timestamp or not signature:
+        return False, "missing Sarvam-Signature or Sarvam-Timestamp header"
+    ts_clean = timestamp.strip()
+    try:
+        ts_val = float(ts_clean)
+    except ValueError:
+        return False, "invalid Sarvam-Timestamp header"
+    current = time.time() if now is None else float(now)
+    if max_skew_seconds > 0 and abs(current - ts_val) > max_skew_seconds:
+        return False, "Sarvam-Timestamp outside allowed replay window"
+    provided = signature.strip()
+    if provided.lower().startswith("sha256="):
+        provided = provided[7:].strip()
+    expected = compute_samvaad_signature(raw_body, ts_clean, secret)
+    if not hmac.compare_digest(provided.lower(), expected.lower()):
+        return False, "invalid Sarvam-Signature digest"
+    return True, "ok"
 
 
 def build_agent_openapi_spec(base_url: str = "http://127.0.0.1:8000") -> dict[str, Any]:
-    """OpenAPI 3.1 spec describing JUGAAD's deterministic tools for Samvaad Voice Agents."""
+    """OpenAPI 3.1 spec describing JUGAAD's deterministic tools for Samvaad Voice Agents.
+
+    ``paths`` contains strictly the 3 LLM-callable ``run`` tools; OpenAPI 3.1
+    ``webhooks`` documents the ``on_start`` / ``on_end`` lifecycle hooks separately
+    so tool import stays exact (3 operationIds).
+    """
     clean_base = base_url.rstrip("/")
     return {
         "openapi": OPENAPI_VERSION,
         "info": {
             "title": "JUGAAD Deterministic Policy Tools",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "description": (
                 "HTTPS API tools for Sarvam Voice Agents (Samvaad). The agent orchestrates "
                 "conversation only; JUGAAD compiles, proves conflicts with Z3, asks witness-based "
@@ -104,6 +160,40 @@ def build_agent_openapi_spec(base_url: str = "http://127.0.0.1:8000") -> dict[st
                 }
             },
         },
+        "webhooks": {
+            "jugaad_call_on_start": {
+                "post": {
+                    "operationId": "jugaad_call_on_start",
+                    "summary": "Lifecycle hook (on_start): initialize redacted session defaults (dry_run=true)",
+                    "x-sarvam-lifecycle": "on_start",
+                    "x-endpoint": f"{clean_base}/agent/hooks/on-start",
+                    "parameters": [
+                        {"name": SAMVAAD_TIMESTAMP_HEADER, "in": "header", "required": False, "schema": {"type": "string"}},
+                        {"name": SAMVAAD_SIGNATURE_HEADER, "in": "header", "required": False, "schema": {"type": "string"}},
+                    ],
+                    "responses": {
+                        "200": {"description": "Session greeting, language defaults, and dry-run safety policy"},
+                        "401": {"description": "Invalid or stale HMAC-SHA256 webhook signature"},
+                    },
+                }
+            },
+            "jugaad_call_on_end": {
+                "post": {
+                    "operationId": "jugaad_call_on_end",
+                    "summary": "Lifecycle hook (on_end): record redacted call summary (no PII/audio)",
+                    "x-sarvam-lifecycle": "on_end",
+                    "x-endpoint": f"{clean_base}/agent/hooks/on-end",
+                    "parameters": [
+                        {"name": SAMVAAD_TIMESTAMP_HEADER, "in": "header", "required": False, "schema": {"type": "string"}},
+                        {"name": SAMVAAD_SIGNATURE_HEADER, "in": "header", "required": False, "schema": {"type": "string"}},
+                    ],
+                    "responses": {
+                        "200": {"description": "Redacted call audit acknowledgment"},
+                        "401": {"description": "Invalid or stale HMAC-SHA256 webhook signature"},
+                    },
+                }
+            },
+        },
     }
 
 
@@ -142,4 +232,15 @@ def build_voice_agent_blueprint(base_url: str = "http://127.0.0.1:8000") -> dict
             "jugaad_clarify_conflict",
             "jugaad_execute_policy",
         ],
+        "lifecycle_hooks": {
+            "on_start": f"{base_url.rstrip('/')}/agent/hooks/on-start",
+            "on_end": f"{base_url.rstrip('/')}/agent/hooks/on-end",
+        },
+        "webhook_security": {
+            "scheme": "HMAC-SHA256",
+            "signed_payload": "{timestamp}.{raw_body}",
+            "headers": [SAMVAAD_TIMESTAMP_HEADER, SAMVAAD_SIGNATURE_HEADER],
+            "secret_env": "JUGAAD_SAMVAAD_WEBHOOK_SECRET",
+            "max_skew_seconds": DEFAULT_MAX_SIGNATURE_SKEW_SEC,
+        },
     }
