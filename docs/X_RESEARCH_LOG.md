@@ -2474,3 +2474,100 @@ Takeaways for JUGAAD:
    waits. JUGAAD's read-back/confirm step should play in the
    user's language and pace, with a simpler/two-choice mode
    offered before the family member has to speak.
+
+## Run — 2026-12-27 19:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 14 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+18:05 IST fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 18:05 IST run,
+i.e. no new wall submissions. Skipped/updates only: @Syanx24 two
+posts (previously skipped; still no named app — 10 language
+options / real-time voice, and caching AI-generated audio so
+repeated playback does not consume additional API credits),
+@mr_sinhaaaa copilot fix post (previously skipped unnamed;
+built the copilot before testing a real Sarvam model call, it
+failed on connect, now test integration first / UI second, still
+no named app), Asset Saathi artefact post (@kamaljaiswal, logged
+12:01 IST on 2026-12-26; "Out of order / The line is down / Who
+has the laptop?", vendor told after your yes), BachatBol petals
+post (@MRTAG08, logged 13:11 IST on 2026-12-26; 30 petals at
+₹1,000 each, only the orange ones are yours to spend), Awaaz
+Relay friend-test update (@APrashun, logged 13:15 IST today;
+live captions hard to find and reply came out in a male voice,
+now voice previews, a saved voice choice and a Listen guide),
+Kirdaar first-reader update (@nitishagar, logged 14:03 IST on
+2026-12-26; could not replay their own line, "My turn" sent them
+back to the start, could not find how to save — all three fixed
+that evening, kirdaar.applair.in and a YouTube Short linked),
+and Reading Circle seven-models post (@zugzwangworld, logged
+15:11 IST today; one line of a book through seven Sarvam models,
+23s Short). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **chotu** (@adimrelliot) — https://x.com/adimrelliot/status/2137177773882110178
+  — Day 3: "pendant -> phone -> hindi reply. live loop in.";
+  GitHub card in the post names it "senior voice helper pendant
+  for India" (github.com/adielliot37/chotu). Products: unstated
+  in post (Sarvam tagged). Pattern: three-hop hardware path and
+  live-loop claim as the whole post, repo card in the tweet, no
+  live domain, demo duration or metric shown in the post text.
+- **Baatein** (@savarakaththi, 5 posts) —
+  https://x.com/savarakaththi/status/2137177418263892127
+  — Day 3: photographed Amma's handwritten rasam recipe, Sarvam
+  Document AI read the Tamil back in 3 seconds, now a page in
+  her Family Book in her own words. Folded thread: why it
+  exists — calling home feels awkward but parents value the
+  call more than we guess, the app shows that gap one call at a
+  time (https://x.com/savarakaththi/status/2137177457799438794);
+  Prism quietly checks the voice note after the call — is
+  there a story worth keeping, did Amma seem low, and if so it
+  suggests calling again soon
+  (https://x.com/savarakaththi/status/2137177487843131817);
+  10 Sarvam products now used — 105B, Token Factory, Prism,
+  Saaras, Bulbul, Mayura, Dictate, Document AI, Content Studio,
+  Cowork — "every one of them pushes towards a real call, not
+  more screen time"
+  (https://x.com/savarakaththi/status/2137177512576966657); the
+  rule it is built around — a good month is one where you
+  opened the app less and called Amma more, open source linked
+  (https://x.com/savarakaththi/status/2137177543975518242).
+  Products: Document AI, Prism, plus the 10-product list above.
+  Pattern: five-post thread from a photographed artefact (3s
+  Tamil read-back, kept in her own words) to a post-call
+  story/mood check, with success counted as opening the app
+  less.
+
+Takeaways for JUGAAD:
+
+1. **First-reader tests fix replay, save and listen in one
+   evening.** Kirdaar's first-time reader could not replay
+   their own line, "My turn" reset them to the start and save
+   was unfindable — all three fixed that evening, live domain
+   and Short linked; Awaaz Relay's friend test found hard-to-
+   find captions and a wrong male voice, answered with voice
+   previews, a saved voice choice and a Listen guide. JUGAAD
+   should run one no-instructions first pass and show its
+   replay/save/listen fixes on camera, transcript kept visible.
+2. **Count the human outcome, check quietly after it.** Baatein
+   defines success as "opened the app less and called Amma
+   more", has Prism check afterwards whether the note holds a
+   story worth keeping or Amma seemed low, and only then
+   suggests calling again; its recipe photo lands in her own
+   words in 3 seconds. JUGAAD's demo should close on the family
+   outcome, add one post-action story/unsure check distinct
+   from confirm, and keep the source wording through the save
+   (the checked, confirmed, undoable state).
+3. **A named loop claim still needs a countable artefact.** chotu
+   posts only "pendant -> phone -> hindi reply. live loop in."
+   with a repo card — no live domain, clip length or metric —
+   while Baatein's 3-second read-back and Kirdaar's live/Short
+   pair in the same feed carry something checkable, and
+   @Syanx24's update caches repeated audio playback so it
+   costs no extra credits. JUGAAD's launch post should carry
+   the live URL, a ≤30s demo and one counted/replayable number,
+   repo second.
