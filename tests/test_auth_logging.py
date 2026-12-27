@@ -5,6 +5,7 @@ import io
 import json
 import os
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -49,6 +50,14 @@ class ExecuteAuthAndJsonLoggingTests(unittest.TestCase):
             exc.close()
             return exc.code, hdr, payload
 
+    def _wait_for_lines(self, buf: io.StringIO, expected: int, timeout: float = 2.0) -> list[str]:
+        deadline = time.monotonic() + timeout
+        while True:
+            lines = [line for line in buf.getvalue().splitlines() if line.strip()]
+            if len(lines) >= expected or time.monotonic() >= deadline:
+                return lines
+            time.sleep(0.01)
+
     def test_execute_bearer_auth_and_demo_routes_stay_open(self):
         secret = "exec-secret-xyz-987"
         buf = io.StringIO()
@@ -89,12 +98,12 @@ class ExecuteAuthAndJsonLoggingTests(unittest.TestCase):
                 self.assertTrue(hdr_ok.get("X-Request-Id"))
                 self.assertEqual(len(self.svc.dispatched), 1)
                 self.assertIn("receipt", res)
+                lines = self._wait_for_lines(buf, 6)
 
         # Every emitted log line must be valid JSON and MUST NOT leak secrets or request bodies.
         raw_log = buf.getvalue()
         self.assertNotIn(secret, raw_log)
         self.assertNotIn("Kumar", raw_log)
-        lines = [line for line in raw_log.splitlines() if line.strip()]
         self.assertEqual(len(lines), 6)
         parsed = [json.loads(line) for line in lines]
         for rec in parsed:
@@ -120,6 +129,7 @@ class ExecuteAuthAndJsonLoggingTests(unittest.TestCase):
                     {"Authorization": "Bearer agent-tok-555"},
                 )
                 self.assertEqual(st_ok, 200)
+                self._wait_for_lines(buf, 2)
             self.assertNotIn("agent-tok-555", buf.getvalue())
 
 
