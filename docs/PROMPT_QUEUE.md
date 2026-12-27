@@ -226,7 +226,7 @@ the polished, single-CTA live demos above are the exception and read as
   langs · ₹0 sent · Proof & limits`) so non-technical testers see one clear
   action before the stats wall while judges keep every verified number one tap
   away. Source: Checkpoint 3 first-fold audit.
-- [ ] **T14 — Plain-language demo cue & top-3 numbered path**: add one short
+- [x] **T14 — Plain-language demo cue & top-3 numbered path**: add one short
   line beside/under `Start the demo` (*"Tap once to watch two clashing shop
   rules get fixed — 5 seconds, no login."*) and keep `Things to try` readable
   with numbered `1`–`3` badges on the first three scenarios (no jargon rename

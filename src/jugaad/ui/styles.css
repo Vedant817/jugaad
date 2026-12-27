@@ -1227,6 +1227,33 @@ textarea {
   gap: 0.6rem;
 }
 
+.demo-hint {
+  font-size: 0.84rem;
+  color: var(--muted);
+  max-width: 26rem;
+  line-height: 1.35;
+}
+
+/* T14: subtle 1–3 starter badges on the top three Things to try cards */
+.scenario-grid .scenario-card:nth-child(-n+3) .scenario-card-title::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: 0.4rem;
+  border-radius: 999px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: text-bottom;
+}
+
+.scenario-grid .scenario-card:nth-child(1) .scenario-card-title::before { content: "1"; }
+.scenario-grid .scenario-card:nth-child(2) .scenario-card-title::before { content: "2"; }
+.scenario-grid .scenario-card:nth-child(3) .scenario-card-title::before { content: "3"; }
+
 .btn-hero {
   min-height: 48px;
   padding: 0.65rem 1.5rem;
