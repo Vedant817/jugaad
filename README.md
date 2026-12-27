@@ -28,6 +28,12 @@ Captured from the deployed app ([jugaad-eight.vercel.app](https://jugaad-eight.v
 2. **One question** — *"Agar Sunday ho aur Kumar ji ka udhaar ₹5,001 ho, toh kya aapko notification chahiye?"* with quick replies (the same question can be re-asked via Mayura translate / Bulbul TTS).
 3. **Resolve → execute** — the answer compiles into an exception, Z3 re-proves **Verified clean**, and execution produces a deterministic receipt (`rcpt_ac853f…`) instead of an LLM guess. Full gallery: `docs/assets/live-hero.png`, `docs/assets/live-clarified.png`.
 
+### Owner Inbox & interactive ₹1 threshold challenge (live, 2026-12-27)
+
+Captured from [jugaad-eight.vercel.app](https://jugaad-eight.vercel.app) — compare ₹5,000 → ₹8,000 across the synthetic 6-row credit ledger (`4 → 1` reminders, `3` changed rows), test any balance with the **₹1 probe**, and save/clear tasks locally in `localStorage` with zero dispatches:
+
+![Live Owner Inbox showing ₹5,000 to ₹8,000 comparison, interactive ₹1 balance probe at ₹8,001, and plain-language table rows](docs/assets/live-owner-inbox.png)
+
 ## Why this exists
 
 LLM voice agents can understand "Sunday ko kisi ke liye notification nahi chahiye", but they cannot prove what happens when that rule collides with "udhaar 5000 se zyada ho toh notify karo", and they should not be trusted to execute the result.
