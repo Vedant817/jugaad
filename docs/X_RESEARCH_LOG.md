@@ -3063,3 +3063,92 @@ Takeaways for JUGAAD:
    wrong tap guarded by an ask-before-going-back confirm, keep the
    user's exact wording/script through the save, and label each
    reply.
+
+## Run — 2026-12-28 01:15 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 22 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 118
+posts, md5 `f0eb0a40887f185d769d561368d9eabe` — newest
+2026-12-25 10:09 IST (@ChandanaMu84801, logged 12:01 IST on
+2026-12-26), unchanged since the 00:04 IST run (count +1, no newer
+wall submission), i.e. no new wall submissions. Skipped/updates
+only: Vakta Content Studio/Cowork, dub, teleprompter and
+line-editor posts (@saipy_10, logged), Grandma's Voicemail Phases
+4 & 5 update — 10 Indian languages + en-IN, 9-prompt shuffle,
+/share/<id>, Warmth Ledger (@Justyn_FX, logged), Tamil AM/PM
+Bulbul tip at 3/3 clips correct (@AnbalaganMannan, logged game),
+Baxi stranger-record update (@abhishiv17, logged), @mr_sinhaaaa
+first-run-guide and rank posts (previously skipped; still no app
+pitch, product or link), @PragadhishRaaj neutral-TTS and
+test-bias hot takes (previously skipped; no project), and the
+Padhao name-only announcement (@Pavangowda_01; no pitch, product
+or link). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-28)
+
+- **ClipKatha** (@fawaztechyt_) —
+  https://x.com/fawaztechyt_/status/2137271736420663575
+  — Checkpoint 3, the Stranger Test: a cold run on screen through
+  homepage, studio, example, build, result, with two pauses found
+  and being fixed before the final. Products: unstated in post
+  (@SarvamAI/@SarvamForDevs tagged). Pattern: screen-recorded
+  cold run with its pauses published as the content, 35s video.
+- **Complaint helpline / Uttaram** (@suuuuuuhas, 5 posts) —
+  https://x.com/suuuuuuhas/status/2137256523613274341
+  — the complaint app works in 12 languages but only understood
+  "I don't know" in three of them — in Tamil it took that as a
+  real answer; fixed now in all 12. Folded posts: if the main AI
+  goes down, two backups were tried on nine sample complaints —
+  the faster dropped a fact in two of them, the slower kept
+  everything, so it went with slow
+  (https://x.com/suuuuuuhas/status/2137256421796577643); "seventeen
+  ninety nine" was heard by the phone line as 1017.99 while the
+  website speak button wrote 1799, so an odd-sounding price now
+  asks before saving (https://x.com/suuuuuuhas/status/2137256340536090988);
+  a bill photo found the shop's name, then asked for it again,
+  until "My bill is from SoundBazaar" in a sentence worked where
+  "shop: SoundBazaar" confused it
+  (https://x.com/suuuuuuhas/status/2137256259569213771); the base
+  pitch — call a number, say what went wrong in your own
+  language, it writes the complaint and tells you which office,
+  over a real 1:30 call "to Uttaram", still a demo with nothing
+  going to the government yet
+  (https://x.com/suuuuuuhas/status/2137256103755071983). Products:
+  unstated in posts. Pattern: a five-post failure cluster —
+  backup chosen on fact retention, odd price asks before saving,
+  "I don't know" fixed as a can't-tell in all 12 languages.
+- **Wrong-card copy guard** (unnamed, @MitunManav14) —
+  https://x.com/MitunManav14/status/2137256413877739812
+  — the English was good but landed on the wrong card in 1 of 5
+  runs; the fix asks the model to copy the original line first,
+  then write the English, and if the copy doesn't match the
+  card, it isn't used. Products: unstated in post. Pattern:
+  copy-then-match verification gate with the failure rate
+  published.
+
+Takeaways for JUGAAD:
+
+1. **Run the stranger cold run, publish the pauses.** ClipKatha's
+   Checkpoint 3 records the whole flow cold (homepage → studio →
+   example → build → result) and fixes the two pauses found
+   before the final; Baxi's logged-project update does the same
+   (gave it to someone new, hit record, stuck once, fixed that
+   day). JUGAAD's demo should be one un-narrated cold run on its
+   messiest input, closing on the checked, confirmed, undoable
+   save, with the pauses found named in the launch post.
+2. **Choose the slow, fact-keeping path — and ask on the odd
+   value.** The complaint helpline kept the slower backup because
+   the faster dropped a fact in 2 of 9 complaints; an odd-sounding
+   price (1017.99 vs 1799) now asks before saving, and "I don't
+   know" is a can't-tell in all 12 languages, not a field value.
+   JUGAAD's confirm step should show one deliberately slowed,
+   source-checked save and one asked-instead-of-guessed amount.
+3. **Copy the source line first; discard mismatches.** @MitunManav14
+   requires the model to copy the original line and only uses the
+   English if the copy matches the card (1/5 wrong-card runs);
+   @suuuuuuhas gets the shop name only when the fact arrives as a
+   sentence, not a "shop:" label. JUGAAD should keep the source
+   wording verbatim beside each extracted field and refuse any
+   field whose copy doesn't match before the undoable save.
