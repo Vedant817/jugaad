@@ -1819,3 +1819,68 @@ Takeaways for JUGAAD:
    classics post leads with a person before the page. JUGAAD
    should label every reply's language, keep codemix input as-is,
    and open its demo with the family member/character, form second.
+
+## Run — 2026-12-27 12:45 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 21 unique
+posts incl. quoted embeds and reply posts (one X tab, group
+`x-research`, closed after reading; the first tab was closed in the
+browser mid-scroll and reopened once in the same group to finish
+screen 3), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, md5
+`e445b23d6c37d493e52e471af6bca444` — byte-identical to the 12:44 IST
+fetch and the 05:11/06:04/07:11/08:04 IST fetches — newest
+2026-12-25 10:09 IST (@ChandanaMu84801, logged 12:01 IST on
+2026-12-26), unchanged since the 08:04 IST run, i.e. no new wall
+submissions. Dedupe: the parallel 12:44 IST run (`ffc1e7f`) already
+logged Seat 14B, Character-first classics, Kadam and SignSafe from
+the top of this same feed; the only entry below screen 3 not in
+that run or any earlier section is TaskPilot AI. Skipped/updates
+only: baxi cluster (@imakiir/@abhishiv17, logged 13:11 IST on
+2026-12-26), Akhada Live Day-3 Stadium update (@ArnabhSinha, logged
+12:01 IST on 2026-12-26), "Project Demo" 8s video with no pitch
+(@dibbayajyoti, previously skipped), TagCheck update
+(@DeeExchang17812, seed-logged; 20 of 22 clips letter-right),
+leaderboard #247/6,427 meta post and Dolphin go-live announcements
+with no pitch/product/demo (@Ashishx29 quoting @haseethvardhan),
+Kiran update (@vedantsomw4nshi, logged 20:04 IST on 2026-12-26),
+reply-only chapter-quiz post with no named app (@udbhateja, skipped
+again at 12:44 IST), BoloCircuit updates (@ITS_Divyansh_u, logged
+15:11 IST on 2026-12-26), unnamed Prism context post with no named
+app or demo (@VivekGoudAdula, previously skipped), and Shloka Tutor
+108-shloka page update (@PratyTech, logged 15:11 IST on 2026-12-26).
+No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **TaskPilot AI** (@DD_Dineshraj) — https://x.com/DD_Dineshraj/status/2137076059405480120
+  — "TaskPilot AI – Frontend Execution!": React + TypeScript
+  frontend ready, responsive dashboard, AI-powered task input,
+  production build & tests passing, powered by Sarvam AI; next
+  milestone S3 + CloudFront deployment. Products: Sarvam AI
+  (unspecified in post). Pattern: named milestone post — frontend
+  shipped with build/tests-passed claim and deployment named as
+  next — with no live/demo link in the post. (@DD_Dineshraj was
+  previously skipped as an unnamed track/stack announcement at
+  15:11 IST on 2026-12-26; first logged entry now.)
+
+Takeaways for JUGAAD:
+
+1. **Name the shipped milestone and the next one in the same post.**
+   TaskPilot AI posts "frontend ready, production build & tests
+   passing" with "S3 + CloudFront deployment" as the explicit next
+   step. JUGAAD's launch/update posts should do the same: what is
+   live and checked today, what ships next, in one tweet.
+2. **A build claim without a demo link reads thinner than the
+   posts around it.** This run's logged entries above (Seat 14B's
+   live domain in an 18s video, baxi's browser try-before-sign-in
+   link) carry something clickable; TaskPilot carries only a
+   checklist. JUGAAD's milestone posts should keep the live URL
+   and ≤30s demo in the tweet itself, repo second.
+3. **"AI-powered" is not the pitch; the input and finished job
+   are.** TaskPilot's one concrete noun is "AI-powered task input"
+   with no quoted task or outcome. JUGAAD's posts should quote
+   its messiest real input and close on the checked, confirmed,
+   undoable result, not on an AI-powered label.
