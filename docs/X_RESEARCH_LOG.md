@@ -2958,3 +2958,108 @@ Takeaways for JUGAAD:
    should be that no-instructions first run on its messiest
    input, label each reply's language, and close on one counted
    checked result with the live URL in the post.
+
+## Run — 2026-12-28 00:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 18 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+23:12 IST fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 23:12 IST run,
+i.e. no new wall submissions. Skipped/updates only: Pakka four-post
+cluster (@siddzzzzzzz, logged 01:12 IST on 2026-12-27; a safe sandbox
+for reusable helpers, respectful "aap"/"kijiye" in your exact script
+at 9/9 polite, "11 se 2 baje tak shopping" holding the whole 3-hour
+span and flagging a 12:30 PM dentist clash inside it, and 0/8 false
+interruptions on casual family banter), Tolu moving-truck update
+(@yashvt9404, logged 16:04 IST on 2026-12-27; a reader asked if Tolu
+was for groceries or moving house, so the truck moved down the page
+behind compare-packs and check-a-bill), Niptara Day-4 QA update
+(@ashhan97, logged 00:03 IST on 2026-12-27; a behavioural QA swarm
+fixed 17 bugs, Thappa's eyes track the cursor, README gains a QR code
+and honest limits), Vakta Cowork Prep update (@saipy_10, logged
+02:03 IST on 2026-12-27; 105B plans beats, Prism audits hooks,
+weak intros auto-rewritten, Saaras v4 keyterms armed before recording),
+Samjhao Day-3 next-up post (@ShubhamDananna4, logged unnamed at
+22:03 IST on 2026-12-26; interactive illustrations and stronger
+memory next), and @tantrumsofsadhu's Day-3 V1 post (previously
+skipped; a flatmate tried it without context, 1:18 video and the
+ishaara-sarvam.vercel.app live domain, but still no app pitch or
+product in the post text). No ads, giveaways, or @Vedant817 posts
+logged.
+
+### New on X Latest (2026-12-28)
+
+- **Asli Rate** (@AshmitN_, 4 posts) —
+  https://x.com/AshmitN_/status/2137255459086311596
+  — "An ₹18,000 phone on 'no cost EMI', with a ₹1,100 processing
+  charge. The real yearly rate is 22.0%. Say yours to Asli Rate
+  before you swipe"; live at asli-rate.vercel.app in every post.
+  Folded posts: a ₹1,00,000 loan at 12% flat over 24 months costs
+  ₹27,500 extra with fees, but saving the same EMI yourself reaches
+  the full amount in 20 months — "Can it wait?"
+  (https://x.com/AshmitN_/status/2137255267079475617); "A loan paper
+  can prove itself. ₹90,000 at 9.5% flat for 36 months must be ₹3,213
+  a month. Asli Rate uses that to catch a misread photo."
+  (https://x.com/AshmitN_/status/2137255114813694074); tested with
+  three other loan agents talking in the background, 98 of 99 offers
+  came out right and the last one asked instead of guessing
+  (https://x.com/AshmitN_/status/2137254804741329251). Products:
+  unstated in posts (@SarvamAI/@SarvamForDevs tagged). Pattern: a
+  four-post cluster where every post opens on one computed number,
+  arithmetic self-proof catches a misread photo, and the one miss
+  ends in asking, not guessing.
+- **Shutter** (@iadityavikram, 5 posts) —
+  https://x.com/iadityavikram/status/2137255418762232250
+  — "Shutter now has a 3D shop on an Indian street. A customer walks
+  in, says namaste, and doubts what you sell. Answer her twice and
+  that talk becomes today's video"; live at shutter-dukaan.vercel.app
+  in every post. Folded posts: a Sarvam Managed Agent now plans seven
+  shop videos around upcoming festivals and changes the plan when the
+  owner pushes back (https://x.com/iadityavikram/status/2137255342618935489);
+  no mic needed — type your answer in English letters and the customer
+  hears it in her own language, or watch a finished talk first
+  (https://x.com/iadityavikram/status/2137255242853122504); handed to
+  someone new who finished a talk and saved the video but tapped "Say
+  it again" by mistake, so now Answer is the clear next step and it
+  asks before going back, 3:21 video
+  (https://x.com/iadityavikram/status/2137255063546626110); it drafts
+  three headlines, checks their spelling, and puts the clearest one
+  on the video (https://x.com/iadityavikram/status/2137254950740869250).
+  Products: Sarvam Managed Agent (planning post); otherwise unstated
+  in posts. Pattern: answer-twice → finished-video artefact, a
+  no-mic typed path, and a first-user mistaken tap converted into an
+  ask-before-going-back guard.
+
+Takeaways for JUGAAD:
+
+1. **Open every post on one computed number, and let arithmetic
+   catch the misread.** Asli Rate's four posts each lead with a
+   worked figure — 22.0% real rate on an ₹18,000 phone with a ₹1,100
+   fee, ₹27,500 extra vs 20 months self-saved, a ₹3,213 EMI that
+   "must be" ₹3,213 to expose a misread photo, and 98/99 with three
+   background agents talking, asking instead of guessing on the last
+   one. JUGAAD's launch/demo should open on its one remaining amount
+   with the source check visible, and keep an explicit
+   asked-instead-of-guessed path for the ambiguous field.
+2. **Answer twice, finish the artefact, and make no-mic a first-class
+   path.** Shutter's customer doubts the sale twice and that talk
+   becomes today's video; typing in English letters is heard in her
+   language, or a finished talk can be watched first; its Managed
+   Agent plans seven festival videos and revises on pushback.
+   JUGAAD's ≤30s demo should offer the typed/sample-input path up
+   front, play the read-back in the user's language, and close on
+   the finished, checked, confirmed, undoable artefact with the
+   live URL in the post.
+3. **Script the mistaken tap and the exact-script reply.** Shutter's
+   new user saved a video, tapped "Say it again" by mistake, and the
+   fix is a clear Answer next step that asks before going back, with
+   three headlines spell-checked before any lands on video; Pakka's
+   update (logged project) is polite in your exact script (9/9),
+   holds an 11-to-2 span and flags the clash inside it, and stays
+   quiet through family banter (0/8). JUGAAD's demo should show one
+   wrong tap guarded by an ask-before-going-back confirm, keep the
+   user's exact wording/script through the save, and label each
+   reply.
