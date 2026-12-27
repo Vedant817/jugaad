@@ -232,7 +232,7 @@ the polished, single-CTA live demos above are the exception and read as
   with numbered `1`–`3` badges on the first three scenarios (no jargon rename
   breaking existing tests). Source: Checkpoint 3 audit + X-research 2026-12-27
   16:04 takeaway #3.
-- [ ] **T15 — Borrowed-Margins "Limits → Fixes" table in README & Submission Pack**:
+- [x] **T15 — Borrowed-Margins "Limits → Fixes" table in README & Submission Pack**:
   add a crisp 5-row **Limit → Fix → Verified result** table grounded strictly
   in repo evidence (`EVALUATION.md §3.15–3.20`, `BUILD_LOG.md`, `tests/test_sarvam.py`):
   strict `>` vs `>=` (`13/16 → 15/16`), word-number guard, monadic speedup

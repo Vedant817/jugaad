@@ -146,6 +146,16 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 
 ## 7. Day 4 Post Drafts (fire Dec 28 after 00:00 IST, ≤280 chars & all 3 tags verified)
 
+**Borrowed-Margins style limit → fix summary (ground truth for posts & judging):**
+
+| Limit | Fix | Verified result |
+|---|---|---|
+| Strict `>` weakened to `>=` | Contrasting examples + threshold guard | Dev equiv `13/16 → 15/16` |
+| Word-numbers skipped digit guard | Hinglish/English word-number check + abstention | `tests/test_sarvam.py` green |
+| Z3 latency `94/256/726 ms` | Monadic fast verifier + Z3 fallback | `0.7 / 0.8 / 2.2 ms` (`TP154/FP0/FN0`) |
+| Odia `od-IN` vs `or-IN` split | Canonical mapper helpers | Contract-tested offline |
+| Unclear / injection replies | Negative-first cues + Prism `422` | `20/20` probes, `0` mistaken sends |
+
 **D4-1 (attach `JUGAAD-one-rupee.mp4` from release `v0.1.0`):**
 > Change one number — ₹5,000 → ₹8,000 — and which shop reminders vanish? Try the ₹1 probe live on JUGAAD: 6 ledger rows, 4→1 follow-ups, 0 duplicates, nothing sent. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
@@ -156,9 +166,9 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 > Built a draft-only Managed Agents client (chat.sarvamclaw.sarvam.ai): sandbox/code_mode off, overlapPolicy=skip, dry-run morning review only. Live run awaits key. https://github.com/Vedant817/jugaad @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
 **D4-4 (Verification & privacy):**
-> 269 offline tests passing · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0). Privacy: sample ledger & saved tasks stay only in browser localStorage with one-click Clear. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+> 270 offline tests passing · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0). Privacy: sample ledger & saved tasks stay only in browser localStorage with one-click Clear. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
 **D4-5 (Honest pre-final status):**
-> Day 4 of #SarvamYearEndHackathon: 269 tests green, 10 Indian langs, 25s ₹1 demo video on release v0.1.0. Still unverified (stated openly): live Samvaad call & human mic WER. Code: https://github.com/Vedant817/jugaad @SarvamAI @SarvamForDevs
+> Day 4 of #SarvamYearEndHackathon: 270 tests green, 10 Indian langs, 25s ₹1 demo video on release v0.1.0. Still unverified (stated openly): live Samvaad call & human mic WER. Code: https://github.com/Vedant817/jugaad @SarvamAI @SarvamForDevs
 
 **Day 4 reminder:** Day-3 cap (5/5 posts) is already credited (15/15 total = 60 pts, `dp=15`). Do NOT post these before 00:00 IST Dec 28. Attach `docs/evidence/JUGAAD-one-rupee.mp4` natively to D4-1 when posting, and submit one `#update` pointing video at `https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4` (and include `Cowork` **only** once live-verified with a key).
