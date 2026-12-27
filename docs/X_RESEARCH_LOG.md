@@ -1968,3 +1968,111 @@ Takeaways for JUGAAD:
    handled the turn and how long each took. JUGAAD's demo should
    keep the transcript, model/language labels and one latency on
    screen through the confirm step, and name demo data honestly.
+
+## Run — 2026-12-27 14:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 22 unique posts
+(one X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts, md5
+`e445b23d6c37d493e52e471af6bca444` — byte-identical to the 13:15 IST
+fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801, logged
+12:01 IST on 2026-12-26), unchanged since the 13:15 IST run, i.e. no
+new wall submissions. Skipped/updates only: Kadam leaderboard update
+(@xDwko, logged 12:44 IST today), @mr_sinhaaaa Day-3 demo-edit plan
+(previously skipped unnamed teaser; still no named app), @yashchat007
+cache-overwrite fix (logged 20:04 IST on 2026-12-26; server-side
+hashing + signed cookies), baxi cluster (@afreenorbit Android
+old-chat post and DSA "practice DSA" fix that asks what "applying"
+is for, plus the @imakiir duplicate; logged 13:11 IST on
+2026-12-26), Vakta daily-habit post (@saipy_10, logged 02:03 IST
+today), Awaaz Relay updates (@APrashun, logged 13:15 IST today:
+Visit-notes fictional-details demo, and a Roman-script 10-language
+test with one named Kannada miss, edit before speaking), GODFIN
+updates (@NaraharikripaM, logged 13:11 IST on 2026-12-26: godfin.dev
+cheaper-alternatives post and a Day-3 capability/accuracy teaser
+naming two major features to come), Chalk AI Bengali-quiz update
+(@avinash_yaadav, logged unnamed at 16:03 IST on 2026-12-26; 14
+prompt languages, lessons in 6, replay-the-exact-moment on a miss,
+chalk-sarvam.vercel.app/#ask), demo-video-day meta with no project
+(@n4vxnn, previously skipped), and Unstuck question-change update
+(@KamaleshAI, logged 19:11 IST on 2026-12-26; step_1/step_2/step_3
+worked 11 times in a row). No ads, giveaways, or @Vedant817 posts
+logged.
+
+### New on X Latest (2026-12-27)
+
+- **Panna** (@_neeleshagrawal) — https://x.com/_neeleshagrawal/status/2137103485640511951
+  — Day 3: a parent records 15 seconds, once, and Panna reads every
+  book in that loved one's voice, even in languages they never
+  recorded in; "Only your own voice, with consent. It stays on your
+  phone." Folded privacy post: the 15-second recording is never
+  saved as a voice at Sarvam, it stays on the phone and goes along
+  with each line, and deleting it deletes every line made with it
+  (https://x.com/_neeleshagrawal/status/2137103708496511460).
+  Products: unstated in post (own-voice cloning unspecified; Sarvam
+  named only for the never-saved claim). Pattern: on-device
+  recording + delete-cascades-to-derivatives as the headline, 41s
+  video-led pair.
+- **Mummy** (@VivekGoudAdula) — https://x.com/VivekGoudAdula/status/2137103692725637203
+  — "Beta, bahane mat bana." / "Par mummy, ghutne mein dard hai." /
+  "Arey beta, ruk ja. Exercise baad mein kar lenge." — "The sarcasm
+  disappears. The workout pauses. That's the Mummy I wanted to
+  build." Products: unstated in post (Sarvam tagged). Pattern:
+  quoted excuse-and-reply dialogue as the whole demo, no live/demo
+  link in the post text. (@VivekGoudAdula was previously skipped as
+  unnamed clips at 12:01, 14:03 and 17:10 IST on 2026-12-26 and
+  again at 12:45 IST today; first logged entry now.)
+- **Kitaab FM** (@Samnotfound2005) — https://x.com/Samnotfound2005/status/2137103692340072752
+  — now catches words written in the wrong script; Tamil episodes
+  stay spoken Tamil, with new tone samples for each host; live at
+  kitaab-fm.vercel.app. Products: unstated in post. Pattern:
+  wrong-script catch + keep-the-spoken-language rule + per-host
+  tone samples, live domain in the tweet. Distinct from Kitaab Club
+  (@kushjain_17, logged 19:11 IST on 2026-12-26).
+- **Audio Creator Studio** (@Ajju1501) — https://x.com/Ajju1501/status/2137101669007790579
+  — drop a story in or say it out loud; every character gets a
+  voice, then original music and sound effects are added; 11
+  languages, no sign up; live at audio-creator-studio.vercel.app.
+  Products: unstated in post. Pattern: finished-audio artefact
+  (52s video) with the no-sign-up first run and the live domain in
+  the tweet.
+- **FREQ** (@0xabdulrehman, 3 folded posts) — https://x.com/0xabdulrehman/status/2137099585554419944
+  — short family voice updates become a daily radio-station episode
+  you can hear whenever you're free (origin post). Folded: private,
+  invite-only stations with expiring invitations, revocable access
+  and membership checks — "Privacy is part of the architecture"
+  (https://x.com/0xabdulrehman/status/2137101199010885768); private
+  Dictate notes for things you want to remember yourself, tested
+  locally and pushed, live rollout pending
+  (https://x.com/0xabdulrehman/status/2137100377892041023). GitHub
+  (github.com/AbdulRehman-18/freq) linked in all three posts.
+  Products: Dictate (notes post); otherwise unstated in post.
+  Pattern: three-post launch — public episode, invite/revoke
+  architecture, private-notes split — with the repo in every post
+  and live-pending status stated honestly.
+
+Takeaways for JUGAAD:
+
+1. **Where the voice lives is now the architecture claim.** Panna
+   keeps the 15-second recording on the phone, never saved at
+   Sarvam, and deleting it deletes every line made with it; FREQ
+   splits a shared episode from private Dictate notes behind
+   expiring, revocable invites. JUGAAD's demo/credibility strip
+   should state where its recording lives, what delete removes,
+   and which notes stay private vs shared.
+2. **Keep the spoken language and flag the wrong script, don't
+   silently rewrite it.** Kitaab FM catches wrong-script words
+   while keeping Tamil episodes spoken Tamil, and Mummy's demo is
+   the mother's Hinglish reply landing in tone ("sarcasm
+   disappears, workout pauses"). JUGAAD should keep codemix input
+   as-is, label each reply's language/tone, and show one caught
+   script mismatch instead of flattening it.
+3. **Finished artefact + no-sign-up first run, pending named
+   honestly.** Audio Creator Studio lands a 52s voiced story with
+   music/SFX at a live domain with no sign up; Kitaab FM puts its
+   live domain in the tweet; FREQ links the repo in all three
+   posts and says live rollout is pending. JUGAAD's launch should
+   carry the live URL and a ≤30s demo opening on its messiest
+   input and closing on the checked, confirmed, undoable state,
+   with any pending step named in the same post.
