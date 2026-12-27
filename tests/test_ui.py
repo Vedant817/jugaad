@@ -534,14 +534,14 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertLess(strip_start, html.index('id="step1Card"'))
 
         # Only frozen EVALUATION §3.16 numbers plus measured §3.18/§3.19 stats
-        # and the verified 268-test suite count.
+        # and the verified 269-test suite count.
         for phrase in (
             "16/16 dev compiled",
             "15/16 equivalent",
             "18/18 heldout compiled",
             "13/18 equivalent",
             "~350ms p50 live extraction",
-            "268 tests",
+            "269 tests",
             "87.9% line cov",
             "225 seeded pairs (TP154/FP0/FN0)",
             "3/3 synthetic voice passes",

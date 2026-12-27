@@ -2,8 +2,9 @@
 
 **Track:** Resolution 05 — Stop Procrastinating ("Build an agent that gets everyday tasks done for you")  
 **GitHub repo:** https://github.com/Vedant817/jugaad  
-**Demo videos:** https://github.com/Vedant817/jugaad/releases/tag/v0.1.0 — assets: `jugaad-live-walkthrough.mp4` (13s, recorded on the deployed UI 2026-12-25: witness → one question → receipt) and `jugaad-offline-walkthrough.mp4` (73s offline CLI); replace with live voice video once `SARVAM_API_KEY` is provided  
-**Live link:** https://jugaad-eight.vercel.app (verified 2026-12-25: `/`, `/health`, `/languages`, `/sarvam/products`, `/agent/openapi.json`, `/compile`, `/analyze`, `/clarify`, `/execute` all HTTP 200)
+**Demo videos:** https://github.com/Vedant817/jugaad/releases/tag/v0.1.0 — assets: `JUGAAD-one-rupee.mp4` (25s captioned Owner Inbox ₹5,000 → ₹8,000 challenge), `jugaad-guided-demo.mp4` (10s guided flow), `jugaad-live-walkthrough.mp4` (13s live UI walkthrough), `jugaad-offline-walkthrough.mp4` (73s offline CLI), plus `docs/evidence/teach-back.mp4` (~30s refusal/undo safety clip)
+
+**Live link:** https://jugaad-eight.vercel.app (verified 2026-12-27: `/`, `/health`, `/languages`, `/sarvam/products`, `/agent/openapi.json`, `/agent/blueprint`, `/agent/simulate-trace`, all 11-language `/analyze` sessions identical fingerprint `77fd09e2…`)
 
 ---
 
@@ -16,20 +17,20 @@ Confirmation received: *"We've got your update. Review takes about 3 hours, with
 - **GitHub repo (public):** `https://github.com/Vedant817/jugaad`
 - **Live link:** `https://jugaad-eight.vercel.app`
 - **Demo video:** `https://github.com/Vedant817/jugaad/releases/tag/v0.1.0`
-- **Pitch deck:** `docs/JUGAAD_PITCH_DECK.pdf` (7-slide PDF, also attached to release `v0.1.0`)
-- **Sarvam products selected (10 locally wired, 9 currently pushed on `ee02671` — all documented endpoints):**
+- **Pitch deck:** `docs/JUGAAD_PITCH_DECK.pdf` (8-slide PDF, refreshed 2026-12-27 and re-uploaded to release `v0.1.0`)
+- **Sarvam products selected (10 wired & pushed on `main` — all documented endpoints):**
   - Sarvam 105B (`POST /v2/chat/completions`, `sarvam-105b-conversations`) — live dev/heldout evaluated (§3.16)
   - Saaras (`POST /speech-to-text`, `saaras:v4`, `codemix`) — 3/3 synthetic voice passes (§3.16)
-  - Bulbul (`POST /text-to-speech`, `bulbul:v4-flash` / `bulbul:v3`) — 3/3 synthetic voice passes (§3.16)
+  - Bulbul (`POST /text-to-speech`, `bulbul:v4-flash` / `bulbul:v3` / `bulbul:v4-pro`) — 3/3 synthetic voice passes (§3.16)
   - Mayura / Sarvam Translate (`POST /translate`, `mayura:v1`) — placeholder-locked translation
   - Sarvam Prism (`POST /v2/systemone`, `sarvam-prism`) — calibrated confidence gate
   - Token Factory (`POST /v2/chat/completions` `gemma4`, `POST /v2/embeddings` `embeddinggemma-2`) — cross-model Z3 consensus + similarity
   - Dictate (`POST /v2/dictate`, `dictate-v1`) — clean multi-rule dictation (Odia `or-IN` mapping)
   - Document AI (`POST /doc-ai/v1/job/parse`, `sarvam-vision-v1`) — policy sheet OCR into compiler
-  - Voice Agents (`GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*`) — Samvaad HTTPS tool adapter
+  - Voice Agents (`GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*`, `POST /agent/hooks/on-{start,end}`, `POST /agent/simulate-trace`) — Samvaad OpenAPI 3.1 tools + HMAC-SHA256 webhooks (actual Samvaad console call pending account/key)
   - Content Studio Dubbing (`POST /dubbing/jobs`, `GET /dubbing/jobs/{id}`) — dub walkthroughs into 10 Indian langs (`+ en-IN, as-IN`, `od-IN → or-IN`, `editor_flow=false`)
 
-*(Honesty note: do NOT select Cowork — it is a hosted web workspace with no standalone public REST API in the docs, so it is not wired in this repo. Do not re-submit `#update` claiming Content Studio until the local branch is pushed to GitHub.)*
+*(Honesty note on `Cowork`: Sarvam's Managed Agents REST API (`https://chat.sarvamclaw.sarvam.ai`, `X-Panja-Origin: managed_agents`) is now wired offline via `src/jugaad/managed_agents.py` and `scripts/deploy_managed_agent.py`. Do NOT claim `Cowork` credit until live-verified with `SARVAM_API_KEY` AND confirmed with organizers that Managed Agents maps to `Cowork`.)*
 
 ---
 
@@ -155,9 +156,9 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 > Built a draft-only Managed Agents client (chat.sarvamclaw.sarvam.ai): sandbox/code_mode off, overlapPolicy=skip, dry-run morning review only. Live run awaits key. https://github.com/Vedant817/jugaad @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
 **D4-4 (Verification & privacy):**
-> 268 offline tests passing · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0). Privacy: sample ledger & saved tasks stay only in browser localStorage with one-click Clear. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+> 269 offline tests passing · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0). Privacy: sample ledger & saved tasks stay only in browser localStorage with one-click Clear. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
 **D4-5 (Honest pre-final status):**
-> Day 4 of #SarvamYearEndHackathon: 268 tests green, 10 Indian langs, 25s ₹1 demo video on release v0.1.0. Still unverified (stated openly): live Samvaad call & human mic WER. Code: https://github.com/Vedant817/jugaad @SarvamAI @SarvamForDevs
+> Day 4 of #SarvamYearEndHackathon: 269 tests green, 10 Indian langs, 25s ₹1 demo video on release v0.1.0. Still unverified (stated openly): live Samvaad call & human mic WER. Code: https://github.com/Vedant817/jugaad @SarvamAI @SarvamForDevs
 
 **Day 4 reminder:** Day-3 cap (5/5 posts) is already credited (15/15 total = 60 pts, `dp=15`). Do NOT post these before 00:00 IST Dec 28. Attach `docs/evidence/JUGAAD-one-rupee.mp4` natively to D4-1 when posting, and submit one `#update` pointing video at `https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4` (and include `Cowork` **only** once live-verified with a key).

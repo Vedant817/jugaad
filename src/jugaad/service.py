@@ -1034,7 +1034,13 @@ def make_handler(service: JugaadService):
 
         def _read_json(self, limit: int, *, verify_samvaad_webhook: bool = False) -> dict[str, Any]:
             self._body_consumed = True
-            length = int(self.headers.get("Content-Length") or 0)
+            raw_len = self.headers.get("Content-Length")
+            try:
+                length = int(raw_len) if raw_len is not None and raw_len.strip() else 0
+            except ValueError as exc:
+                raise ServiceError(400, "BadRequest", "Content-Length must be a non-negative integer") from exc
+            if length < 0:
+                raise ServiceError(400, "BadRequest", "Content-Length must be a non-negative integer")
             if length > limit:
                 raise ServiceError(413, "TooLarge", f"request body exceeds {limit} bytes")
             raw = self.rfile.read(length) if length else b""

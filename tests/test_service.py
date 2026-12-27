@@ -402,6 +402,23 @@ class HttpRoundTripTests(unittest.TestCase):
         self.assertEqual(status, 404)
         self.assertIn("error", err)
 
+    def test_malformed_or_negative_content_length_returns_400(self):
+        import http.client
+
+        for bad_len in ("abc", "-5"):
+            conn = http.client.HTTPConnection("127.0.0.1", self.server.server_address[1], timeout=5)
+            try:
+                conn.putrequest("POST", "/analyze")
+                conn.putheader("Content-Type", "application/json")
+                conn.putheader("Content-Length", bad_len)
+                conn.endheaders()
+                resp = conn.getresponse()
+                body = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(resp.status, 400, (bad_len, resp.status, body))
+                self.assertEqual(body["error"]["type"], "BadRequest")
+            finally:
+                conn.close()
+
 
 if __name__ == "__main__":
     unittest.main()
