@@ -2756,3 +2756,109 @@ Takeaways for JUGAAD:
    talking till one spot is left. JUGAAD's demo should show its
    candidates/checks visibly narrowing to one confirmed entry,
    not only a text success toast.
+
+## Run — 2026-12-27 22:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique
+posts incl. a quoted embed (one X tab, group `x-research`, closed
+after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+21:11 IST fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 21:11 IST run,
+i.e. no new wall submissions. Skipped/updates only: KARKA
+three-post update (@ashubrothaaa46, logged 21:11 IST on
+2026-12-26; Kili, an AI language companion for practising job
+interviews in a language still being learned across 10 Indian
+languages; Bulbul voices the character and Saaras transcribes the
+reply, and a misheard word can be edited before Sarvam 105B gives
+feedback, at karka-roan.vercel.app in a 1:02 video; and a tea-stall
+memory game where Document AI reads the order slip, you can
+translate it, but you still have to tell Mani yourself), Parakh
+Day-3 update (@defnotutkarsh, logged 21:11 IST on 2026-12-26; full
+UI redesign + Candidate View, 10 Indian languages & regional
+voices, 1-click role & call translate at parakh-voice.vercel.app,
+quoting the logged origin post), Bujila Day-3 updates
+(@_bikramjeet, logged 00:03 IST today; independent text & voice
+languages — read English or Assamese with Romanized pronunciation
+in brackets while listening in any of 10 Indian languages, with
+translations cached in Postgres to save tokens — and Japanese
+Hiragana stroke guides plus NCERT Class 6 Maths fraction
+circles/strips on a synced SVG whiteboard, switchable by subject
+while an animated owl teaches step by step), TaskPilot AI
+checkpoint-3 and colleague-feedback posts (@DD_Dineshraj, logged
+12:45 IST today; Sarvam integration tested and UX improvements
+identified, no new pitch/product/demo), and a Bulbul v4 Flash
+spend photo with no named app (@ys1nghc, first appearance). The
+duplicate Dost posts by a second teammate are logged once below.
+No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Dost** (@sayan_nnd; teammate @R1ftzy_69, 10 posts) —
+  https://x.com/sayan_nnd/status/2137224756483227690
+  — "I built an AI assistant because apparently opening 4 tabs and
+  filling out a form was too much work for me. His name is Dost.
+  He's a bird": a voice agent for your computer that does a spoken
+  task in your language while you watch; live at
+  dost-friend.vercel.app, free and open source. Folded posts by
+  @sayan_nnd: finding "increasingly ridiculous things to ask it to
+  do on my PC" with an audience question
+  (https://x.com/sayan_nnd/status/2137225131105956345), opening an
+  app while your hands are busy eating chips
+  (https://x.com/sayan_nnd/status/2137225051422548303), a tiny bird
+  on the desktop that can use your computer
+  (https://x.com/sayan_nnd/status/2137224962469724410), and "Bhai
+  Spotify kholo, YouTube nahi" — talk to it the way you talk to
+  friends (https://x.com/sayan_nnd/status/2137224872443117664);
+  by @R1ftzy_69: three reasoning levels (Low/Medium/High) that
+  increase when an action fails
+  (https://x.com/R1ftzy_69/status/2137225130791317602), a Rust
+  desktop agent that reads windows, understands screenshots,
+  controls applications and responds to voice commands, "all
+  wrapped inside a little bird"
+  (https://x.com/R1ftzy_69/status/2137225072830255397), "An AI
+  clicking a button and an AI successfully completing a task are
+  two very different achievements"
+  (https://x.com/R1ftzy_69/status/2137225036729847838), remembered
+  preferences, corrections and workflows you can inspect and
+  delete (https://x.com/R1ftzy_69/status/2137224997156622527), and
+  a second brain where one model call plans complex tasks while
+  another starts working, to test long workflows
+  (https://x.com/R1ftzy_69/status/2137224955523948738). Products:
+  unstated in posts (@SarvamAI/@SarvamForDevs tagged). Pattern:
+  ten-post two-handle launch cluster repeating the same live link
+  card, each post one relatable micro-scenario, with
+  inspect-and-delete memory and failure-escalated reasoning named
+  as features. Distinct from Saath (@Blackmamba0517, seed-logged),
+  whose voice agent is also called Dost in the update logged at
+  19:11 IST today.
+
+Takeaways for JUGAAD:
+
+1. **Edit the transcript before the model acts; make memory
+   inspectable and deletable.** KARKA's update has Saaras
+   transcribe the reply and lets you edit a misheard word before
+   Sarvam 105B gives feedback; Dost remembers preferences,
+   corrections and workflows that worked, and you can inspect and
+   delete what it remembers. JUGAAD's confirm step should show the
+   editable transcript and an inspectable/deleteable remembered
+   list before the checked, confirmed, undoable save.
+2. **Clicked is not completed — show the failure and the retry.**
+   Dost claims reasoning effort rises when an action fails, splits
+   planning from doing in a second brain to test long workflows,
+   and posts the distinction between clicking a button and
+   completing a task as its own line. JUGAAD's demo should script
+   one failed step with a visible retry/escalation and close on
+   the verified completed state, transcript kept visible.
+3. **One relatable scenario per post, live card repeated — but
+   separate the text and voice languages.** Dost repeats
+   dost-friend.vercel.app on all ten posts ("hands busy eating
+   chips", "Spotify kholo, YouTube nahi"); Bujila's update reads
+   English/Assamese text with Romanized pronunciation brackets
+   while listening in any of 10 languages and caches translations
+   in Postgres to save tokens. JUGAAD's launch post should open
+   on its messiest real utterance with the live URL and a ≤30s
+   demo, label text vs voice language per reply, and not rely on
+   the repeated card alone as proof.
