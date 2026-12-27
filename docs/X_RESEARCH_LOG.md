@@ -2182,3 +2182,115 @@ Takeaways for JUGAAD:
    JUGAAD's credibility strip should carry one automated-vs-human
    mismatch with its denominator, keep codemix input as-is, and
    gate each irreversible step behind an explicit confirm.
+
+## Run — 2026-12-27 16:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 18 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+15:11 IST fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 15:11 IST run,
+i.e. no new wall submissions. Skipped/updates only: BachatBol
+nimbu-mirchi update (@MRTAG08, logged 13:11 IST on 2026-12-26),
+Mummy disappointed-voice update (@VivekGoudAdula, logged 14:03 IST
+today; Bulbul, "manages it in 0.2 seconds"), Riffle
+translate-selected-text update (@amancooks, logged 23:11 IST on
+2026-12-26; 21s video), Chalk AI English-subtitles update
+(@avinash_yaadav, logged unnamed at 16:03 IST on 2026-12-26; rain
+lesson with Bulbul narration kept, 18s), @mr_sinhaaaa unnamed cluster
+(previously skipped: "Still not naming it" reply, Top #50 meta, and a
+Day-3 shipped-list post still naming no app), and a
+listen-to-the-same-sentence hackathon joke with no project
+(@PragadhishRaaj, previously skipped). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Tolu** (@yashvt9404) — https://x.com/yashvt9404/status/2137134293268967676
+  — "₹400 in my head. ₹390 in my pocket": in a Hindi Sarvam Voice
+  Agents simulation Tolu redoes the maths — 7 kg of atta costs
+  ₹397, take 6 kg for ₹357 or find another ₹7; live at
+  tolu.ringback-cloud.workers.dev/demo (truncated in post).
+  Products: Sarvam Voice Agents. Pattern: budget-shortfall
+  arithmetic as the demo hook, image-led post with the live domain
+  in the tweet.
+- **Borrowed Margins** (@ThamotharaNata1, 5 folded posts) —
+  https://x.com/ThamotharaNata1/status/2137133860966342814
+  — bug-testing a long Tamil paragraph, Sarvam /transliterate looped
+  syllables endlessly; splitting at 450 chars on sentence
+  boundaries fixed it. Folded: Native/Roman toggle — read
+  phonetically while Bulbul v3 speaks the native accent
+  (https://x.com/ThamotharaNata1/status/2137133732159250799);
+  waiting 2s for translation on every page flip killed the flow,
+  so Mayura v1 calls are batched in parallel, cached in IndexedDB
+  and prefetched ahead
+  (https://x.com/ThamotharaNata1/status/2137133544036241594);
+  narration sounded flat because 16kHz audio and stripping
+  ellipses killed the pauses — Bulbul v3 at 24kHz with Storyteller
+  presets fixed it
+  (https://x.com/ThamotharaNata1/status/2137133395901870473);
+  Bulbul v3 skips word timestamps, so Saaras v4 runs in the
+  background — words highlight instantly at 60fps, then snap to
+  exact audio timing
+  (https://x.com/ThamotharaNata1/status/2137133163256369188).
+  Products: Sarvam /transliterate, Bulbul v3, Mayura v1, Saaras v4.
+  Pattern: five-post bug-log launch, each post one named limit →
+  fix with its number, live domain
+  (borrowed-margins.vercel.app) in every post.
+- **Maya, cloned-voice pauses** (@cacheora, 2 folded posts) —
+  https://x.com/cacheora/status/2137133354005000678
+  — a cloned voice isn't enough, it has to pause like you: Maya
+  asks "where would you pause?" and learns from taps. Folded:
+  blind Tanglish check — native speakers rate Maya's lines and
+  the author's without knowing which is which, demo soon
+  (https://x.com/cacheora/status/2137133005047288015). Products:
+  unstated in post (cloned voice unspecified). Pattern:
+  pause placement learned from taps plus a blind native-speaker
+  A/B as the credibility claim, image-led pair. Distinct from
+  Maya (@jayadithyx16, logged 01:12 IST today).
+- **Voice-bot job game** (unnamed, @itsmehak_527) —
+  https://x.com/itsmehak_527/status/2137132684833132773
+  — six people call you in six Indian languages, one changes the
+  amount mid-sentence, one is not even the customer; the bots got
+  4 of the six recorded calls right; "tell me your score and
+  where you got confused: link below". Products: unstated in
+  post. Pattern: playable human-vs-bot benchmark with a counted
+  4/6 baseline and trap calls, score-report invite as the CTA,
+  image-led post.
+- **Kuber** (@ankan_coder) — https://x.com/ankan_coder/status/2137131804960375055
+  — "Kuber 0.5.1 is live": multilingual AI finance assistant with
+  Prism-powered insights, Dictate-powered expense logging and
+  smarter savings recommendations, built with Flutter + 6 Sarvam
+  AI integrations; GitHub linked (github.com/CodeWithAnkan/…,
+  truncated in post). Products: Prism, Dictate, 6 Sarvam
+  integrations claimed. Pattern: versioned live claim with a
+  per-product job map in one post, repo in the tweet, image-led.
+
+Takeaways for JUGAAD:
+
+1. **Workaround-the-limit posts are the launch genre now.**
+   Borrowed Margins launches as five limit→fix beats (transliterate
+   loop → 450-char sentence splits; 2s page-flip wait → parallel
+   Mayura + IndexedDB cache + prefetch; flat narration → 24kHz
+   Storyteller with ellipses kept; no word timestamps → Saaras
+   background at 60fps), live domain in every post. JUGAAD's
+   demo/credibility strip should sequence its own limit→fix beats
+   the same way, each with its number.
+2. **Blind native-speaker checks beat language counts.** @cacheora
+   blind-rates Maya's Tanglish lines against the author's, and
+   @itsmehak_527 publishes the bots at 4/6 over trap calls
+   (amount changed mid-sentence, wrong caller) and asks players
+   for score + confusion point. JUGAAD's demo should run one
+   blind human-vs-bot codemix line and publish its baseline,
+   keeping the messy input as-is.
+3. **Open on a counted shortfall, learn the pause from a tap.**
+   Tolu opens on ₹400-in-head vs ₹390-in-pocket and redoes
+   7 kg = ₹397 → 6 kg = ₹357 inside the Hindi Voice Agents sim;
+   Maya learns where to pause from taps instead of claiming
+   natural prosody. JUGAAD's ≤30s demo should open on one
+   remaining/counted number, show one mid-flow correction, and
+   close on the checked, confirmed, undoable state with the live
+   URL in the post itself.
