@@ -914,6 +914,15 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn('"/agent/simulate-trace"', js)
         self.assertIn('apiJson("/agent/simulate-trace", "POST"', js)
 
+    def test_stranger_friendly_mode_banner_collapses_jargon(self):
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("Demo mode — sample shop data, nothing is sent anywhere.", js)
+        self.assertIn("mode-details", js)
+        self.assertIn("Technical details", js)
+        self.assertIn("Offline Fixture Mode (no SARVAM_API_KEY)", js)
+        self.assertIn(".mode-details", css)
+
     def test_owner_inbox_track05_dry_run_ledger_and_threshold_compare(self):
         status, _, body = self._request("/")
         self.assertEqual(status, 200)

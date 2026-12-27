@@ -728,8 +728,20 @@
         setHidden(notice, true);
       } else {
         pill.textContent = "Offline Fixture Mode (no SARVAM_API_KEY)";
-        notice.textContent =
+        notice.replaceChildren();
+        const lead = document.createElement("span");
+        lead.textContent = "Demo mode — sample shop data, nothing is sent anywhere. ";
+        const details = document.createElement("details");
+        details.className = "mode-details";
+        const summary = document.createElement("summary");
+        summary.textContent = "Technical details";
+        const body = document.createElement("p");
+        body.textContent =
           "Offline mode: fixture rule compilation, Z3 conflict proving, clarification, dry run, and SQLite receipts run locally with zero keys. Live voice STT (/transcribe), TTS (/speak), and Sarvam 105B parsing require SARVAM_API_KEY on the server.";
+        details.appendChild(summary);
+        details.appendChild(body);
+        notice.appendChild(lead);
+        notice.appendChild(details);
         setHidden(notice, false);
       }
     } catch (err) {

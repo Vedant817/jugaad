@@ -194,6 +194,37 @@ body {
   border-radius: var(--radius);
 }
 
+.mode-details {
+  display: inline;
+}
+
+.mode-details summary {
+  display: inline;
+  cursor: pointer;
+  color: var(--indigo);
+  font-weight: 600;
+  list-style: none;
+}
+
+.mode-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.mode-details summary::after {
+  content: " ▾";
+  font-size: 0.72rem;
+}
+
+.mode-details[open] summary::after {
+  content: " ▴";
+}
+
+.mode-details p {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
 /* Main Grid */
 .workspace {
   max-width: 1240px;

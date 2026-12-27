@@ -210,3 +210,32 @@ the polished, single-CTA live demos above are the exception and read as
 - Day-2..5 posts from `docs/SUBMISSION_PACK.md` (agent prepares; posting needs
   the owner's logged-in X via Browse — see scheduled Day-2 task).
 - Final Shipped submission before Dec 30 from `docs/SUBMISSION_PACK.md` §5.
+
+## Checkpoint 3 (Stranger Test) & 2026-12-27 16:04 IST research queue
+
+- [x] **T12 — Stranger-friendly mode banner**: collapse the developer-endpoint
+  text (`/transcribe`, `/speak`, `SQLite`, `SARVAM_API_KEY`) inside a native
+  `<details>` inside `#modeNotice`, leading with a calm one-line status
+  (`Demo mode — sample shop data, nothing is sent anywhere.`) so `Start the demo`
+  sits comfortably above the fold on 390px phones. `#serverModePill` keeps the
+  exact `Offline Fixture Mode (no SARVAM_API_KEY)` label. Source: 2026-12-27
+  Checkpoint 3 first-fold audit (`stranger_390.png`, `stranger_1280.png`).
+- [ ] **T13 — Calm collapsible hero stats (`Proof & limits`)**: wrap the dense
+  7-line `<p class="credibility-strip">` inside a collapsed `<details
+  class="credibility-details">` with a one-line summary (`269 tests · 10 Indian
+  langs · ₹0 sent · Proof & limits`) so non-technical testers see one clear
+  action before the stats wall while judges keep every verified number one tap
+  away. Source: Checkpoint 3 first-fold audit.
+- [ ] **T14 — Plain-language demo cue & top-3 numbered path**: add one short
+  line beside/under `Start the demo` (*"Tap once to watch two clashing shop
+  rules get fixed — 5 seconds, no login."*) and keep `Things to try` readable
+  with numbered `1`–`3` badges on the first three scenarios (no jargon rename
+  breaking existing tests). Source: Checkpoint 3 audit + X-research 2026-12-27
+  16:04 takeaway #3.
+- [ ] **T15 — Borrowed-Margins "Limits → Fixes" table in README & Submission Pack**:
+  add a crisp 5-row **Limit → Fix → Verified result** table grounded strictly
+  in repo evidence (`EVALUATION.md §3.15–3.20`, `BUILD_LOG.md`, `tests/test_sarvam.py`):
+  strict `>` vs `>=` (`13/16 → 15/16`), word-number guard, monadic speedup
+  (`0.7 / 0.8 / 2.2 ms`), Odia `od-IN` → `or-IN` split, and negative-first/Prism
+  `422` refusal (`20/20` probes, `0` mistaken sends). Source: X-research
+  2026-12-27 16:04 takeaway #1.
