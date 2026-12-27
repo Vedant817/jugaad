@@ -2571,3 +2571,100 @@ Takeaways for JUGAAD:
    costs no extra credits. JUGAAD's launch post should carry
    the live URL, a ≤30s demo and one counted/replayable number,
    repo second.
+
+## Run — 2026-12-27 20:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 18 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to
+the 19:11 IST fetch — newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), unchanged since
+the 19:11 IST run, i.e. no new wall submissions.
+Skipped/updates only: Indian-AI opinion post (@VisXhal06, Kharcha.exe
+logged 17:10 IST on 2026-12-26), Aangan listening teaser
+(@illeeche, logged 18:03 IST on 2026-12-26), Apna Circuit loss-limit
+update (@ManjeetPathak06, logged 01:12 IST today; your own voice
+calls you at your spoken limit, dummy broker and pretend money,
+1:23 video), story-side game language expansion
+(@__iamsiddhesh__, logged 17:10 IST on 2026-12-26; Hindi first,
+now Marathi/Bengali/Tamil/Gujarati, only the boy speaks English,
+27s video), Riffle Pico update (@amancooks, logged 23:11 IST on
+2026-12-26; ask/follow-up by voice or text without leaving the
+page, 33s video), Family Mystery ten-language update
+(@jobjoseph99, mystery phone line logged 15:11 IST on
+2026-12-26; an AI voice has solved it in every language, now
+recruiting real speakers to say what sounds wrong,
+mystery.job-joseph.com), reply-only Prism spoiler-check post
+(@udbhateja, previously skipped at 12:44/12:45 IST today; answers
+checked by Prism before reaching you, still no named app or
+parent in the top screens), Dolphin Day-3 no-explaining thesis
+(@Ashishx29, previously skipped; still no pitch/product/demo),
+TagCheck three-model vote update (@DeeExchang17812, seed-logged;
+all three right 41/41 where they agree, disagreements surfaced
+as the line to check, one Sarvam key, demo linked), leaderboard
+#170/6,427 meta post (@n4vxnn, previously skipped), Audio
+Creator Studio dub update (@Ajju1501, logged 14:03 IST today;
+"Dub my video" same clip now speaking Hindi, subtitles, no sign
+up, 14s video), System-design viva attacks update
+(@priyanka_yaadav, logged 18:05 IST today; Attack 1 part dies,
+Attack 2 10x traffic, scorecard quotes your own words), and a
+Reading Circle page-12 reply (@zugzwangworld, logged 15:11 IST
+today). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Save Some Cash** (@ootcurse, 5 posts) —
+  https://x.com/ootcurse/status/2137190070277050876
+  — "Can AI bargain with a shopkeeper like your mom does? That
+  pause, that itna mehenga, that final walk away. We are building
+  Save Some Cash for exactly that." Folded thread: "Online price
+  is visible. Local price is one phone call away, and nobody
+  makes that call. We do."
+  (https://x.com/ootcurse/status/2137190177722491281); "AI vs
+  local business sounds opposite. We think AI should bring
+  customers back to local shops, not kill them"
+  (https://x.com/ootcurse/status/2137190112354345419);
+  bargaining as "language, trust, timing, and knowing when to
+  stop. Learning this on Day 3"
+  (https://x.com/ootcurse/status/2137190222333198491); "Save
+  money, support local, pickup today. No waiting for delivery,
+  no visiting 5 shops"
+  (https://x.com/ootcurse/status/2137190252192346463). Products:
+  unstated in posts (@SarvamAI tagged). Pattern: five-post
+  slogan thread that earns the name only in its last post —
+  a mom-voiced bargaining call for local pickup, with no app
+  name earlier, no live/demo link and no specific Sarvam
+  product shown.
+
+Takeaways for JUGAAD:
+
+1. **AI-solved is not speaker-checked; pretend money is the
+   safe first run.** Family Mystery now plays in ten languages
+   and says an AI voice solved it in every one, then recruits
+   real speakers to say what sounds wrong; Apna Circuit's
+   update makes the first run explicitly dummy-broker and
+   pretend-money before any real loss limit rings. JUGAAD's
+   demo should label demo data on screen, run the no-instructions
+   first pass, and invite one native-speaker/codemix check
+   instead of claiming solved-by-AI.
+2. **Surface the disagreement line and quote the source.**
+   TagCheck's update argues 41/41 agreement is not the product —
+   where three models disagree, it shows you the line to check,
+   on one Sarvam key; @udbhateja's skipped update has Prism
+   checking answers before they reach the reader so the killer
+   is not spoiled, and System-design viva's scorecard quotes
+   your own words back. JUGAAD's confirm step should keep the
+   transcript/source line visible, flag the one changed field
+   for checking, and quote it verbatim through the
+   checked, confirmed, undoable save.
+3. **A thread can build to the name, but the name alone still
+   reads thin.** Save Some Cash is loggable only because its
+   fifth post finally names the build and the mom-bargaining
+   job (pause, "itna mehenga", walk-away); the four slogan
+   posts before it carry no live link, demo or product. JUGAAD's
+   launch post should lead with its named artefact, the live
+   URL and a ≤30s demo opening on its messiest input — slogan
+   framing second, repo after that.
