@@ -2076,3 +2076,109 @@ Takeaways for JUGAAD:
    carry the live URL and a ≤30s demo opening on its messiest
    input and closing on the checked, confirmed, undoable state,
    with any pending step named in the same post.
+
+## Run — 2026-12-27 15:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 23 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `e445b23d6c37d493e52e471af6bca444` — byte-identical to the
+14:03 IST fetch — newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 14:03 IST run,
+i.e. no new wall submissions. Skipped/updates only: @Manvinder0987
+"improving and added better features" 47s video with no pitch text
+(previously skipped unnamed scam-call post), Maya pipeline update
+(@jayadithyx16, logged 01:12 IST today; Saaras hears, 105B plans,
+Bulbul speaks, Mayura translates, Prism checks taps, spoken yes
+before every call or send, banking apps blocked, GitHub MIT,
+Android 11+, 20s video), Shopline two posts (@ChandanAILab, logged
+15:11 IST on 2026-12-26; 7 Sarvam products behind one 10-second
+voice note, and a noisy-kirana robustness build), Vakta instant
+spoken-feedback post (@saipy_10, logged 02:03 IST today), Shloka
+Tutor ten-scripts post (@PratyTech, logged 15:11 IST on 2026-12-26;
+one Chalisa line, native-speaker correctness check), Akhada Live
+Day-3 post (@ArnabhSinha, logged 12:01 IST on 2026-12-26; 75s
+sample match, commentary on the rep, Drona drill), Sodhanai rank
+15 / 272 points (@AnbalaganMannan, logged 17:10 IST on 2026-12-26),
+three GODFIN posts (@NaraharikripaM, logged 13:11 IST on 2026-12-26;
+Top-50 meta, a 1:52 Day-3 video with no pitch text, and a
+vibe-coder meta post), TagCheck checker-vs-ears update
+(@DeeExchang17812, seed-logged; Dubbing whispers measured 8/20
+breathy, author still hears them), Nudge fuller pitch
+(@whosuxhi, logged 17:10 IST on 2026-12-26; ₹0-at-risk app
+practice), DhanSense-AI engines post (@akshatgupta010, logged
+14:03 IST on 2026-12-26), #244 leaderboard meta (@haseethvardhan),
+Bolo Board sign-in removal (@limb404, logged 13:11 IST on
+2026-12-26; one question first, 11 languages), baxi DSA post
+(@afreenorbit, logged 13:11 IST on 2026-12-26), and Niptara rank
+#90 meta (@ashhan97, logged 00:03 IST today). No ads, giveaways,
+or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-27)
+
+- **Hindi listening game** (unnamed, @kazani351) — https://x.com/kazani351/status/2137120082870620525
+  — hear a short Hindi line and tap how the speaker feels; a friend
+  with no smartphone finished all 24 lines in 3 minutes on the
+  author's phone without help, but the last screen told him almost
+  nothing, so it was rewritten; reply "listen" for your own link
+  (5 minutes, earphones). Folded origin post 23h earlier:
+  https://x.com/kazani351/status/2136762763628442019. Products:
+  unstated in post. Pattern: no-smartphone bystander test with a
+  counted completion (24 lines / 3 min) plus a named last-screen
+  fix, DM-your-own-link onboarding.
+- **PostMate** (@MahajanKri77158) — https://x.com/MahajanKri77158/status/2137111861422072072
+  — live at postmate-rosy.vercel.app: run the simulated evening
+  call, get a transcript and four grounded drafts; the real call
+  is built and guarded but not dialling yet — telephony needs KYC,
+  and the app says so on screen. Products: unstated in post.
+  Pattern: simulated-first live run whose pending step is
+  disclosed in the product itself, transcript + drafts as the
+  artefact.
+- **Smriti AI (own book)** (@itshyaam) — https://x.com/itshyaam/status/2137111495469396409
+  — add your own book: choose a PDF and the browser reads the
+  text so the file is never uploaded, then read a page, hide it
+  and explain it back from memory; next, Sarvam writes the
+  questions. Products: unstated in post (Sarvam named for the
+  next step). Pattern: browser-local PDF (never uploaded) +
+  hide-and-explain-back recall loop. Distinct from SMRITI
+  (@paramssandhu, logged 12:01 IST on 2026-12-26).
+- **Reading Circle leaf quiz** (@zugzwangworld, Team Reading
+  Circle) — https://x.com/zugzwangworld/status/2137111243613737234
+  — "Plants turn carbon dioxide into oxygen. Right? Wrong. Get
+  it wrong in my app, and a stitched leaf opens. Then you run it
+  by hand." Products: unstated in post. Pattern: wrong answer
+  opens a stitched-leaf artefact, then a hands-on run, carried
+  by a 1:07 video. (@zugzwangworld was previously skipped as
+  reply-only at 01:12 IST today; first logged entry now.)
+- **RukPay** (@IKurkute7471, with @aalok_17_) — https://x.com/IKurkute7471/status/2137105244727431291
+  — "An AI-powered checkout blocker designed for India… now
+  almost a finished product. More soon." Products: unstated in
+  post. Pattern: announcement-stage near-finished claim carried
+  by a teammate quote-post pair (https://x.com/aalok_17_/status/2137105903770067154),
+  no demo, live link or product detail in the post text.
+
+Takeaways for JUGAAD:
+
+1. **Simulated vs real, and pending steps, said on screen.**
+   PostMate's live run ends in a transcript and drafts while the
+   app itself states the real call is not dialling yet (KYC);
+   Bolo Board's update (logged project) removes sign-in so one
+   question lands first in 11 languages. JUGAAD's demo/onboarding
+   should label demo data and any pending step in the product,
+   and reach a usable result before any account form.
+2. **Hide it, explain it back, keep the source local.** Smriti
+   AI never uploads the PDF and asks for the page back from
+   memory; Reading Circle makes the wrong answer open the leaf
+   and then runs the test by hand. JUGAAD's checklist should end
+   with an explain-back on its own messy input, with the source
+   line visible, before the checked, confirmed, undoable save.
+3. **When the checker and the humans disagree, publish both.**
+   TagCheck's update measures only 8/20 dubbed whispers as
+   breathy while the author still hears whispers and asks who's
+   right on the demo page; Maya's update (logged project) puts a
+   spoken yes before every call/send and blocks banking apps.
+   JUGAAD's credibility strip should carry one automated-vs-human
+   mismatch with its denominator, keep codemix input as-is, and
+   gate each irreversible step behind an explicit confirm.
