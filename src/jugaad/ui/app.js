@@ -135,6 +135,8 @@
     activeRecording: null,
     debounceTimer: null,
     compileSeq: 0,
+    clarifySeq: 0,
+    engineLog: [],
     questionAudioUrl: null,
     receiptAudioUrl: null,
     demoRunning: false,
@@ -256,6 +258,7 @@
     } catch (_) {
       payload = { error: { type: "HttpError", message: `HTTP ${res.status}` } };
     }
+    recordEngineCall(method, path, body, res.status, elapsed, payload);
     if (!res.ok) {
       const err = new Error((payload && payload.error && payload.error.message) || `HTTP ${res.status}`);
       err.status = res.status;
@@ -318,10 +321,83 @@
     setHidden(el, false);
   }
 
+  function inferEngineModel(path, body, payload) {
+    if (payload && typeof payload.parser === "string" && payload.parser) {
+      return payload.parser === "sarvam" ? "sarvam-105b-conversations" : payload.parser;
+    }
+    if (body && typeof body.parser === "string" && body.parser) {
+      return body.parser === "sarvam" ? "sarvam-105b-conversations" : body.parser;
+    }
+    if (path === "/analyze" || path === "/clarify" || path === "/diff") return "z3/monadic";
+    if (path === "/execute") return "deterministic-runtime";
+    if (path === "/translate") return "mayura:v1";
+    if (path === "/consensus") return "105b+gemma4";
+    if (path === "/agent/simulate-trace") return "samvaad-sim+hmac";
+    return "local-service";
+  }
+
+  function recordEngineCall(method, path, body, status, elapsed, payload) {
+    if (path === "/health" || path === "/receipts") return;
+    const ms =
+      payload && typeof payload.latency_ms === "number"
+        ? payload.latency_ms
+        : Math.round(elapsed * 10) / 10;
+    const lang =
+      (body && (body.lang || body.lang_hint || body.target_language_code)) ||
+      ($("lang") ? $("lang").value : "");
+    state.engineLog.unshift({
+      ts: new Date().toLocaleTimeString("en-IN", { hour12: false }),
+      method,
+      path,
+      model: inferEngineModel(path, body, payload),
+      lang: typeof lang === "string" ? lang : "",
+      status,
+      ms,
+    });
+    if (state.engineLog.length > 30) state.engineLog.length = 30;
+    renderEngineLog();
+  }
+
+  function renderEngineLog() {
+    const countEl = $("engineLogCount");
+    const listEl = $("engineLogList");
+    if (countEl) countEl.textContent = String(state.engineLog.length);
+    if (!listEl) return;
+    listEl.replaceChildren();
+    if (!state.engineLog.length) {
+      const li = document.createElement("li");
+      li.className = "empty-note";
+      li.style.listStyle = "none";
+      li.textContent = "No API calls recorded yet.";
+      listEl.appendChild(li);
+      return;
+    }
+    for (const entry of state.engineLog) {
+      const li = document.createElement("li");
+      li.className = entry.status >= 400 ? "trace-row is-refused" : "trace-row";
+      const head = document.createElement("div");
+      head.className = "trace-head";
+      const title = document.createElement("strong");
+      title.textContent = `${entry.method} ${entry.path}`;
+      const badge = document.createElement("span");
+      badge.className = "trace-meta";
+      badge.textContent = `HTTP ${entry.status} · ${entry.ms}ms`;
+      head.append(title, badge);
+      const desc = document.createElement("div");
+      desc.className = "trace-summary";
+      const langPart = entry.lang ? ` · ${entry.lang}` : "";
+      desc.textContent = `${entry.ts} · ${entry.model}${langPart}`;
+      li.append(head, desc);
+      listEl.appendChild(li);
+    }
+  }
+
   function markStale(reasonText) {
     state.compileSeq += 1;
+    state.clarifySeq += 1;
     state.compiling = false;
     if ($("compileBtn")) $("compileBtn").disabled = false;
+    if ($("clarifyBtn")) $("clarifyBtn").disabled = false;
     state.stale = true;
     state.fingerprint = null;
     state.program = null;
@@ -859,8 +935,10 @@
       markStale("Compile failed");
       renderErrorAlert($("compileError"), extractError(err));
     } finally {
-      state.compiling = false;
-      $("compileBtn").disabled = false;
+      if (seq === state.compileSeq) {
+        state.compiling = false;
+        $("compileBtn").disabled = false;
+      }
     }
   }
 
@@ -880,15 +958,25 @@
       return;
     }
 
+    const clarifySeq = ++state.clarifySeq;
+    const expectedCompileSeq = state.compileSeq;
+    const expectedFp = state.fingerprint;
+    const isCurrent = () =>
+      clarifySeq === state.clarifySeq &&
+      state.compileSeq === expectedCompileSeq &&
+      state.fingerprint === expectedFp &&
+      !state.stale;
+
     $("clarifyBtn").disabled = true;
     try {
       const lang = $("lang").value || "hi-Latn";
       const { data, elapsed } = await apiJson("/clarify", "POST", {
-        fingerprint: state.fingerprint,
+        fingerprint: expectedFp,
         answer,
         lang,
         conflict_index: 0
       });
+      if (!isCurrent()) return;
       setTiming("tAnalyze", elapsed);
 
       state.fingerprint = data.fingerprint;
@@ -900,10 +988,14 @@
       state.receiptStale = false;
 
       if ((data.analysis.conflicts || []).length > 0 && state.clarifyCount < MAX_CLARIFY_LOOP) {
+        const nextFp = data.fingerprint;
         const nextAnalyze = await apiJson("/analyze", "POST", {
-          fingerprint: data.fingerprint,
+          fingerprint: nextFp,
           lang
         });
+        if (clarifySeq !== state.clarifySeq || state.compileSeq !== expectedCompileSeq || state.fingerprint !== nextFp || state.stale) {
+          return;
+        }
         state.explanations = nextAnalyze.data.explanations || [];
         state.questions = nextAnalyze.data.questions || [];
         $("answer").value = "";
@@ -916,6 +1008,7 @@
         updateTeachbackAfterApply(answer);
       }
     } catch (err) {
+      if (!isCurrent()) return;
       const errObj = extractError(err);
       if (err.status === 422) {
         renderErrorAlert($("clarifyError"), {
@@ -929,7 +1022,9 @@
         renderErrorAlert($("clarifyError"), errObj);
       }
     } finally {
-      $("clarifyBtn").disabled = false;
+      if (clarifySeq === state.clarifySeq) {
+        $("clarifyBtn").disabled = false;
+      }
     }
   }
 
@@ -1807,6 +1902,12 @@
     if ($("inboxApprove8000Btn")) $("inboxApprove8000Btn").addEventListener("click", approveInbox8000);
     if ($("inboxUndoBtn")) $("inboxUndoBtn").addEventListener("click", undoInboxTo5000);
     if ($("runSamvaadTraceBtn")) $("runSamvaadTraceBtn").addEventListener("click", runSamvaadTrace);
+    if ($("clearEngineLogBtn")) {
+      $("clearEngineLogBtn").addEventListener("click", () => {
+        state.engineLog = [];
+        renderEngineLog();
+      });
+    }
     $("balanceProbe").addEventListener("submit", (event) => {
       event.preventDefault();
       probeBalance();
@@ -1818,6 +1919,8 @@
       probeBalance();
     });
     renderInboxPolicyLine();
+    renderSavedInboxList();
+    renderEngineLog();
     if ($("consensusBtn")) $("consensusBtn").addEventListener("click", runConsensusCheck);
     if ($("translateQuestionBtn")) $("translateQuestionBtn").addEventListener("click", translateQuestionLocked);
     $("clarifyBtn").addEventListener("click", applyClarification);
@@ -2189,9 +2292,24 @@
         let reasonCell = null;
         cells.forEach((value, cellIndex) => {
           const td = document.createElement("td");
-          td.textContent = value;
-          if (cellIndex === 3) td.className = `inbox-outcome inbox-outcome-${outcomeClass}`;
-          if (cellIndex === 4) reasonCell = td;
+          if (cellIndex === 4) {
+            const tag = document.createElement("span");
+            const tagText =
+              row.winner && (row.outcome === "Notify" || row.outcome === "Suppress")
+                ? String(row.winner)
+                : row.outcome === "Suppress"
+                  ? "R2"
+                  : row.name === "Sharma"
+                    ? "R1 excl."
+                    : "Boundary";
+            tag.className = "inbox-rule-tag";
+            tag.textContent = tagText;
+            td.append(tag, document.createTextNode(value));
+            reasonCell = td;
+          } else {
+            td.textContent = value;
+            if (cellIndex === 3) td.className = `inbox-outcome inbox-outcome-${outcomeClass}`;
+          }
           tr.appendChild(td);
         });
         if (row.outcome === "No match" && reasonCell) {
@@ -2405,6 +2523,82 @@
     } else {
       setInboxStatus(`Saved ${created} new task(s) on this device. Total saved for this approval: ${savedTotal}.`, false);
     }
+    renderSavedInboxList();
+  }
+
+  function listAllSavedInboxTasks() {
+    const items = [];
+    try {
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const key = window.localStorage.key(i);
+        if (!key || !key.startsWith("jugaad-inbox-task:")) continue;
+        let parsed = null;
+        try {
+          parsed = JSON.parse(window.localStorage.getItem(key) || "null");
+        } catch (_) {
+          parsed = null;
+        }
+        items.push({ key, data: parsed });
+      }
+    } catch (_) {
+      return [];
+    }
+    items.sort((a, b) => a.key.localeCompare(b.key));
+    return items;
+  }
+
+  function renderSavedInboxList() {
+    const countEl = $("inboxSavedListCount");
+    const listEl = $("inboxSavedList");
+    const items = listAllSavedInboxTasks();
+    if (countEl) countEl.textContent = String(items.length);
+    if (!listEl) return;
+    listEl.replaceChildren();
+    if (!items.length) {
+      const li = document.createElement("li");
+      li.className = "empty-note";
+      li.style.listStyle = "none";
+      li.textContent = "No tasks saved on this device yet.";
+      listEl.appendChild(li);
+      return;
+    }
+    for (const item of items) {
+      const li = document.createElement("li");
+      li.className = "saved-task-row";
+      const label = document.createElement("span");
+      const cust = item.data && item.data.customer ? item.data.customer : null;
+      const ctx = item.data && item.data.context ? item.data.context : null;
+      const fp = item.data && typeof item.data.fingerprint === "string" ? item.data.fingerprint.slice(0, 8) : "";
+      if (cust && ctx) {
+        const day = String(ctx.day || "");
+        const dayLabel = day ? day.charAt(0).toUpperCase() + day.slice(1) : "";
+        label.textContent = `${cust.name} · ${dayLabel} · ${formatMoney(cust.balance)}${fp ? ` · fp ${fp}…` : ""}`;
+      } else {
+        label.textContent = item.key.replace(/^jugaad-inbox-task:/, "");
+      }
+      const rmBtn = document.createElement("button");
+      rmBtn.type = "button";
+      rmBtn.className = "btn btn-ghost btn-sm";
+      rmBtn.textContent = "Remove";
+      rmBtn.addEventListener("click", () => {
+        try {
+          window.localStorage.removeItem(item.key);
+        } catch (err) {
+          setInboxStatus(`Could not remove task (${err.message || err}).`, true);
+          return;
+        }
+        renderSavedInboxList();
+        const savedEl = $("inboxSavedCount");
+        if (savedEl && state.inboxPrepared) {
+          const left = countSavedInboxTasks(state.inboxPrepared);
+          savedEl.textContent = `Saved on this device: ${left} follow-up task(s) in this browser's storage (localStorage only — no server claim, nothing sent).`;
+          setHidden(savedEl, left === 0);
+        }
+        setInboxStatus("Removed 1 saved task from this browser's localStorage. Nothing on any server was affected.", false);
+      });
+      li.append(label, rmBtn);
+      listEl.appendChild(li);
+    }
   }
 
   function clearSavedInboxTasks() {
@@ -2423,6 +2617,7 @@
       setInboxStatus(`Could not clear local tasks (${err.message || err}).`, true);
       return;
     }
+    renderSavedInboxList();
     const savedEl = $("inboxSavedCount");
     if (savedEl) {
       savedEl.textContent = "Saved on this device: 0 follow-up task(s).";

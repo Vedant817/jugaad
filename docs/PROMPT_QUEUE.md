@@ -239,3 +239,31 @@ the polished, single-CTA live demos above are the exception and read as
   (`0.7 / 0.8 / 2.2 ms`), Odia `od-IN` → `or-IN` split, and negative-first/Prism
   `422` refusal (`20/20` probes, `0` mistaken sends). Source: X-research
   2026-12-27 16:04 takeaway #1.
+
+## Day 4 queue (2026-12-28 X-research & race-safety pass)
+
+- [x] **T16 — Inspectable & individually deletable saved tasks (`localStorage` memory inspector)**:
+  collapsible `<details id="inboxSavedListDetails">` in Owner Inbox listing every
+  `jugaad-inbox-task:*` entry (customer, day, balance, short fingerprint, policy
+  status) with a per-row **Remove** button, kept in sync on load, Save, Clear,
+  and Remove. Source: X-research 2026-12-27 22:04 takeaway #1 (Dost pattern).
+- [x] **T17 — Mid-rewrite race-safety guard (`compileAndAnalyze` + `applyClarification`)**:
+  only reset `compiling`/`compileBtn.disabled` for the latest `compileSeq`, and
+  guard `applyClarification()` against stale responses if the user edits rules,
+  switches preset, or re-compiles while `/clarify` is in flight (never overwrite
+  newer edits). Source: X-research 2026-12-28 15:49 takeaway #2 (Awaaz Relay
+  delayed-response test).
+- [x] **T18 — Live Engine Inspector (model, lang, HTTP status, latency ms)**:
+  collapsible `<details id="engineInspectorDetails">` in the right rail logging
+  every real `apiJson` call (endpoint, parser/model, language code, status incl.
+  `422`/`409`, measured ms, max 30 entries, Clear button — zero secrets/PII).
+  Source: X-research 2026-12-28 15:49 takeaway #1 (GranthaPulse pattern).
+- [x] **T19 — Source-rule tag badges (`R1`/`R2`/`Boundary`) in Owner Inbox rows**:
+  show which compiled rule drove each Notify / Suppress / No-match decision right
+  inside the row's reason cell (Red Pen numbered source-tied checks). Source:
+  X-research 2026-12-28 15:49 takeaway #2.
+- [x] **T20 — Refresh Day-4 X drafts & Swap-and-Cheer tester checklist for 10/11 credited products**:
+  update `docs/SUBMISSION_PACK.md` §7 to reflect **`Voice Agents` now credited
+  (10/11, `prods=65`, `dp=20`, `265` pts)**, Engine Inspector, per-task delete,
+  race guard, `JUGAAD-one-rupee.mp4`, and a 3-check tester card (`<=280` chars &
+  all 3 tags verified). Source: 2026-12-28 live board + 15:49 takeaway #3.

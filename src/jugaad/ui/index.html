@@ -57,8 +57,8 @@
         </ul>
         <p class="pipeline-line" aria-label="Saaras hears &#8594; 105B proposes &#8594; Z3 proves &#8594; Bulbul asks &#8594; receipt confirms">Saaras hears → 105B proposes → Z3 proves → Bulbul asks → receipt confirms</p>
         <details class="credibility-details">
-          <summary>Proof &amp; limits · 270 tests · 10 Indian langs · ₹0 sent</summary>
-          <p class="credibility-strip">16/16 dev compiled · 15/16 equivalent · 18/18 heldout compiled · 13/18 equivalent · ~350ms p50 live extraction · fingerprint <code>77fd09e2…</code> · 270 tests · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0) · 3/3 synthetic voice passes · dev 13/16→15/16 after guard fix (strict > weakened to >=) · limitation: guard abstains on ambiguous amounts (multiple/negated/time) · Saaras REST ≤30s/clip → split or Batch (≤2h) · Prism disagreement → 422, conflict stays open</p>
+          <summary>Proof &amp; limits · 271 tests · 10 Indian langs · ₹0 sent</summary>
+          <p class="credibility-strip">16/16 dev compiled · 15/16 equivalent · 18/18 heldout compiled · 13/18 equivalent · ~350ms p50 live extraction · fingerprint <code>77fd09e2…</code> · 271 tests · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0) · 3/3 synthetic voice passes · dev 13/16→15/16 after guard fix (strict > weakened to >=) · limitation: guard abstains on ambiguous amounts (multiple/negated/time) · Saaras REST ≤30s/clip → split or Batch (≤2h) · Prism disagreement → 422, conflict stays open</p>
         </details>
         <div id="demoStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
         <ol id="demoProgress" class="demo-progress" aria-label="Guided demo progress" hidden>
@@ -165,6 +165,11 @@
           </table>
         </div>
         <div id="inboxUnresolved" class="alert alert-warn" role="alert" hidden></div>
+        <details id="inboxSavedListDetails" class="ir-details">
+          <summary>Saved tasks on this device (<span id="inboxSavedListCount">0</span>)</summary>
+          <p class="inbox-privacy-note" style="margin-top:0.4rem;">Inspect or delete individual tasks stored in browser <code>localStorage</code>. Nothing is stored on any server or sent.</p>
+          <ul id="inboxSavedList" class="saved-tasks-list"></ul>
+        </details>
         <details id="inboxHowDetails" class="ir-details">
           <summary>How do you know?</summary>
           <div id="inboxHowBody" class="inbox-how-body">
@@ -578,6 +583,12 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
           <p class="inbox-privacy-note" style="margin-top:0.4rem;">Runs <code>on_start → compile → 422 refusal → clarify → dry_run → on_end</code> with an HMAC-SHA256 signature check locally. <strong>Not a live Samvaad platform call.</strong></p>
           <button type="button" id="runSamvaadTraceBtn" class="btn btn-secondary btn-sm">Run simulated trace</button>
           <ol id="samvaadTraceOut" class="trace-list" hidden></ol>
+        </details>
+        <details id="engineInspectorDetails" class="ir-details" style="margin-top:0.5rem;">
+          <summary>Engine inspector (<span id="engineLogCount">0</span> calls)</summary>
+          <p class="inbox-privacy-note" style="margin-top:0.4rem;">Real endpoint, model/parser, language, HTTP status, and ms latency for each call in this session (max 30, no PII/secrets).</p>
+          <button type="button" id="clearEngineLogBtn" class="btn btn-ghost btn-sm">Clear log</button>
+          <ol id="engineLogList" class="trace-list"></ol>
         </details>
       </section>
     </aside>

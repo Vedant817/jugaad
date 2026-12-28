@@ -534,7 +534,7 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertLess(strip_start, html.index('id="step1Card"'))
 
         # Only frozen EVALUATION §3.16 numbers plus measured §3.18/§3.19 stats
-        # and the verified 270-test suite count, tucked in collapsed Proof & limits.
+        # and the verified 271-test suite count, tucked in collapsed Proof & limits.
         self.assertIn('<details class="credibility-details">', html)
         for phrase in (
             "16/16 dev compiled",
@@ -542,7 +542,7 @@ class UiAssetAndServingTests(unittest.TestCase):
             "18/18 heldout compiled",
             "13/18 equivalent",
             "~350ms p50 live extraction",
-            "270 tests",
+            "271 tests",
             "87.9% line cov",
             "225 seeded pairs (TP154/FP0/FN0)",
             "3/3 synthetic voice passes",
@@ -923,6 +923,29 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn("Technical details", js)
         self.assertIn("Offline Fixture Mode (no SARVAM_API_KEY)", js)
         self.assertIn(".mode-details", css)
+
+    def test_day4_memory_inspector_race_guard_engine_log_and_rule_tags(self):
+        status, _, body = self._request("/")
+        self.assertEqual(status, 200)
+        html = body.decode("utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+        # T16: inspectable + individually deletable localStorage tasks
+        self.assertIn('id="inboxSavedListDetails"', html)
+        self.assertIn('id="inboxSavedList"', html)
+        self.assertIn("function renderSavedInboxList", js)
+        self.assertIn("localStorage.removeItem(item.key)", js)
+        # T17: mid-rewrite race guard in compileAndAnalyze + applyClarification
+        self.assertIn("clarifySeq: 0", js)
+        self.assertIn("if (seq === state.compileSeq)", js)
+        self.assertIn("if (!isCurrent()) return;", js)
+        # T18: live Engine Inspector
+        self.assertIn('id="engineInspectorDetails"', html)
+        self.assertIn('id="clearEngineLogBtn"', html)
+        self.assertIn("recordEngineCall(method, path, body, res.status, elapsed, payload)", js)
+        # T19: source-rule tag badges in Owner Inbox
+        self.assertIn("inbox-rule-tag", js)
+        self.assertIn(".inbox-rule-tag", css)
 
     def test_owner_inbox_track05_dry_run_ledger_and_threshold_compare(self):
         status, _, body = self._request("/")
