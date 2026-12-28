@@ -3989,3 +3989,135 @@ Takeaways for JUGAAD:
    artefact, and browser-live vs phone-next status plainly —
    and keep the live link in the post itself when claiming
    live.
+
+## Run — 2026-12-28 22:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status`
+returned paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 19 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to
+the 21:12/20:04 IST fetches, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), unchanged since
+the 21:12 IST run, i.e. no new wall submissions. Skipped/updates
+only: a leaderboard-rank meta post (@DiPro0880, Granth Coach logged
+21:12 IST today), two TaskPilot AI Day-4 posts (@DD_Dineshraj,
+logged 12:45 IST on 2026-12-27; multilingual Saaras & Dictate
+execution plan), a Khaana Khaya? try (@CodesPasta, logged 20:04 IST
+today; "Office se abhi aaya hoon, chai pi li thi" → "73% bahana.
+Photo bhej."), a Kitaab FM wrong-script README update
+(@Samnotfound2005, logged 14:03 IST on 2026-12-27), a Tamil
+haggling try of the street-word game (@aravinthanrc trying
+@kelashikvenkat's, logged 13:11 IST on 2026-12-26; 140/90/120
+closed at 100, green per-sound feedback, 45s video), a Save Some
+Cash market-call update (@ootcurse, logged 20:04 IST on
+2026-12-27), and a BhaavTest friends blind-emotion update
+(@CodesPasta, seed-logged; 12 voices, AI judges 1.7/12, result
+card vs the AI, bhaavtest.vercel.app/friends). No ads, giveaways,
+or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-28)
+
+- **Virasat** (@DevTech03, 5 posts) —
+  https://x.com/DevTech03/status/2137587138317394188
+  — final polish on a family heirloom journal for spoken
+  memories: double-submit guards, calendar-safe capsule DOB
+  checks, theme persistence on private /invite links, synced
+  Studio buttons, live mobile checks (0 console errors); live at
+  virasat-23pt.onrender.com. Folded posts: backend hardening —
+  proper 400/403/404/409/413 errors, path-traversal guards,
+  WebSocket rate limits on Saaras /api/listen, orphan audio
+  cleanup on withdraw/errors, timingSafeEqual receipts, 68/68
+  tests pass (https://x.com/DevTech03/status/2137587022009401388);
+  typography revamp to Newsreader, Instrument Sans, Tiro + Noto
+  Devanagari Hindi and IBM Plex Mono
+  (https://x.com/DevTech03/status/2137586614767587829); three
+  WCAG AA (>=4.5:1) era themes — Twilight slate, 1940s sepia,
+  Sunlit ivory — plus an automated contrast test
+  (https://x.com/DevTech03/status/2137586439969964367); and a
+  stranger-test rebuild from too-much-on-one-screen to a calm
+  courtyard-first layout with dedicated Gather, Stories, Capsules
+  & Family pages, a collapsible left menu and a mobile D-pad
+  (https://x.com/DevTech03/status/2137586249980694698). Products:
+  Saaras (named for /api/listen); otherwise unstated in posts.
+  Pattern: a five-post burst minutes apart, image-led, each post
+  one hardening/UX layer with a counted proof and the live
+  domain in the polish post.
+- **TRACE** (@Amarthya1124) —
+  https://x.com/Amarthya1124/status/2137586886436892700
+  — "Day 4 on TRACE: human review is live. Every extracted item
+  starts proposed. Approve it, flag with a note, or edit a claim
+  (old text kept). A doc is community verified only when every
+  item is approved"; live at sar-trace.vercel.app. Products:
+  unstated in post (@SarvamAI/@SarvamForDevs tagged). Pattern:
+  proposed-by-default items, edit history kept, and an
+  all-items-approved verification gate as the headline.
+- **YOGAI** (@2Devag) —
+  https://x.com/2Devag/status/2137585875597111728
+  — a live AI yoga coach: the camera checks posture in real
+  time, a pose guide shows what to adjust, coaching hands-free
+  in 11 languages using 8 Sarvam products; "Try it seated" at
+  yogai-omega.vercel.app. Products: 8 Sarvam products
+  (unspecified in post). Pattern: camera-in posture loop with a
+  seated first-try instruction and the live domain in the tweet;
+  no video duration shown in the post text.
+- **PageQuest** (@ThoratAbhi35944) —
+  https://x.com/ThoratAbhi35944/status/2137585103337652618
+  — "Duolingo for books, Hindi-first": read, listen in 11
+  languages, beat Boss Battles and climb the real league.
+  Products: Bulbul, 105B, Saaras, Prism & Translate. Pattern:
+  gamified boss/league stakes with the full product map in one
+  post; no live/demo link in the post text.
+- **Akhri Local** (@Samadrita163, 2 posts) —
+  https://x.com/Samadrita163/status/2137583839736463621
+  — a gamified workout where a Mumbai local train only moves
+  when you do: squat to pay the fare, argue with Aunty for a
+  seat, don't crush Bunty's laddoos; live at
+  akhri-local.onrender.com, 2:13 video. Folded reply: clean reps
+  earn fare ticks, strict form/no cheating, win seats with your
+  voice, 22 languages, type your own workout or drop a YouTube
+  link (https://x.com/Samadrita163/status/2137583841821032560).
+  Products: unstated in posts (@SarvamAI/@SarvamForDevs tagged).
+  Pattern: counted strict-form reps converted into in-world
+  currency (fare/seats), typed-or-link input beside voice.
+- **Kaansen** (@kshitij5ingh) —
+  https://x.com/kshitij5ingh/status/2137583756299088161
+  — "might've spent as much time on the launch video as I did
+  building the game": compete against Sarvam AI across 10 Indian
+  languages, "let's see if your ears can beat AI"; 1:30 video.
+  Products: unstated in post (Sarvam AI named as the opponent).
+  Pattern: human-vs-AI listening game carried by a launch video
+  as long as the build, but no live/demo link in the post text.
+
+Takeaways for JUGAAD:
+
+1. **Proposed is not saved: keep the old text and gate the
+   verified state.** TRACE starts every extracted item proposed,
+   lets a reviewer approve, flag with a note, or edit while
+   keeping the old text, and calls a doc verified only when
+   every item is approved; Virasat pairs double-submit guards
+   and timingSafeEqual receipts with 68/68 tests and 0 console
+   errors on mobile. JUGAAD's confirm step should show its
+   pre-save list with the source line kept, one explicit
+   approve/flag/edit path, and its checked, confirmed, undoable
+   close.
+2. **One crowded screen becomes dedicated pages, measured for
+   contrast.** Virasat's stranger test rebuilds it courtyard-
+   first (Gather, Stories, Capsules & Family, collapsible menu,
+   mobile D-pad) and ships three WCAG AA (>=4.5:1) themes behind
+   an automated contrast test; YOGAI's first instruction is
+   "try it seated" for a camera posture loop. JUGAAD onboarding
+   should put one action per screen in the household's own
+   words at senior-readable size, and name one automated
+   accessibility check in its demo.
+3. **Counted reps, currency and league stakes — live link in
+   the post.** Akhri Local turns strict-form reps into fare
+   ticks and voice-won seats across 22 languages with a typed-
+   or-YouTube input beside voice (2:13 video, live domain in
+   the tweet); PageQuest stacks Boss Battles and a real league
+   over a five-product map, while Kaansen's 1:30 launch video
+   carries no live link. JUGAAD's ≤30s demo should open on its
+   messiest input, show one counted check narrowing to the
+   confirmed entry, label each reply by language, and keep the
+   live URL in the post itself.
