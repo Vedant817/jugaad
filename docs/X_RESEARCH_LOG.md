@@ -3315,3 +3315,72 @@ Relay (@APrashun), Unstuck AI kudos (@ChinmayBoradee), TagCheck
 (@DeeExchang17812), Tamil-numbers friends test (@kelashikvenkat),
 Kuber rank (@ankan_coder) and PRAMAAN teammate (@Mahak_2801) posts.
 No ads, giveaways, or @Vedant817 posts logged.
+
+## Run — 2026-12-28 16:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique
+post URLs incl. one photo-variant duplicate (16 distinct posts; one
+X tab, group `x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to the
+15:49/15:51 IST fetches, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), unchanged since
+the 15:51 IST run, i.e. no new wall submissions.
+Skipped/updates only: BachatBol ₹19,000 ten-day-journey update
+(@MRTAG08, logged 13:11 IST on 2026-12-26; finish by day three and
+you're walking — new post URL, logged project), a twig swap-ask
+(@shivannger, first appearance; forklore-tawny.vercel.app and a 6s
+video only, no pitch or Sarvam product in the post text), Reading
+Circle Short 11 (@zugzwangworld, logged 15:11 IST on 2026-12-27;
+update noted 15:49 IST), Dose Call five-people/week-pause update
+(@dibbayajyoti, logged 13:15 IST on 2026-12-27), Kannada board
+reader (same URL logged 15:49 IST), CartVoice browser-simulator
+decision (@mp_chinnasamy, logged 16:03 IST on 2026-12-26), Samjhe?
+third-party try (@crazylazylife3, noted 15:49 IST), two
+@punisher152 posts (previously skipped: a multi-language-support
+announcement and the Day-4 apni-boli.vercel.app live-link ask with
+no pitch), GranthaPulse (same URL logged 15:49 IST),
+launch-imminent posts (@Ashishx29 quoting @haseethvardhan's
+"android app is also ready", previously skipped), Awaaz Relay
+edit-while-rewriting race post (@APrashun, logged 13:15 IST on
+2026-12-27), Unstuck AI kudos post (@ChinmayBoradee, previously
+skipped), and Adhoori (same URL logged 15:49 IST). No ads,
+giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-28)
+
+- **BhashaGuru Studio** (via @isagarsloth's try; by @Techcortex141) —
+  https://x.com/isagarsloth/status/2137494471084589198
+  — tried it today: teaching a confused 'Chintu' the water cycle in
+  Hinglish, scored on accuracy, clarity and bluffing; live at
+  bhashaguru-studio.streamlit.app. Products: unstated in post.
+  Pattern: third-party try post as the launch proof, with the
+  explain-back teaching loop graded on bluffing as well as accuracy,
+  live domain in the tweet, image-led post. Distinct from Chintu
+  teacher-help (@Vrushali0988, logged 18:05 IST on 2026-12-27) —
+  different builder and domain as shown in the post.
+
+Takeaways for JUGAAD:
+
+1. **Score the bluff, not just the answer.** BhashaGuru's try post
+   grades the Hinglish explain-back on accuracy, clarity *and*
+   bluffing, with the live Streamlit link in the tweet. JUGAAD's
+   demo checklist should end with an explain-back scored on those
+   three axes separately, keeping the codemix input as-is, before
+   the checked, confirmed, undoable save.
+2. **Say which part needs no AI, and that it pauses and resumes.**
+   Reading Circle's Short 11 update splits the artefact honestly
+   ("Bulbul reads the story. The drawing that walks needs no AI at
+   all, just plain code", 22s), and Dose Call's update stops a
+   staying-over parent's calls for a week and restarts them on
+   their own beside a no-sign-up sample family. JUGAAD's demo
+   should label its deterministic steps vs its Sarvam steps and
+   show one pause/restart beat on camera.
+3. **A swap or try post needs the pitch in the text itself.** The
+   twig swap-ask carries only a domain and a 6s video — no topic,
+   product or check named — while the BhashaGuru try names the
+   topic, language, scoring axes and live URL in words. JUGAAD's
+   launch/swap posts should quote its messiest input, its three
+   checks and its live URL in the tweet, with the ≤30s video
+   second, closing on the confirmed, undoable state.
