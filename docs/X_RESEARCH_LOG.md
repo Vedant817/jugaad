@@ -3384,3 +3384,126 @@ Takeaways for JUGAAD:
    launch/swap posts should quote its messiest input, its three
    checks and its live URL in the tweet, with the ≤30s video
    second, closing on the confirmed, undoable state.
+
+## Run — 2026-12-28 17:12 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 21 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to the
+15:49/15:51/16:03 IST fetches, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: Akhada Samachar update
+(@ArnabhSinha, logged Akhada Live 12:01 IST on 2026-12-26; an AI
+agent turns tournament results into a funny morning paper),
+Reading Circle Part 13 and a Dadi reply (@zugzwangworld, logged
+15:11 IST on 2026-12-27; three wrong spellings of the boy's name
+fixed by telling Sarvam who is in the book before it listens, 1:03
+video), the Mempa four-post turn-taking thread (@shwetkm, logged
+01:12 IST on 2026-12-27; grader failures were a missing JSON comma,
+8/24 → 0/24 after one regex repair, a stale-await race fixed with
+turn IDs, a Hindi language hint forcing Tamil speech under 1.2s,
+and barge-in via VAD probability + room noise), a reply-only
+AI-tested-my-app post still naming no app in the text
+(@udbhateja, previously skipped unnamed; Pride and Prejudice
+showed 6 chapters instead of 61 and the Aa button threw users
+into the preface, both fixed), two checkpoint posts with no
+pitch/product text (@anishxsharma, logged Sarvam Ekam unnamed at
+22:03 IST on 2026-12-26; a best-friend review YouTube card and a
+Day-4 "Swap it" post), and a TagCheck spell-check update
+(@DeeExchang17812, seed-logged; flags what the latest TTS would
+read aloud or get wrong, exits 1 so CI stops it, plain Python with
+no key). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-28)
+
+- **Kavach AI** (@venkatchavan16, via @tusharbaskheti's play post) —
+  https://x.com/tusharbaskheti/status/2137514077182402974
+  — played with Kavach AI; the smartest touches named are a Senior
+  mode with large, unambiguous Hindi flows, one-tap WhatsApp
+  warning cards, and simulated scam calls for muscle memory.
+  Products: unstated in post (@SarvamAI not even tagged in the
+  visible text). Pattern: third-party play post as the launch
+  proof, judging the senior UX and rehearsal loop instead of a
+  feature list; no live/demo link or media shown in the post.
+- **Dukaan-OS** (@Brajesh_afk) —
+  https://x.com/Brajesh_afk/status/2137514065421557779
+  — Day 4, Open Initiative track: speak a sale or payment, the
+  khata and stock update, and it answers out loud in your
+  language; live at dukaan-os-dun.vercel.app. Products: unstated
+  in post (@SarvamAI/@SarvamForDevs tagged). Pattern: text-only
+  live launch where voice-in → ledger/stock update → spoken
+  answer is the whole pitch, live domain in the tweet.
+- **Ask-the-book** (unnamed, @KKurandwad) —
+  https://x.com/KKurandwad/status/2137513773883924895
+  — "Wait, who was Bill again?" — tap Ask, say it in your
+  language, umms and all; it answers aloud and shows the line,
+  and only knows the pages you've read, so no spoilers. Products:
+  Dictate, Sarvam 105B. Pattern: a quoted confused question as
+  the hook, read-so-far scope as the anti-spoiler guarantee, and
+  the answered-from line shown on screen.
+- **ShiftVoice OS** (@raghav_raja_) —
+  https://x.com/raghav_raja_/status/2137511463657054679
+  — stranger-test fix: "Scan a slip" renamed to "Upload a
+  purchase bill" for supplier slips and shop bills;
+  sarvam-vision-v1 reads them in 4.8s and refuses non-kitchen
+  receipts; live
+  at shiftvoice-os.vercel.app. Products: sarvam-vision-v1.
+  Pattern: a stranger's wording failure converted into a renamed
+  button plus a timed read and a refusal boundary, image-led
+  post with the live domain in the tweet.
+- **OffScript** (@SunilSK_3125, 5 posts) —
+  https://x.com/SunilSK_3125/status/2137507121159929888
+  — checks whether an AI voice says exactly what the text says
+  across Indic languages; live at sunilsk17.github.io/OffScript/.
+  Folded posts: the Day-4 goal — an AI voice should say exactly
+  what's written, every time
+  (https://x.com/SunilSK_3125/status/2137506445528862967); a good
+  test tells you what went wrong, where, and how to hear it again
+  (https://x.com/SunilSK_3125/status/2137506522729255138);
+  expressive voices — a tone change is meant to happen, a word
+  change never is (https://x.com/SunilSK_3125/status/2137506845988356520);
+  and clips that need a native speaker are sent to people while
+  OffScript handles the rest itself
+  (https://x.com/SunilSK_3125/status/2137507045486235740). Products:
+  unstated in posts (@SarvamAI/@SarvamForDevs tagged). Pattern:
+  a five-post thesis thread ending on the live link, pass/fail
+  replaced by locate-and-replay, with a human ear reserved for
+  the checks it admits cannot be automated.
+
+Takeaways for JUGAAD:
+
+1. **The stranger renames your button; senior size is the test.**
+   ShiftVoice OS renames "Scan a slip" to "Upload a purchase
+   bill" after a stranger test, reads in 4.8s, and refuses
+   non-kitchen receipts; Kavach AI enters the log through a
+   third-party play post praising Senior mode's large,
+   unambiguous Hindi flows, one-tap WhatsApp warning cards and
+   simulated scam calls. JUGAAD's first screen should use the
+   household's own words for its one action at senior-readable
+   size, carry a one-tap warning/confirm card, and show one
+   scripted fool-it/scam run in the no-instructions demo.
+2. **Pre-load the names and the scope before listening; show
+   the line answered from.** @KKurandwad's ask-the-book only
+   knows pages already read (no spoilers), takes the question
+   with its umms kept, and answers aloud beside the line;
+   Reading Circle's update tells Sarvam who is in the book
+   before it listens after Fatik/Fatiq/Fathik all came back
+   wrong. JUGAAD should prime vendor/payee/name spellings from
+   the bill or photo itself, keep codemix input as-is, display
+   the source line verbatim next to each extracted field, and
+   ask — not guess — beyond the documents actually read.
+3. **Exact-readback checks locate and replay; parser failures
+   are counted separately.** OffScript replaces pass/fail with
+   what went wrong, where, and how to hear it again, splits tone
+   changes from word changes, and routes undecidable clips to
+   native speakers; Mempa's update (logged project) shows its
+   grader verdicts were right but the JSON missed a comma
+   (8/24 → 0/24, log the raw output first), while TagCheck's
+   update exits 1 in CI so a bad script stops the build.
+   JUGAAD's credibility strip/demo should pinpoint one
+   wrong-word case with a replay, report verdict vs parse
+   failures with separate denominators, and keep a distinct
+   can't-tell/human-check path through the checked, confirmed,
+   undoable save.
