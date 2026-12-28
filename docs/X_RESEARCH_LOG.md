@@ -3738,3 +3738,129 @@ Takeaways for JUGAAD:
    name its three checks with the live URL in the tweet, and
    close on the heard read-back of the checked, confirmed,
    undoable state.
+
+## Run — 2026-12-28 20:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status`
+returned paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to
+the 17:12/18:04/19:11 IST fetches, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: Commentary Box lunges
+update (@JayDevSG, logged push-ups 2026-12-27; each leg counts as
+one, Sarvam writes and voices every call live in 9 languages,
+commentary-box-uvpy.onrender.com), a Rokda try (@TanmmayKanhaiya,
+Rokda logged 2026-12-26 @prathamsol; catches you before an impulse
+buy and roasts you in desi accents, rokda-nu.vercel.app), a
+mystery-game false-trigger test (@jobjoseph99, logged unnamed
+mystery phone line 2026-12-26; in 72 test murmurs a name-list
+heard a name 8 times, without the list none, and it still caught
+all 72 real names), a MatterWright Hindi-keyboard update
+(@aryagupta_ag, logged 2026-12-26; one line in Hindi for a 44-key
+keyboard with a knob, 2.5 minutes later typing in the browser on
+its own firmware with board and case ready,
+matterwright.aryabuilds.online, 36s video), a four-post Baatein
+cluster (@savarakaththi, logged 2026-12-27; a Tamil test-call
+voice note about walking 3 km to school in Madurai for a
+one-rupee murukku drew a Tamil reply and the suggestion "Ask Amma
+who walked that route with her", a first-real-call list — coloned
+interaction IDs, set `initial_language_name` or it listens in
+Hindi, the mic needs https or the SDK silently hangs on
+"Connecting…" — a no-phone/no-KYC/no-app web-SDK post where the
+server fetches the signed session URL so the key never reaches
+the browser and transcript → 105B → Family Book, and the closer
+that the agent ends every chat with "I'll pass this to your son.
+He'll want to call you."), a leaderboard post (@n4vxnn #214;
+Benchmate logged 18:04 IST today), and a Marathi/Hindi fix post
+(@NeelakandanNC, previously skipped; still no named app, demo or
+live link in the post text). No ads, giveaways, or @Vedant817
+posts logged.
+
+### New on X Latest (2026-12-28)
+
+- **Khaana Khaya?** (@aadityakumarsa) —
+  https://x.com/aadityakumarsa/status/2137557171516928486
+  — "You moved out for college. Now nobody asks if you ate": an
+  AI that calls you in your own mother's voice, scripted in the
+  post as You: "Haan Maa, kha liya." Her: "Jhooth. Go eat
+  first."; "is live" with no domain in the post text. Products:
+  unstated in post (@SarvamAI/@SarvamForDevs tagged). Pattern:
+  the quoted two-line call is the demo — a 01:22 video, no
+  feature list.
+- **swalpa-swalpa** (domain-named, unnamed app, @sreejith_m26) —
+  https://x.com/sreejith_m26/status/2137555652906242427
+  — screenshots from the app at
+  swalpa-swalpa-web.vercel.app/#learning, inviting readers to
+  find their favourite Bangalore spot. Folded build post:
+  building for a few days to use Sarvam's Indic-language tools
+  for something fun and useful, especially for Bengaluru
+  (https://x.com/sreejith_m26/status/2137554613016682639).
+  Products: unstated in post (Sarvam tools named generically).
+  Pattern: screenshot-led post anchored on a `#learning` deep
+  link as a treasure hunt. Distinct from the swalpa-adjust
+  Kannada board reader (@ArnavMadan8, logged 2026-12-28).
+- **Kili** (domain-named kili-seven, unnamed in post text,
+  @sriharithebest) —
+  https://x.com/sriharithebest/status/2137553016064737307
+  — self-reply checklist: flagged the 100% advance breaching a
+  50% policy, exported a clean comparison CSV + WhatsApp
+  counter-offer; "Live for free (10-day launch)" at
+  kili-seven.vercel.app. Products: unstated in post. Pattern:
+  policy-breach flag → exported comparison and a ready-to-send
+  counter-message, with a time-boxed free-launch window in the
+  tweet. (Parent pitch not in the top screens.)
+- **Samvaad Gurukul** (@Vrushali0988) —
+  https://x.com/Vrushali0988/status/2137552204626317499
+  — name-meaning post: Samvaad = a conversation, Gurukul = a
+  place where children learned together with their guru, so "a
+  place to learn by talking together"; "Bolo, suno, seekho!",
+  image-led. Products: unstated in post (@SarvamAI tagged).
+  Pattern: etymology as the announcement, no live link, demo or
+  product shown. Distinct name from Chintu teacher-help logged
+  for the same handle on 2026-12-27 (relation unstated in post).
+- **Ume** (@Kwe26_kiwi, 2 posts) —
+  https://x.com/Kwe26_kiwi/status/2137551844134240275
+  — "4.1: Ume is now available in more wider languages" — 11
+  languages Ume can talk with you, updates coming soon, and
+  "you can name yourselves too". Folded Android post: the same
+  Ume as on Windows is now on Android and can control your
+  screen, with chess, new outfits and more, APK & .MSI setup
+  available and the GitHub repo linked
+  (https://x.com/Kwe26_kiwi/status/2137546754325385479).
+  Products: unstated in post (@SarvamAI/@SarvamForDevs tagged).
+  Pattern: versioned release post counting languages, one
+  character across Windows/Android, user self-naming, and
+  download + repo links in the tweet.
+
+Takeaways for JUGAAD:
+
+1. **Pass the heard language explicitly; count false triggers.**
+   The mystery-game update counts 72 murmurs against 72 real
+   names (a name-list heard a name 8 times, none without it);
+   the skipped Marathi post's fix is telling 105B the language
+   Saaras heard, since both share Devanagari; Baatein's first
+   call needed `initial_language_name` set or it listened in
+   Hindi, and https or the SDK hangs silently on "Connecting…".
+   JUGAAD should carry the detected language as its own field
+   into 105B, publish one false-trigger denominator, and surface
+   a dead-mic/connecting state as a visible error, not a hang.
+2. **End on a handoff to a human plus an exportable artefact.**
+   Baatein's agent closes by passing the matter to the son —
+   "the agent listens, you do the calling" — while Kili turns
+   its policy flag into a comparison CSV and a WhatsApp
+   counter-offer ready to send. JUGAAD's demo should close the
+   same way: state whose words/voice are used, hand the checked
+   result back for the confirmed, undoable save, and offer the
+   report/receipt as the shareable artefact, not another screen.
+3. **One messy line in, a timed working result out.** MatterWright
+   goes from one Hindi line to typing on browser firmware in
+   2.5 minutes (36s video, try-it domain in the tweet); Khaana
+   Khaya? demos in a quoted You/Her exchange over 01:22 of
+   video; Ume counts releases by version and language (4.1,
+   11 languages, Windows→Android). JUGAAD's ≤30s demo should
+   time one codemix utterance kept as-is to its visible checked
+   flip on screen, state the seconds, and keep the live URL in
+   every post.
