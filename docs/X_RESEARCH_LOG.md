@@ -3507,3 +3507,139 @@ Takeaways for JUGAAD:
    failures with separate denominators, and keep a distinct
    can't-tell/human-check path through the checked, confirmed,
    undoable save.
+
+## Run — 2026-12-28 18:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 35 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to
+the 17:12 IST fetch, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: Reading Circle Short 12
+try-to-fool-it update (@zugzwangworld, logged 15:11 IST on
+2026-12-27; a wrong answer tries to talk the AI into marking it
+right, 31s video), Bolbo now named (@KKurandwad, logged unnamed
+Ask-the-book at 17:12 IST today; each word lights up as you read
+aloud in Bolbo, stop and the narrator says the hard word, 11
+languages live with Saaras), Kissa Day-4 two-phone test
+(@janvi_0x, logged 12:01/13:11 IST on 2026-12-26; added a thali,
+left the neem tree a voice note, a written story stayed after
+consent was withdrawn), Kharcha.exe Day-4 updates (@VisXhal06,
+logged 17:10 IST on 2026-12-26; mother-tongue onboarding,
+two-bills-to-one, fewer steps), SystemViva now named with
+photo-of-notes update (@priyanka_yaadav, logged unnamed
+system-design viva on 2026-12-27; Document AI reads the notes,
+105B turns them into a diagram, then the app attacks it, live
+domain in both posts), Bolo Board try post (@siva_sainath91
+trying @limb404's app, logged 13:11 IST on 2026-12-26), Save Some
+Cash five-post slogan repeat (@ootcurse, logged 2026-12-27),
+leaderboard posts (@Ashishx29 #154, @kamaljaiswal #19 — Asset
+Saathi logged 12:01 IST on 2026-12-26), and our own @Vedant817
+OffScript try post. No ads or giveaways logged.
+
+### New on X Latest (2026-12-28)
+
+- **Smart Finance Hub** (@Abhi09432799) —
+  https://x.com/Abhi09432799/status/2137526798359699510
+  — Day 4: 7 languages integrated (English, Hindi, Hinglish,
+  Marathi, Gujarati, Odia, Kannada). Products: Sarvam Saaras STT,
+  Bulbul TTS. Folded catch-up posts minutes earlier: intro
+  (https://x.com/Abhi09432799/status/2137522869433483360 — three
+  days without progress shown; simulate finances, explore
+  savings, voice in Indian languages), Day 1
+  (https://x.com/Abhi09432799/status/2137523717270016282 — React
+  frontend + FastAPI backend, agentic financial assistant), Day 2
+  (https://x.com/Abhi09432799/status/2137524761316180009 —
+  voice-enabled with Saaras + Bulbul), Day 3
+  (https://x.com/Abhi09432799/status/2137525916804997513 —
+  expanded multilingual handling, GIF/video). Pattern: a
+  Day-1-to-4 backfill thread posted in minutes, capability
+  growing post-by-post to the 7-language Day-4 claim; no live
+  link in the visible posts.
+- **Family-tree kinship terms** (unnamed, @Tanmaygoel32) —
+  https://x.com/Tanmaygoel32/status/2137526574802952552
+  — dad's sister is your bua, mum's nanad, dadi's beti: the same
+  woman under a different name depending on who's asking; image
+  alt text works one person through four relations (bua to
+  Mohan, nanad to Pushpa, beti to Harinarayan, dada ki behen to
+  Tara). Products: unstated in post. Pattern: perspective-
+  dependent naming as the hook, announcement-stage with no
+  live/demo link shown.
+- **Benchmate** (@n4vxnn) —
+  https://x.com/n4vxnn/status/2137523516127986101
+  — workspace updated with a cleaner UI, versioned audiobooks
+  and podcasts, and multi-note support. Products: unstated in
+  post. Pattern: feature-checklist update post, no live link or
+  product named. (@n4vxnn was previously skipped for
+  leaderboard/meta posts only; first logged entry now.)
+- **Do-It-Bro** (@aka_mr_black) —
+  https://x.com/aka_mr_black/status/2137522489052037519
+  — first app release: a task manager for procrastinators, a
+  smaller version of SKYDIVE; repo at
+  github.com/Aniket-d-d/do-it-bro, download at
+  mrblack.space/do-it-bro/. Products: unstated in post
+  (@SarvamAI/@SarvamForDevs tagged). Pattern: first-release post
+  carrying both repo and app-download links in the tweet.
+  Distinct from DOIT (@garvit_coder, logged 05:11 IST on
+  2026-12-27). (@aka_mr_black was previously skipped for
+  no-project build-lesson posts; first logged entry now.)
+- **Ghar Darshan** (@siva_sainath91, via @limb404's shoutout) —
+  https://x.com/limb404/status/2137519902693191786
+  — "a pixel art family house you can talk to": tell it what's
+  going on at home and it turns into a little TV news show,
+  headlines and all. Products: unstated in post. Pattern:
+  third-party shoutout as the launch proof, talk-to-the-house
+  transformed into a shareable news artefact.
+- **Avinya Saathi** (@Khadse_Bandhu, 5 posts) —
+  https://x.com/Khadse_Bandhu/status/2137518862799397147
+  — real-time Voice Agents tool webhook (POST
+  /api/voice-agent/tool + SSE stream) and a live ₹ cost/latency
+  meter (~₹0.04/query, 0 tenant leaks, 46/46 Repo Quality) at
+  avinya-saathi.vercel.app/hub. Folded: Day-4 all 11/11 Sarvam
+  products live incl. Voice Agents webhook + SSE and a Cowork
+  MCP 4-tool server across 3 isolated voice portals
+  (https://x.com/Khadse_Bandhu/status/2137518449991753785);
+  Beta Testers Acoustic Lab testing how Avinya fixes Roman
+  numerals (VIII→AIE) and OOV compounds (quadcopter→quadtacter)
+  on Sarvam's latest TTS
+  (https://x.com/Khadse_Bandhu/status/2137518564072722833);
+  external agents/Cowork can drive Avinya via GET
+  /api/mcp/tools and POST /api/mcp/invoke, 20/20 CI tests green,
+  GitHub linked
+  (https://x.com/Khadse_Bandhu/status/2137518696272986459);
+  UX upgrade — 3-turn voice memory, collapsible Exact Source
+  Quotes drawer, one-click WhatsApp Share and Download Report
+  (.md) for students, parents and lawyers
+  (https://x.com/Khadse_Bandhu/status/2137518788920987874).
+  Products: all 11 Sarvam products claimed (Voice Agents and
+  Cowork MCP named; latest TTS in the beta lab). Pattern:
+  five-post burst, each post one surface, compliance numbers
+  (₹/query, tenant leaks, CI, repo quality) as the launch proof.
+
+Takeaways for JUGAAD:
+
+1. **Compliance meters are now launch copy.** Avinya ships a
+   live ₹0.04/query cost/latency meter, "0 tenant leaks",
+   46/46 Repo Quality and 20/20 CI, plus an Exact Source Quotes
+   drawer before its WhatsApp share/report download. JUGAAD's
+   credibility strip should carry one per-query cost/latency
+   number and keep the verbatim source line visible beside each
+   field through the checked, confirmed, undoable save.
+2. **Burst-sequenced posts replace the single announcement.**
+   Smart Finance Hub backfills Day 1→4 and pins the 7-language
+   claim on the last post; Avinya fires five posts minutes
+   apart, one per surface (hub, beta lab, MCP, UX, webhook
+   meter), live domain repeated. JUGAAD's launch can sequence
+   journey → input artefact → check → meter/share the same way,
+   repo and live URL in every post.
+3. **Labels depend on the asker; the artefact is transformed,
+   not just stored.** The kinship post makes one woman's name
+   depend on who is asking (worked through four relations in
+   the image alt text); Ghar Darshan turns talk about home into
+   a TV news show; Do-It-Bro puts repo + download in the tweet.
+   JUGAAD onboarding/demo should label each field by whose
+   words and which source line it came from, keep codemix input
+   as-is, and close on a shareable transformed artefact
+   (report/receipt) the user can send on.
