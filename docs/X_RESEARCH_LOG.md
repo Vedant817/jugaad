@@ -4204,3 +4204,37 @@ Takeaways for JUGAAD:
    sample book and language. JUGAAD's demo should show one
    post-save follow-up path with its guard named, and close
    on the checked, confirmed, undoable state.
+
+## Run — 2026-12-29 00:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status`
+returned paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 12 unique
+posts (one X tab, group `x-research`, closed after reading; the
+third scroll loaded no further articles), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to the
+22:04/23:11 IST fetches on 2026-12-28, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. No new relevant posts — 0 new competitor entries
+this run. All 12 Latest posts are updates to already-logged
+projects: Ghar Sakhi/Ghar Ki Awaaz (@SS_7106, logged 23:11 IST on
+2026-12-26; Cowork wrote 10 safety tests — chest pain, OTP scams,
+"digital arrest" calls — running them next, and an A+ header button
+for one-tap bigger text and read aloud), four Asli Rate final posts
+(@AshmitN_, logged 00:04 IST on 2026-12-28; five-days/one-question
+close over 10 Indian languages and English with no login, ₹1,00,000
+at 12% flat + ₹3,500 fee = 25.3% / ₹27,500 extra over 24 months vs
+22.8% / ₹51,500 extra over 48, tell-it-what-the-agent-said lines to
+slow down on, and a rebuilt result page showing the real rate and
+extra rupees first), two Kuber posts (@ankan_coder, logged 16:04 IST
+on 2026-12-27; speak expenses / scan bills pitch and an 11-integration
+/ 11-language mission line), two Docket posts (@QubitSuperposed,
+seed-logged; a name-drawn customer face kept identical on every
+screen, and a midnight 20-mug order filled in before the shopkeeper
+wakes), a Parley Coach pronunciation fix (@0xSwastikBiswas, logged
+20:04 IST on 2026-12-26; the Kannada guide rebuilt from the original
+spelling — "Bus nilaye?" → "Bas nildaana ellide?"), and a Vakta
+daily-practice pitch (@saipy_10, logged 02:03 IST on 2026-12-27;
+pick a coach, speak 3 minutes, feedback on clarity, structure and
+delivery). No ads, giveaways, or @Vedant817 posts logged.
