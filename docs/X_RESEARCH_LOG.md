@@ -4394,3 +4394,95 @@ Takeaways for JUGAAD:
    one newly voiced confirmation beat, keep the caption carrying
    the pitch and product, and close on the checked, confirmed,
    undoable state.
+
+## Run — 2026-12-29 03:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 02:03 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: HunarLoop adding Punjabi and Odia to 12
+language options (@Syanx24, logged 23:11 IST on 2026-12-28), Kutumb
+3D-India home page (@Pure_prathamesh, logged 03:11 IST on
+2026-12-27), Rishta Vaani shipped cluster (@Nikzzz055, logged
+01:12 IST on 2026-12-27; 2-minute demo, 59/60 everyday family
+sentences vs 27/60 for an ordinary translator, a
+respect-following-the-reader bug fixed live the same day and
+credited to the tester), the mystery-game quest ending
+(@jobjoseph99, logged unnamed at 15:11 IST on 2026-12-26; solve the
+case, then one written question to your own grandparent opens in
+WhatsApp, mystery.job-joseph.com), Samvaad final-check posts
+(@OneAutumnMaple, noted at the 02:03 IST run today), Bodhi (same
+URL logged at the 02:03 IST run today), Commentary Box
+squat-counting post (@JayDevSG, noted at the 02:03 IST run today),
+@RohitKanna17's track question (previously skipped), and a
+reply-only post with no pitch (@tweetbysobur). No ads, giveaways,
+or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-29)
+
+- **BimaSaboot** (@SuranaAyush1, 3 posts) —
+  https://x.com/SuranaAyush1/status/2137662159467540948
+  — "Your parents won't read a 34-page policy. They will play a
+  voice note": it explains the bill in Hindi or Tamil, then
+  transcribes its own audio to check every rupee amount before you
+  send it; live at bimasaboot.onrender.com. Folded: the AI once
+  told him a policy covered delivery but the policy excludes it,
+  so "not covered" now comes from a fixed rule on the regulator's
+  exclusion codes and the app never says delivery is covered
+  (https://x.com/SuranaAyush1/status/2137662086738010493); knee-
+  replacement waiting periods checked across three real Indian
+  policies — 24, 36 and 48 months, "Check yours before you need
+  it" (https://x.com/SuranaAyush1/status/2137662053607158040).
+  Products: unstated in posts (@SarvamAI/@SarvamForDevs tagged).
+  Pattern: self-transcription of its own spoken answer checked
+  amount-by-amount before send, plus a hard-coded exclusion rule
+  overriding the model; live domain inside two of the three posts.
+  First appearance for this handle.
+- **BhaavCheck** (@PragadhishRaaj, 3 posts) —
+  https://x.com/PragadhishRaaj/status/2137659937979584762
+  — wanted a "prove it" button for Sarvam 105B, so built one into
+  BhaavCheck (button labelled "verify counts"): open a finding,
+  check the vote counts behind it and replay the exact recordings.
+  Folded: 15 clips × 71 completed sessions = 1,065 blind votes,
+  "link in comments if haven't yet"
+  (https://x.com/PragadhishRaaj/status/2137657842601799806); the
+  exact same sentence in the same voice with two different
+  emotion tags — when the words say happy and the voice says sad,
+  what do you actually hear, link in comments
+  (https://x.com/PragadhishRaaj/status/2137661694344388778).
+  Products: Sarvam 105B; Sarvam voice/emotion tags (model
+  unspecified in posts). Pattern: replayable recordings and vote
+  counts behind every finding over a counted blind-vote
+  denominator, and a words-vs-voice mismatch as the listening
+  test. (@PragadhishRaaj was previously skipped for posts with no
+  named app; first logged entry now.)
+
+Takeaways for JUGAAD:
+
+1. **Check the spoken answer by transcribing it back.** BimaSaboot
+   speaks the explanation in Hindi/Tamil and then transcribes its
+   own audio to verify every rupee amount before sending;
+   BhaavCheck replays the exact recording behind a finding.
+   JUGAAD's demo should play its confirmation out loud, re-listen
+   to it, and show each amount ticked against the source line
+   before the checked, confirmed, undoable save.
+2. **Hard exclusions belong to fixed code, not the model.**
+   BimaSaboot's delivery error is answered by a fixed rule on the
+   regulator's exclusion codes so the app can never call it
+   covered; Rishta Vaani's respect-level bug was fixed and shipped
+   the same day after an outside tester found it. JUGAAD should
+   name one field a deterministic rule decides, show one
+   model-override refusal on camera, and credit its tester fix.
+3. **A counted human denominator is the credibility strip.**
+   BhaavCheck carries 1,065 blind votes from 71 sessions over 15
+   clips behind a "verify counts" button, and Rishta Vaani
+   publishes 59/60 against 27/60 for an ordinary translator;
+   BimaSaboot opens on the 24/36/48-month spread across three real
+   policies instead of adjectives. JUGAAD's strip should carry
+   one such denominator and put the live URL in the post itself —
+   BhaavCheck's link-in-comments is the weaker half of its own
+   pattern — then close on the undoable state.
