@@ -179,4 +179,10 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 - D4-5: https://x.com/Vedant817/status/2137498709969817672 (HTTP 200)
 - Fresh 10-product `#update` submitted 2026-12-28 16:10:37 +05:30 (`POST /api/submit` HTTP 200, video = `https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4`, `Cowork` omitted pending organizer confirmation on Managed Agents).
 
-**Day 4 status (2026-12-28 14:48 IST board pre-review):** **Rank #221, 265 pts** — `Voice Agents` credited (`10/11`, `prods=65`), Day-4 commit streak credited (`dp=20`), `posts=15` (`60` pts), `qp=35`. Review turnaround is ~3h (paused 12 AM–8 AM IST); the 5 Day-4 posts above add **+20 pts (`265 → 285`)** plus `qp` re-score upside (`35 → 46`). Do **not** claim `Cowork` (+5) until organizers confirm Managed Agents counts as `Cowork`.
+**Day 4 status (2026-12-28 17:09 IST board post-review):** **Rank #87, 296 pts** (`#221 / 265 → #87 / 296`!) — `pts=80` (`20/20` posts credited), `qp=46` (up from `35`, tied with `#1`), `prods=65` (`10/11`), `dp=20` (`4/4` days), `cp=10`, `xp=45`, `st=30`. Only **5 pts** behind `#1` (`301` pts) — the single remaining gap is **`Cowork`** (`10/11 → 11/11`). Do **not** claim `Cowork` (+5) until organizers confirm Managed Agents counts as `Cowork`.
+
+### Checkpoint 4: Swap and Cheer (`https://tally.so/r/jexAq4`) — **SUBMITTED (2026-12-28)**
+
+- **Peer project tried:** **OffScript** (`https://sunilsk17.github.io/OffScript/`) by `sunilsk17` (`@SunilSK_3125` on X) — ran the Tamil payment-reminders Wild limits Pyodide simulation (`305` clips, caught planted second-speaker repeat bug `17/24`, shrunk to `"என வழங்கப்பட்டுள்ளது."`, honestly showed `"Cause still unknown"` / `"Prediction failed"` / `"Not heard by people yet"` on misses).
+- **X cheer (not sent to `/api/post` — Day-4 5/5 cap already credited):** https://x.com/Vedant817/status/2137524286932107732
+- **Tally confirmation:** *"Form submitted — Your Checkpoint 4 is in. You just made another builder's day. See you tomorrow for the final checkpoint."*
