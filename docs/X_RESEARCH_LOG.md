@@ -4238,3 +4238,84 @@ spelling — "Bus nilaye?" → "Bas nildaana ellide?"), and a Vakta
 daily-practice pitch (@saipy_10, logged 02:03 IST on 2026-12-27;
 pick a coach, speak 3 minutes, feedback on clarity, structure and
 delivery). No ads, giveaways, or @Vedant817 posts logged.
+
+## Run — 2026-12-29 01:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 18 unique
+posts incl. a quoted embed (one X tab, group `x-research`, closed
+after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to the
+00:03 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: Samvaad Day-5 update (@OneAutumnMaple, logged
+20:04 IST on 2026-12-26; more accurate multilingual detection
+including romanized Indian local languages, quoting its email/Google
+auth post), a Day-4 tutor blog post (@mj06_nft, logged unnamed at
+16:03 IST on 2026-12-26; it told people an email had been sent yet
+still began "Hi {Name}", why a warning was not enough and three
+tests for any AI that writes about your work, Medium linked), an
+Akhri Local 2:00 final-day post (@Samadrita163, logged 22:04 IST on
+2026-12-28), a Devansh Samvaad 1:07 video post (@Devansh61437261,
+logged 18:05 IST on 2026-12-27; Hindi voice note in, English out,
+Hindi voice back, repo linked), a five-post Smriti AI cluster
+(@itshyaam, logged 15:11 IST on 2026-12-27; 1,446 automatic tests
+with the Stop-while-scan bug now test-guarded, Document AI question
+reading where you fix any wrong words — every word right on clean
+printed pages in the first test — a block-print cloth challenge
+that lifts only from a remembered line, every missed idea on one
+page with its book line and a short summary, and 11 languages via
+Mayura hints with feedback in the same language by text and voice,
+live domain and repo in the posts), a Shutter final-day cluster
+(@iadityavikram, logged 00:04 IST on 2026-12-28; builder feedback
+asking for a 9:16 WhatsApp Status preview, tap-a-caption replay and
+the typing option shown upfront, a filter-coffee tester whose
+customer doubted the promise, typed English answers live in 10
+languages with all 20 keeping their meaning, and a seven-shutter
+"week of shutters" strip sized for a narrow phone, live domain in
+every post), and three Apna Circuit posts (@ManjeetPathak06, logged
+01:12 IST on 2026-12-27; a Medium write-up of what worked, what
+broke and what still can't be proved, a one-line night recording
+heard before the next limit, and barge-in where a cough carries on
+but speech stops it — Saaras listens, Bulbul talks). No ads,
+giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-29)
+
+- **VoiceBench AI** (@KulkarniDivij) —
+  https://x.com/KulkarniDivij/status/2137631467014586467
+  — "VoiceBench AI reliability breakthrough": with Sarvam 105B +
+  Prism, abstention 22.5% → 95%, correct outcomes 63% → 92%, zero
+  additional false refusals, validated on 100 fresh questions;
+  release candidate ready. Products: Sarvam 105B, Prism. Pattern:
+  before/after abstention and correctness metrics on a fresh-question
+  denominator as the whole post; no live/demo link in the post text.
+  First appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **Abstention is a measured outcome, not a failure.** VoiceBench
+   AI publishes abstention 22.5% → 95% and correct outcomes
+   63% → 92% with zero additional false refusals on 100 fresh
+   questions. JUGAAD's confirm step should keep an explicit
+   can't-tell/abstain path distinct from confirm and skip, and its
+   credibility strip should carry one before/after pair on a named
+   denominator.
+2. **Let the user fix the read words, and make Stop really stop.**
+   Smriti AI has you fix any wrong Document AI words before asking
+   (every word right on clean printed pages in its first test), and
+   its favourite of 1,446 automatic tests guards the bug where
+   pressing Stop mid-scan still sent one more page to the AI.
+   JUGAAD's demo should show its editable transcript with the source
+   line beside each field, and script one stop/undo that provably
+   sends nothing further before the checked, confirmed save.
+3. **Builder feedback becomes the next screen, typed path upfront.**
+   Shutter's final-day posts turn tester asks into a 9:16 WhatsApp
+   Status preview, tap-a-caption replay of one line and the typing
+   option shown upfront, beside 20/20 typed-English answers keeping
+   their meaning across 10 languages. JUGAAD's launch/demo should
+   surface its typed/sample-input path on the first screen, offer
+   tap-to-replay per line, and close on the shareable preview of
+   the checked, confirmed, undoable state with the live URL in the
+   post.
