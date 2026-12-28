@@ -4319,3 +4319,78 @@ Takeaways for JUGAAD:
    tap-to-replay per line, and close on the shareable preview of
    the checked, confirmed, undoable state with the live URL in the
    post.
+
+## Run — 2026-12-29 02:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 18 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17`, newest 2026-12-25
+10:09 IST (@ChandanaMu84801, logged 12:01 IST on 2026-12-26) —
+newest unchanged since prior runs, i.e. no new wall submissions.
+Skipped/updates only: two Samvaad final-check posts
+(@OneAutumnMaple, logged 20:04 IST on 2026-12-26; 201 backend tests
+and 23 frontend tests and the production build passed, with
+account security, usage limits and recovery flows checked, and the
+studio tried across desktop and mobile browser simulations from
+script import and character casting to regenerating lines and
+dubbing, README and Quickstart tidied), the Samvaad Day-5
+multilingual-detection post (@OneAutumnMaple, noted at the 01:11
+IST run today), a Commentary Box squat update (@JayDevSG, logged
+push-ups on 2026-12-27; both commentators now count reps aloud in
+10 Indian languages and English with Bulbul, live domain in the
+post), a Meet Niptara 0:26 video post (@ashhan97, logged with its
+Day-3 stress tests; caption names no pitch or product), the AI
+tutor email blog post (@mj06_nft, logged unnamed at 16:03 IST on
+2026-12-26; noted at the 01:11 IST run today), an Akhri Local
+commute-workout post (@Samadrita163, logged 22:04 IST on
+2026-12-28), a Devansh Samvaad 1:07 video post (@Devansh61437261,
+logged 18:05 IST on 2026-12-27), a five-post Smriti AI cluster
+(@itshyaam, logged 15:11 IST on 2026-12-27; 1,446 automatic tests
+with the Stop-while-scan bug test-guarded, Document AI words you
+fix, block-print cloth, missed ideas on one page, 11 languages via
+Mayura), the VoiceBench AI metrics post (@KulkarniDivij, logged
+as new at the 01:11 IST run today, same URL), a Shutter final-day
+post (@iadityavikram, logged 00:04 IST on 2026-12-28), and two
+@RohitKanna17 meta posts (a track question and an unnamed
+final-sprint app, no name/pitch/link). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-29)
+
+- **Bodhi** (@SubhanjanBasu44, with @1_Barun_1) —
+  https://x.com/SubhanjanBasu44/status/2137643092358610956
+  — three pain questions in one post: learning something new in
+  your language, analysing a document, and panicking over exam
+  notes; "Bodhi got you", co-built credit named in the post.
+  Products: unstated in post text (Sarvam tagged). Pattern:
+  triple-question hook mapping three jobs (own-language learning,
+  document analysis, exam notes) before the name, image-led post,
+  no live/demo link or specific product in the caption. First
+  appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **Named jobs before the name, live link still missing.**
+   Bodhi stacks own-language learning, document analysis and
+   exam-notes panic as questions, then names itself — but carries
+   no live URL, demo or product. JUGAAD's launch post should open
+   on its three concrete jobs and then put the live URL and a
+   ≤30s demo in the tweet itself.
+2. **Final-check counts are the Day-5 credibility currency.**
+   Samvaad publishes 201 backend tests, 23 frontend tests, a
+   passing production build, account-security/usage-limit/recovery
+   checks and desktop-plus-mobile simulations of its whole studio
+   flow; Smriti AI's reappearing cluster leads on 1,446 automatic
+   tests. JUGAAD's credibility strip should carry one test-count
+   pair, one production-build/cross-device check, and name what
+   cannot be checked yet.
+3. **A follow-up post earns its place with one new voiced beat.**
+   Commentary Box's squats now get both commentators counting
+   aloud in 10 Indian languages and English via Bulbul, with the
+   live domain in the post; Niptara leads only with a 0:26 meet
+   video and no caption pitch. JUGAAD's follow-up/demo should add
+   one newly voiced confirmation beat, keep the caption carrying
+   the pitch and product, and close on the checked, confirmed,
+   undoable state.
