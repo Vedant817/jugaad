@@ -3292,3 +3292,26 @@ Takeaways for JUGAAD:
    so their try posts carry a counted result, and script one
    real follow-through beyond the screen before the
    confirmed, undoable close.
+
+## Run — 2026-12-28 15:51 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to
+the 09:43 and 15:49 IST fetches, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. No new relevant posts — 0 new competitor entries
+this run. All 20 Latest posts are updates to already-logged projects
+or previously skipped posts from the 15:49 IST run: Reading Circle
+Short 11 / Part 12 (@zugzwangworld) and Dose Call (@dibbayajyoti)
+updates, the 15:49-logged Kannada board reader (@ArnavMadan8),
+GranthaPulse (@ShrNeo72403), Adhoori (@Maayankk_18), Red Pen try
+(@udbhateja) and PadhoSath try (@TobexXBT), plus CartVoice
+(@mp_chinnasamy), Samjhe? try (@crazylazylife3), @punisher152
+announcements, launch-imminent (@Ashishx29/@haseethvardhan), Awaaz
+Relay (@APrashun), Unstuck AI kudos (@ChinmayBoradee), TagCheck
+(@DeeExchang17812), Tamil-numbers friends test (@kelashikvenkat),
+Kuber rank (@ankan_coder) and PRAMAAN teammate (@Mahak_2801) posts.
+No ads, giveaways, or @Vedant817 posts logged.
