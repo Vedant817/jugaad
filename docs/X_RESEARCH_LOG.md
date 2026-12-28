@@ -4121,3 +4121,86 @@ Takeaways for JUGAAD:
    messiest input, show one counted check narrowing to the
    confirmed entry, label each reply by language, and keep the
    live URL in the post itself.
+
+## Run — 2026-12-28 23:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status`
+returned paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to
+the 22:04/21:12 IST fetches, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), unchanged since
+the 22:04 IST run, i.e. no new wall submissions. Skipped/updates
+only: Riffle catalogue doubling (@amancooks, logged 23:11 IST on
+2026-12-26; Frankenstein, The Invisible Man, The Art of War),
+generic Sarvam-voices praise with no named project
+(@awarepenguin70), a four-post Blurt cluster (@waheed_hanzalah,
+logged 00:03 IST on 2026-12-27; reply-with-a-book-and-language
+ask, Hinglish "bas bol do kya laga" reminder, read-in-English /
+talk-in-your-language, live in 11 languages at
+justblurt.vercel.app), three SMRITI posts plus a stranger try
+(@paramssandhu, logged 12:01 IST on 2026-12-26; seven moons with
+five minutes filling tonight's moon and no streaks to lose,
+cursor-over-Alice paintings that fall apart into alphabets, and
+@ivan_kazenoko's own written story — a station on no map, a
+backwards clock, an 1894 ticket — painted instantly),
+Akhada Live Day-4 wrap (@ArnabhSinha, logged 12:01 IST on
+2026-12-26; stricter squats, rivals who call to tease, a
+reporter who grills, an AI agent writing the paper), a five-post
+HaqDesk Day-4 cluster (@Ankitkrr002, logged 18:03 IST on
+2026-12-26; Sarvam Cowork web_search for unlisted-brand grievance
+emails with domain validation, caching and an 8-second timeout,
+a no-login "Start 48h SLA Timer" scheduling ACK_CHECK_48H +
+APPELLATE_7D reminders in Postgres, a secret-protected
+POST /api/cron/check-sla, Stop Procrastinating track, Day-5
+polish + Auth.js dashboard next, 8 Sarvam products live at
+haqdesk.vercel.app), an Akhri Local Day-4 wrap (@Samadrita163,
+logged 22:04 IST today; Story Mode reveals soon, 00:58), and a
+Spiik results redraw (@solidmyke, logged 20:04 IST on 2026-12-26;
+Hindi letters hang from the line, English stands on it, ums fall
+through in yellow/blue). No ads, giveaways, or @Vedant817 posts
+logged.
+
+### New on X Latest (2026-12-28)
+
+- **HunarLoop** (@Syanx24) —
+  https://x.com/Syanx24/status/2137604174644928945
+  — selling a product in English and convincing a customer in
+  their mother tongue need different skills, so HunarLoop lets
+  you practise sales conversations across 10 language options,
+  including Hinglish. Products: unstated in post
+  (@SarvamAI/@SarvamForDevs tagged). Pattern: two-audience skill
+  contrast as the hook with the language count and Hinglish
+  named, but no live/demo link or specific product in the post
+  text. (@Syanx24 was previously skipped repeatedly for a
+  language-switching thesis with no named app; first logged
+  entry now.)
+
+Takeaways for JUGAAD:
+
+1. **The name-plus-count is the threshold, the live link is
+   still missing.** @Syanx24's thesis-only posts were skipped
+   for runs; only now, with HunarLoop named and 10 options
+   stated, does it clear the bar — and it still carries no live
+   link, demo or product. JUGAAD's launch post should clear
+   the same bar and then some: name the artefact, state one
+   count, and put the live URL and a ≤30s demo in the tweet.
+2. **Day-4 updates re-enter on a new screen or artefact, not a
+   new app.** Riffle doubles its catalogue, SMRITI adds seven
+   moons and letter-paintings (plus a stranger writing their
+   own story that paints instantly), Spiik redraws its results
+   so ums fall through the line, and Akhada Live ends on
+   stricter squats, a reporter and an AI-written paper.
+   JUGAAD's follow-up posts should each open on one new
+   artefact — a progress screen, a redrawn result, a
+   stranger's exact input — cut from the same checked run.
+3. **Follow-up after the send is now shipped, guarded work.**
+   HaqDesk adds Cowork unlisted-brand lookup (validated,
+   cached, 8s timeout) and a 48-hour SLA timer with
+   secret-protected cron reminders in Postgres, no login
+   beyond an email; Blurt asks the audience to pick the next
+   sample book and language. JUGAAD's demo should show one
+   post-save follow-up path with its guard named, and close
+   on the checked, confirmed, undoable state.
