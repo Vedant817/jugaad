@@ -159,16 +159,24 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 **D4-1 (attach `JUGAAD-one-rupee.mp4` from release `v0.1.0`):**
 > Change one number — ₹5,000 → ₹8,000 — and which shop reminders vanish? Try the ₹1 probe live on JUGAAD: 6 ledger rows, 4→1 follow-ups, 0 duplicates, nothing sent. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
-**D4-2 (10/11 products credited incl. Voice Agents + Engine Inspector):**
-> 10/11 @SarvamAI products now credited (Voice Agents approved)! Hardened Samvaad with OpenAPI 3.1 + HMAC-SHA256 webhooks & added a live Engine Inspector (model, lang, ms). https://jugaad-eight.vercel.app @SarvamForDevs #SarvamYearEndHackathon
+**D4-2 (10/11 products credited + live-tested matrix + Managed Agents agent created):**
+> 10/11 @SarvamAI products credited (Voice Agents approved) — and LIVE-tested today: Mayura, Prism (0.94 conf), Token Factory (768-d), Dictate, Doc AI, Dubbing + Managed Agents agent created! https://jugaad-eight.vercel.app @SarvamForDevs #SarvamYearEndHackathon
 
-**D4-3 (Race guard + inspectable/deletable local memory):**
-> Two trust fixes today: stale /clarify replies can't overwrite newer edits, and saved browser tasks are inspectable + removable one by one. Draft-only Managed Agents client ready. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+**D4-3 (Fresh 10-language live evals — heldout 10/10 + 20 synthetic voice clips):**
+> Fresh 10-lang live evals on @SarvamAI: heldout 10/10 exact & behavioral (320ms p50); 20 synthetic Bulbul+Saaras clips: 16/20 right, 4/20 safely rejected, 0 mistaken sends! https://jugaad-eight.vercel.app @SarvamForDevs #SarvamYearEndHackathon
 
-**D4-4 (271 tests + Limits → Fixes):**
-> 271 offline tests green · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0) · 0 overflow at 320–1280px. Limits→Fixes table published, including 13/16→15/16 guard fix. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+**D4-4 (271 tests + Engine Inspector + stale `/clarify` race guard + per-task delete):**
+> 271 offline tests green · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0) · live Engine Inspector + stale /clarify race guard + per-task delete shipped. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
 **D4-5 (Swap-and-Cheer 30s try-it checklist):**
 > Try-it challenge (no login, 30s): 1) Tap Start the demo 2) Try ₹8,000 vs ₹8,001 in the ₹1 probe 3) Check Engine Inspector — reply with your count or where it broke! https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
-**Day 4 status (2026-12-28 14:48 IST board):** **Rank #221, 265 pts** — `Voice Agents` credited (`10/11`, `prods=65`), Day-4 commit streak credited (`dp=20`), `posts=15` (`60` pts), `qp=35`. Posting all 5 Day-4 tweets above + submitting each URL to `/api/post` adds **+20 pts (`265 → 285`)** immediately on review. Submit one fresh `#update` pointing video at `https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4` so reviewers re-score `qp` (`35 → 46` upside). Claim `Cowork` **only** once live-verified with `SARVAM_API_KEY` + organizer confirmation.
+**Posted 2026-12-28 (all 5 wall-submitted to `/api/post`, review pending; D4-1 carries native `JUGAAD-one-rupee.mp4` video):**
+- D4-1: https://x.com/Vedant817/status/2137497882915930384 (HTTP 200)
+- D4-2: https://x.com/Vedant817/status/2137498065905045697 (HTTP 200)
+- D4-3: https://x.com/Vedant817/status/2137498332515926487 (HTTP 200)
+- D4-4: https://x.com/Vedant817/status/2137498505166119095 (first POST returned HTTP 503 after accepting; immediate retry confirmed HTTP 409 `"You already added this post."`)
+- D4-5: https://x.com/Vedant817/status/2137498709969817672 (HTTP 200)
+- Fresh 10-product `#update` submitted 2026-12-28 16:10:37 +05:30 (`POST /api/submit` HTTP 200, video = `https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4`, `Cowork` omitted pending organizer confirmation on Managed Agents).
+
+**Day 4 status (2026-12-28 14:48 IST board pre-review):** **Rank #221, 265 pts** — `Voice Agents` credited (`10/11`, `prods=65`), Day-4 commit streak credited (`dp=20`), `posts=15` (`60` pts), `qp=35`. Review turnaround is ~3h (paused 12 AM–8 AM IST); the 5 Day-4 posts above add **+20 pts (`265 → 285`)** plus `qp` re-score upside (`35 → 46`). Do **not** claim `Cowork` (+5) until organizers confirm Managed Agents counts as `Cowork`.
