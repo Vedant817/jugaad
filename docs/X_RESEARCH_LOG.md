@@ -3864,3 +3864,128 @@ Takeaways for JUGAAD:
    time one codemix utterance kept as-is to its visible checked
    flip on screen, state the seconds, and keep the live URL in
    every post.
+
+## Run — 2026-12-28 21:12 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status`
+returned paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 22 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to
+the 20:04 IST fetch (and the 17:12/18:04/19:11 IST fetches),
+newest 2026-12-25 10:09 IST (@ChandanaMu84801, logged 12:01 IST
+on 2026-12-26), i.e. no new wall submissions. Skipped/updates
+only: a baxi checkpoint-4 cluster (@abhishiv17, 3 posts, logged;
+swapped builds with 8 people — now opens right after sign-in,
+says "6:24 PM" like a person, deep voice, 53s video at
+heybaxi.vercel.app; trier quotes such as "really fun desk buddy"
+and "it actually starts the work"; Supabase counts updated to 8
+sign-ups / 93 guest sessions / 137 messages; a 10-litres-of-water
+request now gets a 2–3 litre suggestion and waits for your yes),
+a Khaana Khaya? Bahana Meter try (@clasher11102, logged 20:04
+IST; "Maggi bhi khaana hai na?" scored 66% bahana, "Thoda shak
+hai", zero-signup at khaana-khaya.vercel.app), two Borrowed
+Margins posts (@ThamotharaNata1, logged; leave a message in a
+favourite book for someone to discover years later, and a
+reading app that "makes you want to finish it",
+borrowed-margins.vercel.app), a Trunk Call Telugu
+hang-up/callback try (@itsAnshSinghal, seed-logged; a Chittoor
+mandi answer on the callback, keypad phone), an Ume 4.2
+official-website post (@Kwe26_kiwi, logged 20:04 IST;
+ume.kwee26.tech with downloads, terms and privacy policy), a
+Pukaar try (@heyyitsMeenal, logged @404priyanshu; a Hindi
+power-cut helpline call that checks the complaint number,
+pukaar.priyanshu.co), Aangan language-map and pitch posts
+(@illeeche, logged 2026-12-26; Saaras/105b/Mayura/Bulbul across
+11 codes, "reminds you who to call next"), an India Gate
+3D-model prep post (@ShrNeo72403, previously logged as
+GranthaPulse; no named app or pitch in the post), and a Reading
+Circle reply fragment (@zugzwangworld, logged; "Every mummy
+turns it over before she says nice", no pitch). No ads,
+giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-28)
+
+- **Folio** (@clasher11102) — https://x.com/clasher11102/status/2137574493774372995
+  — forgotten local PDFs become one finishable chapter: a direct
+  "Upload PDF" in the top bar, drop any PDF up to 15 MB for
+  one-click triage, translation and highlighted recall, live at
+  …gill6120--folio-web.us-east.modal.run, GitHub repo linked.
+  Folded posts: Sarvam 105B flags missed ideas, then PyMuPDF
+  verifies each quote against the real PDF page before drawing
+  line bounding-box highlights — "zero fake citations"
+  (https://x.com/clasher11102/status/2137574544135381094); the
+  "Previously" recap is translated into Hindi, Tamil, Marathi
+  or any of 10 Indian languages before Bulbul speaks it
+  (https://x.com/clasher11102/status/2137574449729929308);
+  detailed Bulbul TTS notes sent to Sarvam covering live
+  bulbul:v3 recaps plus two Hindi edge cases caught on
+  bulbul:v4-flash, end clipping and number stutter
+  (https://x.com/clasher11102/status/2137574561155842517).
+  Products: Sarvam Prism, Sarvam 105B, Bulbul. Pattern:
+  source-verified quotes as the credibility claim, live app and
+  repo in every post.
+- **Granth Coach** (@DiPro0880) — https://x.com/DiPro0880/status/2137574218929983826
+  — a 3-turn Feynman tutor across 11 Indian languages with
+  auto-switch and Indic numbers, tested live on Atomic Habits
+  with the call-history API wired. Products: Sarvam Voice
+  Agents. Pattern: bounded three-turn loop plus one named test
+  book, no live/demo link in the post text.
+- **Scam Call Practice** (@RanveerSankpal, via @khushii0801's
+  try) — https://x.com/khushii0801/status/2137573249919877457
+  — "Practise the call before a scammer makes it": realistic
+  multilingual scam scenarios as rehearsal, live at
+  scamcall.saykart.in. Products: unstated in post. Pattern:
+  swap-try post as the launch proof, rehearsal-before-real
+  framing. Distinct from Thamo (@SamD3tta, logged 2026-12-26)
+  and the previously skipped unnamed scam-call simulator
+  (@Manvinder0987).
+- **Wobble** (@shlokamdar, via @Ashishx29's try) —
+  https://x.com/Ashishx29/status/2137573125223326182
+  — an AI learning companion for interactive learning and
+  interview preparation through multilingual voice
+  conversations, image-led try post. Products: unstated in
+  post. Pattern: try-post praise with a photo, no live/demo
+  link, product or metric in the post text.
+- **Mr Mehta bank-call agent** (unnamed app, @NeelakandanNC) —
+  https://x.com/NeelakandanNC/status/2137569762821685334
+  — "Hate calling the bank? Tell Mr. Mehta what to ask": a
+  Sarvam Voice Agent does the talking and notes what the bank
+  said; it runs in the browser today, phone lines come next.
+  Products: Sarvam Voice Agents. Pattern: named agent persona
+  plus an honest phased rollout (browser shipped, phone next).
+  (@NeelakandanNC was previously skipped for no named
+  app/demo; first logged entry now.)
+
+Takeaways for JUGAAD:
+
+1. **Swap tries carry the feed — quote the trier's check, not
+   praise.** The top screens are dominated by tries: baxi's
+   8-person swap produced concrete fixes (opens after sign-in,
+   deep voice, a water request talked down to 2–3 litres that
+   waits for your yes) and updated counts (8 sign-ups / 93 guest
+   sessions / 137 messages); the Khaana Khaya? try quotes its
+   exact input and a 66% Bahana Meter score, the Trunk Call try
+   narrates a Telugu hang-up/callback answer, and the Pukaar try
+   names its complaint-number check — while the Wobble and Scam
+   Call Practice tries are generic praise. JUGAAD's swap posts
+   should quote one exact messy input, one checked result, and
+   one fix shipped after a try, with the live URL in the tweet.
+2. **Verify against the source artefact before highlighting or
+   saving.** Folio runs 105B flag → PyMuPDF quote verification
+   against the real PDF page before any bounding-box highlight
+   ("zero fake citations"), caps uploads at 15 MB, and sends
+   Sarvam detailed Bulbul edge cases (v3 recaps, v4-flash end
+   clipping and number stutter). JUGAAD's demo should show each
+   field checked against its bill/photo/transcript on screen,
+   state one input bound, and publish one real edge case + fix.
+3. **Bound the loop and label shipped vs next.** Granth Coach
+   bounds its Feynman tutor at 3 turns, tested live on one
+   named book (Atomic Habits) with a call-history API, but
+   carries no live link; Mr Mehta ships in the browser today
+   with phone lines next and notes what the bank said. JUGAAD's
+   launch should name its turn/step bound, one real test
+   artefact, and browser-live vs phone-next status plainly —
+   and keep the live link in the post itself when claiming
+   live.
