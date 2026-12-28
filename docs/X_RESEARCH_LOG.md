@@ -3643,3 +3643,98 @@ Takeaways for JUGAAD:
    words and which source line it came from, keep codemix input
    as-is, and close on a shareable transformed artefact
    (report/receipt) the user can send on.
+
+## Run — 2026-12-28 19:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first two `status`
+returned paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 117
+posts, md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to
+the 17:12/18:04 IST fetches, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: PostMate digest update
+(@MahajanKri77158, logged 15:11 IST on 2026-12-27; a photo of
+notes goes through a Document AI parse cut to an 800-character
+digest plus three questions, only that rides in the agent
+variables and the full text stays on the server), a baxi
+four-post cluster (@imakiir, logged 13:11 IST on 2026-12-26;
+~10 seconds and roughly ₹0.21 per test run, a worst-moments list
+— "stop" ignored, a promised call that never came — now automatic
+tests, a reply-with-what-you've-been-putting-off invite, and
+stranger counts of 7 sign-ups / 50 guest visits / 135+ messages
+at heybaxi.vercel.app), Recall PR #17 merged
+(@wtf_sparky_, logged 08:04 IST on 2026-12-27), BachatBol
+six-feels-like-a-salary post (@MRTAG08, logged 13:11 IST on
+2026-12-26), BolDo Day-3 post (@jindal10_jindal, logged
+12:01 IST on 2026-12-26; interviews when stuck, stopped guessing
+"he", cloned voice deletable, bol-do-one.vercel.app), Bolbo
+paperback update (@KKurandwad, logged unnamed Ask-the-book at
+17:12 IST today; Document AI reads photographed pages in any of
+11 languages, bolbo.mfd-thetwok.workers.dev), Kitaab FM UI-rework
+update (@Samnotfound2005, logged 14:03 IST on 2026-12-27; own
+domain with the old Vercel URL redirecting), KARKA 60-second
+playtest ask (@ashubrothaaa46, logged 21:11 IST on 2026-12-26;
+report the first moment you got stuck, 26s video), an Unstuck
+three-post cluster from a new handle (@TanmmayKanhaiya; try it
+with a made-up internship brief at unstuck-beta.vercel.app, it
+asks for the missing detail instead of only saying a task is due,
+and a five-product map — 105B drafts, Prism spots the blocker,
+Saaras hears, Bulbul talks back, Document AI reads files —
+Unstuck logged 14:03 IST on 2026-12-26), and a Sarvam Cowork
+money-apps question post (@NeelakandanNC, previously skipped;
+still no named app, demo or live link in the post text). No ads,
+giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-28)
+
+- **MessMacro** (@ayushman_p1001) —
+  https://x.com/ayushman_p1001/status/2137542924544180247
+  — "The MessMacro plan in one picture from my previous post":
+  Sarvam AI listens, reads and speaks; plain code calculates every
+  number (protein, money, gym days); food, money and gym logs
+  stay on your phone. Products: Sarvam AI (unspecified in post;
+  listens/reads/speaks roles named). Pattern: one-picture plan
+  post referencing a previous post (parent not in the top
+  screens), with the AI-perceives / code-calculates /
+  on-device-logs split stated in three lines; no live or demo
+  link in the post text.
+- **Director's Cut** (@nishanthhh7, via @afreenorbit's swap try) —
+  https://x.com/afreenorbit/status/2137542202306052579
+  — "Swapped builds with @nishanthhh7 … Tried Director's Cut in
+  Telugu. Loved the parallel audio generation, emotion controls
+  & Blind A/B testing. Shipped fixes within minutes of feedback
+  too!" Products: unstated in post. Pattern: swap/try post as the
+  launch proof, naming parallel audio generation, emotion
+  controls and Blind A/B testing plus a minutes-to-fix claim; no
+  live/demo link in the post text.
+
+Takeaways for JUGAAD:
+
+1. **Bound the digest, keep maths deterministic, say where logs
+   live.** PostMate's update cuts a photo of notes to an
+   800-character Document AI digest plus three questions as the
+   only agent variables, full text staying on the server;
+   MessMacro states plain code calculates every number while its
+   logs stay on the phone. JUGAAD's demo should show the bounded
+   input the agent actually saw, do its maths in code on screen,
+   and state where each log/recording lives before the checked,
+   confirmed, undoable save.
+2. **Turn worst moments into automatic tests, and price the run.**
+   baxi publishes its three worst test moments as automatic tests
+   now, prices one run at ~10 seconds and roughly ₹0.21, and
+   reports stranger counts (7 sign-ups / 50 guest visits / 135+
+   messages); KARKA's playtest asks only for the first moment you
+   got stuck. JUGAAD's demo/credibility strip should script its
+   "stop" and missed-action failures as named tests, carry one
+   time/cost number, and ask testers where they froze.
+3. **Swap tries must name the checks, not just praise.** The
+   Director's Cut try names parallel audio generation, emotion
+   controls and Blind A/B testing (with fixes in minutes), and
+   Unstuck's new-handle cluster invites a made-up-brief try ("tell
+   me where you get confused") beside its five-product map.
+   JUGAAD's swap/launch posts should quote its messiest input,
+   name its three checks with the live URL in the tweet, and
+   close on the heard read-back of the checked, confirmed,
+   undoable state.
