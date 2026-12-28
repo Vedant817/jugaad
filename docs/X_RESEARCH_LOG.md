@@ -3165,3 +3165,130 @@ unchanged since the 01:15 IST run, i.e. no new wall submissions.
 No new relevant posts — 0 new competitor entries this run (X
 Latest not checked; Browse must reconnect before the next run
 can resume the 3-screen Latest scan).
+
+## Run — 2026-12-28 15:49 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; reconnected after a
+paired-offline status) X search `#SarvamYearEndHackathon` Latest
+tab, 3 scroll screens = 23 unique posts (one X tab, group
+`x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 117 posts,
+md5 `54873f78edab2de54e4c358baac88b2c` — byte-identical to the
+09:43 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), unchanged since the 09:43 IST
+run, i.e. no new wall submissions. Skipped/updates only: Reading
+Circle Short 11 and Part 12 posts (@zugzwangworld, logged leaf
+quiz 15:11 IST on 2026-12-27; a 22s Short where Bulbul reads the
+story while the walking drawing needs no AI, and a 1:13 Part 12
+where two taps put the page in the grandmother's language and it
+reads itself aloud), Dose Call update (@dibbayajyoti, logged
+13:15 IST on 2026-12-27; now calls up to five people, a week's
+pause for a staying-over parent restarts on its own, sample
+family with no sign-up, 35s), CartVoice simulator decision
+(@mp_chinnasamy, logged 16:03 IST on 2026-12-26; browser-based
+call simulator instead of live PSTN calls so judges click Start
+Call across 10 languages with zero friction), a Samjhe?
+third-party try (@crazylazylife3, Samjhe? logged 12:01 IST on
+2026-12-26; a Bengali doctor question read in English at
+samjhe.onrender.com), Awaaz Relay race-condition and one-handed
+layout posts (@APrashun, logged 13:15 IST on 2026-12-27),
+TagCheck laughs-tag update (@DeeExchang17812, seed-logged;
+an unbracketed handwritten "laughs" was said aloud and the
+checker now flags it), a friends-tested-my-game post
+(@kelashikvenkat, Tamil street-word game logged 13:11 IST on
+2026-12-26; three friends supportive, 31s), a PRAMAAN teammate
+post (@Mahak_2801, logged 00:03 IST on 2026-12-27), a Tolu
+mover-confirm draft update (@yashvt9404, logged 16:04 IST on
+2026-12-27; prompted by Shutter's written guarantee), a Family
+Mystery swap post (@jobjoseph99, logged unnamed 15:11 IST on
+2026-12-26; question three suspects about a lunch box that came
+home full, mystery.job-joseph.com), a Kuber rank-jump post
+(@ankan_coder, logged 16:04 IST on 2026-12-27; #144 to #33, no
+pitch in the post text), an Unstuck AI kudos post with no
+product or live link (@ChinmayBoradee, praising @_oXJoshuaXo_'s
+build), two announcement-only posts (@punisher152, previously
+skipped; a generic multi-language-learners post and a Day-4
+apni-boli.vercel.app live-link ask with no pitch), and
+launch-imminent posts with no pitch (@Ashishx29 quoting
+@haseethvardhan, previously skipped; "android app is also
+ready"). No ads, giveaways, or @Vedant817 posts logged.
+
+### New on X Latest (2026-12-28)
+
+- **Kannada board reader** (domain-named swalpa-adjust,
+  @ArnavMadan8) —
+  https://x.com/ArnavMadan8/status/2137489501320855801
+  — "can't read kannada boards so now my game does it for me.
+  take a photo, it tells you what it says"; live at
+  swalpa-adjust-alpha.vercel.app. Products: unstated in post
+  (@SarvamAI/@SarvamForDevs tagged). Pattern: photo-in board
+  reading with the live domain in the tweet, image-led post.
+- **GranthaPulse** (domain-named, @ShrNeo72403) —
+  https://x.com/ShrNeo72403/status/2137484562406273429
+  — every call shows up live in the Sarvam Engine Inspector:
+  exact model ID, language code, status and latency; "No signup
+  wall. Click '1-Click Judge Demo' and test it in your
+  browser" at granthapulse.vercel.app, closing on "Which book
+  should I add next?" Products: Sarvam models (unspecified in
+  post; per-call model ID shown in the Inspector). Pattern:
+  reply-thread transparency post — inspector metrics per call
+  plus a one-click, no-signup judge demo and a which-book-next
+  audience question. (Parent pitch not in the top screens.)
+- **Adhoori** (@Maayankk_18) —
+  https://x.com/Maayankk_18/status/2137475862996091335
+  — "The most toxic UX pattern I invented": an app that pauses
+  your grandma's story on a cliffhanger and forces you to call
+  her for 60 seconds to unlock the ending. Products: Sarvam AI
+  (unspecified in post; "Powered by @SarvamAI"). Pattern:
+  self-aware toxic-UX hook where the unlock step is a
+  real-world family call; announcement-stage, no live link or demo
+  in the post.
+- **Red Pen** (@heyshambhavi, via @udbhateja's Checkpoint 4
+  try) — https://x.com/udbhateja/status/2137474749886513451
+  — a Swap-and-Cheer test run caught a wrong bag sum and a
+  double "Seats together" charge; "the numbered red circles
+  match the cards, so you spot the problem at once". Products:
+  unstated in post. Pattern: a fellow builder's counted test
+  result (two errors caught) with numbered annotations matching
+  the source cards; no live link in the post.
+- **PadhoSath** (@SahuNikhil67, via @TobexXBT's Swap & Cheer
+  try) — https://x.com/TobexXBT/status/2137474412949442621
+  — a Hindi/English reading companion that helps children read
+  aloud sentence by sentence with voice feedback. Products:
+  unstated in post. Pattern: fellow-builder try post as the
+  launch proof, with the sentence-by-sentence read-aloud loop
+  as the one-line pitch. Distinct from the name-only Padhao
+  announcement (@Pavangowda_01, skipped 01:15 IST today).
+
+Takeaways for JUGAAD:
+
+1. **No-signup sample + per-turn inspector is the judge path.**
+   GranthaPulse markets "No signup wall. Click '1-Click Judge
+   Demo'" with the exact model ID, language code, status and
+   latency per call in its Engine Inspector; Dose Call's update
+   offers a sample family with no sign-up, and CartVoice chose
+   a browser call simulator over live PSTN calls so judges
+   click Start Call with zero friction. JUGAAD's demo should
+   open on a no-signup sample input, label each turn's model
+   and latency on screen, and close on the checked,
+   confirmed, undoable save.
+2. **Edits must win races, and annotations must match the
+   source.** Awaaz Relay's delayed-response test edits a
+   family message while the AI is rewriting it and the newer
+   text stays put — the stale suggestion never appears — while
+   its layout moves Listen, Visit notes and Help below the
+   reply buttons with separately enlargable captions; Red
+   Pen's numbered red circles match the cards so each caught
+   charge is spotted at once. JUGAAD's confirm step should
+   show a mid-rewrite edit surviving, a one-handed reply path,
+   and numbered checks tied to the source lines.
+3. **Other builders' tries are distribution, and the unlock
+   can be a real-world call.** Red Pen (two counted catches)
+   and PadhoSath (sentence-by-sentence voice feedback) enter
+   the log through Swap-and-Cheer try posts, a third-party
+   Bengali try reports Samjhe? working, and Adhoori withholds
+   a story ending until a real 60-second grandma call unlocks
+   it. JUGAAD should hand testers a sample bill and a checklist
+   so their try posts carry a counted result, and script one
+   real follow-through beyond the screen before the
+   confirmed, undoable close.
