@@ -1,0 +1,115 @@
+{
+  "mayura_translate": {
+    "ok": true,
+    "translated_text": "अगर Sunday है और Kumar को ₹5,001, का payment करना है, तो क्या मैं आपको notify करूँ?",
+    "protected_preserved": true,
+    "sentinel_ok": null
+  },
+  "sarvam_prism": {
+    "ok": true,
+    "neg_result": {
+      "decision": false,
+      "choice": "suppress",
+      "probability": 0.9393461346626282,
+      "confidence": 0.9090192019939423,
+      "probabilities": {
+        "notify": 0.03779306262731552,
+        "suppress": 0.9393461346626282,
+        "ambiguous": 0.022860825061798096
+      },
+      "threshold": 0.8,
+      "above_threshold": true,
+      "model": "sarvam-prism",
+      "usage": {
+        "input_tokens": 142,
+        "output_tokens": 0
+      }
+    },
+    "pos_result": {
+      "decision": true,
+      "choice": "notify",
+      "probability": 0.9414699077606201,
+      "confidence": 0.9122048616409302,
+      "probabilities": {
+        "notify": 0.9414699077606201,
+        "suppress": 0.021937793120741844,
+        "ambiguous": 0.036592308431863785
+      },
+      "threshold": 0.8,
+      "above_threshold": true,
+      "model": "sarvam-prism",
+      "usage": {
+        "input_tokens": 143,
+        "output_tokens": 0
+      }
+    }
+  },
+  "token_factory_embed": {
+    "ok": true,
+    "count": 2,
+    "dim": 768
+  },
+  "token_factory_consensus": {
+    "ok": true,
+    "summary": {
+      "primary_model": "sarvam-105b-conversations",
+      "secondary_model": "gemma4"
+    }
+  },
+  "bulbul": {
+    "ok": true,
+    "bytes": 88244
+  },
+  "saaras": {
+    "ok": true,
+    "transcript": "Sunday को notification नहीं चाहिए।"
+  },
+  "dictate": {
+    "ok": true,
+    "keys": [
+      "corrections",
+      "degraded",
+      "language_code",
+      "model",
+      "request_id",
+      "text",
+      "transcript",
+      "usage"
+    ],
+    "text": "संडे को नोटिफिकेशन नहीं चाहिए।"
+  },
+  "managed_agents": {
+    "ok": true,
+    "action": "created_new",
+    "agent_id": "01MAY38K6W1FCF0AW775JHJSAR",
+    "agent_name": "jugaad-morning-ledger-review",
+    "keys": [
+      "id",
+      "entityType",
+      "name",
+      "description",
+      "isOwnedByMe",
+      "scope",
+      "globalAudience",
+      "capabilities",
+      "createdAt",
+      "updatedAt"
+    ],
+    "schedules_total": 0
+  },
+  "document_ai": {
+    "ok": true,
+    "blocks_count": 3,
+    "sample": "SHOP POLICY SHEET | Rule 1: Notify owner if customer balance > 5000 (except Sharma). | Rule 2: No notifications on Sunday."
+  },
+  "content_studio": {
+    "ok": true,
+    "keys": [
+      "status",
+      "message",
+      "data"
+    ],
+    "job_id": null,
+    "status": "success"
+  }
+}

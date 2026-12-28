@@ -1,0 +1,46 @@
+﻿{
+  "correct": 16,
+  "rejected": 4,
+  "false_positive": 0,
+  "false_negative": 0,
+  "languages": {
+    "hi-IN": {
+      "correct": 2
+    },
+    "bn-IN": {
+      "rejected": 1,
+      "correct": 1
+    },
+    "gu-IN": {
+      "correct": 2
+    },
+    "kn-IN": {
+      "rejected": 2
+    },
+    "ml-IN": {
+      "rejected": 1,
+      "correct": 1
+    },
+    "mr-IN": {
+      "correct": 2
+    },
+    "od-IN": {
+      "correct": 2
+    },
+    "pa-IN": {
+      "correct": 2
+    },
+    "ta-IN": {
+      "correct": 2
+    },
+    "te-IN": {
+      "correct": 2
+    }
+  },
+  "mode": "synthetic",
+  "negative_cases": 10,
+  "cases": 20,
+  "false_positive_rate": 0.0,
+  "transcript_mismatches": 20,
+  "median_roundtrip_ms": 828.1
+}

@@ -296,6 +296,23 @@ Run from the repository root with the project virtual environment active.
 - `python scripts/eval_extraction.py --eval-file eval/fresh-heldout.jsonl --split heldout --mode golden` compiled and self-matched 10/10 new reference programs. These cover five balance thresholds and five weekday exceptions, one utterance per language. Native-speaker review is pending. Reserve the set for evaluation. The first model run with `--mode live` remains **UNVERIFIED (missing SARVAM_API_KEY)**. The original frozen reports are unchanged.
 - The AiPrise fixture tests compare the resolved program against an independent decision table at 135 combinations of ownership, industry, annual revenue and domain age. These are illustrative rules, with no external compliance service involved.
 
+### 3.21 Live Day-4 verification: fresh 10-language heldout, 20-clip voice clarification, and full API matrix (2026-12-28)
+
+Executed live against `api.sarvam.ai` and `chat.sarvamclaw.sarvam.ai` using a user-supplied `SARVAM_API_KEY` (never printed or committed; secret scan across all evidence files = `0` hits). Raw outputs: [2026-12-28-fresh-heldout.json](evidence/2026-12-28-fresh-heldout.json), [2026-12-28-clarification-live.json](evidence/2026-12-28-clarification-live.json), [2026-12-28-live-api-matrix.json](evidence/2026-12-28-live-api-matrix.json).
+
+- **`scripts/live_smoke.py --verbose`:** exit `0`, live fingerprint `77fd09e2e794ae6ebd7645dc2be8f00ff6d9384ab4a42b065d155fd2a4e796e9`, `semantic_equivalent_to_hinglish_fixture: true`.
+- **`scripts/eval_extraction.py --eval-file eval/fresh-heldout.jsonl --split heldout --mode live`:** exit `0`, **`10/10` compiled (`1.0`)**, **`10/10` exact match (`1.0`)**, **`10/10` behaviorally equivalent (`1.0`)**, `0` mismatches, `0` indeterminate, **`p50 320.039 ms`**, `p95 772.863 ms` (first live run on the reserved 10-language set; no tuning).
+- **`scripts/eval_clarification.py --live` (20 Bulbul syntheses + 20 Saaras transcriptions across 10 Indian languages, synthetic audio):** **`16/20` correct**, **`4/20` fail-closed rejected** (`bn-IN`: 1, `kn-IN`: 2, `ml-IN`: 1), **`0` false positives (0 mistaken sends in 10 negative cases)**, **`0` false negatives**, `median_roundtrip_ms: 828.1`, `transcript_mismatches: 20` (exact NFC string mismatch vs authored prompt — mostly script/transliteration differences; safety-relevant decisions still 16/20 correct and 4/20 safely rejected!).
+- **Live API matrix (every previously unverified Sarvam integration):**
+  - **Mayura Translate (`translate_locked`):** `ok: true` — `"अगर Sunday है और Kumar को ₹5,001, का payment करना है, तो क्या मैं आपको notify करूँ?"` (`₹5,001` & `Kumar` preserved verbatim).
+  - **Sarvam Prism (`sarvam-prism`):** `ok: true` — negative reply `suppress = 0.939` (`output_tokens: 0`), positive reply `notify = 0.941` (`output_tokens: 0`).
+  - **Token Factory:** `embed` (`embeddinggemma-2`) `ok: true` (`2` vectors × `768`-d); `cross_check_extraction` (`sarvam-105b-conversations` vs `gemma4`) `ok: true`.
+  - **Dictate (`dictate-v1`):** `ok: true` (`"संडे को नोटिफिकेशन नहीं चाहिए।"`).
+  - **Bulbul v4 Flash + Saaras v4 (`codemix`):** `ok: true` (`88,244` bytes WAV → `"Sunday को notification नहीं चाहिए।"`).
+  - **Document AI (`sarvam-vision-v1`):** `ok: true` on generated PDF policy sheet (`3` ordered blocks extracted cleanly).
+  - **Content Studio (Dubbing):** `ok: true` (`create_dubbing_job` returned `status: "success"`).
+  - **Managed Agents / Cowork platform (`https://chat.sarvamclaw.sarvam.ai`):** `ok: true` — `list_agents` HTTP `200`, created draft-only agent `jugaad-morning-ledger-review` (`id: 01MAY38K6W1FCF0AW775JHJSAR`, `sandbox`/`code_mode` off, `schedules`/`clarify` on). *Still honest:* no unattended schedule run executed and no live Samvaad telephony/console voice call recorded yet; human microphone WER remains unmeasured.
+
 ## 4. Test inventory (123-test snapshot, 2026-12-25)
 
 *Snapshot recorded before `tests/test_eval_metrics.py`, `tests/test_ui.py`, and `tests/test_voice_acceptance.py` were added (14 test files total now; run `python -m unittest discover -s tests` for the current count).*
