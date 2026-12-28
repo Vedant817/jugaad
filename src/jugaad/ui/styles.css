@@ -1482,6 +1482,46 @@ textarea {
   background: var(--amber-bg);
 }
 
+.fool-scorecard {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.fool-check {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-line);
+  background: var(--paper);
+  color: var(--ink);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.fool-check[data-state="stopped"] {
+  border-color: var(--amber-border);
+  color: #92400e;
+}
+
+.fool-check[data-state="pass"] {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.ai-split-line {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 #foolResolved .btn {
   margin-top: 0.6rem;
 }

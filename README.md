@@ -7,7 +7,7 @@ Speak a rule in the language you think in. JUGAAD turns it into canonical typed 
 
 > Hackathon track: **Resolution 05 — Stop Procrastinating** ("Build an agent that gets everyday tasks done for you"), Sarvam AI Year-End Hackathon, Dec 25–30, 2026.
 >
-> **Live demo:** https://jugaad-eight.vercel.app · **GitHub:** https://github.com/Vedant817/jugaad · **Demo videos:** [₹1 threshold challenge, 25s (new)](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4) · [guided demo, 10s — “Start the demo” on the live UI](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-guided-demo.mp4) · [live UI walkthrough, 13s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-live-walkthrough.mp4) · [offline CLI walkthrough, 73s](https://github.com/Vedan817/jugaad/releases/download/v0.1.0/jugaad-offline-walkthrough.mp4) · **Pitch deck (7 slides):** [docs/JUGAAD_PITCH_DECK.pdf](docs/JUGAAD_PITCH_DECK.pdf)
+> **Live demo:** https://jugaad-eight.vercel.app · **GitHub:** https://github.com/Vedant817/jugaad · **Demo videos:** [₹1 threshold challenge, 25s (new)](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4) · [guided demo, 10s — “Start the demo” on the live UI](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-guided-demo.mp4) · [live UI walkthrough, 13s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-live-walkthrough.mp4) · [offline CLI walkthrough, 73s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-offline-walkthrough.mp4) · **Pitch deck (8 slides):** [docs/JUGAAD_PITCH_DECK.pdf](docs/JUGAAD_PITCH_DECK.pdf)
 >
 > **Start here (judges):** [docs/JUDGE_BRIEF.md](docs/JUDGE_BRIEF.md) — Track 05 pitch, 90-second reproducible walkthrough, verified CLI commands, and limits.
 > **Submission pack:** [docs/SUBMISSION_PACK.md](docs/SUBMISSION_PACK.md) — Track 05 write-up, Sarvam product catalog (10 API-backed products, 10 Indian languages), feedback notes, and demo checklist.
@@ -47,6 +47,8 @@ JUGAAD separates **understanding** from **correctness**:
 | Detect conflicts, dead rules, overrides, semantic differences | Z3 via `verifier.py` | Source of truth |
 | Ask one witness-based question, compile the answer into an exception | `explanation.py` + `verifier.resolve_conflict` | Deterministic |
 | Execute, dry-run, replay idempotently, explain | `runtime.py` + `explanation.py` | Deterministic, no LLM |
+
+**Zero AI where trust matters:** `compiler.py`, `verifier.py` (Z3 / monadic solver), the Owner Inbox `₹1` balance probe, `422` refusal gates, `Undo`, and idempotent receipt execution run **100% pure deterministic code — no AI in the loop.**
 
 ### The 30-second example
 
@@ -160,7 +162,7 @@ $env:SARVAM_API_KEY = "..."   # never commit this
 | Live smoke & voice acceptance scripts | 3/3 consecutive synthetic dry-run passes recorded in [EVALUATION.md §3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior 2/3 in §3.15); no-key exit path is code 2 | `scripts/live_smoke.py`, `scripts/voice_acceptance.py`, `tests/test_voice_acceptance.py` |
 | Live deployment, optional bearer auth (`/execute`, `/agent/tools/*`), Samvaad HMAC-SHA256 webhooks, PostgreSQL backend (`JUGAAD_DATABASE_URL`), GitHub Actions CI | Working, tested | `vercel.json`, `api/index.py`, `src/jugaad/agent_tools.py`, `src/jugaad/store.py`, `.github/workflows/ci.yml` |
 | Owner Inbox + interactive ₹1 balance probe + clear-local-tasks privacy control + simulated Samvaad contract trace inspector | Working, tested | `src/jugaad/ui/`, `tests/test_ui.py` |
-| Managed Agents (`chat.sarvamclaw.sarvam.ai` — Cowork platform) draft-only REST client & morning-review schedule bundle | Contract-tested offline (live pending `SARVAM_API_KEY`) | `src/jugaad/managed_agents.py`, `examples/managed-agents/`, `tests/test_managed_agents_client.py` |
+| Managed Agents (`chat.sarvamclaw.sarvam.ai` — Cowork platform) draft-only REST client & morning-review schedule bundle | Live draft-only agent created (`01MAY38K6W1FCF0AW775JHJSAR`, [§3.21](docs/EVALUATION.md#321-live-day-4-verification-fresh-10-language-heldout-20-clip-voice-clarification-and-full-api-matrix-2026-12-28)); unattended cron & Cowork credit unconfirmed | `src/jugaad/managed_agents.py`, `examples/managed-agents/`, `tests/test_managed_agents_client.py` |
 | Telephony / external WhatsApp or SMS delivery / multi-tenant production auth | Not started (local recording dispatcher only) | — |
 
 Test suite: **271 offline tests** passing across fast + slow suites (run `python -m unittest discover -s tests` to reproduce), **87.9% line coverage** over the fast suite ([EVALUATION.md §3.18](docs/EVALUATION.md#318-measured-line-coverage-over-the-fast-suite-2026-12-26-p2-13)), and **225 seeded conflict pairs** (`TP 154 / FP 0 / FN 0`, [§3.19](docs/EVALUATION.md#319-seeded-benchmark-conflict-accuracy-vs-brute-force-oracle--solver-scaling-2026-12-26-p2-10)). Full evidence matrix and gaps: [docs/EVALUATION.md](docs/EVALUATION.md).
@@ -188,7 +190,7 @@ jugaad/
 ├─ fixtures/
 │  ├─ schema.json                customer{balance:int 0..1000000, name:str}, context{day:enum, hour:int 0..23}
 │  └─ sessions/*.json            hinglish/hindi/marathi/tamil baselines + resolved 5000 + Marathi edit 8000
-├─ tests/                        14 unittest files, no network
+├─ tests/                        27 unittest files, no network
 ├─ eval/                         40-utterance extraction eval set + README (golden rules, dev/heldout)
 ├─ scripts/live_smoke.py         live Sarvam smoke check
 ├─ scripts/voice_acceptance.py   voice round-trip acceptance check (synthetic or user-supplied audio)
@@ -198,7 +200,7 @@ jugaad/
 ├─ examples/demo-output.json     recorded CLI demo report (machine-readable)
 ├─ docs/
 │  ├─ JUDGE_BRIEF.md             Track 05 pitch, 90-second walkthrough, verified CLI commands
-│  ├─ evidence/                  frozen live dev & heldout JSON reports (2026-12-25)
+│  ├─ evidence/                  frozen live dev/heldout (2026-12-25), Day-4 matrix & evals (2026-12-28), demo videos
 │  ├─ SPEC.md                    requirements, formal semantics, acceptance criteria
 │  ├─ IR.md                      IR and candidate JSON reference, diagnostics
 │  ├─ ARCHITECTURE.md            components, trust boundaries, algorithms, production path
@@ -221,9 +223,9 @@ All endpoints and model IDs below come from `docs.sarvam.ai` pages (verified 202
 
 | # | Sarvam product | Model | Endpoint in `jugaad` | Role | Verification status |
 |---|---|---|---|---|---|
-| 1 | **Sarvam 105B** | `sarvam-105b-conversations` | `POST /v2/chat/completions` | Structured candidate rule extraction (untrusted) | Live dev/heldout (§3.16) + stub-tested |
-| 2 | **Saaras v4** | `saaras:v4` (`codemix`) | `POST /speech-to-text` | Speech → code-mixed transcript | 3/3 synthetic voice (§3.16) + stub-tested |
-| 3 | **Bulbul TTS** | `bulbul:v4-flash` / `bulbul:v3` | `POST /text-to-speech` | Speak questions & receipts across 10 Indian langs + `en-IN` | 3/3 synthetic voice (§3.16) + stub-tested |
+| 1 | **Sarvam 105B** | `sarvam-105b-conversations` | `POST /v2/chat/completions` | Structured candidate rule extraction (untrusted) | Live dev/heldout (§3.16) + **10/10 fresh heldout (§3.21, 320 ms p50)** |
+| 2 | **Saaras v4** | `saaras:v4` (`codemix`) | `POST /speech-to-text` | Speech → code-mixed transcript | 3/3 synthetic (§3.16) + **20-clip 10-lang check (§3.21: 16/20, 4 rejected, 0 FP/FN)** |
+| 3 | **Bulbul TTS** | `bulbul:v4-flash` / `bulbul:v3` | `POST /text-to-speech` | Speak questions & receipts across 10 Indian langs + `en-IN` | 3/3 synthetic (§3.16) + **20-clip 10-lang check (§3.21)** |
 | 4 | **Mayura / Translate** | `mayura:v1` | `POST /translate` | Placeholder-locked translation (`₹5,001`, names, `rcpt_...` immutable) | **Live verified (§3.21)** (`₹5,001` & `Kumar` preserved) |
 | 5 | **Sarvam Prism** | `sarvam-prism` | `POST /v2/systemone` | Calibrated probability gate for clarification answers & in-scope check | **Live verified (§3.21)** (`suppress=0.939`, `notify=0.941`, `0` output tokens) |
 | 6 | **Token Factory** | `gemma4`, `embeddinggemma-2` | `POST /v2/chat/completions`, `POST /v2/embeddings` | Cross-model consensus check via Z3 `semantic_diff` + duplicate embeddings | **Live verified (§3.21)** (`gemma4` consensus + `2×768`-d embeddings) |

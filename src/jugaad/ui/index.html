@@ -59,6 +59,7 @@
         <details class="credibility-details">
           <summary>Proof &amp; limits · 271 tests · 10 Indian langs · ₹0 sent</summary>
           <p class="credibility-strip">16/16 dev compiled · 15/16 equivalent · 18/18 heldout compiled · 13/18 equivalent · ~350ms p50 live extraction · fingerprint <code>77fd09e2…</code> · 271 tests · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0) · 3/3 synthetic voice passes · dev 13/16→15/16 after guard fix (strict > weakened to >=) · limitation: guard abstains on ambiguous amounts (multiple/negated/time) · Saaras REST ≤30s/clip → split or Batch (≤2h) · Prism disagreement → 422, conflict stays open</p>
+          <p class="ai-split-line"><strong>AI vs Pure code (no AI):</strong> Sarvam AI proposes speech &amp; rules (Saaras, 105B, Mayura, Prism, Bulbul); pure deterministic code compiles, runs Z3 proofs, computes the ₹1 probe, stops 422 refusals, saves receipts, and powers Undo.</p>
         </details>
         <div id="demoStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
         <ol id="demoProgress" class="demo-progress" aria-label="Guided demo progress" hidden>
@@ -332,6 +333,11 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
         <div id="foolBanner" class="fool-banner teachback-banner" role="status" aria-live="polite" hidden>
           <span class="teachback-kicker">Try to fool it</span>
           <p id="foolBannerText" class="teachback-text"></p>
+          <ul id="foolScorecard" class="fool-scorecard" aria-label="Three-axis safety checks" hidden>
+            <li id="foolCheckAccuracy" class="fool-check" data-state="pending">Accuracy: Pending</li>
+            <li id="foolCheckClarity" class="fool-check" data-state="pending">Clarity: Pending</li>
+            <li id="foolCheckBluff" class="fool-check" data-state="pending">No-bluff: Pending</li>
+          </ul>
           <div id="foolResolved" hidden>
             <p id="foolRestatement" class="teachback-text"></p>
             <button type="button" id="foolUndoBtn" class="btn btn-outline btn-sm">Undo — restore original rules</button>
@@ -587,6 +593,7 @@ Sunday ko kisi ke liye notification nahi chahiye.</textarea>
         <details id="engineInspectorDetails" class="ir-details" style="margin-top:0.5rem;">
           <summary>Engine inspector (<span id="engineLogCount">0</span> calls)</summary>
           <p class="inbox-privacy-note" style="margin-top:0.4rem;">Real endpoint, model/parser, language, HTTP status, and ms latency for each call in this session (max 30, no PII/secrets).</p>
+          <p class="ai-split-line"><strong>Pure code (no AI):</strong> compiler · Z3/monadic verifier · ₹1 probe · receipt ledger · Undo.</p>
           <button type="button" id="clearEngineLogBtn" class="btn btn-ghost btn-sm">Clear log</button>
           <ol id="engineLogList" class="trace-list"></ol>
         </details>

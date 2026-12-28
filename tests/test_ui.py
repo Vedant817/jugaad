@@ -472,6 +472,24 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn(".fool-banner", css)
         self.assertIn("#foolResolved .btn", css)
 
+    def test_ai_vs_pure_code_split_and_fool_three_axis_scorecard(self):
+        html = (UI_DIR / "index.html").read_text(encoding="utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        self.assertEqual(html.count('class="ai-split-line"'), 2)
+        self.assertIn("AI vs Pure code (no AI):", html)
+        self.assertIn("Pure code (no AI):", html)
+        for cid in ("foolScorecard", "foolCheckAccuracy", "foolCheckClarity", "foolCheckBluff"):
+            self.assertIn(f'id="{cid}"', html)
+        self.assertIn("resetFoolScorecard()", js)
+        self.assertIn('updateFoolCheck("foolCheckAccuracy", "pass"', js)
+        self.assertIn('"Clarity: Stopped (422)"', js)
+        self.assertIn('"No-bluff: Blocked (422)"', js)
+        self.assertIn(".fool-scorecard", css)
+        self.assertIn('.fool-check[data-state="pass"]', css)
+        self.assertIn(".ai-split-line", css)
+
     def test_hero_outcome_copy_and_trust_chips(self):
         status, _, body = self._request("/")
         self.assertEqual(status, 200)

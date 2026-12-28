@@ -175,7 +175,13 @@ Full breakdown and SHA-256 provenance: [EVALUATION.md §3.16](EVALUATION.md#316-
 - **Heldout (`--mode live --split heldout`, exit `0`, first run, no tuning):** `18/18` compiled, `11/18` exact (`0.6111`), `13/18` behaviorally equivalent (`0.7222`), `4` mismatches (`ev-03`, `ev-18`, `ev-28`, `ev-39`), `1` indeterminate (`ev-16`, `conflicted_golden`), `2` skipped out-of-scope (`p50 345.778 ms`, `p95 513.864 ms`).
 - **Synthetic `scripts/voice_acceptance.py` (`3/3` consecutive dry-run passes, exit `0`, `9` calls each, `0` retries):** suppress (`6712.2 ms`), default notify (`7602.7 ms`), explicit notify (`7415.6 ms`).
 
-Prior intermediate snapshot (before the prompt update and narrow digit-based threshold guard; `2/3` synthetic voice passes) is preserved in [EVALUATION.md §3.15](EVALUATION.md#315-dated-live-development-evidence-2026-12-25-intermediate-sarvam-105b-conversations-parser). No human speech, video, or external notification delivery proof exists; the threshold guard is narrow and digit-based only.
+Prior intermediate snapshot (before the prompt update and narrow threshold guard; `2/3` synthetic voice passes) is preserved in [EVALUATION.md §3.15](EVALUATION.md#315-dated-live-development-evidence-2026-12-25-intermediate-sarvam-105b-conversations-parser). No human speech or external notification delivery proof exists; the threshold guard is narrow (digits + simple word-numbers; abstains on ambiguous/multiple amounts).
+
+### Live Day-4 verification (2026-12-28, §3.21)
+
+- **Fresh 10-language heldout** ([2026-12-28-fresh-heldout.json](evidence/2026-12-28-fresh-heldout.json)): **`10/10` compiled, `10/10` exact match, `10/10` behaviorally equivalent, `0` mismatches (`p50 320.039 ms`, `p95 772.863 ms`)**.
+- **20-clip synthetic Bulbul + Saaras clarification check across 10 languages** ([2026-12-28-clarification-live.json](evidence/2026-12-28-clarification-live.json)): **`16/20` correct, `4/20` fail-closed rejected, `0` false positives, `0` false negatives (`median 828.1 ms`)**. Synthetic audio only — not human microphone WER.
+- **Full live API matrix** ([2026-12-28-live-api-matrix.json](evidence/2026-12-28-live-api-matrix.json)): `OK` across Mayura, Prism (`0.939`/`0.941`), Token Factory (`gemma4` + `768`-d embeddings), Dictate, Bulbul, Saaras, Document AI (`3` blocks from PDF), Content Studio Dubbing, and Managed Agents draft-only agent `jugaad-morning-ledger-review` (`01MAY38K6W1FCF0AW775JHJSAR`, `schedules_total: 0`).
 
 ### What the solver cannot prove about speech
 
@@ -197,5 +203,5 @@ That is why the UI exposes editable transcripts, plain-language compiled rules, 
 - **Single-process durability:** SQLite commits receipts and idempotency keys before dispatch and survives restarts, but there is no multi-process/multi-tenant concurrency hardening, retry worker, or auth/PII redaction.
 - **Oracle fixture parser:** `FixtureParser` is a lookup table for `fixtures/sessions/` and does not measure general natural-language understanding.
 - **Narrow clarification scope:** Templates cover the shopkeeper witness shape (`context.day`, `customer.name`, `customer.balance`) with English fallback for other shapes; answer interpretation uses a negative-first regex cue list for boolean notify/suppress conflicts only.
-- **No production/adoption claims:** No user study, deployment SLA, video evidence, human voice benchmark, or external notification delivery is claimed; frozen dev/heldout and synthetic voice snapshots are in [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (with prior intermediate failures preserved in §3.15). The parser threshold guard is narrow and digit-based only.
+- **No production/adoption claims:** No user study, deployment SLA, human voice benchmark, or external notification delivery is claimed; frozen dev/heldout and synthetic voice snapshots are in [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) and Day-4 live verification in §3.21 (with prior intermediate failures preserved in §3.15). The parser threshold guard is narrow (digits + simple word-numbers; abstains on ambiguous/multiple amounts).
 - **Prior art:** Individual ingredients have prior art (see [research/gap-and-novelty.md](../research/gap-and-novelty.md)); this is a desk literature search, not a legal novelty or patent opinion.

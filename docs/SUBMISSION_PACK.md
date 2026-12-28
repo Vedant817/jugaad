@@ -30,7 +30,7 @@ Confirmation received: *"We've got your update. Review takes about 3 hours, with
   - Voice Agents (`GET /agent/openapi.json`, `GET /agent/blueprint`, `POST /agent/tools/*`, `POST /agent/hooks/on-{start,end}`, `POST /agent/simulate-trace`) — Samvaad OpenAPI 3.1 tools + HMAC-SHA256 webhooks (actual Samvaad console call pending account/key)
   - Content Studio Dubbing (`POST /dubbing/jobs`, `GET /dubbing/jobs/{id}`) — dub walkthroughs into 10 Indian langs (`+ en-IN, as-IN`, `od-IN → or-IN`, `editor_flow=false`)
 
-*(Honesty note on `Cowork`: Sarvam's Managed Agents REST API (`https://chat.sarvamclaw.sarvam.ai`, `X-Panja-Origin: managed_agents`) is now wired offline via `src/jugaad/managed_agents.py` and `scripts/deploy_managed_agent.py`. Do NOT claim `Cowork` credit until live-verified with `SARVAM_API_KEY` AND confirmed with organizers that Managed Agents maps to `Cowork`.)*
+*(Honesty note on `Cowork`: Sarvam's Managed Agents REST API (`https://chat.sarvamclaw.sarvam.ai`, `X-Panja-Origin: managed_agents`) is live-verified with draft-only agent `jugaad-morning-ledger-review` (`01MAY38K6W1FCF0AW775JHJSAR`, `schedules_total: 0`, 2026-12-28). Do NOT claim `Cowork` credit until organizers confirm Managed Agents maps to `Cowork`.)*
 
 ---
 
