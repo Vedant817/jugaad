@@ -4574,3 +4574,90 @@ noted at the 04:04 IST run today). No ads, giveaways, or
 @Vedant817 posts logged.
 
 - No new relevant posts in this run — 0 new competitor entries.
+
+## Run — 2026-12-29 07:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 21 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 02:03/03:11/04:04/05:12/06:03 IST fetches, newest 2026-12-25
+10:09 IST (@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e.
+no new wall submissions. Skipped/updates only: the Kutumb
+eight-post cluster (@Pure_prathamesh, logged 03:11 IST on
+2026-12-27 — translate once per language not per person, skip the
+oldest audio if a language falls more than 3 sentences behind,
+Mayura in colloquial mode, Saaras/Mayura/voice-cloning/Bulbul
+product map, no translate button, all 23 languages any pair in one
+call), the Asset Saathi vendor-number post (@kamaljaiswal, logged
+12:01 IST on 2026-12-26; live at getsaathi.azure.synergon.ai), and
+a reply-only "live now" post with a 6s video and no pitch text
+(@ShubhamDananna4, logged project). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-29)
+
+- **Forma AI** (@0xPrakyath) — https://x.com/0xPrakyath/status/2137719046347091982
+  — five-post thread: hands-free hand workout from your chair (open
+  palm, make a fist, reopen it), asking "How many left?" mid-workout;
+  live at forma.beyondmatter.ai, with the exact first-run tap
+  sequence in the 5/5 post ("Try the hand workout" → "Start
+  hands-free"; https://x.com/0xPrakyath/status/2137719054010114226).
+  Products: Bulbul (likely count clip preloaded during the welcome,
+  actual count re-checked before speaking). Pattern: counted
+  latency as the headline — median time to start the spoken count
+  fell 76%, 1,745 ms → 419 ms, all 16 final trials under 700 ms,
+  8 baseline trials, synthetic English speech on the live site;
+  folded posts publish the regression (a 650 ms audio-load wait made
+  counts slower, one download took 1.1 s;
+  https://x.com/0xPrakyath/status/2137719048393912450), a pause
+  hold-back test (6 synthetic pauses of 450–1,000 ms, playback
+  started after the question ended every time;
+  https://x.com/0xPrakyath/status/2137719050105229506), and the
+  admitted weakness (only 10 of 24 synthetic questions answered
+  under 700 ms, audible speech not yet in the browser in 11 trials,
+  raw timings on GitHub;
+  https://x.com/0xPrakyath/status/2137719052131061783).
+- **Wonder Broadcast** (@mantisxdarling) — https://x.com/mantisxdarling/status/2137724513999900869
+  — regional creators deserve live-streaming tools that understand
+  how they actually speak; heavy desktop streaming software replaced
+  by a single browser tab powered by React and Sarvam speech models,
+  with live regional captions rendering without lag
+  (https://x.com/mantisxdarling/status/2137724156284371417). Folded
+  cluster posts test the speech models against rapid Hindi and
+  mid-sentence language mixing
+  (https://x.com/mantisxdarling/status/2137724000545739209) and
+  report tightening the speech pipeline / reducing response latency
+  (https://x.com/mantisxdarling/status/2137724393635901465,
+  https://x.com/mantisxdarling/status/2137723032013791561).
+  Products: Sarvam speech models (unspecified). Pattern: six-post
+  cluster in ~10 minutes naming one clear job (browser-tab studio +
+  live captions) but carrying no live/demo link, media, or counted
+  metric in any post. (@mantisxdarling was previously skipped as a
+  grind/no-project post at 16:03 IST on 2026-12-26; first logged
+  entry now.)
+
+Takeaways for JUGAAD:
+
+1. **Counted latency with a published regression and a failure
+   rate.** Forma AI leads with 1,745 ms → 419 ms (16/16 final trials
+   under 700 ms), then admits its first fix made counts slower and
+   only 10/24 open questions beat 700 ms, raw timings on GitHub.
+   JUGAAD's credibility strip should carry the same shape: one
+   before/after number with its trial count, one named regression,
+   and what still fails.
+2. **Don't act on an unfinished utterance — and say so on camera.**
+   Forma holds back early audio when a question sounds unfinished
+   (6/6 synthetic pauses, 450–1,000 ms) and re-checks the actual
+   count before speaking a preloaded clip. JUGAAD's demo should
+   script one paused/mid-thought input that is *not* acted on
+   prematurely, then show the re-check before its confirm step.
+3. **A named job is not enough without the artefact in the post.**
+   Wonder Broadcast's six posts name a clear browser-tab studio
+   with live captions but ship no link, media, or number; Forma's
+   thread puts the live domain, the exact tap sequence, and the
+   timings file inside the posts themselves and reads complete.
+   JUGAAD's launch thread should keep the live domain and one
+   counted result in the posts, not only in the linked repo.
