@@ -4745,3 +4745,78 @@ md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to the
 submissions. No new relevant posts — 0 new competitor entries this
 run (X Latest not checked; Browse must reconnect before the next
 run can resume the 3-screen Latest scan).
+
+## Run — 2026-12-29 10:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 02:03/03:11/04:04/05:12/06:03/07:11/08:04/09:10 IST fetches,
+newest 2026-12-25 10:09 IST (@ChandanaMu84801, logged 12:01 IST on
+2026-12-26), i.e. no new wall submissions. Skipped/updates only:
+Maya turning to Rapido voice ride booking, accessibility tree
+dumped and the APK pulled to find why pickup/drop and book-now
+are not tappable (@jayadithyx16, logged 01:12 IST on 2026-12-27),
+Reachable waitlist open at reachable-bharat.vercel.app/waitlist
+plus a scheduled-repeat-search post — every Monday at 9 AM it
+tells you which shop has it this time and never widens the
+search on its own (@dnyaneshstwt, logged 23:11 IST on
+2026-12-26), Bolbo adding your own EPUB while Sarvam 105B finds
+the people and they only know what you have read so far, live
+domain in the post (@KKurandwad, logged unnamed Ask-the-book at
+17:12 IST on 2026-12-28), Reading Circle Part 16 with a 1:08
+video (@zugzwangworld, logged 15:11 IST on 2026-12-27), the Kissa
+cluster — a journey post (@AnshikaSenkc), 23 interface languages
+starting on the first screen with the script before the English
+name, dragging the bed with Dadi's story staying with the bed to
+kissa-sage.vercel.app, a rooftop built from one Hindi detail,
+bedroom six across three sections, and 12 buckets under one
+label that stay separately pickable (@ShivamSinghMer, logged
+12:01 IST on 2026-12-26), a Sarvam Tutor five-part test thread
+from a FastAPI repo and a Hinglish Salt March viva to Polity,
+Tamil biology and an inflation-to-EMI explanation
+(@DjBh71983363, logged 12:01 IST on 2026-12-26), BachatBol's
+small-payments-see-the-whole-jalebi post (@MRTAG08, logged
+13:11 IST on 2026-12-26), Samvaad's leaderboard #31 of 6427 post
+(@OneAutumnMaple, logged 20:04 IST on 2026-12-26), and a Day-5/5
+no-pitch post (@ayooshxz). No ads, giveaways, or @Vedant817
+posts logged.
+
+### New on X Latest (2026-12-29)
+
+- **Unnamed voice app** (unnamed, @thevivekwisdom) —
+  https://x.com/thevivekwisdom/status/2137768074287759386
+  — Say "call Nani and Ravi" and what should a voice app do?
+  Mine heard two calls, so now it asks first: when a wrong guess
+  rings a real person, a question is better. Products: unstated
+  in post (@SarvamAI/@SarvamForDevs tagged). Pattern: an
+  ambiguous multi-name voice command stops and asks instead of
+  acting, with the harm of a wrong guess named in the post and
+  no project name, demo link, or media in the post text. First
+  appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **Ask first when a wrong guess acts on a real person.**
+   @thevivekwisdom's app heard two calls in "call Nani and Ravi"
+   and now asks before dialing; Reachable's update likewise
+   repeats a search on schedule but never widens it on its own.
+   JUGAAD's demo should script one ambiguous name/amount that
+   is asked about, not guessed, before the checked, confirmed,
+   undoable save.
+2. **Put the script and the door on the first screen.**
+   Kissa offers 23 interface languages starting on the first
+   screen with বাংলা before "Bengali", and Reachable puts its
+   waitlist URL in the post itself. JUGAAD's first screen should
+   lead in the script the household reads, and its launch post
+   should carry the live/waitlist door, not bury it in a repo.
+3. **Scope follows what was supplied, and identity follows the
+   object.** Bolbo's people only know pages already read,
+   Sarvam Tutor's five tests start from a supplied article or
+   repo, and in Kissa Dadi's story stays with the bed when the
+   bed is dragged. JUGAAD should act only on the bill/document
+   actually read, show the source line beside each field, and
+   keep a story/field attached to its object when it moves.
