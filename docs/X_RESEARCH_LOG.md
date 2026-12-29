@@ -5599,3 +5599,100 @@ Takeaways for JUGAAD:
    its one action, let a judge open the sample bill/shop with no
    login, and close the demo on its shareable artefact — the
    checked, confirmed entry read back aloud.
+
+## Run — 2026-12-29 18:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 16:04 IST fetch earlier today, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: Riffle final-demo wrap
+(@amancooks, logged 23:11 IST on 2026-12-26; riffle.aamn.dev,
+2:30 video), Dolphin direct post (@haseethvardhan, logged via
+@Ashishx29's quote-post; usedolphin.app, 10+ languages, 27s),
+Kutumb "Listen as" update (@Pure_prathamesh, logged; each bubble
+shows the line it hears in that relative's language), Reading
+Circle Short 23 (@zugzwangworld, logged; the title is never
+sent and Prism checks the question says no more than the reader
+did, 27s), a Kissa family kitchen-memory experiment
+(@AnshikaSenkc, logged Kissa; engagement post with no link or
+product), a five-post Kal Se Pakka ship cluster
+(@VivekGoudAdula, logged as Mummy/Kal Se Pakka; live at
+kal-se-pakka-sarvam.vercel.app, multilingual excuses), the
+RangManch Safety Drill level-up (@mrinalp05, logged earlier
+today; drop any rules page, swipe every card, answer the twist,
+36s), PostMoreOnline's mother-dubbed UX post
+(@DHRUVRA10192233, logged; postmoreonline.fly.dev/#dub), a
+three-post Hisab cluster (@erhiteshkumar, logged Hisab AI voice
+lab; an angry customer in 11 languages at
+rehearsal.hisabai.in/#live, Meera the unconvinced interviewer at
+/#interview, and Prism + fixed rules deciding mood while 105B
+writes the next line, GitHub linked), and two Samjhao 3D Day-5
+posts (@ShubhamDananna4, logged unnamed at
+samjhao-yzrt.onrender.com; 55 models in 12 languages, 1:43).
+No ads, giveaways, or @Vedant817 posts logged (none seen).
+
+### New on X Latest (2026-12-29)
+
+- **Kitefall** (@luvp_21) —
+  https://x.com/luvp_21/status/2137889241061589467
+  — "I kept texting my tasks to myself and never did them": send
+  a photo of a bill and ask "is this paid?", it checks the
+  city's website on your laptop and sends you the receipt;
+  YouTube demo (youtu.be/gnRAV43JYbc) in the post. Products:
+  unstated in post (Built with @SarvamAI/@SarvamForDevs tagged).
+  Pattern: the quoted bill question is the whole pitch, carried
+  by an off-post video artefact with no live domain in the
+  text. First appearance for this handle.
+- **Kharcha** (@sherlockBaktha) —
+  https://x.com/sherlockBaktha/status/2137886694808735821
+  — 1/7 thread opener: an expense tracker built on 9 Sarvam AI
+  products that reads handwritten Indian bills, hears you in
+  22 languages, answers in your own, and tells you what you
+  can afford before you spend; 2:44 video. Products: 9 Sarvam
+  AI products (unspecified in the opener). Pattern: product-
+  count plus afford-before-spend verdict as the thread hook,
+  video-led. Distinct from Kharcha.exe (@VisXhal06, logged
+  17:10 IST on 2026-12-26). First appearance for this handle.
+- **Uttachathu** (@hsainath_) —
+  https://x.com/hsainath_/status/2137886679415574987
+  — "Food labels are tiny, and in English": Uttachathu reads
+  them in Tamil, Telugu, Hindi and Kannada; ask it anything
+  about the pack, add up your meals, record your runs; "Your
+  diary stays on your phone"; live at
+  uttachattu-sqtr.vercel.app, 43s video. Products: unstated in
+  post (@SarvamForDevs tagged). Pattern: tiny-English-label pain as
+  the hook, on-phone diary privacy as the closer, live domain
+  and short video in the tweet. First appearance for this
+  handle.
+
+Takeaways for JUGAAD:
+
+1. **The quoted bill question is a complete demo in one line.**
+   Kitefall opens on a photo of a bill and "is this paid?" and
+   closes on the receipt fetched from the city's website;
+   Uttachathu opens on a tiny English label and closes on ask/
+   add-up/record. JUGAAD's ≤30s demo should open on its
+   messiest bill/photo spoken as-is, cut to the checked
+   read-back against the source line, and close on the
+   confirmed, undoable state.
+2. **Privacy and an afford/check verdict are one-line closers,
+   backed by a count.** Uttachathu's "diary stays on your
+   phone" sits beside its live domain; Kharcha's opener stacks
+   9 products, handwritten bills and 22 languages behind one
+   "what you can afford before you spend" verdict. JUGAAD's
+   credibility strip should carry its product map once, one
+   deterministic checked number, and one on-device/wipe claim
+   beside the heard read-back — not adjectives alone.
+3. **Logged projects re-enter on one new mode per post, each
+   carrying its door.** Hisab splits rehearsal into #live (the
+   angry customer), #interview (Meera's follow-ups and missing-
+   points report) and a mood-control post (Prism checks, rules
+   move the mood, 105B writes); Kal Se Pakka ships across five
+   posts with the live domain in the launch tweet. JUGAAD's
+   follow-up sequence can cut one run per mode the same way —
+   live bill, rehearsal/refusal, checked save — live URL in
+   every post, repo second.
