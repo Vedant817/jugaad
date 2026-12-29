@@ -5333,3 +5333,130 @@ Takeaways for JUGAAD:
    first run should reach a usable, confirmable result with
    no account form, keep progress and codemix input as-is,
    and name who else can join by link.
+
+## Run — 2026-12-29 16:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 15:11 IST fetch earlier today, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: Kadam walk-anyway
+update (@xDwko, logged 12:44 IST on 2026-12-27; tap a picture or
+say what you did in 5 Indian languages, kadam-weld.vercel.app,
+2:59 video), PostMate real-keys update (@MahajanKri77158, logged
+15:11 IST on 2026-12-27; mic → Saaras → 105B → Bulbul in the
+browser, telephony needs KYC so no phone leg and the app says so
+on screen), the AI-tutor email blog repeat (@mj06_nft, logged
+unnamed at 16:03 IST on 2026-12-26; noted at the 01:11/02:03 IST
+runs today), Bolbo Day-5 update (@KKurandwad, logged unnamed
+Ask-the-book at 17:12 IST on 2026-12-28 and named Bolbo at 18:04
+IST that day; 13 books in 11 languages, characters who talk back,
+a puppet video, 8 Sarvam products), two SkillTutor updates
+(@ent_ggupta, logged 14:03 IST today), Reading Circle Short 22
+(@zugzwangworld, logged leaf quiz at 15:11 IST on 2026-12-27;
+"Unread by me", 32s), the Smriti AI 72-second meet video
+(@itshyaam, logged 15:11 IST on 2026-12-27; a flower per idea
+remembered, a hint for the forgotten one, YouTube linked), a
+five-post Lekha cluster (@ranjeetrdhumal, logged 15:11 IST on
+2026-12-26; a practice seller holding a ₹15,000 limit against a
+₹35,000 quote with no seller contacted and no money moved, a
+date-only demo where buying today drops the sample forecast
+below the reserve but waiting for payday leaves ₹2,000, 500 fare
+comparisons across 10 Indian languages plus 30 expense drafts
+all passed with "typed tests alone can't establish microphone
+accuracy", a disappearing beach hut where ₹250 grows to ₹5,000
+and taking ₹50 back still keeps ₹200, and a one-question
+₹40-bus-vs-₹320-cab demo in 90 seconds), TagCheck smile update
+(@DeeExchang17812, seed-logged; loudness/pitch/pace/breath
+measured, "it can't hear a smile", Yes/No judge page), Jambavan
+Ajji-recipe post (@hprasad98, logged 19:11 IST on 2026-12-26;
+one small step, stays on the line, 1:31 video), and the
+HunarLoop relaunch (@Syanx24, logged 23:11 IST on 2026-12-28;
+DSA/AI-ML/communication/sales practice in 12 languages at
+hunarloop-seven.vercel.app, 38s). No ads, giveaways, or
+@Vedant817 posts logged (none seen).
+
+### New on X Latest (2026-12-29)
+
+- **BloodVoice** (@rajesh_me2910) —
+  https://x.com/rajesh_me2910/status/2137859234843009222
+  — Day 5: "A final demo before i ship my first app.
+  BloodVoice ( A voice for all)"; the full demo rides on an
+  off-post YouTube link (youtu.be/qK35KDCDdPo, 2:36) with no
+  pitch, product or live domain in the post text. Products:
+  unstated in post (@SarvamAI/@SarvamForDevs tagged). Pattern:
+  first-ship announcement carried entirely by the linked demo
+  video. (@rajesh_me2910 was previously skipped as an unnamed
+  fixed-bug/Day-3-done post with no app name at 21:11 IST on
+  2026-12-27; first logged entry now.)
+- **RepQuest** (@vicmakes_stuff) —
+  https://x.com/vicmakes_stuff/status/2137858865622372674
+  — "Wanted a calisthenics coach that talks like I do at the
+  gym. So I built one": log sets in Hinglish, form checks, a
+  skill tree, streaks; live at repquest.apps.grok.bot.
+  Products: unstated in post (@SarvamAI/@SarvamForDevs tagged).
+  Pattern: gym-register voice log plus form-check/skill-tree/
+  streak framing with the live domain card in the tweet.
+  First appearance for this handle.
+- **Bulbul Backstage** (@tanavtwt) —
+  https://x.com/tanavtwt/status/2137858671543480583
+  — turn scripts into radio plays with Bulbul v4 Pro: cast
+  voices, direct emotions, add laughs and sighs, export a WAV;
+  "Sound on", 1:17 video. Products: Bulbul v4 Pro. Pattern:
+  director's-voice controls ending on an exported audio
+  artefact; no live/demo domain in the post text. First
+  appearance for this handle.
+- **Drishya** (@ys1nghc) —
+  https://x.com/ys1nghc/status/2137853373005385985
+  — Drishya now supports YouTube video links for the Drishya
+  Shruti live-lecture product; "Time to clear the bridges and
+  ship it". Products: unstated in post (@SarvamAI/@SarvamForDevs
+  tagged). Pattern: named-app feature update (YouTube-link
+  input for live lectures) still announcement-stage — no live
+  link, demo, product or count in the post text. (@ys1nghc was
+  previously skipped as a Bulbul v4 Flash spend photo with no
+  named app at 22:04 IST on 2026-12-28; first logged entry now.)
+- **Bolo Nagar** (@0xwisemanumanah) —
+  https://x.com/0xwisemanumanah/status/2137851150170750988
+  — "An open-world pixel city where you can learn and interact
+  in any Indian Language. Building it to be very interactive".
+  Products: unstated in post (@SarvamAI/@SarvamForDevs tagged).
+  Pattern: named-world pitch (pixel city, any Indian Language)
+  with no live link, demo, product or metric in the post text;
+  announcement-stage. First appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **The demo must live in the post, not only behind a link.**
+   BloodVoice ships its pitch as one line plus a YouTube link
+   (2:36); RepQuest puts its live domain card in the tweet and
+   Bulbul Backstage carries a sound-on 1:17 artefact in-post.
+   JUGAAD's launch post should carry the live URL and a ≤30s
+   in-post demo opening on its messiest bill/photo/voice input
+   and closing on the checked, confirmed, undoable state —
+   off-post video second, repo after that.
+2. **Finish on an exported artefact, and label the missing leg.**
+   Bulbul Backstage ends on a playable/exportable WAV with cast
+   and emotion controls named; PostMate's update (logged
+   project) runs on real keys with no demo mode yet states on
+   screen that telephony needs KYC, so there is no phone leg;
+   Lekha's cluster (logged project) reports 500 comparisons
+   passed while admitting typed tests can't establish
+   microphone accuracy. JUGAAD's demo should close on its
+   shareable artefact, separate live vs simulated, keep codemix
+   input as-is with the transcript/source line visible, and
+   carry one named limitation beside its counted proof.
+3. **A name plus a job is the floor; a count and a door clear
+   the scroll.** Drishya (YouTube links for live lectures,
+   ship-next) and Bolo Nagar (pixel city, any Indian Language)
+   name a job but carry no live link, product or number in the
+   text, while Lekha's updates reopen a logged app purely on
+   counted beats (₹15,000 vs ₹35,000, ₹2,000 left at payday,
+   500/30 checks). JUGAAD's posts should quote one exact messy
+   input, name its three checks/friction-removers, and keep
+   the live URL in every post, closing on the heard read-back
+   of the confirmed entry.
