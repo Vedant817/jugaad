@@ -5823,3 +5823,94 @@ chalk-sarvam.vercel.app, 16s), and Benchmate's final build
 No ads, giveaways, or @Vedant817 posts logged (none seen).
 
 - No new relevant posts in this run — 0 new competitor entries.
+
+## Run — 2026-12-29 21:13 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 20 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 20:04 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: Unstuck final swipe post (@KamaleshAI, logged
+19:11 IST on 2026-12-26 as Unstuck (Mac voice); "Five days, one
+app", swipe for what works, what does not, and what comes next,
+image carousel), a five-post Baatein Day-5 cluster
+(@savarakaththi, logged 19:11 IST on 2026-12-27; 11 Sarvam
+products / 11 Indian languages, a real Sarvam Voice Agent Tamil
+call running Link → one big button → Amma tells the agent about
+Pongal in Madurai → story lands in the Family Book → "Call Amma
+now.", a research-cited appreciation gap, a silence-timer lesson,
+and a new appreciation echo asking Amma how the call felt),
+Rebound's introducing post (@ShivamBhadane12, logged 23:11 IST on
+2026-12-26; PDFs into real books, reads aloud in 11 languages,
+live at rebound-fawn.vercel.app, 1:13 video), BookedIn shipped
+(@lokesh_dhariyal, logged 21:11 IST on 2026-12-27 via
+@PrathamJos11162 quoted by @lokesh_dhariyal; now live at
+bookedin-reads.vercel.app, 1:16 video), Dost v1.0 posts by three
+teammates (@insightLegion, @sayan_nnd logged 22:04 IST on
+2026-12-27, and @TaHooR_69; dost.live, speaks 11 / understands 23
+Indian languages, bills/mails/forms/shopping/scam warnings, 2:19
+video, logged once), Akhri Local new modes (@Samadrita163, logged
+22:04 IST on 2026-12-28; Daily Commute / Story Mode with 4 endings
+and 1 secret / Duo with Aunty refereeing, live at
+akhri-local.onrender.com), a five-post baxi cluster (@abhishiv17,
+logged 13:11 IST on 2026-12-26; how-it-works pipeline with
+"nothing gets booked until you say yes", no-login
+heybaxi.vercel.app at 2:12, hands-free interrupt-anytime / soft-or-
+deep voice / no-form-first updates, and a printed-robot body whose
+Raspberry Pi stopped connecting on submission day), RangManch
+unlocked modes (@mrinalp05, logged 13:12 IST today; Stage
+Whispers, Green Room chats, Chai Table Addaa, live Private
+Rooms), and Akhada Live's final post (@ArnabhSinha, logged 12:01
+IST on 2026-12-26; home workout called live like a cricket match
+with an AI trainer, live rivals and a cheering family, 2:25
+video). No ads, giveaways, or @Vedant817 posts logged (none seen).
+
+### New on X Latest (2026-12-29)
+
+- **Riyaz** (@crazylazylife3) —
+  https://x.com/crazylazylife3/status/2137935524438692285
+  — "Just completed my last commit": an AI-based online tutor for
+  beginner lessons in flute and guitar; the hard part was
+  figuring out tracking solutions and designing the flow of the
+  lessons accordingly. Products: unstated in post (only
+  #SarvamYearEndHackathon tagged). Pattern: final-commit ship
+  note naming tracking + lesson flow as the build challenge,
+  with no live/demo domain, Sarvam product, or media duration
+  shown in the post text. First appearance for this handle as a
+  builder (@crazylazylife3 previously noted only as a third-party
+  Samjhe? try).
+
+Takeaways for JUGAAD:
+
+1. **The Day-5 ship post carries the live door and a
+   what-works/what-does-not beat in the tweet itself.** Unstuck
+   swipes "what works, what does not, and what comes next";
+   Dost v1.0 and BookedIn ship with dost.live /
+   bookedin-reads.vercel.app and a timed video in-post, while
+   Riyaz's final-commit note carries no live domain in its text.
+   JUGAAD's launch should lead with its try URL and ≤30s demo
+   video, and name one thing that does not work yet beside the
+   ship claim.
+2. **One big button, no login, interruptible — the elder's
+   first run is a link, not a form.** Baatein's flow is Link →
+   one big button → Amma speaks → story in the Family Book →
+   "Call Amma now."; baxi's update adds no-login,
+   talk hands-free / interrupt it anytime, and "sign in and
+   start, no form first". JUGAAD's first screen should let a
+   judge open the sample bill with no login, take one messy
+   voice/photo input, and allow interruption before the
+   checked, confirmed, undoable save.
+3. **Name the platform/hardware limit and check after the
+   human outcome, not only at confirm.** Baatein publishes the
+   Voice Agent silence-timer lesson (timer starts when speech
+   is sent, not when the phone finishes playing it, so a long
+   greeting cuts Amma off) and closes the loop with an
+   appreciation echo after the real call; baxi discloses its
+   Pi dying on submission day and edits its real screen onto
+   the new body rather than hiding it. JUGAAD's demo should
+   label any edited/demo surface, surface one named limit +
+   fix, and add one post-save check distinct from the confirm
+   read-back.
