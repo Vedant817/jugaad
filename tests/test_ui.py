@@ -504,6 +504,8 @@ class UiAssetAndServingTests(unittest.TestCase):
 
         # T22: 422 clue ladder quoting conflict rule pair and witness question
         self.assertIn("Clue: answer yes/no for this specific boundary only", js)
+        self.assertIn("conflict.rules", js)
+        self.assertIn("state.questions[0]", js)
         self.assertIn("Source rules in conflict:", js)
         self.assertIn("Reread:", js)
 

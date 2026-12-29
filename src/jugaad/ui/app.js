@@ -1012,19 +1012,15 @@
       const errObj = extractError(err);
       if (err.status === 422) {
         const conflict = state.analysis && Array.isArray(state.analysis.conflicts) ? state.analysis.conflicts[0] : null;
-        const pairHint =
-          conflict && conflict.rule_a && conflict.rule_b
-            ? ` Source rules in conflict: ${conflict.rule_a} vs ${conflict.rule_b}.`
-            : "";
-        const qHint =
-          state.analysis && typeof state.analysis.question === "string" && state.analysis.question.trim()
-            ? ` Reread: "${state.analysis.question.trim()}"`
-            : "";
+        const ruleIds = conflict && Array.isArray(conflict.rules) ? conflict.rules.filter(Boolean) : [];
+        const pairHint = ruleIds.length >= 2 ? ` Source rules in conflict: ${ruleIds.join(" vs ")}.` : "";
+        const qText = Array.isArray(state.questions) && typeof state.questions[0] === "string" ? state.questions[0].trim() : "";
+        const qHint = qText ? ` Reread: "${qText}"` : "";
+        const baseMsg = String(errObj.message || "Could not interpret your answer.").replace(/\.?\s*$/, ".");
         renderErrorAlert($("clarifyError"), {
           type: "Please re-answer",
           message:
-            errObj.message +
-            ` Clue: answer yes/no for this specific boundary only — nothing changed.${pairHint}${qHint}` +
+            `${baseMsg} Clue: answer yes/no for this specific boundary only — nothing changed.${pairHint}${qHint}` +
             " Try a clear choice like 'Sunday ko bhi bhej do' or 'Sunday ko notification nahi chahiye'."
         });
         $("answer").focus();
