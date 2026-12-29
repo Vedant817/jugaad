@@ -104,19 +104,21 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 
 ---
 
-## 5. Final Submission Checklist (Discord form, before Dec 30 — target stage: Shipped, +20)
+## 5. Final Submission Checklist (`https://tally.so/r/GeLR4p`) — **SUBMITTED (2026-12-29)**
 
-- [ ] Registered email: `vedantmahajan271@gmail.com` · Name: Vedant Mahajan · Solo (no team)
-- [ ] Track: Resolution 05 — Stop Procrastinating
-- [ ] Repo (public): https://github.com/Vedant817/jugaad
-- [ ] Live demo: https://jugaad-eight.vercel.app
-- [ ] Videos: ₹1 threshold challenge (25s, captioned — Owner Inbox) `releases/download/v0.1.0/JUGAAD-one-rupee.mp4` + guided demo (10s, live “Start the demo” flow) `releases/download/v0.1.0/jugaad-guided-demo.mp4` + live UI walkthrough (13s) `releases/download/v0.1.0/jugaad-live-walkthrough.mp4` + offline CLI (73s) `jugaad-offline-walkthrough.mp4`; release page: https://github.com/Vedant817/jugaad/releases/tag/v0.1.0
-- [ ] Pitch deck: `docs/JUGAAD_PITCH_DECK.pdf` (also on release) · Judge entry: `docs/JUDGE_BRIEF.md`
-- [ ] Products (10, official names): Sarvam 105B · Token Factory · Sarvam Prism · Saaras · Bulbul · Dictate · Mayura / Sarvam Translate · Document AI · Voice Agents · Content Studio (do NOT claim Cowork — no public API)
-- [ ] Languages: 10 Indian + Hinglish + en-IN (see `/languages`)
-- [ ] Evidence line: frozen live dev 16/16 compiled, 15/16 equivalent; heldout 18/18, 13/18; ~350ms p50; synthetic voice 3/3 (`docs/EVALUATION.md §3.16`)
-- [ ] Optional upgrade if key provided before deadline: record live-voice demo with `SARVAM_API_KEY` and swap the release video asset (same URL, `--clobber`)
-- [ ] Submit before Dec 30, 12:00 AM IST; then send a final leaderboard `#update` claiming Shipped stage
+Confirmation received: *"Form submitted — Your project is in. Thank you for building with us. We can't wait to try it."*
+
+- [x] Registered email: `vedantmahajan271@gmail.com` · Name: Vedant Mahajan · Solo (no team)
+- [x] Track: Resolution 05 — Stop Procrastinating
+- [x] Repo (public, HTTP 200, 0 secrets / 0 preview leaks across 135 tracked files): https://github.com/Vedant817/jugaad
+- [x] Live demo (HTTP 200, no login): https://jugaad-eight.vercel.app
+- [x] Demo video (`1:53`, `1280×720` H.264 `yuv420p`, `2.04 MB`, HTTP 200): https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-final-demo-2min.mp4
+- [x] Best 2 social posts: https://x.com/Vedant817/status/2137497882915930384 (`D4-1`, `JUGAAD-one-rupee.mp4`) · https://x.com/Vedant817/status/2137805209862832340 (`D5-2`, `teach-back.mp4`)
+- [x] Pitch deck (8 slides, HTTP 200): https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD_PITCH_DECK.pdf · Judge entry: `docs/JUDGE_BRIEF.md`
+- [x] Products (10 official names; `Cowork` NOT claimed even though draft-only Managed Agents agent `01MAY38K6W1FCF0AW775JHJSAR` is live-verified): Sarvam 105B · Token Factory · Sarvam Prism · Saaras · Bulbul · Dictate · Mayura / Sarvam Translate · Document AI · Voice Agents · Content Studio
+- [x] Languages: 10 Indian + Hinglish + en-IN (see `/languages`)
+- [x] Evidence: `273` offline tests green (`120+76+39+33+5`), `87.9%` line cov, `225` seeded pairs (`TP 154 / FP 0 / FN 0`), §3.16 frozen dev/heldout + §3.21 Day-4 live verification (`10/10` fresh heldout `320 ms p50`, `16/20` synthetic voice `4/20` rejected `0` FP/FN)
+- [x] Public-access confirmation checked (`I confirm`); TTS feedback form marked `No` honestly (`https://tally.so/r/jex4QY` remains optional if you submit it separately with your own audio link & ratings)
 
 ---
 
