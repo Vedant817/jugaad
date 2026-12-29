@@ -4995,3 +4995,127 @@ Takeaways for JUGAAD:
    follow-up/demo should be captured phone-first, open with no
    sign-up, and close on the checked, confirmed, undoable state
    with the live URL in the post.
+
+## Run — 2026-12-29 13:12 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 17 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 12:04 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: Kavach AI own-post pair (@venkatchavan16,
+logged via @tusharbaskheti's play post at 17:12 IST on 2026-12-28;
+a "Scan to receive ₹1,250" UPI-scam pitch with a YouTube link and
+kavachcall.streamlit.app, and a 1:41 title-card video), a Bolbo
+voice-cloning check (@KKurandwad, logged unnamed Ask-the-book at
+17:12 IST on 2026-12-28 and named at 18:04 IST that day; 11 of 18
+Tamil/Bengali/Marathi copies had extra words, Saaras now checks
+each copy and a wrong one is remade — next test 0 of 18), Reading
+Circle Part 18 (@zugzwangworld, logged leaf quiz at 15:11 IST on
+2026-12-27; tap a hard word and it tells you what it means in
+that very line, 1:16 video), a VoiceBench AI thread reply
+(@KulkarniDivij, logged metrics post at 01:11 IST today;
+multilingual benchmarking, noise stress-testing, analytics,
+failure analysis and Voice Companion checklist, demo domain
+truncated and GitHub linked), a three-post Likh Ke Do cluster
+(@JeetCode06, logged 15:11 IST on 2026-12-26; a transcribe over
+25s fallback to saved words said on screen while still checking
+live, an 88-line test catching 43/44 lies with 0/44 honest lines
+called a lie and a Marathi "not sure" miss, using Bulbul voices,
+and a catch-the-lies pitch with a YouTube link), and a praise
+reply with no project (@NSriram78, first appearance; Saaras/
+Bulbul praise and a 105B pricing note). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-29)
+
+- **AapdaDrill** (@isagarsloth) —
+  https://x.com/isagarsloth/status/2137815918256492659
+  — "Shipped AapdaDrill for Track 09": any safety poster becomes
+  a 60s voice emergency drill, 7 Sarvam products, 11 languages,
+  an SOP verify gate, 10/10 adversarial posters held; live at
+  aapdadrill.vercel.app. Products: 7 Sarvam products
+  (unspecified in post). Pattern: poster-in → timed voice drill,
+  with a counted adversarial hold and a named verify gate, live
+  domain in the tweet. (@isagarsloth was previously logged as
+  the try-er for BhashaGuru Studio at 16:03 IST on 2026-12-28;
+  first logged entry for his own build now.)
+- **aaj** (@hett_pxtell, 5 posts) —
+  https://x.com/hett_pxtell/status/2137813823772094518
+  — Day 5, last day of building aaj: spoke into it in Gujlish
+  like he normally talks and it kept up, mostly, with a few
+  rough edges not hidden; live at
+  arm.kingfisher-typhon.ts.net. Folded posts: came in wanting
+  to try the APIs and ended up actually using aaj himself this
+  week (https://x.com/hett_pxtell/status/2137814857844215844);
+  209 tests passing, one added every time something broke and
+  scared him a bit
+  (https://x.com/hett_pxtell/status/2137814562535875042); a
+  backend review came back with zero issues
+  (https://x.com/hett_pxtell/status/2137814325159202924); and a
+  clarification that the new redesign is in PR #33 still under
+  review and not live yet, so the demo link shows the older UI
+  (https://x.com/hett_pxtell/status/2137814090659856441).
+  Products: unstated in posts (Sarvam APIs tagged). Pattern:
+  a five-post cluster minutes apart, with rough-edges honesty,
+  a 209-test count, and live-vs-in-review UI status separated
+  explicitly. First appearance for this handle.
+- **RangManch** (@mrinalp05) —
+  https://x.com/mrinalp05/status/2137814208997662976
+  — "The stage just woke up!": a sweep across RangManch lights
+  every spot up differently, and a living border glides around
+  the composer and the active tab; "New upgrades just landed".
+  Products: unstated in post (@SarvamAI/@SarvamForDevs tagged).
+  Pattern: UI-polish-only update post carried by a 44s video,
+  with no live/demo domain, job pitch, or specific Sarvam
+  product stated in the post text. First appearance for this
+  handle.
+- **Tara** (@kunalshettyy) —
+  https://x.com/kunalshettyy/status/2137812334303469728
+  — "Your family group: 47 unread. One of them matters": Tara
+  reads your messages like a one-minute radio bulletin, then
+  writes the reply and fills in the calendar — you press send;
+  12 languages; live at tarang.kunalshetty567.workers.dev.
+  Products: unstated in post (@SarvamAI/@SarvamForDevs tagged).
+  Pattern: unread-count hook → bulletin read-back plus drafted
+  reply/calendar with a human send gate, live domain in the
+  tweet. First appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **Listen back to the copy, remake wrong copies, and label
+   any fallback on screen.** Bolbo's update found extra words in
+   11 of 18 Tamil/Bengali/Marathi voice copies, so Saaras now
+   checks each copy and a wrong one is made again (next test
+   0 of 18); Likh Ke Do's update falls back to words saved from
+   the earlier call only when transcription passes 25s, says so
+   on screen, and still checks them live, beside an 88-line
+   test (43/44 lies caught, 0/44 honest lines flagged, one
+   Marathi "not sure"). JUGAAD's demo should play its
+   confirmation out loud, re-check it against the transcript
+   and source line, keep codemix input as-is, and keep an
+   explicit can't-tell path distinct from confirm and skip.
+2. **Name the verify/send gate and separate live, in-review
+   and draft states.** AapdaDrill leads with an SOP verify gate
+   and 10/10 adversarial posters held; Tara drafts the reply
+   and calendar entry but you press send; aaj states the demo
+   shows the older UI while its redesign sits in PR #33 under
+   review, with 209 tests and a zero-issues backend review
+   named beside its rough Gujlish edges. JUGAAD's launch post
+   and credibility strip should do the same: what is live,
+   what is in review, the field deliberately left for the human,
+   and one counted proof — before the checked, confirmed,
+   undoable save, live URL in the tweet.
+3. **Open on the counted artefact, not UI polish alone.**
+   AapdaDrill opens poster → 60s drill at its live domain, and
+   Tara opens on 47 unread → one that matters, read back as a
+   one-minute bulletin in 12 languages. RangManch, carried only
+   by a 44s sweep/border video with no domain, pitch or product
+   in the text, is the weaker half of the same feed. JUGAAD's
+   ≤30s demo should open on its messiest bill/photo/voice
+   input, show its checks narrowing to one confirmed entry with
+   each reply labelled by language, and keep the live URL in
+   every post, repo second.
