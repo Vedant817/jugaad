@@ -207,3 +207,11 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 
 **D5-5 (What we learned from Swap & Cheer + honest limits):**
 > Shoutout to @SunilSK_3125's OffScript (Checkpoint 4): inspired us to publish exact test sums & keep machine verdicts, NFC diffs, and human-ear checks separate in JUGAAD's Proof & limits! https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**Posted 2026-12-29 (all 5 wall-submitted to `/api/post` HTTP 200, review pending; `D5-2` carries native `teach-back.mp4` video):**
+- D5-1: https://x.com/Vedant817/status/2137804994938307055 (HTTP 200)
+- D5-2 (native `teach-back.mp4`, 30s): https://x.com/Vedant817/status/2137805209862832340 (HTTP 200)
+- D5-3: https://x.com/Vedant817/status/2137805395645325334 (HTTP 200)
+- D5-4: https://x.com/Vedant817/status/2137805574733774885 (HTTP 200)
+- D5-5: https://x.com/Vedant817/status/2137805772595892638 (HTTP 200)
+- Fresh 10-product `#update` submitted 2026-12-29 12:30:21 +05:30 (`POST /api/submit` HTTP 200, video = `https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4`, `Cowork` omitted pending organizer confirmation on Managed Agents).
