@@ -6047,3 +6047,120 @@ Takeaways for JUGAAD:
    JUGAAD's launch should quote one exact messy input, name
    its three checks, and keep the live URL in every post,
    repo second — closing on the heard read-back, not a name.
+
+## Run — 2026-12-29 23:12 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status`
+returned paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 15 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 21:13/22:03 IST fetches, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: FREQ final release
+(@0xabdulrehman, logged 14:03 IST on 2026-12-27; dedicated profile,
+clearer navigation, smoother playback — 78 backend tests, 8 unit
+checks and 20 browser scenarios verified, live at
+freq-gjhq.onrender.com/?demo=sample), Spiik submitted
+(@solidmyke, logged 20:04 IST on 2026-12-26; 2-minute demo — Hindi
+idea, practise aloud in English, one tip back in Hindi — at
+spiik-coach.onrender.com with a YouTube link), Tales of Sagar now
+named (@ayush__64, logged unnamed as the coding game with Bittu at
+01:12 IST on 2026-12-27; explain Bittu's bug aloud in Hindi, Tamil
+or Hinglish, live at sagar.ayushlabs.tech, 54s video), Borrowed
+Margins final demo (@ThamotharaNata1, logged 16:04 IST on
+2026-12-27; 47s video, borrowed-margins.vercel.app), Antakshri AI
+New-Year's-Eve room post (@pranavtheaiguy; Antakshri AI logged
+20:04 IST on 2026-12-26 via @heyyitsMeenal — open a room, everyone
+scans the QR, 3-2-1 on every screen, 11 languages, no sign-up, at
+antakshri-ai.onrender.com), Baatein live post (@awwwtismm; Baatein
+logged 19:11 IST on 2026-12-27 via @savarakaththi — record 12
+seconds each and talk to your family in their language, live at
+baatein-app.pages.dev, repo linked), and Akhada Live submitted
+(@ArnabhSinha, logged 12:01 IST on 2026-12-26; 10 Sarvam products,
+11 languages, quoting its 2:25 final post). No ads, giveaways, or
+@Vedant817 posts logged (none seen).
+
+### New on X Latest (2026-12-29)
+
+- **Bola vs Likha** (@syedsohail23253, 4 posts) —
+  https://x.com/syedsohail23253/status/2137967256131051970
+  — final-day post: 5 Sarvam products, 11 languages, "one question
+  to ask before you sign"; try it at bola-vs-likha.vercel.app, asks
+  which language to test next. Products: 5 Sarvam (unspecified in
+  post). Folded: a won't-do post — it won't guess; silent paper →
+  "not found", vague wording → "not clear", and it never calls
+  anyone a liar, it shows the policy's own line
+  (https://x.com/syedsohail23253/status/2137967105287033254); a
+  made-up-policy pair of spoken-vs-paper mismatches ("Pay only
+  once" vs yearly for 10 years; "like an FD" vs "not a bank
+  deposit"; "returns are guaranteed" vs "future bonuses are not
+  guaranteed")
+  (https://x.com/syedsohail23253/status/2137966992334430526); and
+  the why — 26,667 unfair-practice complaints against India's life
+  insurers in 2024-25, up from 23,335 the year before
+  (https://x.com/syedsohail23253/status/2137966879860019364).
+  Pattern: refusal states with the source line shown, carried by a
+  four-post final-day cluster with the live domain in the lead
+  post. (@syedsohail23253 was previously skipped at 00:03 IST on
+  2026-12-27 with Bola vs Likha named only and no pitch; first
+  logged entry now.)
+- **Ek Aur!** (@ashfaque_iam) —
+  https://x.com/ashfaque_iam/status/2137965727143632957
+  — "My gym coach doesn't accept 'I will do it tomorrow!'": a home
+  fitness coach that watches your form, hears your excuses in
+  Indian languages, and cheers you into one more rep; live at
+  ek-aur-sage.vercel.app. Products: unstated in post ("Built with
+  @SarvamAI"). Pattern: excuse-heard + form-watched coach hook with
+  the live domain in the tweet; no demo duration shown. First
+  appearance for this handle.
+- **Tamil TTS round-trip check** (unnamed, @abizhek_m) —
+  https://x.com/abizhek_m/status/2137965353259209195
+  — "15/08" read in Tamil by Sarvam's latest TTS comes out as
+  "fifteen by zero eight"; turned back into text it reads 15/08
+  again, so the usual round-trip check passes it; of 38 hard lines
+  their code marked 29 wrong, and 4 of those pass that check.
+  Products: Sarvam latest TTS (Tamil reading). Pattern: round-trip
+  STT check shown to false-pass, with the wrong/pass counts as the
+  whole post, 1:08 video. First appearance for this handle.
+- **Thulir** (@carrhys) —
+  https://x.com/carrhys/status/2137964431657332843
+  — "I kept forgetting to call. So I built Thulir: one plant for
+  two people, and it grows when you talk"; built for the Call
+  Family More track, YouTube demo linked (truncated in post), live
+  at thulir-murex.vercel.app. Products: unstated in post ("Built
+  with @SarvamAI"). Pattern: a shared living artefact as the
+  progress signal, live domain and off-post video in the tweet.
+  First appearance for this handle.
+- **Sanket** (@jhaprabhat011) —
+  https://x.com/jhaprabhat011/status/2137964250039771551
+  — a real-time AI call shield that catches coercive scams
+  mid-call using 5 Sarvam products; GitHub linked (truncated in
+  post). Products: 5 Sarvam (unspecified in post). Pattern:
+  mid-call scam interception named as one job with the product
+  count, carried by the repo card; no live domain or demo shown in
+  the post text. First appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **"Not found / not clear" with the source line shown is the
+   confirm step competitors now demo.** Bola vs Likha refuses to
+   guess, labels silent vs vague, and shows the policy's own line
+   instead of calling anyone a liar. JUGAAD's confirm should keep
+   an explicit can't-tell/needs-source state distinct from
+   confirmed, with the bill's own line beside the extracted field.
+2. **A round-trip check alone false-passes.** @abizhek_m's usual
+   TTS→STT check passes 4 of 29 wrong Tamil lines, so JUGAAD's
+   verification should check fields against the source
+   bill/photo (and keep the transcript visible), not trust a
+   heard-back transcript by itself. FREQ's final post counts its
+   own checks the same way: 78 backend tests, 8 unit checks, 20
+   browser scenarios.
+3. **Final-day posts close on a shared visible artefact.** Thulir's
+   plant grows when the two people talk, Ek Aur! ends on one more
+   rep after hearing the excuse, and Sanket names the stopped
+   mid-call scam as the job. JUGAAD's ≤30s demo should open on its
+   messiest real input and close on the checked, confirmed,
+   undoable entry — heard back aloud, receipt ready — with the
+   live URL in the post itself.
