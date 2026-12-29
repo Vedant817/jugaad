@@ -5773,3 +5773,53 @@ Takeaways for JUGAAD:
    should accept a single messy bill/photo/voice note, keep
    the codemix as-is, and close on the heard read-back of the
    checked, confirmed entry.
+
+## Run — 2026-12-29 20:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 18 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 19:11 IST fetch, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: Aangan update
+(@illeeche, logged 18:03 IST on 2026-12-26; live at
+aangan-pied.vercel.app with GitHub linked, 2:59 video), a
+five-post Mr Mehta cluster (@NeelakandanNC, logged bank-call
+agent; one English launch video dubbed by Sarvam Content Studio
+into Tamil/Telugu/Hindi/Marathi in the same voice, every tax
+figure linked to its source or flagged unverified, Bulbul v4
+Flash reading replies aloud in 10 Indian languages and English,
+a guessed date or account labelled on the entry with Edit and
+Undo right there, and a spending chart where the model only
+picks what to show while code works out every number), Samvaad
+updates (@TheSatyamJain, Samvaad logged @OneAutumnMaple at
+20:04 IST on 2026-12-26; a Voice Lab for the Beta Testers track
+with side-by-side Take A vs Take B, Instant Voice Cloning,
+request_id and warnings capture and 1-click Beta QA Report
+export, plus Share-to-Samvaad via `?url=` and PWA Share Target
+into an 11-language podcast at samvaad.satyamjain.workers.dev),
+a Kissa question post (@AnshikaSenkc, logged), Samvaad Gurukul
+posts (@Vrushali0988, logged; Saaras listens, 105B thinks,
+Bulbul speaks, Vision reads a book page, 11 languages no login
+at samvaad-gurukul.onrender.com with a first-load warning, and
+children taking turns speaking into one story on YouTube),
+Unstuck updates (@KamaleshAI, logged; Sarvam the default among
+OpenAI/Claude/Gemini/Groq/NVIDIA/Ollama with only Sarvam having
+run real tasks so far, and @TanmmayKanhaiya's submitted post,
+logged; five days of bug fixes), a leaderboard-rank meta post
+(#138 of 6427, @wtf_sparky_), a Hindi listening-test recruitment
+update (@kazani351, logged unnamed on 2026-12-27; needed 6
+listeners, 5 finished, "no finding, and I won't pretend I do",
+tool at matlab-kya-tha.kazani.workers.dev/tool/), Swalpa now
+named (@sreejith_m26, logged domain-named swalpa-swalpa;
+Snap & Speak, live translation and an adventure map at
+swalpa-swalpa-web.vercel.app, 2:00 video), Chalk AI Teach Back
+(@avinash_yaadav, logged unnamed at 16:03 IST on 2026-12-26;
+explain the neuron gap out loud then check the three steps at
+chalk-sarvam.vercel.app, 16s), and Benchmate's final build
+(@n4vxnn, logged; demo video finished, benchmate-egb.pages.dev).
+No ads, giveaways, or @Vedant817 posts logged (none seen).
+
+- No new relevant posts in this run — 0 new competitor entries.
