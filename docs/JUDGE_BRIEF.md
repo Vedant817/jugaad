@@ -4,8 +4,9 @@
 **Official page:** https://www.sarvam.ai/year-end-hackathon  
 **Scope of this brief:** Concise judge pitch, reproducible 90-second walkthrough, verified CLI commands, evaluation metrics, and explicit limits.
 
-**Watch first (60 seconds):**
-- 🎬 [Live UI walkthrough, 13s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-live-walkthrough.mp4) — Compile & Verify → Z3 witness (Sunday · Kumar · ₹5,001) → one question → Verified clean → receipt, recorded on the deployed site.
+**Watch first (under 2 minutes):**
+- 🎬 [**Final judging demo, 1:53 (captioned, 10 live scenes)**](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-final-demo-2min.mp4) — problem → live app → Proof & limits → Z3 ₹5,001 witness → 422 clue ladder → 3-axis fool-it scorecard → receipt & replay → Owner Inbox ₹5,000→₹8,000 & ₹1 probe → inspectable memory & Engine Inspector → 10-product Sarvam architecture.
+- 🎬 [Live UI walkthrough, 13s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-live-walkthrough.mp4) — quick cut of Compile & Verify → witness → one question → receipt.
 - 🖼️ [Screenshot gallery](../README.md#the-live-ui-in-3-beats) in the README (same flow, stills).
 - 🌐 [Try it live](https://jugaad-eight.vercel.app) — works with no key in offline fixture mode; pick the Hinglish sample and press **Compile & Verify**.
 - 🎞️ [Offline CLI walkthrough, 73s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-offline-walkthrough.mp4) — full terminal flow.
