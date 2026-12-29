@@ -5914,3 +5914,136 @@ Takeaways for JUGAAD:
    label any edited/demo surface, surface one named limit +
    fix, and add one post-save check distinct from the confirm
    read-back.
+
+## Run — 2026-12-29 22:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status`
+returned paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 14 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 21:13 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: three Antakshri AI posts (@heyyitsMeenal,
+logged 20:04 IST on 2026-12-26; start a room and friends scan the
+code — no app, no sign-up, up to 10 players, everyone hears the
+singer go off-key and can react while it plays, and guessing a
+friend's song from its first letter N for 5 points, all at
+antakshri-ai.onrender.com), the Family Mystery five-days post
+(@jobjoseph99, logged unnamed mystery phone line at 15:11 IST on
+2026-12-26; suspects talk back, six clues, Grandma tells what
+really happened, then a question for your own grandparent, YouTube
+demo linked), a leaderboard #19/341-points meta post
+(@kamaljaiswal, Asset Saathi logged 12:01 IST on 2026-12-26), and
+two baxi posts (@imakiir, logged 13:11 IST on 2026-12-26; a
+how-it-works pipeline — Saaras hears, 105B understands, managed
+agents work, Bulbul asks, nothing booked until you say yes — and
+a no-login heybaxi.vercel.app post). No ads, giveaways, or
+@Vedant817 posts logged (none seen).
+
+### New on X Latest (2026-12-29)
+
+- **SpendIQ** (@Yoge5h9) —
+  https://x.com/Yoge5h9/status/2137949377239109642
+  — "Last min polishing to our \"SpendIQ\"", with no pitch,
+  product, demo or live link in the post text. Products:
+  unstated in post (@SarvamAI/@SarvamForDevs tagged). Pattern:
+  name-plus-stage announcement only, carried by no visible
+  artefact in the text. First appearance for this handle.
+- **Halo** (@ujjwalt616) —
+  https://x.com/ujjwalt616/status/2137947388535099801
+  — "Your AI agent writes the code. Do you understand it?":
+  a live teacher in VS Code that picks topics from your own
+  Claude Code or Codex chat and teaches them out loud in
+  Hinglish; try it at ujjwal160107.github.io/halo/, 1:40 video.
+  Products: unstated in post (@SarvamAI/@SarvamForDevs tagged).
+  Pattern: the user's own existing chat is the input artefact,
+  taught back aloud in codemix, with the try domain and a timed
+  video in the tweet. First appearance for this handle.
+- **VivaMitra** (@ratchetismee) —
+  https://x.com/ratchetismee/status/2137946952969109610
+  — "You know the answer. The words just won't come out in
+  English": answer viva questions by voice in your own
+  language, marked from your own notes; live at
+  vivamitra.onrender.com, 0:37 sound-on video. Products:
+  unstated in post (@SarvamAI/@SarvamForDevs tagged). Pattern:
+  answer-in-your-language against marking-from-your-own-notes,
+  live domain and short video in the tweet. First appearance
+  for this handle.
+- **VoiceBill** (@BhaskararamK) —
+  https://x.com/BhaskararamK/status/2137946656339620270
+  — for local Indian kirana shops: tap once, speak the order
+  in any of 10 Indian languages, and get an instant ₹ bill
+  plus voice total plus a WhatsApp receipt image; try it live
+  at voicebill-blond.vercel.app. Products: unstated in post
+  (@SarvamForDevs tagged). Pattern: one-tap spoken order closes
+  on three artefacts at once (bill, heard total, shareable
+  receipt image), live domain in the tweet. First appearance
+  for this handle.
+- **Taalmel** (@crodyin) —
+  https://x.com/crodyin/status/2137946588572197002
+  — push-to-talk rooms for event crews: just name + language,
+  speak once and everyone hears it in their own language, and
+  spoken requests become tasks; GitHub linked
+  (github.com/crodyy/taalmel), 2:00 video. Products: unstated
+  in post (@SarvamAI/@SarvamForDevs tagged). Pattern:
+  name-plus-language is the whole onboarding, one utterance
+  heard by each listener in their own language and turned
+  into a task, repo in the tweet. First appearance for this
+  handle.
+- **Tijori** (@_mohitgajjar) —
+  https://x.com/_mohitgajjar/status/2137946575733485625
+  — "The guy behind the counter deserves some AI too. Built
+  Tijori with Sarvam"; GitHub linked (truncated in post),
+  1:15 video. Products: Sarvam (unspecified in post). Pattern:
+  counter-person hook plus a timed video, but no pitch,
+  product detail or live domain in the post text.
+  Announcement-stage as presented. First appearance for this
+  handle.
+- **StyleSyncAI** (@venkatpriyanka_) —
+  https://x.com/venkatpriyanka_/status/2137946146240926031
+  — upload a photo, get 3 complete looks using what you
+  already own, and ask your AI stylist where to search for
+  the rest; GitHub linked (github.com/Priyanka-Venkatesan/
+  StyleSync). Products: unstated in post ("Built with
+  @SarvamAI"). Pattern: photo-in → three looks from owned
+  items, with the missing-item search routed to the stylist
+  question, repo card in the tweet and no live/demo link
+  shown. (@venkatpriyanka_ was previously skipped as a
+  slogan-only first-app announcement at 17:10 IST on
+  2026-12-26; first logged entry now.)
+
+Takeaways for JUGAAD:
+
+1. **The user's own artefact is the input, and the close is a
+   shareable artefact heard back.** Halo teaches from your
+   own Claude Code/Codex chat (out loud in Hinglish, 1:40,
+   try domain in the tweet); VivaMitra marks a spoken answer
+   against your own notes; VoiceBill turns one spoken kirana
+   order into a ₹ bill, a heard voice total and a WhatsApp
+   receipt image. JUGAAD's ≤30s demo should open on the
+   messiest real bill/photo/voice note already in hand, keep
+   codemix input as-is beside its source line, and close on
+   the checked, confirmed, undoable entry played back aloud
+   with its receipt/report ready to send.
+2. **Name + language, no login, is the whole first run.**
+   Taalmel onboards event crews with "just name + language"
+   (speak once, each hears their own language, requests
+   become tasks); Antakshri AI's update (logged project) is
+   make a room → scan the code → 3,2,1 on every phone, no
+   app and no sign-up for up to 10 players. JUGAAD's first
+   screen should offer its sample bill with no account form,
+   label each reply's language, and let a second family
+   member join by link or code.
+3. **A name and a stage claim still read thin at the deadline
+   — the door and the count carry the post.** SpendIQ is only
+   "last min polishing" and Tijori only a counter-hook with a
+   1:15 video and a truncated repo, neither naming a product,
+   live domain or checkable job, while Halo (its own-chat
+   topic source), VivaMitra (marked from your own notes) and
+   VoiceBill (10 languages, three output artefacts) put the
+   try domain and the finished job in the tweet itself.
+   JUGAAD's launch should quote one exact messy input, name
+   its three checks, and keep the live URL in every post,
+   repo second — closing on the heard read-back, not a name.
