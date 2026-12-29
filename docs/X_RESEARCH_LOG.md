@@ -4820,3 +4820,106 @@ Takeaways for JUGAAD:
    bed is dragged. JUGAAD should act only on the bill/document
    actually read, show the source line beside each field, and
    keep a story/field attached to its object when it moves.
+
+## Run — 2026-12-29 11:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 16 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 02:03/03:11/04:04/05:12/06:03/07:11/08:04/09:10/10:04 IST
+fetches, newest 2026-12-25 10:09 IST (@ChandanaMu84801, logged
+12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: a five-post Take a Part cluster
+(@sidkhuntia_, logged 14:03 IST on 2026-12-26; "Made in five
+days" — 38 books, 11 languages, one part left open, a Kids-shelf
+rhyme that stops before its crude word, eight fresh AI judges
+with the eighth first to find nothing important, the Idgah
+"पाठ" misprint kept as printed, and a waits-for-the-slow-reader
+fix, takeapart.sidkhuntia.in), CodeOtter fixes (@dharmeshgurnani,
+logged 12:01 IST on 2026-12-26; v0.18.2 re-run on the same commit
+now reviews the full diff and the self-check reads the code
+before keeping a finding, GitHub linked), the @thevivekwisdom
+AI-disclosure rule post (logged unnamed at 10:04 IST today; every
+call opens with the AI saying it is an AI, coded in so no model
+can skip or write that line), Kitaab Club Day 05 (@kushjain_17,
+logged 19:11 IST on 2026-12-26; the page crops itself, type-or-
+speak the line when there is no photo, Prism picks three next
+books from highlighted themes, kitaab-club.netlify.app, 0:23),
+two GranthaPulse updates (@ShrNeo72403, logged 15:49 IST on
+2026-12-28; 11/11 Sarvam products live across 10 languages with
+the live demo link, and a build list — 105B JSON-echo fix on
+Hindi, Odia or-IN vs od-IN split, Document AI ZIP via fflate,
+Voice Agents signed-URL proxy), Reading Circle Short 19
+(@zugzwangworld, logged 15:11 IST on 2026-12-27; a slipped
+spoiler in a recap is binned by Prism, 0:28), the Kirdaar
+next-day update (@nitishagar, logged 14:03 IST on 2026-12-26;
+read aloud, become a character, next day the character asks
+what happened and the story line shows, 2-minute YouTube demo,
+kirdaar.applair.in), and a Day-5/5 rank-307 no-pitch post
+(@ayooshxz, previously skipped). No ads, giveaways, or
+@Vedant817 posts logged.
+
+### New on X Latest (2026-12-29)
+
+- **Padhao** (@Pavangowda_01) —
+  https://x.com/Pavangowda_01/status/2137785777581154397
+  — many parents want to help with homework but can't read the
+  book, so Padhao coaches them by voice in their own language:
+  hear the page, ask your child, know what to do next; "Try it:
+  padhao-6g6r.vercel.app". Products: unstated in post
+  (@SarvamAI/@SarvamForDevs tagged). Pattern: the parent is the
+  voice-coached user and the three-step loop is the pitch, with
+  the live try-it domain in a text-only tweet. (@Pavangowda_01
+  was previously skipped as a name-only Padhao announcement at
+  01:15 IST on 2026-12-28; first logged entry now.)
+- **Karunaadu City** (domain-named, @KIRANM1199222) —
+  https://x.com/KIRANM1199222/status/2137781567577858092
+  — "New in Bengaluru. Zero Kannada.": a 3D Bengaluru where you
+  walk up to real people, talk in your own language and learn
+  Kannada from them, free in the browser at
+  karunaadu-city.onrender.com. Products: unstated in post
+  (@SarvamAI/@SarvamForDevs tagged). Pattern: walk-up-to-people
+  immersion in a modelled city, own-language input, live domain
+  in the tweet, 2:19 video-led post. First appearance for this
+  handle.
+- **Dolphin** (@Ashishx29 quoting @haseethvardhan) —
+  https://x.com/Ashishx29/status/2137780211840323597
+  — "Making AI truly personal with memory that carries across
+  conversations. That's Dolphin, powered by @SarvamAI"; the
+  quoted post: "Your loved ones may forget. Dolphin won't. Tell
+  it once. It remembers." with usedolphin.app, 0:25 video.
+  Products: Sarvam (unspecified in posts; "powered by" claim).
+  Pattern: cross-conversation memory as the one-line pitch,
+  carried by a teammate quote-post pair with the live domain in
+  the quoted post. (@Ashishx29 quoting @haseethvardhan was
+  previously skipped repeatedly as launch-imminent with no
+  pitch; first logged entry now.)
+
+Takeaways for JUGAAD:
+
+1. **Cast the helper as the voice user, and end on the next
+   step.** Padhao does not read to the child; it coaches a
+   parent who cannot read the book — hear the page, ask your
+   child, know what to do next — with the try-it domain in a
+   text-only tweet and no video needed to carry the pitch.
+   JUGAAD's first run/demo should put the family helper in the
+   operator seat, script its hear → ask → confirm-next loop,
+   and keep the live URL in the caption itself.
+2. **A place you walk through beats a language count.** Karunaadu
+   City models Bengaluru and has you walk up to people and talk
+   in your own language to learn Kannada (2:19 video, live
+   domain in the tweet, free in the browser). JUGAAD's demo
+   should open on one recognisable household artefact/place,
+   label each reply's language while keeping codemix input
+   as-is, and close on the checked, confirmed, undoable state.
+3. **Memory claims need the remembered item on screen.**
+   Dolphin's pitch is only "Tell it once. It remembers" across
+   conversations, carried by a quote-post pair and a 25s video,
+   with no remembered fact shown in the visible text. JUGAAD's
+   credibility strip should show one vendor/payee spelling or
+   amount remembered verbatim from its source line into the
+   next run — before the checked, confirmed, undoable save,
+   never silently overwritten.
