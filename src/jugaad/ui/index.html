@@ -57,9 +57,13 @@
         </ul>
         <p class="pipeline-line" aria-label="Saaras hears &#8594; 105B proposes &#8594; Z3 proves &#8594; Bulbul asks &#8594; receipt confirms">Saaras hears → 105B proposes → Z3 proves → Bulbul asks → receipt confirms</p>
         <details class="credibility-details">
-          <summary>Proof &amp; limits · 271 tests · 10 Indian langs · ₹0 sent</summary>
-          <p class="credibility-strip">16/16 dev compiled · 15/16 equivalent · 18/18 heldout compiled · 13/18 equivalent · ~350ms p50 live extraction · fingerprint <code>77fd09e2…</code> · 271 tests · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0) · 3/3 synthetic voice passes · dev 13/16→15/16 after guard fix (strict > weakened to >=) · limitation: guard abstains on ambiguous amounts (multiple/negated/time) · Saaras REST ≤30s/clip → split or Batch (≤2h) · Prism disagreement → 422, conflict stays open</p>
+          <summary>Proof &amp; limits · 273 tests · 10 Indian langs · ₹0 sent</summary>
+          <p class="credibility-strip">16/16 dev compiled · 15/16 equivalent · 18/18 heldout compiled · 13/18 equivalent · ~350ms p50 live extraction · fingerprint <code>77fd09e2…</code> · 273 tests · 87.9% line cov · 225 seeded pairs (TP154/FP0/FN0) · 3/3 synthetic voice passes · dev 13/16→15/16 after guard fix (strict > weakened to >=) · limitation: guard abstains on ambiguous amounts (multiple/negated/time) · Saaras REST ≤30s/clip → split or Batch (≤2h) · Prism disagreement → 422, conflict stays open</p>
           <p class="ai-split-line"><strong>AI vs Pure code (no AI):</strong> Sarvam AI proposes speech &amp; rules (Saaras, 105B, Mayura, Prism, Bulbul); pure deterministic code compiles, runs Z3 proofs, computes the ₹1 probe, stops 422 refusals, saves receipts, and powers Undo.</p>
+          <div id="proofBreakdown" class="proof-breakdown">
+            <p><strong>Test breakdown (sums to 273):</strong> 120 core/Z3 · 76 Sarvam/eval · 39 UI/service · 33 durability/agents · 5 tooling.</p>
+            <p><strong>Day-4 live denominators (§3.21):</strong> Fresh 10-lang heldout 10/10 exact &amp; behavioral (320 ms p50, 0 mismatches). Synthetic 20-clip voice check (10 langs): 16/20 right · 4/20 fail-closed rejected (bn:1, kn:2, ml:1) · 0 FP / 0 FN · 20/20 exact NFC string diffs · Human ear: pending (0 human recordings).</p>
+          </div>
         </details>
         <div id="demoStatus" class="inline-feedback" role="status" aria-live="polite" hidden></div>
         <ol id="demoProgress" class="demo-progress" aria-label="Guided demo progress" hidden>

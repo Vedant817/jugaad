@@ -490,6 +490,30 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn('.fool-check[data-state="pass"]', css)
         self.assertIn(".ai-split-line", css)
 
+    def test_day5_proof_breakdown_clue_ladder_and_held_chip(self):
+        html = (UI_DIR / "index.html").read_text(encoding="utf-8")
+        js = (UI_DIR / "app.js").read_text(encoding="utf-8")
+        css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
+
+        # T21: exact summing test breakdown + separate voice/human-ear denominators
+        self.assertIn('id="proofBreakdown"', html)
+        self.assertIn("Test breakdown (sums to 273):", html)
+        self.assertIn("120 core/Z3 · 76 Sarvam/eval · 39 UI/service · 33 durability/agents · 5 tooling", html)
+        self.assertIn("Human ear: pending (0 human recordings)", html)
+        self.assertEqual(120 + 76 + 39 + 33 + 5, 273)
+
+        # T22: 422 clue ladder quoting conflict rule pair and witness question
+        self.assertIn("Clue: answer yes/no for this specific boundary only", js)
+        self.assertIn("Source rules in conflict:", js)
+        self.assertIn("Reread:", js)
+
+        # T23: explicit left-blank chip for no-match rows & remembered tuple prefix
+        self.assertIn("inbox-held-chip", js)
+        self.assertIn("Left blank for you", js)
+        self.assertIn("Remembered: ${cust.name}", js)
+        self.assertIn(".proof-breakdown", css)
+        self.assertIn(".inbox-held-chip", css)
+
     def test_hero_outcome_copy_and_trust_chips(self):
         status, _, body = self._request("/")
         self.assertEqual(status, 200)
@@ -552,7 +576,7 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertLess(strip_start, html.index('id="step1Card"'))
 
         # Only frozen EVALUATION §3.16 numbers plus measured §3.18/§3.19 stats
-        # and the verified 271-test suite count, tucked in collapsed Proof & limits.
+        # and the verified 273-test suite count, tucked in collapsed Proof & limits.
         self.assertIn('<details class="credibility-details">', html)
         for phrase in (
             "16/16 dev compiled",
@@ -560,7 +584,7 @@ class UiAssetAndServingTests(unittest.TestCase):
             "18/18 heldout compiled",
             "13/18 equivalent",
             "~350ms p50 live extraction",
-            "271 tests",
+            "273 tests",
             "87.9% line cov",
             "225 seeded pairs (TP154/FP0/FN0)",
             "3/3 synthetic voice passes",

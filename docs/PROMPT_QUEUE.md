@@ -267,3 +267,25 @@ the polished, single-CTA live demos above are the exception and read as
   (10/11, `prods=65`, `dp=20`, `265` pts)**, Engine Inspector, per-task delete,
   race guard, `JUGAAD-one-rupee.mp4`, and a 3-check tester card (`<=280` chars &
   all 3 tags verified). Source: 2026-12-28 live board + 15:49 takeaway #3.
+
+## Day 5 final-day queue (2026-12-29 X-research & OffScript Swap-and-Cheer follow-through)
+
+- [x] **T21 — Summing test breakdown & separate voice-eval denominators (`#proofBreakdown`)**:
+  fix stale `271 → 273` test counts in `index.html`, `README.md`, `tests/test_ui.py`,
+  and `docs/EVALUATION.md` (`14 → 27` test files), and publish exact summing
+  test breakdown (`120+76+39+33+5=273`) plus separate §3.21 denominators
+  (`10/10` heldout, `16/20` right / `4/20` rejected / `0` FP-FN / `20/20` NFC diffs /
+  `Human ear: pending`). Source: Checkpoint 4 (OffScript) + X-research 2026-12-29 08:04 takeaway #2.
+- [x] **T22 — Clue + source-rule ladder on blocked `422` clarification answers**:
+  when `/clarify` rejects an unclear or injection answer (`422`), append the
+  conflicting rule IDs (`rule_a vs rule_b`) and active witness question to reread
+  before example replies — keeping the user's codemix input intact. Source:
+  X-research 2026-12-29 12:04 takeaway #1 (Padhao clue ladder).
+- [x] **T23 — Explicit `Left blank for you` chip on no-match rows & `Remembered:` task prefix**:
+  mark `No match` Owner Inbox rows with `.inbox-held-chip` (`Left blank for you`),
+  distinct from `Notify` and `Suppress`, and label saved `localStorage` rows with
+  `Remembered:` + revision + short fingerprint. Source: X-research 2026-12-29 08:04 #1 (GODFIN) + 11:11 #3 (Dolphin).
+- [x] **T24 — Day-5 final-day X drafts (`docs/SUBMISSION_PACK.md` §8)**:
+  write 5 verified `<=280` X-weighted-char posts carrying all 3 tags, live URL,
+  counted proof (`273` tests, `qp=46` tied `#1`, `10/10` heldout, `16/20` synthetic
+  voice `0` FP/FN, OffScript cheer), and zero confidential preview info.

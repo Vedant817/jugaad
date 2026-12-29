@@ -1011,10 +1011,20 @@
       if (!isCurrent()) return;
       const errObj = extractError(err);
       if (err.status === 422) {
+        const conflict = state.analysis && Array.isArray(state.analysis.conflicts) ? state.analysis.conflicts[0] : null;
+        const pairHint =
+          conflict && conflict.rule_a && conflict.rule_b
+            ? ` Source rules in conflict: ${conflict.rule_a} vs ${conflict.rule_b}.`
+            : "";
+        const qHint =
+          state.analysis && typeof state.analysis.question === "string" && state.analysis.question.trim()
+            ? ` Reread: "${state.analysis.question.trim()}"`
+            : "";
         renderErrorAlert($("clarifyError"), {
           type: "Please re-answer",
           message:
             errObj.message +
+            ` Clue: answer yes/no for this specific boundary only — nothing changed.${pairHint}${qHint}` +
             " Try a clear choice like 'Sunday ko bhi bhej do' or 'Sunday ko notification nahi chahiye'."
         });
         $("answer").focus();
@@ -2339,7 +2349,14 @@
                     : "Boundary";
             tag.className = "inbox-rule-tag";
             tag.textContent = tagText;
-            td.append(tag, document.createTextNode(value));
+            td.append(tag);
+            if (row.outcome === "No match") {
+              const heldChip = document.createElement("span");
+              heldChip.className = "inbox-held-chip";
+              heldChip.textContent = "Left blank for you";
+              td.append(heldChip);
+            }
+            td.append(document.createTextNode(value));
             reasonCell = td;
           } else {
             td.textContent = value;
@@ -2607,7 +2624,8 @@
       if (cust && ctx) {
         const day = String(ctx.day || "");
         const dayLabel = day ? day.charAt(0).toUpperCase() + day.slice(1) : "";
-        label.textContent = `${cust.name} · ${dayLabel} · ${formatMoney(cust.balance)}${fp ? ` · fp ${fp}…` : ""}`;
+        const rev = item.data && item.data.revision ? ` · ${item.data.revision}` : "";
+        label.textContent = `Remembered: ${cust.name} · ${dayLabel} · ${formatMoney(cust.balance)}${rev}${fp ? ` · fp ${fp}…` : ""}`;
       } else {
         label.textContent = item.key.replace(/^jugaad-inbox-task:/, "");
       }

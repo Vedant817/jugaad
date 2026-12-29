@@ -186,3 +186,24 @@ Tag `@SarvamAI` and `@SarvamForDevs` and include `#SarvamYearEndHackathon`. Revi
 - **Peer project tried:** **OffScript** (`https://sunilsk17.github.io/OffScript/`) by `sunilsk17` (`@SunilSK_3125` on X) — ran the Tamil payment-reminders Wild limits Pyodide simulation (`305` clips, caught planted second-speaker repeat bug `17/24`, shrunk to `"என வழங்கப்பட்டுள்ளது."`, honestly showed `"Cause still unknown"` / `"Prediction failed"` / `"Not heard by people yet"` on misses).
 - **X cheer (not sent to `/api/post` — Day-4 5/5 cap already credited):** https://x.com/Vedant817/status/2137524286932107732
 - **Tally confirmation:** *"Form submitted — Your Checkpoint 4 is in. You just made another builder's day. See you tomorrow for the final checkpoint."*
+
+---
+
+## 8. Day 5 Final-Day Post Drafts (Dec 29, before Dec 30 12:00 AM IST, ≤280 chars & all 3 tags verified)
+
+**Board baseline (2026-12-29 10:45 IST):** **Rank `#160`, `296` pts** (`qp=46` tied `#1`, `pts=80` [20/20], `dp=20` [4 days], `prods=65` [10/11]). Posting all 5 Day-5 tweets below + `/api/post` unlocks **`+40` pts** (`pts: 80→100`, `dp: 20→40` streak → **`336` pts**); `Cowork` (+5 → `341` `#1` tie) requires user confirmation. *(Zero mention of any confidential TTS preview model or private audio.)*
+
+**D5-1 (attach `jugaad-checkpoint2-polished.mp4` or `JUGAAD-one-rupee.mp4` — final-day pitch + counted proof):**
+> Final day! JUGAAD turns spoken Indian-language shop rules into Z3-verified IR before anything runs. 273 tests (120+76+39+33+5), qp=46 tied #1, 0 sent. Try free, no login: https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**D5-2 (AI vs Pure Code + deliberate stop):**
+> Our favorite beat is when JUGAAD stops: unclear or injection reply → 422 clue ladder naming the conflicting rules (R1 vs R2), and no-match rows stay "Left blank for you." Pure code, zero AI in proofs. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**D5-3 (10/11 @SarvamAI live matrix + honest denominators):**
+> Live @SarvamAI proof (10 Indian langs): fresh heldout 10/10 exact (320ms p50); 20 synthetic Bulbul+Saaras clips 16/20 right, 4/20 safely rejected, 0 FP/FN, human ear pending. https://jugaad-eight.vercel.app @SarvamForDevs #SarvamYearEndHackathon
+
+**D5-4 (3-axis fool-it scorecard + mobile-first):**
+> Try breaking JUGAAD on your phone (320px+, 0 overflow): Tap "Try to fool it" — Accuracy, Clarity & No-bluff badges stop "shayad kal" & injection at 422, then Undo restores rules cleanly. https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+**D5-5 (What we learned from Swap & Cheer + honest limits):**
+> Shoutout to @SunilSK_3125's OffScript (Checkpoint 4): inspired us to publish exact test sums & keep machine verdicts, NFC diffs, and human-ear checks separate in JUGAAD's Proof & limits! https://jugaad-eight.vercel.app @SarvamAI @SarvamForDevs #SarvamYearEndHackathon

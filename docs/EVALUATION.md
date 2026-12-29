@@ -315,7 +315,7 @@ Executed live against `api.sarvam.ai` and `chat.sarvamclaw.sarvam.ai` using a us
 
 ## 4. Test inventory (123-test snapshot, 2026-12-25)
 
-*Snapshot recorded before `tests/test_eval_metrics.py`, `tests/test_ui.py`, and `tests/test_voice_acceptance.py` were added (14 test files total now; run `python -m unittest discover -s tests` for the current count).*
+*Snapshot recorded before later suites were added (27 test files / 273 tests total now; run `python -m unittest discover -s tests` for the current count).*
 
 | File | Tests | Primary coverage |
 |---|---:|---|
