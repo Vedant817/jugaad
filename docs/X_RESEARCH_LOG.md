@@ -4661,3 +4661,73 @@ Takeaways for JUGAAD:
    timings file inside the posts themselves and reads complete.
    JUGAAD's launch thread should keep the live domain and one
    counted result in the posts, not only in the linked repo.
+
+## Run — 2026-12-29 08:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 13 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 07:11 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: a KARKA four-post relaunch cluster
+(@ashubrothaaa46, logged 21:11 IST on 2026-12-26; Scan & Learn via
+Document AI + Mayura instant translation, a 335-day-streak origin
+post, the tea-shop conversation story, and a counted scope —
+10 cities, 10 languages, 60 missions, 7 mini-games — with
+karka-roan.vercel.app repeated), a GODFIN Day-5 five-post cluster
+(@NaraharikripaM, logged 13:11 IST on 2026-12-26; Diallo bargaining
+in Kannada, a practice-ITR cursor-fill demo, and stop-and-ask
+posts — Prism spots the missing TDS and Cowork leaves the field
+out until checked, repo linked), and Reading Circle Short 17
+(@zugzwangworld, logged 15:11 IST on 2026-12-27; Prism asks if it
+could happen, 105B writes the scene, code throws out bad drafts,
+Prism looks again, 20s video). No ads, giveaways, or @Vedant817
+posts logged.
+
+### New on X Latest (2026-12-29)
+
+- **DrishtiBook + Bulbul Safe** (@_arsh_io, 3 posts) —
+  https://x.com/_arsh_io/status/2137737231205122164
+  — "wire 8 Sarvam AI products live": bulbul:v4-pro, sarvam-prism
+  (ranked regional voices), embeddinggemma-2, dictate-v1, Document
+  AI, mayura/translate, 105B refiner & saaras:v3; no pitch beyond
+  the wiring claim and no live/demo domain in the post text.
+  Folded: a zero-key check at 68/68 tests green (45 Rust unit, 10
+  integration, 5 CLI, 8 Python parity) with CI smoke tests for a
+  60s Judge Checklist plus --no-default-features, GitHub linked
+  (github.com/Arsh-Pathan/Bulbul-Safe; card: production reliability
+  Rust SDK, CLI, and 224-voice catalog)
+  (https://x.com/_arsh_io/status/2137737177140437351); and prosody-
+  injection hardening — mixed-delimiter tags such as <angry>,
+  [LAUGH] and (whispering) blocked, comma lists fixed in
+  verify_refinement, carried emotion tags balanced
+  (https://x.com/_arsh_io/status/2137737023280812058). Products:
+  the 8 named above. Pattern: full product map plus a counted
+  zero-key test breakdown and an injection guard as the launch
+  proof. First appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **The favourite bit is when it stops.** GODFIN’s Day-5 cluster
+   sells the stop itself — GLM on Token Factory plans the clicks,
+   Prism spots the missing TDS, Cowork leaves the field out until
+   checked — and asks the viewer to pick Feb vs April and whether
+   to count a second TDS entry. JUGAAD’s demo should show one
+   field deliberately left out for the human, distinct from
+   confirm and skip, before the checked, confirmed, undoable save.
+2. **Zero-key first run, breakdown that sums, timed judge path.**
+   Bulbul Safe publishes 68/68 as 45+10+5+8 with no key needed,
+   CI smoke tests behind a 60s Judge Checklist, and its repo in
+   the tweet. JUGAAD’s onboarding should reach a usable result
+   with no key/account, and its credibility strip should carry a
+   test breakdown whose parts sum to the headline count.
+3. **Guard the tags, reject between checks.** Bulbul Safe blocks
+   mixed-delimiter emotion tags and fixes verify_refinement comma
+   lists; Reading Circle’s update runs Prism → 105B → code throws
+   out bad drafts → Prism again. JUGAAD’s demo should script one
+   blocked injection/tag case and one draft rejected by its own
+   check (then fixed), keeping codemix input as-is, with the live
+   URL in the post.
