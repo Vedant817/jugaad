@@ -5223,3 +5223,113 @@ Takeaways for JUGAAD:
    launch sequence should state what is live vs stubbed in each
    post, carry one counted proof, and keep its live URL in every
    post, repo second.
+
+## Run — 2026-12-29 15:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status`
+returned paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 29 unique
+articles incl. 3 quoted embeds rendered as separate articles
+(one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 14:03 IST fetch, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: OffScript Day-5
+five-post wrap (@SunilSK_3125, logged at 17:12 IST on
+2026-12-28; short everyday lines are the hard cases, a voice
+can pass every listening test and still read one number wrong,
+reports written for someone who wasn't there with a re-check
+path — https://x.com/SunilSK_3125/status/2137846044746813933,
+https://x.com/SunilSK_3125/status/2137845952522375536,
+https://x.com/SunilSK_3125/status/2137845871660478831,
+https://x.com/SunilSK_3125/status/2137845762155532658), BhaavCheck
+votes-still-going post (@PragadhishRaaj, logged at 03:11 IST
+today; 1,139 votes over the quoted 1,065 blind votes from 71
+sessions / 15 clips, bhaavcheck-voting.vercel.app), the
+@SarvamForDevs submission-deadline announcement (organizer meta:
+today 11:59 PM), Bachat Voice shipped post
+(@mdkamranalam000, logged 15:11 IST on 2026-12-26; now names 5
+products — Saaras v4, 105B, Document AI, Mayura, Bulbul v4
+Flash — speak expenses / scan bills / hear summaries in 11
+languages at bachat-voice.vercel.app), Kissa childhood-home
+post (@AnshikaSenkc, Kissa logged 13:11 IST on 2026-12-26 via
+@SandeepanNandi; kissa-sage.vercel.app), RukPay Deal Radar
+feature post (@IKurkute7471, RukPay logged 15:11 IST on
+2026-12-27; same cart, different store, higher price — live
+price checks across 47 Indian stores from open tabs, 1-click
+switch, rukpay.onrender.com, 32s video; folded pushing-live
+reply https://x.com/IKurkute7471/status/2137837330203591072),
+Sodhanai submitted post (@AnbalaganMannan, logged
+Tamil-numbers game at 17:10 IST on 2026-12-26; 150 Tamil
+sentences, 10 languages, 11 products, YouTube tour linked),
+CartVoice rank-264 post (@mp_chinnasamy, logged 16:03 IST on
+2026-12-26), a five-post Mempa TTS-listen-back thread
+(@shwetkm, logged 01:12 IST on 2026-12-27; 56 tricky lines run
+TTS → STT, a per-language normaliser that rewrites only what
+fails — money, scores, time, "1,893" fixing year reads in 9
+languages — language locked until asked or two sentences in a
+row, one bilingual voice per conversation), a cheers post
+naming RukPay and Kal Pakka with no own project (@hvmathan),
+BachatBol WAIT post (@MRTAG08, logged 13:11 IST on
+2026-12-26), Reading Circle Part 19 (@zugzwangworld, logged
+leaf quiz at 15:11 IST on 2026-12-27; the book opens at night
+and it's morning on the last page, 1:02 video), Bolbo
+family-answers update (@KKurandwad, logged named at 18:04 IST
+on 2026-12-28; a telling shared only with family, their voice
+answers to the same question become one video), Shloka Tutor
+product-list update (@PratyTech, logged 15:11 IST on
+2026-12-26; now names Saaras / Bulbul / Dictate / 105B / Prism
+with "hints hide mistakes" and the live domain), Akhri Local
+logo-reveal post (@Samadrita163, logged at 22:04 IST on
+2026-12-28; Mumbai-local-as-dumbbell mark, commute is your
+workout, live domain), RepBolo submitted post (@anurag_s00,
+logged 14:03 IST on 2026-12-26; 3:29 video, "the app in this
+video is the real one" — say done / bench taken / it hurts),
+and Premchand Likhe Gaye (Munshi Ji) now-named shipped post
+(@inguzdev, logged unnamed Mac-Dock Premchand at 15:11 IST on
+2026-12-26; full demo on YouTube). No ads, giveaways, or
+@Vedant817 posts logged (none seen).
+
+### New on X Latest (2026-12-29)
+
+- **Kushi family** (@dharmeshba) —
+  https://x.com/dharmeshba/status/2137839377648919026
+  — helps Indian men drink less with their family beside them;
+  website at kushi.family, try the app at app.kushi.family,
+  no signup needed. Products: unstated in post (@SarvamAI
+  tagged). Pattern: family-beside accountability framing led
+  by a no-signup app subdomain beside a separate website
+  domain, 1:58 video-led post. First appearance for this
+  handle.
+
+Takeaways for JUGAAD:
+
+1. **Final-day wraps restate the one-line job with a
+   listened-back failure and its rule.** OffScript closes on
+   one number read wrong after passing every listening test
+   and reports a non-attendee can re-check; Mempa's thread
+   runs 56 tricky lines TTS → STT, normalises per language
+   (rewrite only what fails; "1,893" so regional voices read
+   a year), and locks reply language so one stray sentence
+   can't flip the voice. JUGAAD's launch/demo should end on
+   its one-line job, play its confirmation back against the
+   transcript and source line, and label each reply's
+   language — before the checked, confirmed, undoable save.
+2. **Logged projects re-enter on one new artefact or mode,
+   with the live link in the post.** Deal Radar (47 stores,
+   1-click switch, 32s), Bolbo's family-only telling whose
+   voice answers become one video, Reading Circle's
+   night-to-morning final page, and Shloka Tutor naming its
+   five products all reopen a known app through a single new
+   beat. JUGAAD's follow-up sequence can cut one run the same
+   way — messy input, compare/switch beat, family-share beat
+   — each post carrying its live URL, repo second.
+3. **No-signup, family-beside onboarding is the whole pitch
+   when there's nothing else to show.** Kushi's post sells
+   only "family beside them", app.kushi.family and "no
+   signup needed" over 1:58 of video; Bolbo's update likewise
+   gates sharing to family rather than accounts. JUGAAD's
+   first run should reach a usable, confirmable result with
+   no account form, keep progress and codemix input as-is,
+   and name who else can join by link.
