@@ -5119,3 +5119,107 @@ Takeaways for JUGAAD:
    input, show its checks narrowing to one confirmed entry with
    each reply labelled by language, and keep the live URL in
    every post, repo second.
+
+## Run — 2026-12-29 14:03 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status`
+connected, tab on Latest/`f=live`) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 21 unique
+posts incl. 2 quoted embeds (@SarvamForDevs Dec 22 announcement;
+Ume website post) rendered as separate articles (one X tab, group
+`x-research`, closed after reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 116 posts,
+md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to the
+13:12 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: chotu Day-5 five-post final cluster
+(@adimrelliot, logged 19:11 IST on 2026-12-27; final demo live —
+Hindi heard, Saaras understands, Bulbul replies — pendant BLE
+link to iPhone with help alert on phone + watch and no screen/
+English for dadi, Hindi medicine/call/help intents answered by a
+Bulbul voice, mic streaming still stubbed, MIT final submission
+with demo + repo), Ume release-5 post (@Kwe26_kiwi, logged 20:04
+IST on 2026-12-28; now reads documents, first complete release,
+trailer YouTube linked, quoting its 4.2 website post at
+ume.kwee26.tech), a simple-architecture photo (@omee_y,
+previously skipped at 13:11 IST on 2026-12-26; no named app or
+pitch in the post text), a rank-215 meta post (@ayooshxz,
+previously skipped), a MessMacro pipeline photo
+(@ayushman_p1001, logged 19:11 IST on 2026-12-28; final
+tweaks before EOD, no name or pitch in the post), and a Reading
+Circle reply fragment (@zugzwangworld, logged leaf quiz at
+15:11 IST on 2026-12-27; "We all nodded. None of us looked it
+up."). No ads, giveaways, or @Vedant817 posts logged (none seen).
+
+### New on X Latest (2026-12-29)
+
+- **Bill-voice A/B** (unnamed, @code_kartik) —
+  https://x.com/code_kartik/status/2137828975259070927
+  — "An AI read this bill out loud. It got one number wrong. Can
+  you hear it?": two Sarvam voices read the same 107 lines, one
+  is faster, and the audience picks which sounds better; domain
+  shown truncated as …-arena.kartik-labhshetwar.workers.dev.
+  Products: Sarvam voices (unspecified; two voices). Pattern:
+  admitted wrong number as a listen-and-spot hook, same-input
+  voice A/B with a speed-vs-quality pick, 1:55 video-led post.
+  First appearance for this handle.
+- **SkillTutor AI** (@ent_ggupta, 8 posts) —
+  https://x.com/ent_ggupta/status/2137828464069902480
+  — answers in English, Hindi, Bengali, Tamil, Telugu, Marathi
+  or Kannada "not translated textbook-style, but the way people
+  actually speak". Folded posts: upload a shot and Prism checks
+  it against the lesson's key points for an honest score —
+  exactly what worked and what to fix next
+  (https://x.com/ent_ggupta/status/2137828283438014526); 24
+  animated sessions across cooking, photography and content
+  creation, each built around a real mistake then fixed on
+  screen (https://x.com/ent_ggupta/status/2137828091703746827);
+  Hindi lessons with full narration, pause/replay to catch the
+  missed line (https://x.com/ent_ggupta/status/2137827941367382328);
+  no app store, no account — tap install, it lives on the home
+  screen and progress stays with you
+  (https://x.com/ent_ggupta/status/2137827665365393691); one key
+  for 105B, Saaras, Bulbul, Mayura and Prism writing, listening,
+  speaking, translating and scoring in one loop
+  (https://x.com/ent_ggupta/status/2137827474230898876); dirty
+  hands in the kitchen — ask "Why same-size cuts?" by voice
+  without touching the phone
+  (https://x.com/ent_ggupta/status/2137827309822558615); and a
+  script mentor for structure, hooks and delivery powered by
+  105B (https://x.com/ent_ggupta/status/2137827139743621570).
+  Products: Sarvam 105B, Saaras, Bulbul, Mayura, Prism. Pattern:
+  eight-post cluster minutes apart, each post selling one
+  friction remover (spoken register, photo score, mistake-fix,
+  replay, no-account install, one-key stack, hands-free ask)
+  with counted scope (7 languages in the main post, 24 sessions,
+  5 products); no live domain or repo shown in the post texts.
+  First appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **Admit the wrong read, then make the listener check it.**
+   @code_kartik opens on one wrong number in a bill read aloud,
+   runs both Sarvam voices over the same 107 lines, and asks
+   the audience to pick faster vs better (1:55) — cf. Bolbo's
+   listen-back-and-remake update logged at 13:12 IST today.
+   JUGAAD's demo should play its confirmation out loud, invite
+   hearing the wrong field, and show the transcript and source
+   line beside the checked, confirmed, undoable save, with an
+   explicit can't-tell path kept distinct from confirm/skip.
+2. **Sell onboarding friction-removers one post at a time.**
+   SkillTutor fences off no-account/home-screen install with
+   progress kept, one key for five models, pause/replay full
+   narration, spoken (not textbook) register and a dirty-hands
+   voice ask as separate posts — each a first-run objection
+   removed before the pitch. JUGAAD's first run/demo should
+   reach a usable result with no sign-up form, keep progress
+   and codemix input as-is, and label each reply's language.
+3. **Final-day clusters separate live, stubbed and next —
+   with a link in every post.** Chotu's five posts keep the
+   live BLE/demo claim next to "mic streaming is stubbed" and
+   an MIT repo/demo pair; Ume's release-5 post carries repo and
+   trailer links and quotes its live website post; SkillTutor
+   counts 24 sessions and 5 products but shows no domain. JUGAAD's
+   launch sequence should state what is live vs stubbed in each
+   post, carry one counted proof, and keep its live URL in every
+   post, repo second.
