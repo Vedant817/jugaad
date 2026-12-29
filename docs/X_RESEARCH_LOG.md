@@ -4923,3 +4923,75 @@ Takeaways for JUGAAD:
    amount remembered verbatim from its source line into the
    next run — before the checked, confirmed, undoable save,
    never silently overwritten.
+
+## Run — 2026-12-29 12:04 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected; the first `f=latest` navigation
+rendered Top ordering, corrected by clicking the Latest tab
+(`f=live`) in the same group) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 15 unique
+posts (one X tab at a time, group `x-research`, closed after
+reading), plus wall API
+`https://www.sarvam.ai/year-end-hackathon/api/wall` = 116 posts,
+md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to the
+11:11 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: Padhao wrong-answer update (@Pavangowda_01,
+logged 11:11 IST today; a wrong answer gets a clue, then the line
+to reread, then the answer, padhao-6g6r.vercel.app), a Day-5
+one-line mission post (@punisher152's Apni Boli, previously
+skipped; still no product, demo or live link in the post text),
+BachatBol salary-message post (@MRTAG08, logged 13:11 IST on
+2026-12-26), a Kissa caption-language update (@AnshikaSenkc; Tamil
+story with Urdu captions, original words stay in the editor), a
+three-post paper playground mobile cluster (@Kcodess, logged
+22:03 IST on 2026-12-26; redesigned mobile UI, free with no
+account, ask aloud in 10 Indian languages, explain it back),
+YapUp final-day post (@mathi_thangavel, logged 21:11 IST on
+2026-12-27; live try-it domain in the post), Dolphin final-day
+post (@Ashishx29, logged 11:11 IST today), a Jambavan update
+(@hprasad98, logged 19:11 IST on 2026-12-26), and a four-post
+Pakka Day-5 cluster (@siddzzzzzzz, logged 01:12 IST on
+2026-12-27; 202 passing tests, live 1-click demo at
+pakka-indol.vercel.app, Mochi spotlight and a first-time mobile
+guide). No ads, giveaways, or @Vedant817 posts logged (own posts
+seen on the initial Top-ordered pass and skipped).
+
+### New on X Latest (2026-12-29)
+
+- **Scam-call practice** (unnamed, @AdiParhad) —
+  https://x.com/AdiParhad/status/2137794933348344054
+  — four quoted scam openers ("Your KYC is pending." / "Your power
+  will be cut tonight." / "You won a prize." / "It's me, your
+  cousin.") then practise them all with an AI caller who talks
+  back; 10 kinds of calls, 11 languages; 2:59 video. Products:
+  unstated in post (@SarvamAI/@SarvamForDevs tagged). Pattern: the
+  exact trap lines are the hook and the counted call-type ×
+  language scope plus a long rehearsal video carry the post; no
+  project name or live domain in the post text. First appearance
+  for this handle; distinct as presented from Scam Call Practice
+  (@RanveerSankpal via @khushii0801, logged 21:12 IST on
+  2026-12-28, scamcall.saykart.in) — shared theme only.
+
+Takeaways for JUGAAD:
+
+1. **A wrong answer should get a clue and the source line, not a
+   stamp.** Padhao's update (logged project) never ends at
+   "wrong": clue first, then the exact line to reread, then the
+   answer. JUGAAD's demo should script that same ladder on its
+   one ambiguous field — hint, source line beside it, then the
+   checked, confirmed, undoable save.
+2. **Quote the trap lines verbatim, count the rehearsal scope.**
+   @AdiParhad opens on four exact scam openers and counts
+   10 call kinds × 11 languages over a 2:59 rehearsal video.
+   JUGAAD's demo should open on its messiest real bill/message
+   line quoted as-is, run one fool-it/practise attempt against
+   it, and carry one counted scope in the post itself.
+3. **Final-day updates re-enter on mobile and a counted proof.**
+   Paper playground's cluster sells a mobile redesign with no
+   account and ask-aloud in 10 languages; Pakka's Day-5 posts
+   lead on 202 passing tests and a 1-click live demo. JUGAAD's
+   follow-up/demo should be captured phone-first, open with no
+   sign-up, and close on the checked, confirmed, undoable state
+   with the live URL in the post.
