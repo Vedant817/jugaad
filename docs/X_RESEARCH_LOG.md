@@ -5460,3 +5460,142 @@ Takeaways for JUGAAD:
    input, name its three checks/friction-removers, and keep
    the live URL in every post, closing on the heard read-back
    of the confirmed entry.
+
+## Run — 2026-12-29 17:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session; first `status` returned
+paired-offline, retry connected) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 23 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 16:04 IST fetch earlier today, newest 2026-12-25 10:09 IST
+(@ChandanaMu84801, logged 12:01 IST on 2026-12-26), i.e. no new
+wall submissions. Skipped/updates only: an unnamed collaborative
+demo video (@ankan_coder, Kuber-logged; with @kreton2804, voice by
+Ayush Raj, edited by me and ChatGPT-Astra-6.3, 3:59 video, no app
+name, product or live link in the post text), the DevAtlas launch
+post (@JAjayakumar8574, logged Day-2 fix; 20 lessons, PR practice
+and simulations, local multilingual AI mentor powered by Sarvam,
+devatlas-three.vercel.app with a YouTube demo), a TagCheck ask
+(@DeeExchang17812, seed-logged; a warning for every unsupported
+TTS tag — 1 of 5 got one — a per-voice tag-strength list, and a
+seed to repeat a good take), an Akhada Live excuses post
+(@ArnabhSinha, logged Day-4 wrap at 12:01 IST on 2026-12-26;
+"counts only clean reps", gym-excuse replies hook, image-led with
+no live link in the text), a four-post Avinya final-ship/Day-5
+cluster (@Khadse_Bandhu, logged Avinya Saathi entry; 612 real PDF
+pages OCR'd, 97.3% Prism faithfulness, 520 live TTS samples and
+34/34 CI tests green from a /hub "Start here" door, a 400-sample
+blind test surfacing 4 unseen Indian TTS edge cases logged openly
+on /jury, an emotion-engine audit rebuilt to 20/20 dev and 24/24
+on an untouched holdout, and Regulatory Section Accuracy lifted
+15.4% → 62.8% (+47.4 pp) across 520 audio+Saaras v4 samples), a
+Drishya Co work-UI update (@ys1nghc, logged 16:04 IST today;
+finishing up then shipping in a few minutes, no link or product in
+the text), a FREQ family-radio post (@0xabdulrehman, logged
+3-post launch; private voice updates, multilingual narration,
+cassette archive, GitHub card only with no live domain in the
+text), the ShiftVoice OS parotta-shift scene (@raghav_raja_,
+logged stranger-test entry; owner adds a shift on his laptop, the
+phone rings in Tamil, a ₹1,500 ask is approved in English with an
+"ok" and instant confirmation, 30s at shiftvoice-os.vercel.app),
+a Reading Circle shelf reply (@zugzwangworld, logged; "Your shelf
+would like to thank you personally", reply fragment with no
+pitch), an Aangan living-room update (@illeeche, logged
+2026-12-26; Amma, Dadi, Diya and Aarav together with names and
+little conversations above their heads, image-led), a Parakh
+final cut (@defnotutkarsh, logged; interviews the whole applicant
+list, reads each resume and asks what's missing, 10 Indian
+languages, scores with real quotes, drop your Sarvam + Plivo keys
+and run the campaign, 59s at parakh-voice.vercel.app; its quoted
+18h post adds Mayura across 10 languages, hardware AEC3 + VAD
+hold/pre-roll fix, 50-keyterm Hinglish STT + Bulbul TTS, calibrated
+scoring and a Plivo/Twilio dry-run), a four-post Dukaan-OS final
+cluster (@Brajesh_afk, logged Day-4 entry; live at
+dukaan-os-dun.vercel.app with no login to open the sample shop,
+5 Sarvam products named — Saaras v4, Prism, Sarvam 105B, Mayura,
+Bulbul spoken confirmation — the model picks the tool while the
+server computes every rupee from SQLite with append-only
+corrections ("180 nahi 150"), and a final state of 41 commits and
+a 40-case eval in 6 languages at 33/33 tool and 21/22 field across
+11 response languages), and a Chalk AI echo lesson
+(@avinash_yaadav, logged unnamed Chalk AI entry; clap 5 m from a
+wall then 50 m from a cliff, public gallery at
+chalk-sarvam.vercel.app, 13s). No ads, giveaways, or @Vedant817
+posts logged (none seen).
+
+### New on X Latest (2026-12-29)
+
+- **main-theek-hoon** (domain-named, unnamed in post text,
+  @Saharshbugging) —
+  https://x.com/Saharshbugging/status/2137874576575283695
+  — 2 AM scene: Mummy: "Yeh 'Baad Mein' kaun hai?" You, out loud:
+  "Ex."; "Sound on. She remembers what you said two questions
+  ago."; live at main-theek-hoon.vercel.app, 34s video. Products:
+  unstated in post (@SarvamAI/@SarvamForDevs tagged). Pattern:
+  Hinglish domestic dialogue as the hook, two-question memory as
+  the voiced proof, sound-on short video with the live domain in
+  the tweet. First appearance for this handle.
+- **Swalpa** (@arya_suneesh) —
+  https://x.com/arya_suneesh/status/2137873691736506866
+  — teaches reading shop signs in Malayalam, Kannada, Hindi, Tamil
+  and Telugu, then practising real conversations with shopkeepers
+  and locals; live at aryasuneesh.github.io/swalpa/, 1:14 video.
+  Products: unstated in post (Built with @SarvamAI/@SarvamForDevs
+  tagged). Pattern: real-world sign reading opened into a spoken
+  conversation, five named languages as the scope claim, live
+  domain and video in the post. Distinct from the swalpa-adjust
+  Kannada board reader (@ArnavMadan8, logged 2026-12-28) and
+  swalpa-swalpa (@sreejith_m26). First appearance for this handle.
+- **Phir Se Bolo** (@ChaoticNebula_) —
+  https://x.com/ChaoticNebula_/status/2137870858496737515
+  — families may still have an old voice note from before a medical
+  condition changed how someone speaks; Phir Se Bolo can now use
+  it — the person taps it and their family hears it on the call in
+  a copy of their own voice. Products: unstated in post
+  (@SarvamAI/@SarvamForDevs tagged). Pattern: before/after
+  voice-note onboarding (old note → tap → own-voice copy on the
+  call) carried by an image-led post with no live/demo domain or
+  demo video in the text. First appearance for this handle.
+- **SlateLab** (@Safwann_10) —
+  https://x.com/Safwann_10/status/2137870639029743827
+  — "an AI teacher that draws while it talks": type any topic and
+  watch it draw on a chalkboard in your language, raise your hand
+  when stuck, snap a textbook page; solo build, try it at
+  slatelab.nexdark.com, 1:53 video. Products: unstated in post
+  (@SarvamAI/@SarvamForDevs tagged). Pattern: draw-while-it-talks
+  as the single visual metaphor, three household verbs (type /
+  raise hand / snap the page) as the whole onboarding, try-domain
+  and video in the tweet. First appearance for this handle.
+
+Takeaways for JUGAAD:
+
+1. **Post a 30-second scripted scene, not a feature list.**
+   main-theek-hoon's whole pitch is a quoted Mummy/"Ex." exchange
+   plus a two-question memory claim in 34s; ShiftVoice's update
+   (logged project) runs five beats — owner adds a shift, Tamil
+   call, ₹1,500 ask, English "ok", instant confirmation — in 30s.
+   JUGAAD's demo should open on one quoted messy bill/photo/voice
+   input spoken as-is, cut to the checked read-back mid-scene, and
+   close on the confirmed, undoable state — not a tour of screens.
+2. **Separate the first-run door from the proof door, and log the
+   failures openly.** Avinya's cluster sends judges to a /hub
+   "Start here" door for the ship numbers (612 pages, 97.3% Prism,
+   520 samples, 34/34 CI) and a separate /jury page carrying the
+   blind-test edge cases, the untouched-holdout result and the
+   15.4% → 62.8% lift; Dukaan-OS's update (logged project) pins
+   its final state the same way (41 commits, 40-case eval, 33/33).
+   JUGAAD should keep one tap-to-first-run door with the live URL
+   in every post, and put its counted eval plus one named
+   limitation/failure log on a separate proof surface.
+3. **Onboard in household verbs, open with no login, end on the
+   artefact.** SlateLab's onboarding is type / raise hand / snap
+   the page ending on the chalkboard drawing; Swalpa turns a shop
+   sign into a spoken conversation; Phir Se Bolo turns an old
+   voice note into the person's own voice on the call; Dukaan-OS's
+   update (logged project) opens a sample shop with no login.
+   JUGAAD's first screen should use the household's own words for
+   its one action, let a judge open the sample bill/shop with no
+   login, and close the demo on its shareable artefact — the
+   checked, confirmed entry read back aloud.
