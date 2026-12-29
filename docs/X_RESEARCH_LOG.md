@@ -5696,3 +5696,80 @@ Takeaways for JUGAAD:
    follow-up sequence can cut one run per mode the same way —
    live bill, rehearsal/refusal, checked save — live URL in
    every post, repo second.
+
+## Run — 2026-12-29 19:11 IST (scheduled X-research agent)
+
+Sources: Browse (Brave, @Vedant817 session) X search
+`#SarvamYearEndHackathon` Latest tab, 3 scroll screens = 18 unique
+posts (one X tab, group `x-research`, closed after reading), plus
+wall API `https://www.sarvam.ai/year-end-hackathon/api/wall` = 116
+posts, md5 `cafddbec73123e03733d19b4e2f50a17` — byte-identical to
+the 18:04 IST fetch, newest 2026-12-25 10:09 IST (@ChandanaMu84801,
+logged 12:01 IST on 2026-12-26), i.e. no new wall submissions.
+Skipped/updates only: baxi two-post cluster (@afreenorbit, logged
+13:11 IST on 2026-12-26; a "how baxi works" pipeline post and a
+no-login heybaxi.vercel.app post, 1:12 video), Kutumb shipped
+(@Pure_prathamesh, logged; kutumb-mu.vercel.app, 23 Indian
+languages in cloned voices, 2:03 video), Unstuck three-new-jobs
+update (@KamaleshAI, logged; type what you say, reads a bill, dubs
+a clip into Hindi), Mempa final-submission post (@shwetkm, logged;
+mempa.online, 10 Indian languages), a four-post Kharcha.exe
+cluster (@VisXhal06, logged; input reduced from two bills to one,
+document extraction + numerical validation framed beyond prompts),
+a four-post BoloCircuit wrap cluster (@ITS_Divyansh_u, logged;
+final commit, deadline testing, diagnose-first feedback ask), a
+BhaavCheck studio/platform post (@PragadhishRaaj, logged; a
+recording studio, an 11-language blind listening platform and a
+105B research assistant in one post), and a meme post with no
+project (@v3dqnt). No ads, giveaways, or @Vedant817 posts logged
+(none seen).
+
+### New on X Latest (2026-12-29)
+
+- **Solli** (@SFarooq8_FB) —
+  https://x.com/SFarooq8_FB/status/2137903558355759355
+  — "Speak a mess of Tamil and English": it turns that into a
+  plan with times and tasks, then reads it back in Tamil; live
+  at solli-alpha.vercel.app (alpha domain said in the post).
+  Products: Sarvam 105B, Saaras, Bulbul. Pattern: codemix mess
+  in, timed plan out, own-language read-back, with the
+  three-product map and the live alpha domain in the tweet
+  itself; retrospective "two days ago I built" framing, no
+  media shown in the post text. First appearance for this
+  handle.
+- **marrow** (@Qu4ntum_) —
+  https://x.com/Qu4ntum_/status/2137902144875610345
+  — "marrow is live": a 9.1 MB Mac app in Blood that drafts the
+  admin work you put off, translates it into 10 Indian
+  languages, and waits for Cmd+Enter; try it at
+  marrow-rushil.vercel.app, code on GitHub, 17s video. Products:
+  unstated in post (@SarvamAI/@SarvamForDevs tagged). Pattern: a
+  size spec (9.1 MB) as the launch hook, the approval gate
+  ("waits for Cmd+Enter") named in the launch line itself, and
+  the try domain plus repo in the tweet. First appearance for
+  this handle.
+
+Takeaways for JUGAAD:
+
+1. **The ship/final post is now the dominant genre — post it as
+   a ship, not a pitch.** Kutumb is "shipped" with its try
+   domain, 23 languages and a 2:03 video; Mempa posts a final
+   submission (mempa.online, 10 languages); BoloCircuit wraps
+   in a four-post final-commit/testing cluster; baxi pairs its
+   launch with a separate how-it-works explainer. JUGAAD's
+   launch should lead with its try domain and a ≤30s demo
+   video, with one explainer post sequenced after it.
+2. **The approval gate is named in the launch line, not buried
+   in the UI.** marrow "waits for Cmd+Enter" before sending;
+   baxi's explainer says the agents "can only suggest. nothing
+   gets booked until you say yes." JUGAAD's demo should show
+   the confirm beat on camera — the draft held, the user
+   saying yes, then the checked, undoable save.
+3. **One messy input, fewer screens, read it back.** Solli
+   takes a Tamil/English mess and returns a timed plan read
+   back in Tamil (105B + Saaras + Bulbul named); Kharcha.exe's
+   update reduces two bills to one input and insists numbers
+   are validated in code, not prompted. JUGAAD's first run
+   should accept a single messy bill/photo/voice note, keep
+   the codemix as-is, and close on the heard read-back of the
+   checked, confirmed entry.
