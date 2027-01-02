@@ -595,9 +595,9 @@ class UiAssetAndServingTests(unittest.TestCase):
         self.assertIn("fingerprint <code>77fd09e2…</code>", strip)
         self.assertEqual(strip.count("77fd09e2"), 1)
 
-        # P9 (X-research takeaway #2): one verified before/after (strict
-        # "se zyada" > weakened to >=; dev equivalence 13/16 in §3.15 →
-        # 15/16 in §3.16) and one named limitation, each exactly once.
+        # One verified before/after (strict "se zyada" > weakened to >=; dev
+        # equivalence 13/16 in §3.15 → 15/16 in §3.16) and one named
+        # limitation, each exactly once.
         before_after = "13/16→15/16 after guard fix (strict > weakened to >=)"
         limitation = "guard abstains on ambiguous amounts (multiple/negated/time)"
         for phrase in (before_after, limitation):
@@ -605,9 +605,8 @@ class UiAssetAndServingTests(unittest.TestCase):
             self.assertEqual(strip.count(phrase), 1)
             self.assertEqual(html.count(phrase), 1)
 
-        # T10 (X-research 2026-12-26 20:04 takeaway #1): one demotion-with-
-        # numbers segment appended after the Saaras segment (BUILD_LOG P2-12:
-        # Prism disagreement returns 422 and leaves the conflict open).
+        # One demotion-with-numbers segment appended after the Saaras segment
+        # (Prism disagreement returns 422 and leaves the conflict open).
         demotion = "Prism disagreement → 422, conflict stays open"
         saaras_segment = "Saaras REST ≤30s/clip → split or Batch (≤2h)"
         self.assertIn(demotion, strip)
@@ -626,9 +625,9 @@ class UiAssetAndServingTests(unittest.TestCase):
         html = body.decode("utf-8")
         css = (UI_DIR / "styles.css").read_text(encoding="utf-8")
 
-        # T9 (X-research 2026-12-26 17:10 takeaway #1): synthetic audio is
-        # labelled at both Bulbul TTS speak controls (Step-2 Listen and
-        # receipt Speak receipt) -- audio behaviour itself is unchanged.
+        # Synthetic audio is labelled at both Bulbul TTS speak controls (Step-2
+        # Listen and receipt Speak receipt) -- audio behaviour itself is
+        # unchanged.
         full_label = (
             "Synthetic voice (Bulbul TTS) — computer-generated, "
             "not a recording of a person."

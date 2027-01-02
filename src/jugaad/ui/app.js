@@ -1675,9 +1675,9 @@
     scrollTeachbackIntoView();
   }
 
-  // -- Try to fool it (T4) --------------------------------------------------
-  // Adversarial scenario (X-research 2026-12-26 15:11 takeaway #1): scripted
-  // attempts through the existing answer input + applyClarification() only.
+  // -- Try to fool it -------------------------------------------------------
+  // Adversarial scenario: scripted attempts through the existing answer input
+  // + applyClarification() only.
   // Unclear and instruction-style answers must fail closed (clarification
   // error shown, conflict still open, nothing rewritten); only a clear
   // answer resolves. Any different outcome aborts the narration honestly.

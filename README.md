@@ -203,7 +203,6 @@ jugaad/
 │  ├─ SPEC.md                    requirements, formal semantics, acceptance criteria
 │  ├─ IR.md                      IR and candidate JSON reference, diagnostics
 │  ├─ ARCHITECTURE.md            components, trust boundaries, algorithms, production path
-│  ├─ DEMO_SCRIPT.md             90-second and 4-minute demo scripts, Q&A, preflight
 │  └─ EVALUATION.md              claim → evidence matrix, what is not proven, next experiments
 └─ research/
    ├─ README.md                  research index, method, cut-off, limits
@@ -307,4 +306,4 @@ Z3 detects the overlap between escalation (`R1`) and fast-track suppression (`R2
 4. Expand the rule language and evaluation set (see [docs/EVALUATION.md](docs/EVALUATION.md)).
 
 License: MIT — see [LICENSE](LICENSE).  
-Docs index: [JUDGE_BRIEF](docs/JUDGE_BRIEF.md) · [SPEC](docs/SPEC.md) · [IR](docs/IR.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [DEMO_SCRIPT](docs/DEMO_SCRIPT.md) · [EVALUATION](docs/EVALUATION.md) · [Research](research/README.md)
+Docs index: [JUDGE_BRIEF](docs/JUDGE_BRIEF.md) · [SPEC](docs/SPEC.md) · [IR](docs/IR.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [EVALUATION](docs/EVALUATION.md) · [Research](research/README.md)
