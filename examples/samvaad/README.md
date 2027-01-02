@@ -113,7 +113,7 @@ compile → clarify → **dry-run-only** execute sequence; it never sends
 | Claim | Status |
 |---|---|
 | Bundle files match the builders for the production base URL | Verified offline (`tests/test_samvaad_bundle.py`, builder-vs-bundle equality) |
-| Live HTTPS tool contract (OpenAPI/blueprint equality + compile/clarify/dry-run) | Verified by `--live` run above; exact output recorded in `docs/BUILD_LOG.md` |
+| Live HTTPS tool contract (OpenAPI/blueprint equality + compile/clarify/dry-run) | Verified by `--live` run above |
 | Actual Samvaad import of these artifacts | **UNVERIFIED** — no key/account in this environment |
 | Live voice call through Samvaad (STT → tools → TTS) | **UNVERIFIED** — same reason |
 | Human speech / microphone accuracy, external notification delivery | **UNVERIFIED** — not claimed anywhere |

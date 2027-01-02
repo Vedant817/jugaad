@@ -19,8 +19,7 @@ network calls if `SARVAM_API_KEY` is unset). Tests: `tests/test_managed_agents_c
 > was created, no run happened, and **no Managed Agents / Cowork product
 > credit is claimed**. Whether Managed Agents maps to the hackathon form's
 > "Cowork" product is **UNCONFIRMED in public docs as of 2026-12-26** — ask
-> the organizers before claiming anything (see
-> [`docs/TRACK_05_STRATEGY.md`](../../docs/TRACK_05_STRATEGY.md) build order 6).
+> the organizers before claiming anything.
 > Execution needs a Sarvam account and API key, which this environment does
 > not have. What *is* verified is the payload template itself — see
 > [Verification](#verification) below.
@@ -34,8 +33,7 @@ by `promptTemplate` to:
    (`dry_run: true`). Never a non-dry execute; never send any customer
    message.
 2. Read the six synthetic sample-ledger acceptance rows (Kumar / Sharma /
-   Meera / Ravi across the ₹5,000 and ₹8,000 thresholds — see "Acceptance
-   data" in `TRACK_05_STRATEGY.md`).
+   Meera / Ravi across the ₹5,000 and ₹8,000 thresholds).
 3. Produce a **draft** follow-up list grouped **Notify / Suppress /
    No-match**, with a one-line reason per row (balance, day, threshold).
 4. Stop at the draft and end with exactly: *"Draft only — owner approval

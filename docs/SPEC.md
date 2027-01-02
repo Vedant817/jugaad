@@ -1,6 +1,6 @@
 # JUGAAD Specification (v0.1 prototype)
 
-Status: implemented and offline-verified (123-test snapshot in [BUILD_LOG.md](BUILD_LOG.md) prior to later test additions). Frozen live dev + first heldout and 3/3 synthetic voice dry-run passes: [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior §3.15); human speech, video, and external delivery remain unproven.
+Status: implemented and offline-verified. Frozen live dev + first heldout and 3/3 synthetic voice dry-run passes: [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior §3.15); human speech, video, and external delivery remain unproven.
 
 Date: 2026-12-24 (updated 2026-12-25).
 

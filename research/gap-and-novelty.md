@@ -149,7 +149,7 @@ If the hackathon demo validates the loop, the durable assets would be:
 ### Hackathon week (empirical validation)
 
 5. **Live Sarvam smoke** (`scripts/live_smoke.py --verbose`) and record actual latency, validity, errors.
-6. **Extraction evaluation** (40 utterances, 5 language categories, golden IR, held-out split; see [docs/HACKATHON_PLAN.md](../docs/HACKATHON_PLAN.md) and [docs/EVALUATION.md](../docs/EVALUATION.md)).
+6. **Extraction evaluation** (40 utterances, 5 language categories, golden IR, held-out split; see [docs/EVALUATION.md](../docs/EVALUATION.md)).
 7. **Independent solver cross-check** by brute-force enumeration on small schemas/domains for conflict/dead/override/diff.
 8. **Witness question vs generic question** small user test if consenting users are available: does showing the boundary witness (`Sunday`, `₹5,001`, `Kumar`) help them answer correctly and trust the system more?
 

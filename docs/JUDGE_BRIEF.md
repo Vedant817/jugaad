@@ -162,7 +162,7 @@ Keep these categories strictly separated when reviewing results:
 
 | Category | What belongs here | Status in repo docs |
 |---|---|---|
-| **Offline + deterministic** | `FixtureParser` sessions, `jugaad demo`, Offline Fixture Mode UI, SQLite service tests, `eval_extraction.py --mode golden`, `scripts/bench_bruteforce.py` | Present and reproducible without a key (see [EVALUATION.md](EVALUATION.md) and [BUILD_LOG.md](BUILD_LOG.md)) |
+| **Offline + deterministic** | `FixtureParser` sessions, `jugaad demo`, Offline Fixture Mode UI, SQLite service tests, `eval_extraction.py --mode golden`, `scripts/bench_bruteforce.py` | Present and reproducible without a key (see [EVALUATION.md](EVALUATION.md)) |
 | **Offline + mocked** | `tests/test_sarvam.py`, `tests/test_voice_acceptance.py`, `tests/test_eval_metrics.py` | Verify request contracts, provenance labels, call budgets, redaction, and metric math — not live model quality |
 | **Live + synthetic audio** | `scripts/voice_acceptance.py` using Bulbul TTS rules/answer | Exercises live Sarvam endpoints; explicitly tagged `synthetic_bulbul` and carries a `warning` |
 | **Live + user-supplied audio** | `scripts/voice_acceptance.py --rule-audio ... --answer-audio ...` | Tagged `user_supplied_file` with `provenance_note` — unverified provenance from path alone |

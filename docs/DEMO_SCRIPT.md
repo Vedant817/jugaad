@@ -141,7 +141,7 @@ Say: the diff is not textual. It encodes each version's effective outcome per `(
 
 ### 3:30–4:00 — What is proven, what is next, ask
 
-- Proven today: compiler, canonical IR/fingerprint, Z3 conflicts + witness, dead rules + MUS, overrides, semantic diff, clarification rewrite, deterministic runtime/receipts/idempotency, HTTP service with voice UI controls and durable SQLite receipts (offline suite; 123-test snapshot in [BUILD_LOG.md](BUILD_LOG.md) prior to later test additions). Frozen live dev + first heldout and 3/3 synthetic voice dry-run passes: [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior §3.15).
+- Proven today: compiler, canonical IR/fingerprint, Z3 conflicts + witness, dead rules + MUS, overrides, semantic diff, clarification rewrite, deterministic runtime/receipts/idempotency, HTTP service with voice UI controls and durable SQLite receipts (offline suite). Frozen live dev + first heldout and 3/3 synthetic voice dry-run passes: [EVALUATION.md §3.16](EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) (prior §3.15).
 - Not yet proven: real human-speech/microphone accuracy, native-speaker TTS review, demo video, broader clarification shapes, external notification sinks, and multi-tenant durability.
 - Close: *"Voice agents shouldn't guess. JUGAAD compiles, proves, asks one precise question, and then executes — with a receipt."*
 

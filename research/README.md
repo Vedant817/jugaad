@@ -21,7 +21,7 @@ Cut-off: **2026-12-24**. Prepared before the Sarvam AI Year-End Hackathon (25–
 | C1 — defensible now | "We found no existing system that combines spoken code-mixed Indic rule authoring, schema-pinned canonical IR + semantic fingerprint, SMT witness/MUS analysis, witness-guided one-question clarification, conflict-gated deterministic runtime with receipts, and evidence-bound explanations in one loop." | Supported by this desk search; state the cut-off and method. |
 | C1 — defensible now | "Each component has prior art; our contribution is the closed loop and specific mechanisms (language-invariant semantic identity, counterexample-guided clarification rewrite, deterministic evidence-bound explanations)." | Supported by citations. |
 | C2 — demonstrated offline | "We built an offline prototype with these properties and 105 passing tests." | Reproducible in this repo; class A evidence. |
-| C3 — not yet demonstrated | Live Sarvam extraction/STT/TTS accuracy and latency; generalization to unseen phrasing; real user value; production security/durability; legal novelty/patentability. | Must be measured in the hackathon week; see [docs/EVALUATION.md](../docs/EVALUATION.md) and [docs/HACKATHON_PLAN.md](../docs/HACKATHON_PLAN.md). |
+| C3 — not yet demonstrated | Live Sarvam extraction/STT/TTS accuracy and latency; generalization to unseen phrasing; real user value; production security/durability; legal novelty/patentability. | Must be measured in the hackathon week; see [docs/EVALUATION.md](../docs/EVALUATION.md). |
 
 **Do not say:** "world's first", "patentable", "nobody has done this before", "works in any Indian language", "understands natural language generally", or "the live Sarvam pipeline works" (until it has been run).
 
@@ -35,9 +35,8 @@ Cut-off: **2026-12-24**. Prepared before the Sarvam AI Year-End Hackathon (25–
 | [prior-art.md](prior-art.md) | Landscape by seven clusters, accurate source summaries, a comparison matrix, and closest-neighbour analysis |
 | [gap-and-novelty.md](gap-and-novelty.md) | Step-by-step coverage of the JUGAAD loop, each differentiator with closest prior art and falsifiers, moat/defensibility, how we could be wrong, next validation steps |
 | [sources.md](sources.md) | 36 numbered sources [S1]–[S36] with links, authors, dates, confidence labels and access/verification notes |
-| [RESEARCH_NOTES.md](RESEARCH_NOTES.md) | Dated working log: search paths, dead ends, observations that changed the design, open questions |
 
-Related project docs: [SPEC.md](../docs/SPEC.md), [ARCHITECTURE.md](../docs/ARCHITECTURE.md), [EVALUATION.md](../docs/EVALUATION.md), [HACKATHON_PLAN.md](../docs/HACKATHON_PLAN.md).
+Related project docs: [SPEC.md](../docs/SPEC.md), [ARCHITECTURE.md](../docs/ARCHITECTURE.md), [EVALUATION.md](../docs/EVALUATION.md).
 
 Recommended reading order for judges: this file → [gap-and-novelty.md](gap-and-novelty.md) → [prior-art.md](prior-art.md) → [sources.md](sources.md) for citations.
 
@@ -82,5 +81,3 @@ See [docs/EVALUATION.md](../docs/EVALUATION.md) for the full separation of claim
 3. **We highlight mechanisms, not the wrapper.** Language-invariant semantic fingerprints, witness-grounded clarification that rewrites IR, evidence-bound deterministic explanations, deletion-minimal unsat cores and counterexample-carrying semantic diff are the defensible ideas; the prompt is not.
 4. **We added an independent runtime replay in semantic diff** so every counterexample is checked by both the symbolic encoding and the concrete evaluator (an engineering response to verification tooling risk).
 5. **We commit to honest labels in the repo:** the fixture parser is an oracle; live Sarvam calls are unverified; novelty is a search finding.
-
-For the full reasoning trail, see [RESEARCH_NOTES.md](RESEARCH_NOTES.md).

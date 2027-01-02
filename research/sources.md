@@ -11,7 +11,7 @@ Accessed: **2026-12-24** (unless a different date is stated). Every URL below wa
 | **[C]** | Secondary or limited source (e.g. Wikipedia, landing-page title only); background use only. |
 | **[S]** | Sarvam vendor documentation fetched on 2026-12-24 and used to implement `src/jugaad/sarvam.py`. Live API behavior is still unverified. |
 
-No live Sarvam API call was made. No page was retrieved through a search engine for the final source list — direct URLs only, because the `websearch` tool returned HTTP 402 and DuckDuckGo HTML was bot-blocked during this research (details in [README.md](README.md) and [RESEARCH_NOTES.md](RESEARCH_NOTES.md)).
+No live Sarvam API call was made. No page was retrieved through a search engine for the final source list — direct URLs only, because the `websearch` tool returned HTTP 402 and DuckDuckGo HTML was bot-blocked during this research (details in [README.md](README.md)).
 
 ---
 

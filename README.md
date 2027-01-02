@@ -10,7 +10,6 @@ Speak a rule in the language you think in. JUGAAD turns it into canonical typed 
 > **Live demo:** https://jugaad-eight.vercel.app · **GitHub:** https://github.com/Vedant817/jugaad · **Demo videos:** [**Final judging demo, 1:53 (new)**](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-final-demo-2min.mp4) · [₹1 threshold challenge, 25s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/JUGAAD-one-rupee.mp4) · [guided demo, 10s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-guided-demo.mp4) · [live UI walkthrough, 13s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-live-walkthrough.mp4) · [offline CLI walkthrough, 73s](https://github.com/Vedant817/jugaad/releases/download/v0.1.0/jugaad-offline-walkthrough.mp4) · **Pitch deck (8 slides):** [docs/JUGAAD_PITCH_DECK.pdf](docs/JUGAAD_PITCH_DECK.pdf)
 >
 > **Start here (judges):** [docs/JUDGE_BRIEF.md](docs/JUDGE_BRIEF.md) — Track 05 pitch, 90-second reproducible walkthrough, verified CLI commands, and limits.
-> **Submission pack:** [docs/SUBMISSION_PACK.md](docs/SUBMISSION_PACK.md) — Track 05 write-up, Sarvam product catalog (10 API-backed products, 10 Indian languages), feedback notes, and demo checklist.
 >
 > Status: **live on Vercel (`https://jugaad-eight.vercel.app`, serverless `/tmp` SQLite is ephemeral across cold starts; local `jugaad serve` uses durable SQLite or PostgreSQL via `JUGAAD_DATABASE_URL`) + Owner Inbox with interactive ₹1 balance probe & inspectable/removable saved tasks + Engine Inspector + mid-rewrite `/clarify` race guard + Samvaad OpenAPI 3.1 tools & HMAC-SHA256 webhooks (`on_start`/`on_end`) + Managed Agents (`chat.sarvamclaw.sarvam.ai`) REST client (live agent created `01MAY38K6W1FCF0AW775JHJSAR`) + 10-product Sarvam API layer + 10 Indian languages. Latest checks: `273` offline tests green (`120` core/Z3 + `76` Sarvam/eval + `39` UI/service + `33` durability/agents + `5` tooling), `87.9%` line coverage ([EVALUATION §3.18](docs/EVALUATION.md#318-measured-line-coverage-over-the-fast-suite-2026-12-26-p2-13)), seeded benchmark `225` pairs (`TP 154 / FP 0 / FN 0`, [§3.19](docs/EVALUATION.md#319-seeded-benchmark-conflict-accuracy-vs-brute-force-oracle--solver-scaling-2026-12-26-p2-10)). Live Sarvam verification ([§3.16](docs/EVALUATION.md#316-frozen-live-dev--first-heldout-evidence-2026-12-25) + [§3.21](docs/EVALUATION.md#321-live-day-4-verification-fresh-10-language-heldout-20-clip-voice-clarification-and-full-api-matrix-2026-12-28)): fresh 10-language heldout **`10/10` exact & behavioral (`320 ms p50`)**, live 20-clip synthetic clarification across 10 languages **`16/20` correct, `4/20` fail-closed rejected, `0` false positives, `0` false negatives (`828 ms` median)**, and live API checks `OK` across Mayura, Prism, Token Factory (`gemma4` + `768`-d embeddings), Dictate, Bulbul, Saaras, Document AI, Content Studio, and Managed Agents. Still unverified: real human microphone WER, native-speaker review of 7 added language fixtures, live Samvaad console call, and external WhatsApp/SMS delivery.** See [Limits](#limits--honest-status).
 
@@ -205,14 +204,12 @@ jugaad/
 │  ├─ IR.md                      IR and candidate JSON reference, diagnostics
 │  ├─ ARCHITECTURE.md            components, trust boundaries, algorithms, production path
 │  ├─ DEMO_SCRIPT.md             90-second and 4-minute demo scripts, Q&A, preflight
-│  ├─ HACKATHON_PLAN.md          track fit, Dec 25–30 plan, scope, risks, submission checklist
 │  └─ EVALUATION.md              claim → evidence matrix, what is not proven, next experiments
 └─ research/
    ├─ README.md                  research index, method, cut-off, limits
    ├─ prior-art.md               landscape by cluster and comparison
    ├─ gap-and-novelty.md         gap thesis, differentiators, claims ladder, falsifiers
-   ├─ sources.md                 cited sources with URLs and verification status
-   └─ RESEARCH_NOTES.md          dated working log, dead ends, open questions
+   └─ sources.md                 cited sources with URLs and verification status
 ```
 
 ---
@@ -307,7 +304,7 @@ Z3 detects the overlap between escalation (`R1`) and fast-track suppression (`R2
 1. **Run `scripts/live_smoke.py`** with a key; record raw candidates, failures, then score the 40-utterance eval set live (`scripts/eval_extraction.py --mode live`) and replay recordings offline.
 2. Harden the service for deployment: auth/tenancy, solver timeouts, structured logging, real notification sinks; optionally wire Sarvam Voice Agents as the orchestrator calling `/analyze` + `/execute` + `/explain`.
 3. Replace regex clarification interpretation with a **constrained localizer/generator** where the witness and rule choice stay solver-derived; keep deterministic fallbacks.
-4. Expand the rule language and evaluation set (see [docs/EVALUATION.md](docs/EVALUATION.md) and [docs/HACKATHON_PLAN.md](docs/HACKATHON_PLAN.md)).
+4. Expand the rule language and evaluation set (see [docs/EVALUATION.md](docs/EVALUATION.md)).
 
 License: MIT — see [LICENSE](LICENSE).  
-Docs index: [JUDGE_BRIEF](docs/JUDGE_BRIEF.md) · [SPEC](docs/SPEC.md) · [IR](docs/IR.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [DEMO_SCRIPT](docs/DEMO_SCRIPT.md) · [HACKATHON_PLAN](docs/HACKATHON_PLAN.md) · [EVALUATION](docs/EVALUATION.md) · [Research](research/README.md)
+Docs index: [JUDGE_BRIEF](docs/JUDGE_BRIEF.md) · [SPEC](docs/SPEC.md) · [IR](docs/IR.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [DEMO_SCRIPT](docs/DEMO_SCRIPT.md) · [EVALUATION](docs/EVALUATION.md) · [Research](research/README.md)
